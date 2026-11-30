@@ -213,6 +213,9 @@ export type GameState = {
   handDiscards?: { phase: number; ids: string[] }
   // Traits enemy cards lose for a phase (The First Legion): owner, the player whose cards lose it
   lostTraits?: { owner: PlayerId; trait: string; phase: number }[]
+  // "The next time a friendly unit would receive any number of Ink tokens during this phase,
+  // instead give that amount … to an enemy unit" (Ink Vac): the player, for that phase
+  inkVac?: { player: PlayerId; phase: number }[]
   active: PlayerId
   initiative: PlayerId
   initiativeTaken: boolean

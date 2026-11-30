@@ -1,6 +1,6 @@
 import type { Game } from './game.ts'
 import { searchDeck, type CardScript, type Self } from './scripts.ts'
-import type { CardDef, UnitState } from './types.ts'
+import type { CardDef, PlayerId, UnitState } from './types.ts'
 
 // The scripts of community cards: cards players made in the Creator and submitted to be played
 // (Showroom, Submit for play). Each names its card by '<account id>/<card id>', as the Admin
@@ -30,8 +30,34 @@ function ink(g: Game, self: Self, unitId: string, count = 1) {
   const p = self.controller
   const callie = g.controller(target) !== p && givenByUnit(g, self) && g.units((u) => g.controller(u) === p && g.def(u).community === CALLIE).length > 0
   if (callie) g.log(`Callie: 1 more Ink token for ${g.name(unitId)}`, p)
-  g.giveToken(unitId, 'Ink', count + (callie ? 1 : 0))
+  count += callie ? 1 : 0
+  // Reckless Octotrooper: "If you would create any number of Ink tokens, you may defeat this
+  // unit, if you do, double that number." The AI trades it for 2 or more on an enemy unit.
+  const reckless = g.units((u) => g.controller(u) === p && g.def(u).community === RECKLESS)[0]
+  if (reckless) {
+    const worth = g.controller(target) !== p && count >= 2
+    if (g.may(p, `Reckless Octotrooper: defeat it to give ${count * 2} Ink tokens, not ${count}?`, { ai: worth, source: reckless.def })) {
+      g.defeat(reckless.id)
+      count *= 2
+    }
+  }
+  // Ink Vac: the tokens a unit of its player would receive go to an enemy unit, exhausted
+  const q = g.controller(target)
+  const vac = g.state.inkVac?.find((v) => v.player === q && v.phase === g.state.phaseCount)
+  if (vac) {
+    g.state.inkVac = g.state.inkVac!.filter((v) => v !== vac)
+    const enemies = g.units((u) => g.controller(u) !== q)
+    const pick = g.chooseOne(q, `Ink Vac: give the ${count} Ink token${count === 1 ? '' : 's'} for ${g.name(unitId)} to an enemy unit instead, and exhaust it`, enemies.map((u) => u.id), {
+      ai: strongest(g, enemies),
+    })
+    if (!pick) return
+    g.giveToken(pick, 'Ink', count)
+    g.exhaust(pick)
+    return
+  }
+  g.giveToken(unitId, 'Ink', count)
 }
+const RECKLESS = '5/f0be5eb2-deab-48a2-87c9-ace73c254241'
 // The AI inks the enemy unit that can hurt it most: the strongest
 const strongest = (g: Game, units: UnitState[]) => [...units].sort((a, b) => g.power(b) - g.power(a))[0]?.id
 
@@ -71,19 +97,35 @@ const inkDefender = (g: Game, self: Self, count: number) => {
   const target = self.attack?.target
   if (target && target !== 'base' && g.unit(target)) ink(g, self, target, count)
 }
-const isOctarianTrooper = (g: Game, u: UnitState) =>
-  g.traits(u).some((t) => t.toLowerCase() === 'octarian') && g.traits(u).some((t) => t.toLowerCase() === 'trooper')
+const isOctarian = (g: Game, u: UnitState) => g.traits(u).some((t) => t.toLowerCase() === 'octarian')
+// A friendly unit that can attack now, to ink and attack with (Agent 3); "Raid 1 for this attack"
+// is +1 power while it attacks
+const readyAttackers = (g: Game, self: Self) => friendlyUnits(g, self).filter((u) => g.canAttack(u.id))
+function inkAndAttack(g: Game, self: Self, count: number) {
+  const units = readyAttackers(g, self)
+  const pick = g.chooseOne(self.controller, `${self.def.name}: give ${count} Ink token${count === 1 ? '' : 's'} to a friendly unit and attack with it (Raid 1)`, units.map((u) => u.id), {
+    ai: [...units].sort((a, b) => g.power(b) - g.power(a))[0]?.id,
+    source: self.def.id,
+  })
+  if (!pick) return
+  ink(g, self, pick, count)
+  if (g.unit(pick)) g.attackWith(pick, { power: 1 })
+}
 
 export const communityScripts: (CardScript & { card: string })[] = [
   {
     card: '5/eb36170b-6ef9-458c-833e-a4dfc666c152',
     name: 'Ink',
-    text: 'If attached unit would take combat damage, it takes that much damage plus 1 instead, then, defeat this upgrade.',
+    text: 'If attached unit would take combat damage, it takes that much damage plus 1 for each Ink token instead, then, defeat all Ink tokens on it.',
     front: {
+      // The first Ink token on the unit counts them all and defeats them; the others, gone, change nothing
       attachedCombatDamage: (g, self, amount) => {
-        g.log(`Ink: ${g.name(self.attachedTo!)} takes 1 more combat damage`)
-        g.defeatUpgrade(self.id)
-        return amount + 1
+        const unit = g.unit(self.attachedTo!)
+        if (!unit?.upgrades.some((u) => u.id === self.id)) return amount
+        const inks = unit.upgrades.filter((u) => g.def(u).token && g.def(u).name === 'Ink')
+        g.log(`Ink: ${g.name(unit.id)} takes ${inks.length} more combat damage`)
+        for (const up of inks) g.defeatUpgrade(up.id)
+        return amount + inks.length
       },
     },
   },
@@ -283,11 +325,9 @@ export const communityScripts: (CardScript & { card: string })[] = [
   },
   {
     card: '5/0f7f7858-26b6-4b62-8ea9-a25ab7a07af0',
-    name: 'Octozeppelin',
-    text: 'At the start of the action phase, give an Ink token to an enemy unit.',
-    front: {
-      actionStart: (g, self) => inkAmong(g, self, 1, false),
-    },
+    name: 'Industrial Squee-G',
+    text: 'Enemy upgrades cannot be attached to friendly units.',
+    front: { blocksEnemyUpgrades: true },
   },
   {
     card: '5/88a03ac1-e5ec-494c-8fb5-f92cfa83b3a1',
@@ -300,10 +340,9 @@ export const communityScripts: (CardScript & { card: string })[] = [
   {
     card: '5/024a8a18-f2fa-4050-800e-e68c8aa795c6',
     name: 'Octoling',
-    text: 'This unit gains [+1/+0] for each other friendly [{OCTARIAN}] [{TROOPER}] unit.',
+    text: 'This unit gains [+1/+0] for each other friendly [{OCTARIAN}] unit.',
     front: {
-      gives: (g, self, unit) =>
-        unit.id === self.id ? { power: friendlyUnits(g, self).filter((u) => u.id !== self.id && isOctarianTrooper(g, u)).length } : undefined,
+      gives: (g, self, unit) => (unit.id === self.id ? { power: friendlyUnits(g, self).filter((u) => u.id !== self.id && isOctarian(g, u)).length } : undefined),
     },
   },
   {
@@ -587,9 +626,9 @@ export const communityScripts: (CardScript & { card: string })[] = [
   {
     card: '5/aa4f5990-ae62-4d36-9364-1752cd493029',
     name: 'Octozeppelin',
-    text: 'At the start of each action phase, give an Ink token to a unit.',
+    text: 'At the start of each regroup phase, give an Ink token to a unit.',
     front: {
-      actionStart: (g, self) => {
+      regroupStart: (g, self) => {
         const all = g.units(() => true)
         if (!all.length) return
         const pick = g.chooseOne(self.controller, 'Octozeppelin: give an Ink token to a unit', all.map((u) => u.id), {
@@ -599,5 +638,90 @@ export const communityScripts: (CardScript & { card: string })[] = [
         if (pick) ink(g, self, pick)
       },
     },
+  },
+  {
+    card: '5/8cd5c561-062b-4d5b-89b9-d17c7b023fe0',
+    name: 'Agent 4',
+    text: 'While this unit has 2 or more Ink tokens, it gains [Overwhelm].\n\nWhile this unit has 4 or more Ink tokens, it gains [Raid 2].',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const n = inkOn(g, self.id)
+        return n >= 2 ? { keywords: { overwhelm: true, ...(n >= 4 && { raid: 2 }) } } : undefined
+      },
+    },
+  },
+  {
+    card: '5/033ea90a-305b-40ad-8dac-9971397213c6',
+    name: 'Burst Bomb',
+    text: 'Deal 5 damage to a unit with at least 1 Ink token on it.',
+    front: {
+      play: (g, self) => {
+        const inked = g.units((u) => inkOn(g, u.id) > 0)
+        const enemies = inked.filter((u) => g.controller(u) !== self.controller)
+        const pick = g.chooseOne(self.controller, 'Burst Bomb: deal 5 damage to a unit with an Ink token', inked.map((u) => u.id), {
+          ai: strongest(g, enemies) ?? 'harm',
+          source: self.def.id,
+        })
+        if (pick) g.damage(pick, 5, self)
+      },
+    },
+  },
+  {
+    card: '5/3d0685ad-ffc5-4497-a825-62ef9604aef0',
+    name: 'Ink Vac',
+    text: 'The next time a friendly unit would receive any number of Ink tokens during this phase, instead give that amount of Ink tokens to an enemy unit and exhaust it.',
+    front: {
+      // Played from ink(), where Ink tokens are given
+      play: (g, self) => {
+        const vac: { player: PlayerId; phase: number } = { player: self.controller, phase: g.state.phaseCount }
+        g.state.inkVac = [...(g.state.inkVac ?? []), vac]
+      },
+    },
+  },
+  {
+    card: '5/6f476244-dd85-481d-b3fc-62210f7a0ca2',
+    name: 'Annie and Moe',
+    text: '[When Played:] Search the top 5 cards of your deck for an event, reveal it, and draw it.\n{(Put the remaining cards on the bottom of your deck in a random order.)}',
+    front: {
+      whenPlayed: (g, self) => {
+        searchDeck(g, self, 5, (d) => d.type === 'event', 'an event')
+      },
+    },
+  },
+  {
+    card: '5/fa8879e8-b656-4673-b9e0-4339bde5641d',
+    name: 'Agent 3',
+    text: '[Action [[Arrow]]:] Give 2 Ink tokens to a friendly unit and attack with it, it gains [Raid 1] for this attack.',
+    backText: '[Saboteur]\n\n[Action:] Give an Ink token to a friendly unit and attack with it, it gains [Raid 1] for this attack. Use this ability only once each phase.',
+    front: {
+      actions: [
+        {
+          label: 'give 2 Ink tokens to a friendly unit and attack with it (Raid 1)',
+          exhaust: true,
+          can: (g, self) => readyAttackers(g, self).length > 0,
+          run: (g, self) => inkAndAttack(g, self, 2),
+        },
+      ],
+    },
+    back: {
+      actions: [
+        {
+          label: 'give an Ink token to a friendly unit and attack with it (Raid 1)',
+          can: (g, self) => !g.usedOnce(self) && readyAttackers(g, self).length > 0,
+          run: (g, self) => {
+            g.useOnce(self)
+            inkAndAttack(g, self, 1)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: RECKLESS,
+    name: 'Reckless Octotrooper',
+    text: 'If you would create any number of Ink tokens, you may defeat this unit, if you do, double that number.',
+    // Played from ink(), where Ink tokens are given
+    front: {},
   },
 ]

@@ -98,6 +98,19 @@ const defs: CardDef[] = [
   card('octopodXL', { ...community('Oversized Octopod'), cost: 3, power: 0, hp: 6 }),
   card('zeppelin2', { ...communityKey('5/aa4f5990-ae62-4d36-9364-1752cd493029'), cost: 5, power: 4, hp: 5, arena: 'space' }),
   card('hidden', { cost: 2, power: 2, hp: 2, text: '[Hidden]' }),
+  card('agent4', { ...community('Agent 4'), cost: 5, power: 5, hp: 5, unique: true }),
+  card('burst', { ...community('Burst Bomb'), type: 'event', cost: 2, arena: undefined }),
+  card('vac', { ...community('Ink Vac'), type: 'event', cost: 2, arena: undefined }),
+  card('annie', { ...community('Annie and Moe'), cost: 3, power: 3, hp: 4, unique: true }),
+  card('agent3', {
+    ...community('Agent 3'),
+    type: 'leader',
+    cost: 5,
+    unit: { power: 4, hp: 4, arena: 'ground', keywords: { saboteur: true } },
+  }),
+  card('reckless', { ...community('Reckless Octotrooper'), cost: 2, power: 2, hp: 2 }),
+  card('industrial', { ...community('Industrial Squee-G'), cost: 3, power: 0, hp: 5 }),
+  card('anEvent', { type: 'event', cost: 1, arena: undefined }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -379,12 +392,14 @@ test('Octarian Blueprints costs 1 less on an Octarian unit, and the AI pays the 
   assert.equal(unit(state, 'u00')!.upgrades.length, 1)
 })
 
-test('Octozeppelin gives an enemy unit an Ink token at the start of the action phase', () => {
+test('Octozeppelin gives a unit an Ink token at the start of the regroup phase', () => {
   let state = table({ units0: ['zeppelin'], units1: ['big', 'small'] })
-  state = nextActionPhase(state)
-  assert.equal(state.phase, 'action')
+  state = act(state, state.active, { type: 'pass' })
+  state = act(state, state.active, { type: 'pass' })
+  assert.equal(state.prompt?.player, 0)
   state = answer(state, 'u11')
   assert.equal(inkOn(state, 'u11'), 1)
+  assert.equal(state.phase, 'regroup')
 })
 
 test('Long Distance Strike: at the start of the next action phase, damage equal to the revealed unit\'s power, then 1 for each Ink token, defeated', () => {
@@ -571,9 +586,91 @@ test('Oversized Octopod: Raid 2; may defeat itself after attacking for 6 Ink tok
   assert.equal(inkOn(state, 'u10'), 6)
 })
 
-test('Octozeppelin (the one for any unit): its own script, apart from the first Octozeppelin', () => {
-  const zeppelin = defs.find((d) => d.id === 'zeppelin2')!
-  assert.equal(scriptStatus(zeppelin), 'scripted')
-  const script = communityScripts.find((s) => s.card === '5/aa4f5990-ae62-4d36-9364-1752cd493029')!
-  assert.ok(script.front?.actionStart)
+test('Ink: 1 more combat damage for each Ink token, then all of them are defeated', () => {
+  let state = table({ units0: ['small'], units1: ['big'] })
+  enemyInked(state, 'u10', 3)
+  state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' })
+  assert.equal(unit(state, 'u10')!.damage, 4, '1 combat damage plus 3')
+  assert.equal(inkOn(state, 'u10'), 0)
+})
+
+test('Agent 4: Overwhelm with 2 Ink tokens, Raid 2 too with 4', () => {
+  const state = table({ units0: ['agent4'] })
+  const agent = unit(state, 'u00')!
+  agent.upgrades.push({ id: 'k1', def: 'ink', owner: 0 })
+  assert.equal(keywordsOf(state, agent).overwhelm, undefined)
+  agent.upgrades.push({ id: 'k2', def: 'ink', owner: 0 })
+  assert.equal(keywordsOf(state, agent).overwhelm, true)
+  assert.equal(keywordsOf(state, agent).raid, undefined)
+  agent.upgrades.push({ id: 'k3', def: 'ink', owner: 0 }, { id: 'k4', def: 'ink', owner: 0 })
+  assert.equal(keywordsOf(state, agent).raid, 2)
+})
+
+test('Burst Bomb deals 5 damage to a unit with an Ink token, only such a unit', () => {
+  let state = table({ units1: ['big', 'small'], hand0: ['burst'] })
+  enemyInked(state, 'u11', 1)
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  if (state.prompt) {
+    assert.deepEqual(state.prompt.options.map((o) => o.id), ['u11'])
+    state = answer(state, 'u11')
+  }
+  assert.equal(unit(state, 'u11'), undefined, 'a 4 HP unit defeated')
+  assert.equal(unit(state, 'u10')!.damage, 0)
+})
+
+test('Ink Vac: the next Ink tokens for a friendly unit go to an enemy unit, exhausted', () => {
+  let state = table({ units0: ['small'], units1: ['big', 'nozzle'], hand0: ['vac'] })
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  // Octonozzle inks the attacker as the defense ends: Ink Vac sends it to an enemy unit instead
+  state.active = 0
+  state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u11' })
+  while (state.prompt && state.prompt.player === 1) state = yes(state)
+  assert.equal(state.prompt?.player, 0)
+  state = answer(state, 'u10')
+  assert.equal(inkOn(state, 'u10'), 1)
+  assert.equal(unit(state, 'u10')!.exhausted, true)
+  assert.equal(unit(state, 'u00')?.upgrades.length ?? 0, 0)
+})
+
+test('Annie and Moe draws an event from the top 5 cards', () => {
+  let state = table({ hand0: ['annie'] })
+  state.players[0].deck = ['big', 'big', 'anEvent', 'big', 'big', 'big', 'big'].map((def, i) => ({ id: `d${i}`, def }))
+  const before = state.players[0].hand.length
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  if (state.prompt) state = answer(state, 'd2')
+  assert.equal(state.players[0].hand.length, before)
+  assert.ok(state.players[0].hand.some((c) => c.def === 'anEvent'))
+})
+
+test('Agent 3: its Action gives a friendly unit 2 Ink tokens and attacks with it, +1 power', () => {
+  let state = table({ leader0: 'agent3', units0: ['big'] })
+  const action = legalActions(state, 0).find((a) => a.type === 'ability')!
+  state = act(state, 0, action)
+  while (state.prompt) state = answer(state, state.prompt.options.find((o) => o.id === 'u00' || o.id.startsWith('base'))?.id ?? state.prompt.options[0].id)
+  assert.equal(state.players[1].base.damage, 6, '5 power, Raid 1')
+  assert.equal(inkOn(state, 'u00'), 2)
+})
+
+test('Reckless Octotrooper: defeated, it doubles the Ink tokens its player gives', () => {
+  let state = table({ units0: ['trooper', 'reckless'], units1: ['big'] })
+  state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' })
+  while (state.prompt && !/Reckless/.test(state.prompt.text)) state = yes(state)
+  state = yes(state)
+  assert.equal(unit(state, 'u01'), undefined, 'defeated')
+  assert.equal(inkOn(state, 'u10'), 2)
+})
+
+test('Industrial Squee-G: enemy upgrades cannot be attached to friendly units', () => {
+  const state = table({ units0: ['cheap'], units1: ['industrial', 'big'], hand0: ['cheap'] })
+  state.players[0].units = []
+  const plays = legalActions(state, 0).filter((a) => a.type === 'play')
+  assert.equal(plays.length, 0, 'no enemy unit to attach to, and no friendly one')
+  state.players[0].units = [{ id: 'u00', def: 'small', owner: 0, arena: 'ground', damage: 0, exhausted: false, upgrades: [] }]
+  const onto = legalActions(state, 0).filter((a) => a.type === 'play').map((a) => (a as { attachTo?: string }).attachTo)
+  assert.deepEqual(onto, ['u00'])
+})
+
+test('Octoling: +1 power for each other friendly Octarian unit, Trooper or not', () => {
+  const state = table({ units0: ['octoling', 'maw', 'octotrooper'] })
+  assert.equal(powerOf(state, unit(state, 'u00')!), 4)
 })

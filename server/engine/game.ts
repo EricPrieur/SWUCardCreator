@@ -1476,6 +1476,7 @@ const isBanned = (state: GameState, p: PlayerId, card: CardDef) => state.banned.
 function canAttach(state: GameState, p: PlayerId, card: CardDef, unit: UnitState) {
   if (card.attach?.friendly && controllerOf(state, unit) !== p) return false
   if (card.attach?.enemy && controllerOf(state, unit) === p) return false
+  if (controllerOf(state, unit) !== p && holders(state, controllerOf(state, unit)).some(({ abilities }) => abilities.blocksEnemyUpgrades)) return false
   if (card.attach?.nonLeader && isLeaderUnit(state, unit)) return false
   // "Attach to a [{Unique}] unit." (Figure of Unity)
   if (card.attach?.unique && !def(state, unit).unique) return false

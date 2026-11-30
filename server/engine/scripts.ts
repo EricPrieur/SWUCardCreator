@@ -170,6 +170,9 @@ export type Abilities = {
   // A unit that can't attack some units; one that can't attack bases
   cantAttack?: (g: Game, self: Self, target: UnitState) => boolean
   cantAttackBases?: boolean
+  // "Enemy upgrades cannot be attached to friendly units." (Industrial Squee-G): upgrade cards an
+  // opponent plays; a token upgrade on a unit is its controller's (1.9 g)
+  blocksEnemyUpgrades?: boolean
   // An upgrade's: "Attached unit can't be defeated by enemy card abilities."
   cantBeDefeatedByEnemies?: boolean
   // Whether a friendly unit can't be defeated by an enemy card's ability (`from`)
