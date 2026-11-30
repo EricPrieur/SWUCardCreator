@@ -3628,6 +3628,46 @@ input.picker-button::placeholder {
   opacity: 1;
 }
 
+/* A box's corners, dragged to resize it */
+.box-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #f3d27a;
+  border: 1px solid #17141a;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.box-handle:hover .box-corner,
+.box-handle.dragging .box-corner {
+  opacity: 1;
+}
+
+.box-corner-nw {
+  left: -5px;
+  top: -5px;
+  cursor: nwse-resize;
+}
+
+.box-corner-ne {
+  right: -5px;
+  top: -5px;
+  cursor: nesw-resize;
+}
+
+.box-corner-sw {
+  left: -5px;
+  bottom: -5px;
+  cursor: nesw-resize;
+}
+
+.box-corner-se {
+  right: -5px;
+  bottom: -5px;
+  cursor: nwse-resize;
+}
+
 /* The print-safe line over the preview while boxes are moved */
 .box-safe {
   position: absolute;

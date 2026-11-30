@@ -1,133 +1,5 @@
 [
   {
-    "id": "swudb-bzfAdNnzUAHd",
-    "name": "Veiled Icons Mace",
-    "leader": "swu-IC27-004",
-    "base": "swu-HMW-021",
-    "cards": [
-      {
-        "id": "swu-LAW-039",
-        "count": 3
-      },
-      {
-        "id": "swu-LOF-100",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-079",
-        "count": 1
-      },
-      {
-        "id": "swu-IC27-039",
-        "count": 3
-      },
-      {
-        "id": "swu-SEC-051",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-038",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-035",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-032",
-        "count": 3
-      },
-      {
-        "id": "swu-SEC-098",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-081",
-        "count": 1
-      },
-      {
-        "id": "swu-ASH-056",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-151",
-        "count": 3
-      },
-      {
-        "id": "swu-LOF-096",
-        "count": 3
-      },
-      {
-        "id": "swu-SEC-094",
-        "count": 3
-      },
-      {
-        "id": "swu-ASH-109",
-        "count": 1
-      },
-      {
-        "id": "swu-LAW-133",
-        "count": 1
-      },
-      {
-        "id": "swu-LAW-041",
-        "count": 2
-      },
-      {
-        "id": "swu-IC27-075",
-        "count": 3
-      },
-      {
-        "id": "swu-LOF-093",
-        "count": 3
-      },
-      {
-        "id": "swu-JTL-096",
-        "count": 1
-      },
-      {
-        "id": "swu-LOF-128",
-        "count": 1
-      }
-    ],
-    "sidePlans": [
-      {
-        "tag": "Space",
-        "out": {
-          "swu-LAW-039": 3,
-          "swu-IC27-079": 1,
-          "swu-HMW-035": 1,
-          "swu-LOF-100": 1,
-          "swu-SEC-098": 1
-        },
-        "in": {
-          "swu-SEC-078": 3,
-          "swu-JTL-096": 2,
-          "swu-ASH-109": 1,
-          "swu-LOF-128": 1
-        }
-      }
-    ],
-    "sideboard": [
-      {
-        "id": "swu-LOF-128",
-        "count": 1
-      },
-      {
-        "id": "swu-SEC-078",
-        "count": 3
-      },
-      {
-        "id": "swu-JTL-096",
-        "count": 2
-      },
-      {
-        "id": "swu-ASH-109",
-        "count": 1
-      }
-    ]
-  },
-  {
     "id": "swudb-hcNlcrHdrlgn",
     "name": "Wicket Green",
     "leader": "swu-HMW-014",
@@ -297,7 +169,7 @@
   },
   {
     "id": "swudb-AjbssNCt",
-    "name": "Mace-bleu (Kashyyyk) [IC27]",
+    "name": "Mace Blue",
     "leader": "swu-IC27-004",
     "base": "swu-HMW-021",
     "cards": [
@@ -419,7 +291,7 @@
   },
   {
     "id": "swudb-ffrxjspp",
-    "name": "Lando7-Bleu Heroïsme [IC27]",
+    "name": "Lando7-Bleu Hero",
     "leader": "swu-LAW-018",
     "base": "swu-HMW-020",
     "cards": [
@@ -587,7 +459,7 @@
   },
   {
     "id": "forge-cmwm1475n0kbw01k6pk7tz53d",
-    "name": "Thorrk's Lando data vault",
+    "name": "Thorrk's Lando Green DV",
     "leader": "swu-LAW-018",
     "base": "swu-JTL-024",
     "cards": [
@@ -771,7 +643,7 @@
   },
   {
     "id": "hub-39228",
-    "name": "Mother Talzin (LOF) / Yellow Force – Dipa02 (3)",
+    "name": "Mother Talzin / Yellow Force",
     "leader": "swu-LOF-002",
     "base": "swu-LOF-029",
     "cards": [
@@ -863,7 +735,7 @@
   },
   {
     "id": "hub-39226",
-    "name": "Wicket (HMW) / Data Vault – AleSpo (1)",
+    "name": "Wicket (HMW) / Data Vault",
     "leader": "swu-HMW-014",
     "base": "swu-JTL-024",
     "cards": [
@@ -1051,7 +923,7 @@
   },
   {
     "id": "melee-7f8bf77a",
-    "name": "Mace Dinozor (Shadowlands)",
+    "name": "Mace Red Dino",
     "leader": "swu-IC27-004",
     "base": "swu-HMW-030",
     "cards": [
@@ -1135,7 +1007,7 @@
   },
   {
     "id": "melee-8b370119",
-    "name": "Vader Victor Squadron (Observatory)",
+    "name": "Vader Pilot Yellow",
     "leader": "swu-JTL-006",
     "base": "swu-ASH-025",
     "cards": [
@@ -1222,7 +1094,7 @@
   },
   {
     "id": "melee-cfffb7b2",
-    "name": "Luke Hero of Yavin (Origin Tree)",
+    "name": "Luke Pilot Green",
     "leader": "swu-JTL-012",
     "base": "swu-HMW-024",
     "cards": [

@@ -898,11 +898,75 @@ export function partBoxes(frame: Frame): { part: BoxPart; box: Box }[] {
   return boxes
 }
 
-// A moved part: shifted by its offset, in the card's own width so it holds at any size
-function shiftOf(frame: Frame, layout: Layout | undefined, part: BoxPart | undefined): CSSProperties | undefined {
+// The icons: resized, they scale evenly, the same each way (their number with them)
+export const iconParts: BoxPart[] = ['cost', 'aspects', 'power', 'hp']
+
+// A resized part: its box on the frame, and how much wider and taller it is drawn
+type Resize = { box: Box; sx: number; sy: number }
+function resizeOf(frame: Frame, layout: Layout | undefined, part: BoxPart | undefined): Resize | undefined {
   const at = part && layout?.[part]
-  if (!at || (!at.x && !at.y)) return undefined
-  return { transform: `translate(${(at.x / frame.width) * 100}cqw, ${(at.y / frame.width) * 100}cqw)` }
+  if (!at || (!at.w && !at.h)) return undefined
+  const box = partBoxes(frame).find((b) => b.part === part)?.box
+  if (!box || !box.w || !box.h) return undefined
+  return { box, sx: (box.w + (at.w ?? 0)) / box.w, sy: (box.h + (at.h ?? 0)) / box.h }
+}
+
+// A moved part: shifted by its offset, in the card's own width so it holds at any size; with
+// stretch, a resized part's drawing (the frame's piece of it, an icon) is scaled from its corner
+function shiftOf(frame: Frame, layout: Layout | undefined, part: BoxPart | undefined, stretch = false): CSSProperties | undefined {
+  const at = part && layout?.[part]
+  if (!at) return undefined
+  const size = stretch ? resizeOf(frame, layout, part) : undefined
+  if (!at.x && !at.y && !size) return undefined
+  const move = `translate(${(at.x / frame.width) * 100}cqw, ${(at.y / frame.width) * 100}cqw)`
+  if (!size) return { transform: move }
+  return {
+    transform: `${move} scale(${size.sx}, ${size.sy})`,
+    transformOrigin: `${(size.box.x / frame.width) * 100}% ${(size.box.y / frame.height) * 100}%`,
+  }
+}
+
+// The frame with the boxes of each resized text part (name, traits, game text, Epic Action)
+// made that size, so that their words fit the new size rather than stretch; a one-line box's
+// letters grow with its height
+function laidOut(frame: Frame, layout: Layout | undefined): Frame {
+  if (!layout || !Object.values(layout).some((at) => at?.w || at?.h)) return frame
+  const sizes = new Map<BoxPart, Resize>()
+  for (const part of Object.keys(layout) as BoxPart[]) {
+    const size = iconParts.includes(part) ? undefined : resizeOf(frame, layout, part)
+    if (size) sizes.set(part, size)
+  }
+  if (!sizes.size) return frame
+  const fit = <T extends Box>(part: BoxPart, box: T | undefined, line = false): T | undefined => {
+    const size = sizes.get(part)
+    if (!box || !size) return box
+    const { box: at, sx, sy } = size
+    const sized = { ...box, x: at.x + (box.x - at.x) * sx, y: at.y + (box.y - at.y) * sy, w: box.w * sx, h: box.h * sy }
+    return line && 'size' in sized ? { ...sized, size: (sized.size as number) * sy } : sized
+  }
+  const epic = sizes.get('epic')
+  return {
+    ...frame,
+    nameBox: fit('name', frame.nameBox, true)!,
+    nameBox2: fit('name', frame.nameBox2, true),
+    subtitle: frame.subtitle && { ...frame.subtitle, box: fit('name', frame.subtitle.box, true)! },
+    traitBox: fit('trait', frame.traitBox, true)!,
+    label: frame.label && { ...frame.label, box: fit('label', frame.label.box, true)! },
+    textBox: fit('text', frame.textBox),
+    pilotBox: fit('text', frame.pilotBox),
+    epicBox: fit('epic', frame.epicBox),
+    stats:
+      frame.stats && epic
+        ? { ...frame.stats, x: epic.box.x + (frame.stats.x - epic.box.x) * epic.sx, y: epic.box.y + (frame.stats.y - epic.box.y) * epic.sy }
+        : frame.stats,
+  }
+}
+// A panel behind a resized text part, made that size too
+function fitPanel(frame: Frame, layout: Layout | undefined, part: BoxPart | undefined, panel: Box): Box {
+  const size = part && !iconParts.includes(part) ? resizeOf(frame, layout, part) : undefined
+  if (!size) return panel
+  const { box: at, sx, sy } = size
+  return { x: at.x + (panel.x - at.x) * sx, y: at.y + (panel.y - at.y) * sy, w: panel.w * sx, h: panel.h * sy }
 }
 
 // What a moved part prints, drawn in a layer of the card's size that is shifted as a whole
@@ -1129,6 +1193,10 @@ export const CardView = memo(function CardView(props: {
   const { frame, name, trait, text, art } = props
   const look = props.look ?? defaultLook
   const shift = (part?: BoxPart) => (props.thumb ? undefined : shiftOf(frame, props.layout, part))
+  // A resized part's drawing scaled with it: the frame's piece of it, an icon and its number
+  const stretch = (part?: BoxPart) => (props.thumb ? undefined : shiftOf(frame, props.layout, part, true))
+  // The frame with its resized text boxes, for the words in them
+  const laid = props.thumb ? frame : laidOut(frame, props.layout)
   const unique = isUnique(frame, props.unique)
   const parts = props.thumb ? undefined : frameParts(frame, look)
   const backed = look.panelFill > 0 || look.panelBlur > 0
@@ -1163,10 +1231,12 @@ export const CardView = memo(function CardView(props: {
               key={index}
               style={{
                 ...shift(part),
-                left: `${(panel.x / frame.width) * 100}%`,
-                top: `${(panel.y / frame.height) * 100}%`,
-                width: `${(panel.w / frame.width) * 100}%`,
-                height: `${(panel.h / frame.height) * 100}%`,
+                ...(({ x, y, w, h }) => ({
+                  left: `${(x / frame.width) * 100}%`,
+                  top: `${(y / frame.height) * 100}%`,
+                  width: `${(w / frame.width) * 100}%`,
+                  height: `${(h / frame.height) * 100}%`,
+                }))(props.thumb ? panel : fitPanel(frame, props.layout, part, panel)),
                 background: `color-mix(in srgb, ${look.lightText ? '#14100c' : frame.paper} ${look.panelFill * 100}%, transparent)`,
                 backdropFilter: look.panelBlur > 0 ? `blur(${look.panelBlur * 3}cqw)` : undefined,
               }}
@@ -1187,7 +1257,7 @@ export const CardView = memo(function CardView(props: {
             className="card-overlay"
             key={index}
             style={{
-              ...shift(part),
+              ...stretch(part),
               opacity,
               clipPath: clip,
               ...(mask && { maskImage: `url("${mask}")`, maskSize: '100% 100%', WebkitMaskImage: `url("${mask}")`, WebkitMaskSize: '100% 100%' }),
@@ -1199,7 +1269,7 @@ export const CardView = memo(function CardView(props: {
         {unique && frame.subtitle?.src && (
           <img
             className="card-overlay"
-            style={{ ...shift('name'), opacity: look.solidText ? 1 : fadeLevels(look).top }}
+            style={{ ...stretch('name'), opacity: look.solidText ? 1 : fadeLevels(look).top }}
             src={asset(frame.subtitle.src)}
             alt=""
           />
@@ -1209,12 +1279,12 @@ export const CardView = memo(function CardView(props: {
         )}
         {unique && frame.subtitle && props.subtitle && (
           <Shifted shift={shift('name')}>
-            <CardText frame={frame} box={frame.subtitle.box} className="card-subtitle" text={props.subtitle} />
+            <CardText frame={laid} box={laid.subtitle!.box} className="card-subtitle" text={props.subtitle} />
           </Shifted>
         )}
         {frame.label && (
           <Shifted shift={shift('label')}>
-            <CardText frame={frame} box={frame.label.box} className="card-label" text={frame.label.text} />
+            <CardText frame={laid} box={laid.label!.box} className="card-label" text={frame.label.text} />
           </Shifted>
         )}
         {/* A Showdown promo's placing, a gold banner at the top right */}
@@ -1232,63 +1302,63 @@ export const CardView = memo(function CardView(props: {
           if (!spot || value === undefined) return null
           const signed = kind !== 'cost' && frame.modifiers === true
           return (
-            <Shifted key={kind} shift={shift(kind)}>
+            <Shifted key={kind} shift={stretch(kind)}>
               <CardNumber frame={frame} kind={kind} spot={spot} value={value} signed={signed} />
             </Shifted>
           )
         })}
         {/* What a pilot gives the unit it is attached to, printed as changes: +2, -1 */}
         {frame.upgradePower && props.upgradePower !== undefined && (
-          <Shifted shift={shift('power')}>
+          <Shifted shift={stretch('power')}>
             <CardNumber frame={frame} kind="power" spot={frame.upgradePower} value={props.upgradePower} signed />
           </Shifted>
         )}
         {frame.upgradeHp && props.upgradeHp !== undefined && (
-          <Shifted shift={shift('hp')}>
+          <Shifted shift={stretch('hp')}>
             <CardNumber frame={frame} kind="hp" spot={frame.upgradeHp} value={props.upgradeHp} signed />
           </Shifted>
         )}
         <Shifted shift={shift('name')}>
           {name && (
             <CardText
-              frame={frame}
-              box={frame.nameBox}
+              frame={laid}
+              box={laid.nameBox}
               className="card-name"
               text={name}
               unique={unique}
             />
           )}
-          {name && frame.nameBox2 && (
-            <CardText frame={frame} box={frame.nameBox2} className="card-name" text={name} unique={unique} />
+          {name && laid.nameBox2 && (
+            <CardText frame={laid} box={laid.nameBox2} className="card-name" text={name} unique={unique} />
           )}
         </Shifted>
         {trait && (
           <Shifted shift={shift('trait')}>
-            <CardText frame={frame} box={frame.traitBox} className="card-trait" text={formatTraits(trait)} />
+            <CardText frame={laid} box={laid.traitBox} className="card-trait" text={formatTraits(trait)} />
           </Shifted>
         )}
         <Shifted shift={shift('text')}>
           {frame.pilotBox && !props.thumb ? (
-            <PilotArea frame={frame} text={text ?? ''} pilotText={props.pilotText ?? ''} />
+            <PilotArea frame={laid} text={text ?? ''} pilotText={props.pilotText ?? ''} />
           ) : (
-            text && frame.textBox && <CardParagraph frame={frame} box={frame.textBox} text={text} />
+            text && laid.textBox && <CardParagraph frame={laid} box={laid.textBox} text={text} />
           )}
         </Shifted>
         <Shifted shift={shift('epic')}>
-        {frame.epicBox && !props.thumb && (
+        {laid.epicBox && !props.thumb && (
           <CardParagraph
-            frame={frame}
-            box={frame.epicBox}
+            frame={laid}
+            box={laid.epicBox}
             className="card-epic"
             text={props.epic ?? epicText(props.cost, frame.deploysAsUpgrade)}
             // The last line stops short of the power and HP printed in the box's corner
             endRoom={frame.deploysAsUpgrade ? 4.6 : 2.4}
           />
         )}
-        {frame.stats && (props.power !== undefined || props.hp !== undefined) && (
+        {laid.stats && (props.power !== undefined || props.hp !== undefined) && (
           <CardStats
-            frame={frame}
-            spot={frame.stats}
+            frame={laid}
+            spot={laid.stats}
             power={props.power}
             hp={props.hp}
             upgradePower={frame.deploysAsUpgrade ? props.upgradePower : undefined}

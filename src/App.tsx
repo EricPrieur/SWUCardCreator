@@ -7,7 +7,7 @@ import artFiles from 'virtual:art-list'
 import { asset } from './asset'
 import { DeckGlance, type GlanceCard, type GlanceKind } from './DeckGlance'
 import './App.css'
-import { CardView, partBoxes } from './CardView'
+import { CardView, iconParts, partBoxes } from './CardView'
 import { AccountBar, cardBackImage, Modal } from './account'
 import { leaveGuard, setLeaveGuard } from './leaveGuard'
 import { EVENT_PACK_SIZE, EVENT_PACKS, planSealedEvent, playerBases, seededRandom, type EventPlan } from './sealedEvent'
@@ -62,6 +62,7 @@ import {
   isUnique,
   styledFrame,
   type Arena,
+  type Box,
   type Aspect,
   type Frame,
   type FrameFilter,
@@ -4820,6 +4821,28 @@ function DeckImageView(props: { url: string; fileName: string; note: string; onC
 // JSON with each object's keys sorted: the same for the same data in any key order
 const canonical = (value: unknown): string =>
   JSON.stringify(value, (_key, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))) : v))
+// A deck as the Featured Decks keep it
+const featuredCopy = (deck: Deck): FeaturedDeck => ({
+  id: deck.id,
+  name: deck.name,
+  leader: deck.leader ?? '',
+  base: deck.base ?? '',
+  cards: deck.cards.map(({ id, count }) => ({ id, count })),
+  ...(deck.sideboard.length > 0 && { sideboard: deck.sideboard.map(({ id, count }) => ({ id, count })) }),
+  ...(deck.tags?.length && { tags: deck.tags }),
+  ...(deck.sidePlans?.length && { sidePlans: deck.sidePlans }),
+})
+// A deck still as its Featured version is: compared field by field, whatever order they come in
+// (the account's saved decks come back with each sideboard plan's fields sorted)
+const isFeaturedAs = (deck: Deck, featured: FeaturedDeck) =>
+  canonical(featuredCopy(deck)) ===
+  canonical({
+    ...featured,
+    cards: featured.cards.map(({ id, count }) => ({ id, count })),
+    ...(featured.sideboard?.length ? { sideboard: featured.sideboard.map(({ id, count }) => ({ id, count })) } : { sideboard: undefined }),
+    ...(!featured.tags?.length && { tags: undefined }),
+    ...(!featured.sidePlans?.length && { sidePlans: undefined }),
+  })
 type FeaturedDeck = {
   id: string
   name: string
@@ -4844,20 +4867,9 @@ function FeatureButton(props: { deck: Deck; onNote: (note: string) => void; pool
     load()
   }, [])
   if (!featured || !deck.leader || !deck.base) return null
-  const copy: FeaturedDeck = {
-    id: deck.id,
-    name: deck.name,
-    leader: deck.leader,
-    base: deck.base,
-    cards: deck.cards.map(({ id, count }) => ({ id, count })),
-    ...(deck.sideboard.length > 0 && { sideboard: deck.sideboard.map(({ id, count }) => ({ id, count })) }),
-    ...(deck.tags?.length && { tags: deck.tags }),
-    ...(deck.sidePlans?.length && { sidePlans: deck.sidePlans }),
-  }
+  const copy = featuredCopy(deck)
   const there = featured.find((d) => d.id === deck.id)
-  // Compared field by field, whatever order they come in (the account's saved decks come back
-  // with each sideboard plan's fields sorted)
-  const same = there && canonical(there) === canonical(copy)
+  const same = there && isFeaturedAs(deck, there)
   const send = async (method: 'PUT' | 'DELETE') => {
     const response = await fetch(method === 'PUT' ? `/__featured${query}` : `/__featured/${encodeURIComponent(deck.id)}${query}`, {
       method,
@@ -5007,6 +5019,8 @@ function DeckBuilder(props: {
       live = false
     }
   }, [account?.token, scope, storageKey])
+  // The Featured Decks, for the mark on the decks still as they are there
+  const [featuredList, setFeaturedList] = useState<FeaturedDeck[]>([])
   // Featured decks not yet in the list: added once the decks are known
   useEffect(() => {
     if (!props.featured || deckState !== 'ready') return
@@ -5016,6 +5030,7 @@ function DeckBuilder(props: {
       .then((response) => (response.ok ? response.json() : []))
       .then((list: FeaturedDeck[]) => {
         if (!live) return
+        setFeaturedList(list)
         let seen: string[] = []
         try {
           seen = JSON.parse(localStorage.getItem(seenKey) ?? '[]')
@@ -5083,6 +5098,12 @@ function DeckBuilder(props: {
   // While the account's decks load, a draft of a saved deck is not yet known to be one
   const unsavedNew = deckState === 'ready' ? Object.values(drafts).filter((d) => !decks.some((saved) => saved.id === d.id)) : []
   const allDecks = [...decks.map((saved) => drafts[saved.id] ?? saved), ...unsavedNew]
+  // " · Featured" on a deck still as it is in the Featured Decks (its edits not saved count)
+  const featuredMark = (id: string) => {
+    const there = featuredList.find((d) => d.id === id)
+    const deck = allDecks.find((d) => d.id === id)
+    return there && deck && isFeaturedAs(deck, there) ? " · Featured" : ""
+  }
   const deck = allDecks.find(({ id }) => id === currentId) ?? allDecks[0] ?? firstDeck
   const unsaved = !!drafts[deck.id]
   const byId = new Map(cards.map((card) => [card.id, card]))
@@ -5458,7 +5479,7 @@ function DeckBuilder(props: {
             label="Deck"
             options={allDecks.map(({ id, name, leader, base, cards }) => ({
               value: id,
-              label: `${name || 'Unnamed deck'}${drafts[id] ? ' (not saved)' : ''}`,
+              label: `${name || 'Unnamed deck'}${drafts[id] ? ' (not saved)' : ''}${featuredMark(id)}`,
               icons: [...(leader ? (byId.get(leader)?.icons ?? []) : []), ...(base ? (byId.get(base)?.icons ?? []) : [])],
               preview: leaderPreview(
                 leader ? byId.get(leader) : undefined,
@@ -6562,7 +6583,7 @@ function CardCreator(props: {
   const layoutKey = side.isBack ? 'backLayout' : 'layout'
   const layout = onPrescient ? draft.prescient?.[layoutKey] : draft[layoutKey]
   const setLayout = (next?: Layout) => {
-    const moved = next && Object.fromEntries(Object.entries(next).filter(([, at]) => at && (at.x || at.y)))
+    const moved = next && Object.fromEntries(Object.entries(next).filter(([, at]) => at && (at.x || at.y || at.w || at.h)))
     const kept = moved && Object.keys(moved).length ? moved : undefined
     if (!onPrescient) return onChange({ ...draft, [layoutKey]: kept })
     const prescient = { ...draft.prescient, [layoutKey]: kept }
@@ -6713,7 +6734,8 @@ function CardCreator(props: {
             )}
             {moveBoxes && (
               <p className="empty-note">
-                Drag a box on the card to move it; double-click it to put it back. The art stays where it is
+                Drag a box on the card to move it, or one of its corners to resize it; double-click it to put it
+                back as it was. The art stays where it is
                 {backFrameOf(draft) ? ', and each side has its own layout' : ''}.
               </p>
             )}
@@ -7178,10 +7200,43 @@ const partNames: Record<BoxPart, string> = {
 // card line along the bottom starts
 const SAFE_MARGIN = 30
 
+// A box's corners, each dragged to resize it: north-west, north-east, south-west, south-east
+const corners = ['nw', 'ne', 'sw', 'se'] as const
+type Corner = (typeof corners)[number]
+const MIN_BOX = 24
+// A box resized by dragging one corner: the opposite corner stays where it is. An icon keeps its
+// shape, growing or shrinking the same each way.
+function resized(box: Box, at: { x: number; y: number; w?: number; h?: number }, corner: Corner, dx: number, dy: number, even: boolean) {
+  let left = box.x + at.x
+  let top = box.y + at.y
+  let right = left + box.w + (at.w ?? 0)
+  let bottom = top + box.h + (at.h ?? 0)
+  if (corner.includes('w')) left = Math.min(left + dx, right - MIN_BOX)
+  else right = Math.max(right + dx, left + MIN_BOX)
+  if (corner.includes('n')) top = Math.min(top + dy, bottom - MIN_BOX)
+  else bottom = Math.max(bottom + dy, top + MIN_BOX)
+  if (even) {
+    const scale = Math.max((right - left) / box.w, (bottom - top) / box.h)
+    const w = box.w * scale
+    const h = box.h * scale
+    if (corner.includes('w')) left = right - w
+    else right = left + w
+    if (corner.includes('n')) top = bottom - h
+    else bottom = top + h
+  }
+  return {
+    x: Math.round(left - box.x),
+    y: Math.round(top - box.y),
+    w: Math.round(right - left - box.w),
+    h: Math.round(bottom - top - box.h),
+  }
+}
+
 function BoxDrag(props: { frame: Frame; layout?: Layout; onChange: (layout: Layout) => void; children: React.ReactNode }) {
   const { frame, layout = {}, onChange, children } = props
   const ref = useRef<HTMLDivElement>(null)
-  const start = useRef<{ part: BoxPart; x: number; y: number; at: { x: number; y: number } }>(null)
+  // What is dragged: the box (corner unset) or one of its corners
+  const start = useRef<{ part: BoxPart; x: number; y: number; at: { x: number; y: number; w?: number; h?: number }; corner?: Corner }>(null)
   const [dragging, setDragging] = useState<BoxPart | null>(null)
   // The biggest underneath, so a small box over a big one can still be grabbed
   const parts = partBoxes(frame).sort((a, b) => b.box.w * b.box.h - a.box.w * a.box.h)
@@ -7208,8 +7263,8 @@ function BoxDrag(props: { frame: Frame; layout?: Layout; onChange: (layout: Layo
             style={{
               left: pct(box.x + at.x, frame.width),
               top: pct(box.y + at.y, frame.height),
-              width: pct(box.w, frame.width),
-              height: pct(box.h, frame.height),
+              width: pct(box.w + (at.w ?? 0), frame.width),
+              height: pct(box.h + (at.h ?? 0), frame.height),
             }}
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId)
@@ -7220,12 +7275,17 @@ function BoxDrag(props: { frame: Frame; layout?: Layout; onChange: (layout: Layo
               const from = start.current
               const card = ref.current?.getBoundingClientRect()
               if (!from || !card) return
+              const dx = ((event.clientX - from.x) / card.width) * frame.width
+              const dy = ((event.clientY - from.y) / card.height) * frame.height
               onChange({
                 ...layout,
-                [from.part]: {
-                  x: clamp(Math.round(from.at.x + ((event.clientX - from.x) / card.width) * frame.width), -frame.width, frame.width),
-                  y: clamp(Math.round(from.at.y + ((event.clientY - from.y) / card.height) * frame.height), -frame.height, frame.height),
-                },
+                [from.part]: from.corner
+                  ? resized(box, from.at, from.corner, dx, dy, iconParts.includes(from.part))
+                  : {
+                      ...from.at,
+                      x: clamp(Math.round(from.at.x + dx), -frame.width, frame.width),
+                      y: clamp(Math.round(from.at.y + dy), -frame.height, frame.height),
+                    },
               })
             }}
             onPointerUp={() => {
@@ -7239,6 +7299,19 @@ function BoxDrag(props: { frame: Frame; layout?: Layout; onChange: (layout: Layo
             onDoubleClick={() => onChange({ ...layout, [part]: undefined })}
           >
             <span>{partNames[part]}</span>
+            {corners.map((corner) => (
+              <i
+                key={corner}
+                className={`box-corner box-corner-${corner}`}
+                title="Drag to resize; double-click the box to put it back"
+                onPointerDown={(event) => {
+                  event.stopPropagation()
+                  event.currentTarget.parentElement!.setPointerCapture(event.pointerId)
+                  start.current = { part, x: event.clientX, y: event.clientY, at, corner }
+                  setDragging(part)
+                }}
+              />
+            ))}
           </div>
         )
       })}

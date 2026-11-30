@@ -143,8 +143,8 @@ export type Prescient = { art?: Art; backArt?: Art; look?: Look; layout?: Layout
 // Action box with its power and HP, and the icons
 export const boxParts = ['label', 'name', 'trait', 'text', 'epic', 'cost', 'aspects', 'power', 'hp'] as const
 export type BoxPart = (typeof boxParts)[number]
-// How far each part is moved, in the frame's pixels
-export type Layout = Partial<Record<BoxPart, { x: number; y: number }>>
+// How far each part is moved, in the frame's pixels; w and h: how much wider and taller it is made (Move boxes, its corners)
+export type Layout = Partial<Record<BoxPart, { x: number; y: number; w?: number; h?: number }>>
 
 // The Prescient look: the frame see-through, its icons solid, the text on a half-filled panel
 export const prescientLook: Look = {
