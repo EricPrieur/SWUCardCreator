@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-147",
+  "frameId": "unit-aggression-villainy",
+  "name": "The Cyborg Mech",
+  "subtitle": "Mysterious Threat",
+  "trait": "Fringe",
+  "text": "[Grit]\n[When Played:] Either deal 2 damage to an undamaged ground unit or 5 damage to a damaged ground unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "147",
+  "rarity": "U"
+}

@@ -4377,3 +4377,93 @@ input.picker-button::placeholder {
 .update-close:hover {
   color: var(--sand);
 }
+
+/* The Deck Builder's Sideboard tab: the deck's tags, and its plans against other decks' tags */
+.side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.25rem 0.1rem 0.55rem;
+  border: 1px solid var(--spice);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.side-tag button {
+  border: none;
+  background: none;
+  padding: 0 0.25rem;
+  font: inherit;
+  color: var(--sand-dim);
+  cursor: pointer;
+}
+
+.side-tag button:hover {
+  color: var(--sand);
+}
+
+.side-add {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.side-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgb(232 215 181 / 0.25);
+  border-radius: 5px;
+  background: rgb(0 0 0 / 0.25);
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--sand);
+}
+
+.side-plan {
+  margin-bottom: 0.9rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgb(232 215 181 / 0.12);
+  border-radius: 8px;
+}
+
+.side-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.side-plan-head strong {
+  flex: 1;
+}
+
+.side-plan-even {
+  color: var(--sand-dim);
+  font-size: 0.85rem;
+}
+
+.side-plan-label {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sand-dim);
+}
+
+.side-plan-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sand-dim);
+}
+
+.side-plan-idle .deck-row-name,
+.side-plan-idle .deck-row-cost {
+  opacity: 0.55;
+}

@@ -1,0 +1,14 @@
+{
+  "id": "swu-SEC-213",
+  "frameId": "unit-cunning-space",
+  "name": "A-Wing",
+  "trait": "Vehicle, Fighter",
+  "text": "[Raid 1]",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 2,
+  "setCode": "SEC",
+  "number": "213",
+  "rarity": "C"
+}

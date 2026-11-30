@@ -1231,15 +1231,26 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+/* Its own height, not stretched: alone on a side, it sits in the column's stretching row (two
+   Mina Bonteri cards shown tall, 2026-11-28) */
+.sim-revealed {
+  align-self: center;
+}
 .sim-revealed div {
   display: flex;
+  align-items: flex-start;
+  gap: 0.4vh;
 }
 .sim-revealed img {
   width: calc(var(--ow) * 0.55);
+  height: auto;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
   border-radius: 0.4vh;
   box-shadow: 0 0.3vh 0.8vh rgba(0, 0, 0, 0.5);
 }
-.sim-revealed img + img {
+/* Three or more overlap */
+.sim-revealed div.many img + img {
   margin-left: calc(var(--ow) * -0.35);
 }
 /* The AI's deck analysis: its cards by cost, the resources it aims for marked */

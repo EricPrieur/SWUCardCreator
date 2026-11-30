@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-077",
+  "frameId": "unit-command-heroism",
+  "name": "Mon Mothma",
+  "subtitle": "Truth is an Abyss",
+  "trait": "Rebel, Official",
+  "text": "[When Played:] You may attack with another unit, even if it's exhausted. For this attack, it gains [Overwhelm] and can't attack bases.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "077",
+  "rarity": "L"
+}

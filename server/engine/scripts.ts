@@ -31,6 +31,9 @@ export type Self = {
   survived?: boolean
   // When a friendly unit's attack ends: the combat damage it dealt to a base
   baseDamage?: number
+  // When you deal damage: how much (other: what took it), and all that took some at once
+  dealt?: number
+  hit?: string[]
 }
 
 // What a card gives a unit for as long as it is in play: "Other friendly [{Sardaukar}] units gain
@@ -112,6 +115,9 @@ export type Abilities = {
   whenEnemyAttacks?: Ability
   // When a friendly unit deals combat damage to an enemy base; self.other is that unit
   whenCombatDamageBase?: Ability
+  // When you deal damage to a unit or a base, by a card's ability or in combat: self.other is
+  // what took it (a unit, or base0 / base1), self.dealt how much
+  whenYouDealDamage?: Ability
   // "When this unit completes an attack:": it survived; self.attack is the attack
   afterAttack?: Ability
   // "When Attack Ends:": once its attack is over, whether it survived or not (self.survived);
@@ -151,6 +157,8 @@ export type Abilities = {
   strikesSecond?: (g: Game, self: Self, defender: UnitState) => boolean
   // "This unit can't be defeated by enemy card abilities." (Rey, Skywalker), on the unit itself
   cantBeDefeatedByEnemyAbilities?: boolean
+  // "Each unit loses all "When Defeated" abilities." (Razor Crest, Stay Off the Ice), while in play
+  noWhenDefeated?: boolean
   // A unit's: "When you play an upgrade on this unit:" (Kylo Ren, I Know Your Story)
   whenUpgradePlayedOn?: Ability
   // "Attached unit gains: "[When this unit is attacked:] …"": the unit's, as it is attacked

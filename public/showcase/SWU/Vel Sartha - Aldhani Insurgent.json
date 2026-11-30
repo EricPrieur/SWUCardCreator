@@ -1,0 +1,16 @@
+{
+  "id": "swu-LAW-006",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Vel Sartha",
+  "subtitle": "Aldhani Insurgent",
+  "trait": "Rebel",
+  "text": "[Action [Arrow]:] Give an Experience token to a unit. An opponent creates a Credit token.",
+  "backText": "[On Attack:] You may give an Experience token to a unit. If you do, an opponent creates a Credit token.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "LAW",
+  "number": "006",
+  "rarity": "C"
+}

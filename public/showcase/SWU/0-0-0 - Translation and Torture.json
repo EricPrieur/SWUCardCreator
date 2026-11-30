@@ -1,0 +1,15 @@
+{
+  "id": "swu-LAW-174",
+  "frameId": "unit-aggression-villainy",
+  "name": "0-0-0",
+  "subtitle": "Translation and Torture",
+  "trait": "Underworld, Droid",
+  "text": "[On Attack:] You may put a [Aggression] card from your discard pile on the bottom of your deck. If you do, deal 1 damage to each enemy base.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "174",
+  "rarity": "U"
+}

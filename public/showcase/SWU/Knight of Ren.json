@@ -1,0 +1,14 @@
+{
+  "id": "swu-LOF-084",
+  "frameId": "unit-command-villainy",
+  "name": "Knight of Ren",
+  "trait": "First Order",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "084",
+  "rarity": "C"
+}

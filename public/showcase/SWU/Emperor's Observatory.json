@@ -1,0 +1,12 @@
+{
+  "id": "swu-ASH-025",
+  "frameId": "base-cunning-text",
+  "name": "Emperor's Observatory",
+  "trait": "Pillio",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "ASH",
+  "number": "025",
+  "rarity": "C"
+}

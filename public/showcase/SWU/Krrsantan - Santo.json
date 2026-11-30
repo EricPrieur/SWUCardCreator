@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-046",
+  "frameId": "unit-command-aggression",
+  "name": "Krrsantan",
+  "subtitle": "Santo",
+  "trait": "Underworld, Wookiee",
+  "text": "[When Played:] You may deal damage equal to the number of resources you control minus 3 to a ground unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "046",
+  "rarity": "R"
+}

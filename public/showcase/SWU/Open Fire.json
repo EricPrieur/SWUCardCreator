@@ -1,12 +1,12 @@
 {
-  "id": "swu-TWI-174",
+  "id": "swu-IC27-136",
   "frameId": "event-aggression",
   "name": "Open Fire",
   "trait": "Tactic",
   "text": "Deal 4 damage to a unit.",
   "unique": false,
   "cost": 3,
-  "setCode": "TWI",
-  "number": "174",
-  "rarity": "S"
+  "setCode": "IC27",
+  "number": "136",
+  "rarity": "C"
 }

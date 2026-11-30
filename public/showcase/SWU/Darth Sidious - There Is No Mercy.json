@@ -1,0 +1,16 @@
+{
+  "id": "swu-HMW-011",
+  "frameId": "leader-aggression-villainy",
+  "name": "Darth Sidious",
+  "subtitle": "There Is No Mercy",
+  "trait": "Force, Sith",
+  "text": "[When you deal 4 or more damage to a unit or a base:] You may exhaust this leader. If you do, deal 1 damage to a different unit or base.",
+  "backText": "[Hidden]\n[When you deal 4 or more damage to a unit or a base:] You may deal 1 damage to a different unit or base.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "011",
+  "rarity": "R"
+}

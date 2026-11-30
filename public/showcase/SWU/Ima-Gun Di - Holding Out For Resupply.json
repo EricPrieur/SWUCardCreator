@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-044",
+  "frameId": "unit-command-aggression-heroism",
+  "name": "Ima-Gun Di",
+  "subtitle": "Holding Out For Resupply",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Defeated:] If you control fewer resources than an opponent, you may resource a card from your hand. If you do, resource the top card of your deck.",
+  "unique": true,
+  "cost": 3,
+  "power": 5,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "044",
+  "rarity": "L"
+}

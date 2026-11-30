@@ -280,7 +280,16 @@ export type Deck = {
   base?: string
   cards: DeckEntry[]
   sideboard: DeckEntry[]
+  // What the deck is, for sideboarding against it ("Space"): any words
+  tags?: string[]
+  // Its sideboard plans: against a deck with that tag, from game 2 of a match, so many copies of
+  // these cards out of the deck and of those in from the sideboard
+  sidePlans?: SidePlan[]
 }
+
+// A sideboard plan: against decks tagged `tag`, copies out of the deck and in from the
+// sideboard, by card id
+export type SidePlan = { tag: string; out: Record<string, number>; in: Record<string, number> }
 
 // A Sealed pool: the cards opened, each by its id and how many, and how many of those came
 // Prescient or foil. Its decks are made of these alone. Its boosters: how many it has (6

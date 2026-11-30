@@ -1,0 +1,12 @@
+{
+  "id": "swu-JTL-125",
+  "frameId": "event-command",
+  "name": "Air Superiority",
+  "trait": "Tactic",
+  "text": "If you control more space units than an opponent, deal 4 damage to a ground unit that opponent controls.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "JTL",
+  "number": "125",
+  "rarity": "C"
+}

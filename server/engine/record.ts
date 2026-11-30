@@ -19,14 +19,16 @@ export type GameRecord = {
   // When it was played, and anything a tool wants to note (a matchup's name)
   at?: string
   note?: string
+  // Who decided who goes first, when not the coin flip (a best-of-3 match's later games)
+  chooser?: PlayerId
 }
 // A person playing online is named by their account
 export type Seat = { kind: 'human'; name?: string } | { kind: 'ai'; version?: string }
 // A card played names its card too, which its id in the game alone doesn't
 export type Step = { p: PlayerId; action: Action; why?: Weighed[]; card?: string }
 
-export function startRecord(seed: number, decks: [DeckList, DeckList], players: [Seat, Seat], note?: string): GameRecord {
-  return { version: 1, seed, decks, players, actions: [], at: new Date().toISOString(), ...(note && { note }) }
+export function startRecord(seed: number, decks: [DeckList, DeckList], players: [Seat, Seat], note?: string, chooser?: PlayerId): GameRecord {
+  return { version: 1, seed, decks, players, actions: [], at: new Date().toISOString(), ...(note && { note }), ...(chooser !== undefined && { chooser }) }
 }
 
 // The action taken added to the record, and the game it makes
@@ -46,7 +48,7 @@ export function replay(
   upTo = record.actions.length,
   each?: (state: GameState, step: Step, index: number) => void,
 ): GameState {
-  let state = createGame({ seed: record.seed, defs, decks: record.decks })
+  let state = createGame({ seed: record.seed, defs, decks: record.decks, chooser: record.chooser })
   record.actions.slice(0, upTo).forEach((step, i) => {
     each?.(state, step, i)
     state = applyAction(state, step.p, step.action)

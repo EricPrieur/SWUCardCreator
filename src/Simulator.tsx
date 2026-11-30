@@ -1524,9 +1524,11 @@ function Table(props: {
   // A pile opened to see each card in it: your resources, face up, to play one using Smuggle,
   // or either discard pile
   const [pileOpen, setPileOpen] = useState<'resources' | 'discard-me' | 'discard-opp' | null>(null)
-  // How your Credit tokens pay: by default only for what your ready resources can't; clicked
-  // on their coin, before your resources (keeping those ready). Not asked at each play.
-  const [creditsFirst, setCreditsFirst] = useState(false)
+  // How your Credit tokens pay: by default only for what your ready resources can't. Each click on
+  // their coin sets one aside for your next card or ability, which pays with them first (your
+  // resources kept ready); then none are set aside again. Not asked at each play (the user,
+  // 2026-11-28: "by clicking on a credit it means the next card we play will use a token")
+  const [creditsSet, setCreditsSet] = useState(0)
   // An open pile closes with a click anywhere outside it, or Escape
   const pileWindow = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -1647,8 +1649,12 @@ function Table(props: {
   const setup = !view.prompt && (view.phase === 'first' || view.phase === 'mulligan')
 
   const act = (p: PlayerId, action: Action, why?: Weighed[]) => {
-    // Your Credit tokens spent before your resources, when you chose that on their coin
-    if (p === ME && creditsFirst && (action.type === 'play' || action.type === 'ability') && me.credits) action = { ...action, creditsFirst: true }
+    // The Credit tokens you set aside on their coin, spent before your resources on this card
+    if (p === ME && (action.type === 'play' || action.type === 'ability')) {
+      const set = Math.min(creditsSet, me.credits ?? 0)
+      if (set) action = { ...action, creditsFirst: set }
+      if (creditsSet) setCreditsSet(0)
+    }
     if (action.type === 'play' && game) {
       const card = game.players[p].hand.find((c) => c.id === action.card)
       if (card) setLast((now) => (p === 0 ? [card.def, now[1]] : [now[0], card.def]))
@@ -2240,21 +2246,21 @@ function Table(props: {
         {!!side.credits && (
           <button
             type="button"
-            className={`sim-credits${who === 'me' && creditsFirst ? ' first' : ''}`}
+            className={`sim-credits${who === 'me' && creditsSet ? ' first' : ''}`}
             disabled={who !== 'me'}
             title={
               `${side.credits} Credit token${side.credits > 1 ? 's' : ''}: each pays 1` +
               (who === 'me'
-                ? creditsFirst
-                  ? '. Spent before your resources. Click to spend them only when your resources fall short.'
-                  : '. Spent only when your resources fall short. Click to spend them before your resources.'
+                ? creditsSet
+                  ? `. ${Math.min(creditsSet, side.credits)} set aside: your next card or ability pays with ${Math.min(creditsSet, side.credits) > 1 ? 'them' : 'it'} first, keeping your resources ready. Click for one more${creditsSet >= side.credits ? ' (all set aside: click to set none)' : ''}.`
+                  : '. Click here before playing your next card to pay it with a Credit token (click again for more). Otherwise they pay only what your resources can\'t.'
                 : '')
             }
-            onClick={who === 'me' ? () => setCreditsFirst((on) => !on) : undefined}
+            onClick={who === 'me' ? () => setCreditsSet((n) => (n >= (side.credits ?? 0) ? 0 : n + 1)) : undefined}
           >
             <span className="sim-credit-coin">$</span>
             <b>{side.credits}</b>
-            {who === 'me' && <small>{creditsFirst ? 'first' : 'auto'}</small>}
+            {who === 'me' && <small>{creditsSet ? `use ${Math.min(creditsSet, side.credits)}` : 'auto'}</small>}
           </button>
         )}
         <div className="sim-hand">
@@ -2477,7 +2483,7 @@ function Table(props: {
     side.revealed && (
       <div className="sim-revealed" title={`Last revealed by ${who}, for ${defOf(side.revealed.by).name}`}>
         <span>Revealed</span>
-        <div>
+        <div className={side.revealed.cards.length > 2 ? 'many' : undefined}>
           {side.revealed.cards.map((card, i) => (
             <img key={i} src={img(imageOf(card) ?? '')} alt={defOf(card).name} onMouseEnter={look(imageOf(card))} onMouseLeave={leave} />
           ))}

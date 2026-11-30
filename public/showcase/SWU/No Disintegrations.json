@@ -1,0 +1,12 @@
+{
+  "id": "swu-JTL-144",
+  "frameId": "event-aggression-villainy",
+  "name": "No Disintegrations",
+  "trait": "Plan",
+  "text": "Deal damage to a non-leader unit equal to 1 less than its remaining HP.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "JTL",
+  "number": "144",
+  "rarity": "S"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-172",
+  "frameId": "unit-cunning-space",
+  "name": "Razor Crest",
+  "subtitle": "Stay Off the Ice",
+  "trait": "Mandalorian, Vehicle, Transport",
+  "text": "Each unit loses all \"[When Defeated] \" abilities.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "172",
+  "rarity": "U"
+}

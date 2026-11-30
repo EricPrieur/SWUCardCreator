@@ -1,0 +1,12 @@
+{
+  "id": "swu-JTL-174",
+  "frameId": "event-aggression",
+  "name": "Hotshot Maneuver",
+  "trait": "Tactic",
+  "text": "Choose a friendly unit. For each of its [\"On Attack\"] abilities, deal 2 damage to a different enemy unit. Then, attack with the chosen unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "JTL",
+  "number": "174",
+  "rarity": "R"
+}

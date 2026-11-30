@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-098",
+  "frameId": "unit-aggression-villainy",
+  "name": "Commander Pyre",
+  "subtitle": "Golden Menace",
+  "trait": "First Order, Trooper",
+  "text": "[Saboteur]",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "098",
+  "rarity": "U"
+}

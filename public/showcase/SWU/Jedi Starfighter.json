@@ -1,0 +1,14 @@
+{
+  "id": "swu-LOF-144",
+  "frameId": "unit-aggression-heroism-space",
+  "name": "Jedi Starfighter",
+  "trait": "Jedi, Republic, Vehicle, Fighter",
+  "text": "[On Attack:] You may deal 1 damage to a space unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "144",
+  "rarity": "C"
+}

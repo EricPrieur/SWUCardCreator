@@ -1,0 +1,14 @@
+{
+  "id": "swu-JTL-149",
+  "frameId": "unit-aggression-heroism-space",
+  "name": "Red Squadron Y-Wing",
+  "trait": "Rebel, Vehicle, Fighter",
+  "text": "[On Attack:] Deal 3 indirect damage to the defending player.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "JTL",
+  "number": "149",
+  "rarity": "C"
+}

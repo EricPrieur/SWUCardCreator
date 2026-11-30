@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-109",
+  "frameId": "unit-aggression-villainy",
+  "name": "Supreme Leader Snoke",
+  "subtitle": "Darkness Rising",
+  "trait": "Force, First Order, Official",
+  "text": "[Overwhelm]\n[When Played:] Deal 4 damage to each other unit. Draw a card for each friendly unit defeated this way.",
+  "unique": true,
+  "cost": 8,
+  "power": 8,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "109",
+  "rarity": "L"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "swu-LOF-130",
+  "frameId": "unit-aggression-villainy",
+  "name": "HK-47",
+  "subtitle": "Exclamation: Die, Meatbag!",
+  "trait": "Sith, Droid",
+  "text": "[When an enemy unit is defeated:] Deal 1 damage to its controller's base.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "130",
+  "rarity": "L"
+}

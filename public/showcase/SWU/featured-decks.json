@@ -66,10 +66,6 @@
         "count": 1
       },
       {
-        "id": "swu-IC27-041",
-        "count": 1
-      },
-      {
         "id": "swu-LAW-133",
         "count": 1
       },
@@ -87,6 +83,46 @@
       },
       {
         "id": "swu-JTL-096",
+        "count": 1
+      },
+      {
+        "id": "swu-LOF-128",
+        "count": 1
+      }
+    ],
+    "sidePlans": [
+      {
+        "tag": "Space",
+        "out": {
+          "swu-LAW-039": 3,
+          "swu-IC27-079": 1,
+          "swu-HMW-035": 1,
+          "swu-LOF-100": 1,
+          "swu-SEC-098": 1
+        },
+        "in": {
+          "swu-SEC-078": 3,
+          "swu-JTL-096": 2,
+          "swu-ASH-109": 1,
+          "swu-LOF-128": 1
+        }
+      }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-LOF-128",
+        "count": 1
+      },
+      {
+        "id": "swu-SEC-078",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-096",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-109",
         "count": 1
       }
     ]
@@ -344,6 +380,40 @@
       {
         "id": "swu-IC27-081",
         "count": 1
+      }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-LAW-133",
+        "count": 1
+      },
+      {
+        "id": "swu-SEC-078",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-096",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-109",
+        "count": 2
+      }
+    ],
+    "sidePlans": [
+      {
+        "tag": "Space",
+        "out": {
+          "swu-HMW-035": 1,
+          "swu-LAW-039": 3,
+          "swu-IC27-037": 2,
+          "swu-IC27-081": 1
+        },
+        "in": {
+          "swu-ASH-109": 2,
+          "swu-JTL-096": 3,
+          "swu-SEC-078": 3
+        }
       }
     ]
   },
@@ -892,65 +962,185 @@
     ]
   },
   {
-    "id": "swudb-kPKADbQzcMj",
-    "name": "Thrawn4 HMW - Post Ban",
-    "leader": "swu-JTL-002",
-    "base": "swu-JTL-030",
+    "id": "swudb-ColfjkRgfL",
+    "name": "Icons Veiled Vel",
+    "leader": "swu-LAW-006",
+    "base": "swu-HMW-029",
     "cards": [
       {
-        "id": "swu-LOF-213",
+        "id": "swu-LOF-062",
+        "count": 1
+      },
+      {
+        "id": "swu-IC27-136",
         "count": 3
       },
       {
-        "id": "swu-HMW-204",
+        "id": "swu-IC27-119",
         "count": 3
       },
       {
-        "id": "swu-ASH-048",
+        "id": "swu-ASH-062",
         "count": 3
       },
       {
-        "id": "swu-JTL-043",
+        "id": "swu-ASH-253",
         "count": 3
       },
       {
-        "id": "swu-JTL-033",
+        "id": "swu-LAW-045",
         "count": 3
       },
       {
-        "id": "swu-LOF-059",
+        "id": "swu-HMW-193",
         "count": 3
       },
       {
-        "id": "swu-JTL-060",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-202",
-        "count": 3
-      },
-      {
-        "id": "swu-ASH-053",
-        "count": 3
-      },
-      {
-        "id": "swu-ASH-192",
+        "id": "swu-SEC-176",
         "count": 2
       },
       {
-        "id": "swu-ASH-050",
+        "id": "swu-LAW-105",
         "count": 2
       },
       {
-        "id": "swu-SEC-078",
-        "count": 2
-      },
-      {
-        "id": "swu-JTL-039",
+        "id": "swu-JTL-147",
         "count": 3
       },
       {
-        "id": "swu-LAW-217",
+        "id": "swu-SEC-163",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-153",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-177",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-069",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-046",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-148",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-113",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-191",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-073",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-151",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "melee-7f8bf77a",
+    "name": "Mace Dinozor (Shadowlands)",
+    "leader": "swu-IC27-004",
+    "base": "swu-HMW-030",
+    "cards": [
+      {
+        "id": "swu-ASH-179",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-098",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-093",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-044",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-148",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-100",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-046",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-094",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-096",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-119",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-124",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-077",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-081",
+        "count": 1
+      },
+      {
+        "id": "swu-SEC-163",
+        "count": 1
+      },
+      {
+        "id": "swu-JTL-096",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-153",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-151",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-151",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-128",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "melee-8b370119",
+    "name": "Vader Victor Squadron (Observatory)",
+    "leader": "swu-JTL-006",
+    "base": "swu-ASH-025",
+    "cards": [
+      {
+        "id": "swu-SEC-082",
         "count": 3
       },
       {
@@ -958,20 +1148,266 @@
         "count": 3
       },
       {
-        "id": "swu-JTL-041",
-        "count": 1
-      },
-      {
-        "id": "swu-ASH-247",
-        "count": 2
-      },
-      {
-        "id": "swu-JTL-032",
+        "id": "swu-HMW-136",
         "count": 3
       },
       {
-        "id": "swu-IC27-148",
+        "id": "swu-SEC-213",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-211",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-115",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-081",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-189",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-117",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-135",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-185",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-221",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-085",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-194",
         "count": 2
+      },
+      {
+        "id": "swu-HMW-203",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-172",
+        "count": 1
+      },
+      {
+        "id": "swu-HMW-253",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-217",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-246",
+        "count": 2
+      }
+    ],
+    "tags": [
+      "Space"
+    ]
+  },
+  {
+    "id": "melee-cfffb7b2",
+    "name": "Luke Hero of Yavin (Origin Tree)",
+    "leader": "swu-JTL-012",
+    "base": "swu-HMW-024",
+    "cards": [
+      {
+        "id": "swu-ASH-110",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-098",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-103",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-172",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-191",
+        "count": 2
+      },
+      {
+        "id": "swu-LOF-100",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-147",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-096",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-153",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-095",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-151",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-149",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-102",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-144",
+        "count": 2
+      },
+      {
+        "id": "swu-LOF-147",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-250",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-151",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-125",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-174",
+        "count": 2
+      }
+    ],
+    "tags": [
+      "Space"
+    ]
+  },
+  {
+    "id": "forge-cmx0d9hbr1hrd01pica3uojhf",
+    "name": "Awesome Sidious",
+    "leader": "swu-HMW-011",
+    "base": "swu-JTL-024",
+    "cards": [
+      {
+        "id": "swu-ASH-133",
+        "count": 1
+      },
+      {
+        "id": "swu-ASH-146",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-147",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-148",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-108",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-043",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-046",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-109",
+        "count": 1
+      },
+      {
+        "id": "swu-IC27-136",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-058",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-065",
+        "count": 1
+      },
+      {
+        "id": "swu-IC27-067",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-098",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-140",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-143",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-144",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-135",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-173",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-174",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-053",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-130",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-084",
+        "count": 2
+      },
+      {
+        "id": "swu-LOF-091",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-163",
+        "count": 1
       }
     ]
   }

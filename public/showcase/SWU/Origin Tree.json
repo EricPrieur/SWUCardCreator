@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-024",
+  "frameId": "base-command-text",
+  "name": "Origin Tree",
+  "trait": "Kashyyyk",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "024",
+  "rarity": "C"
+}

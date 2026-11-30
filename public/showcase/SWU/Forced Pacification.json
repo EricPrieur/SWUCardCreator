@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-253",
+  "frameId": "event-villainy",
+  "name": "Forced Pacification",
+  "trait": "Plan",
+  "text": "Defeat any number of friendly units. For each friendly unit defeated this way, exhaust 2 enemy units.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "253",
+  "rarity": "U"
+}

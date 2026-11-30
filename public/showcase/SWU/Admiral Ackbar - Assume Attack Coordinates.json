@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-110",
+  "frameId": "unit-command-heroism",
+  "name": "Admiral Ackbar",
+  "subtitle": "Assume Attack Coordinates",
+  "trait": "Rebel, Official",
+  "text": "[When Played:] You may defeat this unit. If you do, search the top 10 cards of your deck for any number of space units with combined cost 5 or less and play each of them for free.",
+  "unique": true,
+  "cost": 5,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "110",
+  "rarity": "L"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "swu-LOF-128",
+  "frameId": "event-command",
+  "name": "Protect the Pod",
+  "trait": "Tactic",
+  "text": "A friendly non-[{Vehicle}] unit deals damage equal to its remaining HP to an enemy unit.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "LOF",
+  "number": "128",
+  "rarity": "C"
+}

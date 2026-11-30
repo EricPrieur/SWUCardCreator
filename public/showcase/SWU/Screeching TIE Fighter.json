@@ -1,0 +1,14 @@
+{
+  "id": "swu-SEC-185",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Screeching TIE Fighter",
+  "trait": "Imperial, Vehicle, Fighter",
+  "text": "[On Attack:] You may choose a ground unit. If you do, it loses its [{Keyword}]Keywords{/keyword} for this phase.",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "SEC",
+  "number": "185",
+  "rarity": "U"
+}

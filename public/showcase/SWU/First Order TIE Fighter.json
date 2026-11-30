@@ -1,0 +1,14 @@
+{
+  "id": "swu-JTL-081",
+  "frameId": "unit-command-villainy-space",
+  "name": "First Order TIE Fighter",
+  "trait": "First Order, Vehicle, Fighter",
+  "text": "While you control a token unit, this unit gains [Raid 1].",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "JTL",
+  "number": "081",
+  "rarity": "C"
+}

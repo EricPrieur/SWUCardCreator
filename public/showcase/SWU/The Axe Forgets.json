@@ -1,0 +1,12 @@
+{
+  "id": "swu-LAW-246",
+  "frameId": "event-cunning",
+  "name": "The Axe Forgets",
+  "trait": "Gambit",
+  "text": "Return a non-leader unit that costs 3 or less to its owner's hand.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "LAW",
+  "number": "246",
+  "rarity": "C"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "swu-JTL-085",
+  "frameId": "unit-command-villainy-space",
+  "name": "Victor Leader",
+  "subtitle": "Leading from the Front",
+  "trait": "Imperial, Vehicle, Fighter",
+  "text": "Each other friendly space unit gets +1/+1.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "JTL",
+  "number": "085",
+  "rarity": "R"
+}

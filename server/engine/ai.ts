@@ -1,4 +1,4 @@
-import { applyAction, blanked, hpOf, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, traitsOf, waitingFor } from './game.ts'
+import { applyAction, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, traitsOf, waitingFor } from './game.ts'
 import type { Action, CardDef, GameState, PlayerId, Prompt, UnitState } from './types.ts'
 
 // The opponent to play against. Before the action phase it follows a few rules of thumb. In it,
@@ -12,6 +12,12 @@ import type { Action, CardDef, GameState, PlayerId, Prompt, UnitState } from './
 // rank, when given, orders the moves worth making (those that gain enough) instead of their gain.
 export type Weighed = { action: Action; gain: number; rank?: number }
 export function chooseAction(state: GameState, p: PlayerId, why?: Weighed[]): Action | undefined {
+  const move = chooseMove(state, p, why)
+  // Its Credit tokens at risk (an enemy Arvel Skeen): it pays with them first, its resources kept
+  if (move && (move.type === 'play' || move.type === 'ability') && !state.prompt && creditsAtRisk(state, p) && state.players[p].credits?.length) return { ...move, creditsFirst: true }
+  return move
+}
+function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | undefined {
   if (state.prompt) return state.prompt.player === p ? bestAnswer(state, p) : undefined
   // Pressure is judged on the board as it is, not on each move played out
   pressed[p] = underPressure(state, p)
@@ -54,6 +60,7 @@ export function chooseAction(state: GameState, p: PlayerId, why?: Weighed[]): Ac
         // (Kylo Ren held 6 cards on 6 resources against Veiled Icons Mace's 9, 2026-11-26)
         (have < MAX_RESOURCES && player.hand.length >= FULL_HAND) ||
         player.hand.some((c) => plotWanted(state, p, state.defs[c.def]) || smuggleWanted(state, p, state.defs[c.def]))
+      if (wanted && !OFF.has('imagun') && skipsForRamp(state, p)) return { type: 'resource', cards: [] }
       return { type: 'resource', cards: wanted ? resourcePicks(state, p, 1) : [] }
     }
   }
@@ -225,7 +232,11 @@ export function chooseAction(state: GameState, p: PlayerId, why?: Weighed[]): Ac
     // opponent's reply too, not only in the order the moves go: a move that sets up a strong next
     // one gains by it (passing by the opponent's turn as it stands)
     const judge = ON.has('follow') ? (s: GameState) => Math.max(evaluate(s, p), followUp(s, p, needed)) : undefined
-    const stay = afterReply({ ...state, active: p === 0 ? 1 : 0 }, p, judge)
+    // With the opponent passed, there is no reply: doing nothing is judged as the board stands, as
+    // each move is (handed the turn, a passed opponent "replied" by passing, the round ended, its
+    // units readied and the "for this phase" effects gone: Luke's side kept Resistance Blue
+    // Squadron in hand, 10 resources ready, after Bo-Katan Kryze's -3/-3, 2026-11-28)
+    const stay = state.players[p === 0 ? 1 : 0].passedForPhase ? (judge ?? ((s: GameState) => evaluate(s, p)))(state) : afterReply({ ...state, active: p === 0 ? 1 : 0 }, p, judge)
     const weighed: Weighed[] = promising.map((t) => {
       const gain = afterReply(t.after!, p, judge) + Math.max(0, t.best - t.single) + t.extra - stay
       // A card that waits is still worth making: it only comes after
@@ -530,7 +541,8 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     holdsRemoval(state, p, move) +
     upgradesForLeader(state, p, move) -
     upgradeIntoCostRemoval(state, p, move) -
-    playsBlanked(state, p, move)
+    playsBlanked(state, p, move) +
+    pilotsItsKind(state, p, move, actions)
   )
 }
 // A card an enemy Galen Erso named has no abilities (the user, 2026-11-27: "make sure the AI doesn't
@@ -684,36 +696,57 @@ function holdsRemoval(state: GameState, p: PlayerId, move: Action) {
 // her units, 82 of them played the round before
 const SWEEPER = /(?:give|gives) each enemy unit -\d+\/-(\d+)|deal (\d+) damage to each enemy unit/i
 const SWEEPER_RISK = 1.5
+// An arena wiped whole (Hyperspace Disaster: "Defeat all space units.") is a sweeper too, for the
+// units in that arena, whatever their HP; and a pilot leader deployed onto a Vehicle there is lost
+// with it for good (the user, 2026-11-28: Vader piloting into it "can be blowned away by just 1
+// hyperspace disaster and the game is over vs when he waits and go ground"). Sideboard cards in
+// games 2 and 3: a game-1 list without one never sees this.
+const ARENA_WIPE = /^Defeat all (space|ground) units\.$/im
+const PILOT_LOST = 2
 function intoSweeper(state: GameState, p: PlayerId, move: Action) {
-  if (move.type !== 'play') return 0
   const player = state.players[p]
-  const card = player.hand.find((c) => c.id === move.card) ?? player.resources.find((r) => r.card.id === move.card)?.card
-  const d = card && state.defs[card.def]
-  if (!d || d.type !== 'unit') return 0
+  let d: CardDef | undefined
+  let arena: string | undefined
+  let worth = 0
+  if (move.type === 'play') {
+    const card = player.hand.find((c) => c.id === move.card) ?? player.resources.find((r) => r.card.id === move.card)?.card
+    d = card && state.defs[card.def]
+    if (!d || d.type !== 'unit') return 0
+    arena = d.arena
+    // What the unit would be worth on the board, lost with it
+    worth = 1 + 0.7 * (d.power ?? 0) + 0.25 * d.cost + 0.5 * (d.hp ?? 0)
+  } else if (move.type === 'deploy' && move.attachTo) {
+    // Piloting: the Vehicle and the leader, who can't deploy again, go together
+    const vehicle = player.units.find((u) => u.id === move.attachTo)
+    const leader = state.defs[player.leader.def]
+    if (!vehicle || !leader.unit?.pilot) return 0
+    arena = vehicle.arena
+    d = { ...leader, hp: Infinity }
+    worth = unitWorth(state, vehicle) + PILOT_LOST * (1 + 0.7 * leader.unit.pilot.power + 0.5 * leader.unit.pilot.hp)
+  } else return 0
   const foeId = p === 0 ? 1 : 0
   const foe = state.players[foeId]
   const unseen = [...foe.hand, ...foe.deck]
   if (!unseen.length || !foe.hand.length) return 0
   const affords = foe.resources.length + 1 + (foe.credits?.length ?? 0)
   let risk = 0
-  const byName = new Map<string, { amount: number; cost: number; copies: number }>()
+  const byName = new Map<string, { amount: number; cost: number; copies: number; arena?: string }>()
   for (const c of unseen) {
     const x = state.defs[c.def]
     const m = (x.text ?? '').match(SWEEPER)
-    if (!m || x.cost > affords) continue
-    const e = byName.get(x.name) ?? { amount: Number(m[1] ?? m[2]), cost: x.cost, copies: 0 }
+    const wipe = (x.text ?? '').match(ARENA_WIPE)
+    if ((!m && !wipe) || x.cost > affords) continue
+    const e = byName.get(x.name) ?? { amount: wipe ? Infinity : Number(m![1] ?? m![2]), cost: x.cost, copies: 0, arena: wipe?.[1].toLowerCase() }
     e.copies++
     byName.set(x.name, e)
   }
   for (const e of byName.values()) {
-    if ((d.hp ?? 0) > e.amount) continue
+    if (e.arena ? e.arena !== arena : move.type !== 'play' || (d.hp ?? 0) > e.amount) continue
     // A card the foe couldn't pay for yet waits in hand: each card there counts twice for it
     const held = e.cost > foe.resources.length ? 2 * foe.hand.length : foe.hand.length
     const odds = 1 - Math.pow(1 - e.copies / unseen.length, held)
     risk = Math.max(risk, odds)
   }
-  // What the unit would be worth on the board, lost with it
-  const worth = 1 + 0.7 * (d.power ?? 0) + 0.25 * d.cost + 0.5 * (d.hp ?? 0)
   return risk ? SWEEPER_RISK * risk * worth : 0
 }
 // The leader side's -X/-X (Mother Talzin) before an attack it turns into a good trade (its attack
@@ -1117,6 +1150,28 @@ function spiceKept(state: GameState, p: PlayerId) {
   return Math.min(SPICE_KEPT, wanted)
 }
 
+// Ima-Gun Di's line (the user, 2026-11-30): with him in play and likely to die, skip a resource so
+// the opponent has more; defeated, he then resources 2 (a card from the hand and the deck's top),
+// a turn sooner to the leader's deploy. Only while a card in hand still plays on the resources
+// it has (an Obi-Wan Kenobi, a second Ima-Gun Di) and another is left to resource, and while it
+// is still short of its plan. The risk: a deck that never kills him (No Glory, Only Results).
+const RAMP_WHEN_DEFEATED = /\[When Defeated:\] If you control fewer resources than an opponent, you may resource a card from your hand\. If you do, resource the top card of your deck\./
+function skipsForRamp(state: GameState, p: PlayerId) {
+  const player = state.players[p]
+  const foe = state.players[p === 0 ? 1 : 0]
+  const have = player.resources.length
+  if (have >= deckPlan(state, p).target) return false
+  // The opponent's resources once this regroup is over (one more unless it is done or keeps its hand)
+  const theirs = foe.resources.length + (foe.regroupDone || !foe.hand.length ? 0 : 1)
+  if (have >= theirs) return false
+  const rampers = player.units.filter((u) => RAMP_WHEN_DEFEATED.test(state.defs[u.def].text ?? ''))
+  // Likely to die: an enemy unit in its arena with the power to defeat it
+  const dies = rampers.some((u) => foe.units.some((e) => e.arena === u.arena && powerOf(state, e) >= hpOf(state, u) - u.damage))
+  if (!dies) return false
+  const plays = player.hand.filter((c) => state.defs[c.def].type !== 'event' && playCost(state, p, state.defs[c.def]) <= have)
+  return plays.length >= 1 && player.hand.length >= 2
+}
+
 export function deckPlan(state: GameState, p: PlayerId): DeckPlan {
   const known = plans.get(state.defs) ?? []
   if (known[p]) return known[p]
@@ -1189,11 +1244,66 @@ function keepsDefeatedCombo(state: GameState, p: PlayerId, d: CardDef, id: strin
   return big({ def: d.id }) && player.hand.find(big)?.id === id
 }
 
+// An event that deals damage for each On Attack ability of a friendly unit, then attacks with it
+// (Hotshot Maneuver: 2 for each), worth keeping while a unit gets 4 or more out of it: its
+// damage, and what those On Attacks deal as the unit attacks (indirect damage at half: Red
+// Squadron Y-Wing, 2 and 1.5, isn't kept for). Red Five alone: 2, then its 2 to the
+// unit just damaged; Luke Skywalker piloting a Fighter: 2, then his 3; with both, 4 then 5 (the
+// user, 2026-11-28: "hotshot is good on red 5 by itself ... Its also good with luke"). Its
+// leader one resource short of deploying, a pilot that gives an On Attack and a Vehicle for it
+// in play count too. Otherwise it is resourced like any cheap card: it went 32 times of 43.
+const ON_ATTACK_PLAY = /For each of its \["On Attack"\] abilities, deal (\d+) damage/
+const ON_ATTACK_LINE = /\[(?:[^\]]*\/)?On Attack[^\]]*:\]/
+const ON_ATTACK_PLAY_KEPT = 4
+const INDIRECT_SHARE = 0.5
+function onAttackDamage(text: string) {
+  let count = 0
+  let damage = 0
+  for (const line of text.split('\n')) {
+    for (const part of line.split(ON_ATTACK_LINE).slice(1)) {
+      count++
+      // Indirect damage, its opponent choosing where it goes (they keep their units alive), at
+      // half: Red Squadron Y-Wing's 3 isn't the damage Red Five's 2 is (the user, 2026-11-28)
+      const m = part.match(/deal (\d+) (indirect )?damage/i)
+      damage += m ? Number(m[1]) * (m[2] ? INDIRECT_SHARE : 1) : 0
+    }
+  }
+  return { count, damage }
+}
+function onAttackPlayDamage(state: GameState, unit: UnitState, per: number) {
+  const texts = [state.defs[unit.def].text ?? '']
+  for (const u of unit.upgrades) {
+    const d = state.defs[u.def]
+    if (d.type === 'upgrade') texts.push(d.text ?? '')
+    else {
+      const kind = (d.pilotText ?? '').match(PILOT_KIND)?.[1]
+      if (!kind || traitsOf(state, unit).includes(kind)) texts.push(d.pilotText ?? '')
+    }
+  }
+  const all = texts.map(onAttackDamage).reduce((a, b) => ({ count: a.count + b.count, damage: a.damage + b.damage }), { count: 0, damage: 0 })
+  return all.count * per + all.damage
+}
+function onAttackPlayReady(state: GameState, p: PlayerId, card: CardDef) {
+  const per = Number((card.text ?? '').match(ON_ATTACK_PLAY)?.[1] ?? 0)
+  const player = state.players[p]
+  if (player.units.some((u) => onAttackPlayDamage(state, u, per) >= ON_ATTACK_PLAY_KEPT)) return true
+  const leader = state.defs[player.leader.def]
+  if (player.leader.deployed || player.leader.epicUsed || !leader.pilotText) return false
+  const given = onAttackDamage(leader.pilotText)
+  if (!given.count || per + given.damage < ON_ATTACK_PLAY_KEPT || player.resources.length + 1 < leader.cost) return false
+  const kind = leader.pilotText.match(PILOT_KIND)?.[1]
+  return player.units.some((u) => traitsOf(state, u).includes(kind ?? 'Vehicle'))
+}
+
 // The cards it resources: first those it can't play before the plan's target, then those it
 // can't play soon unless they are its dearest (kept for later), then its cheapest, which matter
 // least once the game goes on
 const BIG_CARD = 7
 const BIG_KEPT = 2
+// A deck that ramps to 9 keeps a curve of big cards, one for each turn from 7 resources on: 7, then
+// 8, then 9 (Awesome Sidious: Ninth Sister, Devastator, Darth Vader; the user, 2026-11-30), the
+// cheapest of each cost; past those, the rest go first. Otherwise the two dearest.
+const BIG_CURVE = 3
 export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   const player = state.players[p]
   const plan = deckPlan(state, p)
@@ -1201,11 +1311,27 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   const price = (id: string) => playCost(state, p, state.defs[player.hand.find((c) => c.id === id)!.def])
   const extraBig = new Set<string>()
   const keptBig = new Set<string>()
-  for (const c of [...player.hand].filter((c) => state.defs[c.def].cost >= BIG_CARD).sort((a, b) => state.defs[b.def].cost - state.defs[a.def].cost)) {
-    const name = state.defs[c.def].name
-    if (keptBig.size < BIG_KEPT && !keptBig.has(name)) keptBig.add(name)
-    else extraBig.add(c.id)
-  }
+  const bigs = [...player.hand].filter((c) => state.defs[c.def].cost >= BIG_CARD)
+  if (!OFF.has('curve') && plan.target >= 9) {
+    const costs = new Set<number>()
+    for (const c of bigs.sort((a, b) => state.defs[a.def].cost - state.defs[b.def].cost)) {
+      const cost = state.defs[c.def].cost
+      if (costs.size < BIG_CURVE && !costs.has(cost)) costs.add(cost)
+      else extraBig.add(c.id)
+    }
+  } else
+    for (const c of bigs.sort((a, b) => state.defs[b.def].cost - state.defs[a.def].cost)) {
+      const name = state.defs[c.def].name
+      if (keptBig.size < BIG_KEPT && !keptBig.has(name)) keptBig.add(name)
+      else extraBig.add(c.id)
+    }
+  const keptAttackEvent = player.hand.find((c) => {
+    const d = state.defs[c.def]
+    if (d.type !== "event" || d.cost > 3 || !/you may attack with a unit/i.test(d.text ?? "")) return false
+    // Its attack only with such a base ("If you control an [{Endor}] base"): kept only then
+    const base = /If you control an? \[\{(\w+)\}\] base, you may attack/.exec(d.text ?? "")?.[1]
+    return !base || state.defs[player.base.def].traits.includes(base)
+  })?.id
   const rank = (id: string) => {
     const cost = price(id)
     // A card that ramps (CHOAM Dividend) once its leader is deployed: a resource and no more
@@ -1229,6 +1355,12 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
     // stay in hand while the deck still has it: the user lost to the AI's Thrawn on the combo it
     // couldn't make, its One Must Destroy resourced (2026-11-27)
     if (!OFF.has('combo') && keepsDefeatedCombo(state, p, d, id)) return -1
+    // A cheap event that gives an attack (Nightfall: 1 damage, then an attack at +2/+0 with an
+    // Endor base): one copy kept, as a resource it was thrown away (Mace-red resourced 450 of 590
+    // seen; played, its deck won 69% against 37%: 2026-11-30)
+    if (!OFF.has("attack") && keptAttackEvent === id) return -1
+    // Hotshot Maneuver stays in hand while it has a unit it does 4 or more with (see onAttackPlay)
+    if (!OFF.has('hotshot') && ON_ATTACK_PLAY.test(d.text ?? '') && onAttackPlayReady(state, p, d)) return -1
     // Big cards past the two it keeps (no second copy of one): one a turn is all it plays, so
     // the rest go first (the same game: two Trask Walkers, Home One and Bo-Katan Kryze held to
     // the end while its mid-curve went to the resources)
@@ -1659,7 +1791,32 @@ function creditWorth(state: GameState, p: PlayerId) {
   const credits = player.credits?.length ?? 0
   if (!credits) return 0
   const multiplies = !player.leader.deployed && /defeat a friendly Credit token\. If you do, create 3 Credit tokens/.test(state.defs[player.leader.def].backText ?? '')
-  return credits * CREDIT_WORTH + (multiplies ? CREDIT_BEFORE_DEPLOY : 0)
+  return credits * CREDIT_WORTH * (creditsAtRisk(state, p) ? CREDIT_AT_RISK : givenCreditTiming(state, p)) + (multiplies ? CREDIT_BEFORE_DEPLOY : 0)
+}
+// An enemy unit on the board that defeats Credit tokens as it attacks (Arvel Skeen): a Credit
+// token kept is likely gone before it is spent, so it is spent first, on whatever it buys now
+// (the user, 2026-11-28: "if they dont immediately spend the credits they will lose it")
+const CREDIT_AT_RISK = 0.4
+const DEFEATS_CREDITS = /On Attack:\][^\n]*defeat a Credit token/i
+function creditsAtRisk(state: GameState, p: PlayerId) {
+  return state.players[p === 0 ? 1 : 0].units.some((u) => DEFEATS_CREDITS.test(state.defs[u.def].text ?? ''))
+}
+// Credit tokens an opponent's leader hands over (Vel Sartha, for her Experience tokens): given
+// while their resources are spent, a Credit waits for next round, maybe defeated before then
+// (Arvel Skeen); given while they are ready and hold some already, it ramps them into a dear card
+// this round (the user, 2026-11-28: "you are trying to game this a bit", "with care" when they
+// have 1-2 Credits and all their resources)
+const CREDIT_SPENT = 0.6
+const CREDIT_RAMP = 1.6
+function givenCreditTiming(state: GameState, p: PlayerId) {
+  const foe = state.players[p === 0 ? 1 : 0]
+  const leader = state.defs[foe.leader.def]
+  if (!/An opponent creates a Credit token/.test(`${leader.text ?? ''}\n${leader.backText ?? ''}`)) return 1
+  if (state.phase !== 'action') return 1
+  const resources = state.players[p].resources
+  const ready = resources.filter((r) => !r.exhausted).length
+  if (!ready) return CREDIT_SPENT
+  return ready === resources.length && (state.players[p].credits?.length ?? 0) >= 2 ? CREDIT_RAMP : 1
 }
 
 const FORCE_WORTH = 0.5
@@ -1847,7 +2004,11 @@ function unitWorth(state: GameState, unit: UnitState, isBlocked = false) {
     // An Ink token (a community card's): 1 more damage the next time it takes combat damage, as
     // good as 1 health less
     unit.upgrades.filter((u) => state.defs[u.def].token && state.defs[u.def].name === 'Ink').length * INK_WORTH +
-    (unit.leader ? 2 : 0) +
+    // A leader unit, its own or a pilot leader's Vehicle (Luke Skywalker, Hero of Yavin, on a
+    // Fighter): piloting, a leader's worth too (it scored a ground deploy 4-5 above piloting, and
+    // won 6 of 26 games deployed that way against 17 of 24 as a pilot: 2026-11-28)
+    (isLeaderUnit(state, unit) ? 2 : 0) +
+    pilotPing(state, unit) +
     // A When Defeated still to come that hits the other side hard (The Legacy Run's 6 damage,
     // Annihilator's unit defeated): the AI played it like a vanilla 3/3 for 5 (the user,
     // 2026-11-27: "super important card to deal with aggro")
@@ -1857,6 +2018,42 @@ function unitWorth(state: GameState, unit: UnitState, isBlocked = false) {
   if (state.doomed.includes(unit.id)) worth *= 0.2
   else if (state.borrowed.some((b) => b.unit === unit.id)) worth *= 0.5
   return worth
+}
+
+// A pilot that gives its Vehicle "[On Attack:] You may deal 3 damage to a unit" (Luke Skywalker,
+// Hero of Yavin, on a Fighter): each attack's damage, as good as half that much power
+const PILOT_PING = /it gains: "\[On Attack:\] You may deal (\d+) damage to a unit/
+const PILOT_KIND = /If it's an? \[\{(\w+)\}\]/
+const PILOT_PING_WORTH = 0.5
+function pilotPing(state: GameState, unit: UnitState) {
+  let worth = 0
+  for (const u of unit.upgrades) {
+    const text = state.defs[u.def].pilotText ?? ''
+    const m = text.match(PILOT_PING)
+    const kind = text.match(PILOT_KIND)
+    if (m && (!kind || traitsOf(state, unit).includes(kind[1]))) worth += PILOT_PING_WORTH * Number(m[1])
+  }
+  return worth
+}
+// A pilot leader whose Piloting side does the most on a kind of Vehicle (Luke Skywalker, Hero of
+// Yavin: on a Fighter, +4/+5, 3 damage to a unit on each attack, and no enemy ability defeats him)
+// deploys on one when there is one: on the ground he has 1 power more but Sentinels hold him (the
+// user, 2026-11-28: "luke should likely deploy on a fighter if available"; deployed on the ground
+// he won 6 of 26 games, on a Fighter 17 of 24). Not in a race to lethal: then the most damage.
+const PILOT_ON_KIND = 6
+function pilotsItsKind(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
+  if (move.type !== 'deploy' || lethalNow(state, p)) return 0
+  const player = state.players[p]
+  const text = state.defs[player.leader.def].pilotText ?? ''
+  const kind = text.match(PILOT_KIND)?.[1]
+  if (!kind || !PILOT_PING.test(text)) return 0
+  const fits = (id?: string) => {
+    const unit = player.units.find((u) => u.id === id)
+    return !!unit && traitsOf(state, unit).includes(kind)
+  }
+  if (move.attachTo) return fits(move.attachTo) ? PILOT_ON_KIND : 0
+  // On the ground while it could pilot its kind
+  return actions.some((a) => a.type === 'deploy' && fits(a.attachTo)) ? -PILOT_ON_KIND / 2 : 0
 }
 
 // The cards of a hand in the order to give them up (discard, put away): it keeps the best card

@@ -48,6 +48,7 @@ import {
   type Card,
   type Deck,
   type DeckEntry,
+  type SidePlan,
   type Draft,
   type BoxPart,
   type Layout,
@@ -4259,15 +4260,149 @@ function DeckPoolCard(props: {
   )
 }
 
-// The deck list's tabs: the cards, test draws, and the deck's numbers
+// The deck list's tabs: the cards, test draws, the deck's numbers, and its tags and sideboard plans
 const deckPanelTabs = [
   { value: 'list', label: 'Cards' },
   { value: 'draw', label: 'Draw' },
   { value: 'math', label: 'Math' },
+  { value: 'plans', label: 'Sideboard' },
 ] as const
 type DeckPanelTab = (typeof deckPanelTabs)[number]['value']
 
 type DeckCards = { card: DeckCard; count: number }[]
+
+// The deck's tags ("Space": what it is, for others to sideboard against) and its sideboard plans:
+// for each tag, the copies that come out of the deck and in from the sideboard against a deck
+// with that tag, from game 2 of a match (tools/bo3.ts plays them; the user, 2026-11-29). known:
+// the tags the other decks have, offered as you type.
+function SidePlans(props: { deck: Deck; main: DeckCards; sideboard: DeckCards; known: string[]; onChange: (deck: Deck) => void }) {
+  const { deck, main, sideboard, known, onChange } = props
+  const [tagText, setTagText] = useState('')
+  const [planText, setPlanText] = useState('')
+  const tags = deck.tags ?? []
+  const plans = deck.sidePlans ?? []
+  const clean = (text: string) => text.trim().replace(/\s+/g, ' ')
+  const has = (list: string[], text: string) => list.some((t) => t.toLowerCase() === text.toLowerCase())
+  const addTag = () => {
+    const tag = clean(tagText)
+    if (tag && !has(tags, tag)) onChange({ ...deck, tags: [...tags, tag] })
+    setTagText('')
+  }
+  const addPlan = () => {
+    const tag = clean(planText)
+    if (tag && !has(plans.map((p) => p.tag), tag)) onChange({ ...deck, sidePlans: [...plans, { tag, out: {}, in: {} }] })
+    setPlanText('')
+  }
+  const setPlan = (index: number, plan: SidePlan | null) => {
+    const next = plans.flatMap((p, i) => (i !== index ? [p] : plan ? [plan] : []))
+    onChange({ ...deck, sidePlans: next })
+  }
+  const stepped = (map: Record<string, number>, id: string, by: number, most: number) => {
+    const next = { ...map }
+    const value = Math.max(0, Math.min(most, (next[id] ?? 0) + by))
+    if (value) next[id] = value
+    else delete next[id]
+    return next
+  }
+  const total = (map: Record<string, number>) => Object.values(map).reduce((sum, n) => sum + n, 0)
+  const byCost = (a: { card: DeckCard }, b: { card: DeckCard }) => (a.card.cost ?? 0) - (b.card.cost ?? 0) || a.card.name.localeCompare(b.card.name)
+  const rows = (plan: SidePlan, index: number, cards: DeckCards, side: 'out' | 'in') =>
+    [...cards].sort(byCost).map(({ card, count }) => {
+      const n = plan[side][card.id] ?? 0
+      const change = (by: number) => setPlan(index, { ...plan, [side]: stepped(plan[side], card.id, by, count) })
+      return (
+        <li key={card.id} className={`deck-row side-plan-row${n ? '' : ' side-plan-idle'}`}>
+          <span className="deck-row-count">{n ? `${side === 'out' ? '−' : '+'}${n}` : ''}</span>
+          <HoverPreview enabled preview={card.face}>
+            <span className="deck-row-name">{card.label}</span>
+          </HoverPreview>
+          <span className="deck-row-cost">{card.cost ?? ''}</span>
+          <span className="deck-row-buttons">
+            <button className="deck-button" type="button" aria-label="One copy fewer" disabled={!n} onClick={() => change(-1)}>
+              −
+            </button>
+            <button className="deck-button" type="button" aria-label="One copy more" disabled={n >= count} onClick={() => change(1)}>
+              +
+            </button>
+          </span>
+        </li>
+      )
+    })
+  const suggested = [...new Set([...known, 'Space', 'Aggro', 'Control'])]
+  return (
+    <div className="side-plans">
+      <h3 className="deck-group" title="What this deck is, for other decks' sideboard plans against it">
+        Deck tags
+      </h3>
+      <div className="side-tags">
+        {tags.map((tag) => (
+          <span key={tag} className="side-tag">
+            {tag}
+            <button type="button" aria-label={`Remove the ${tag} tag`} onClick={() => onChange({ ...deck, tags: tags.filter((t) => t !== tag) })}>
+              ×
+            </button>
+          </span>
+        ))}
+        {tags.length === 0 && <span className="side-plan-note">None yet: a space deck could be tagged Space.</span>}
+      </div>
+      <form
+        className="side-add"
+        onSubmit={(event) => {
+          event.preventDefault()
+          addTag()
+        }}
+      >
+        <input value={tagText} list="side-known-tags" placeholder="Add a tag" onChange={(event) => setTagText(event.target.value)} />
+        <button className="deck-button" type="submit" disabled={!clean(tagText)}>
+          Add
+        </button>
+      </form>
+      <datalist id="side-known-tags">
+        {suggested.map((tag) => (
+          <option key={tag} value={tag} />
+        ))}
+      </datalist>
+
+      <h3 className="deck-group" title="From game 2 of a match against a deck with the tag: these copies out of the deck, those in from the sideboard">
+        Sideboard plans
+      </h3>
+      {plans.map((plan, index) => {
+        const out = total(plan.out)
+        const into = total(plan.in)
+        return (
+          <div key={plan.tag} className="side-plan">
+            <div className="side-plan-head">
+              <strong>Against {plan.tag}</strong>
+              <span className={out === into ? 'side-plan-even' : 'deck-short'} title={out === into ? undefined : 'As many cards should come in as go out'}>
+                {out} out · {into} in
+              </span>
+              <button className="deck-button" type="button" title="Delete this plan" onClick={() => setPlan(index, null)}>
+                ×
+              </button>
+            </div>
+            <p className="side-plan-label">Out of the deck</p>
+            <ul className="deck-rows">{rows(plan, index, main, 'out')}</ul>
+            <p className="side-plan-label">In from the sideboard</p>
+            {sideboard.length ? <ul className="deck-rows">{rows(plan, index, sideboard, 'in')}</ul> : <p className="side-plan-note">The sideboard is empty.</p>}
+          </div>
+        )
+      })}
+      <form
+        className="side-add"
+        onSubmit={(event) => {
+          event.preventDefault()
+          addPlan()
+        }}
+      >
+        <input value={planText} list="side-known-tags" placeholder="A plan against a tag" onChange={(event) => setPlanText(event.target.value)} />
+        <button className="deck-button" type="submit" disabled={!clean(planText)}>
+          Add
+        </button>
+      </form>
+    </div>
+  )
+}
+
 
 // Test draws from the main deck, shuffled: Draw 6 deals a new opening hand, Draw 2 and
 // Draw 1 add to it from what is left, Clear puts everything back
@@ -4682,7 +4817,20 @@ function DeckImageView(props: { url: string; fileName: string; note: string; onC
 // The Simulator's Featured Decks, decks anyone may play there: on this computer an admin puts
 // the deck shown in them, or updates or takes out its copy there (public/sim/featured-decks.json,
 // which reaches the site with the next push)
-type FeaturedDeck = { id: string; name: string; leader: string; base: string; cards: { id: string; count: number }[] }
+// JSON with each object's keys sorted: the same for the same data in any key order
+const canonical = (value: unknown): string =>
+  JSON.stringify(value, (_key, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))) : v))
+type FeaturedDeck = {
+  id: string
+  name: string
+  leader: string
+  base: string
+  cards: { id: string; count: number }[]
+  // Kept with the deck when it has them: for the tools' best-of-3 matches (tools/bo3.ts)
+  sideboard?: { id: string; count: number }[]
+  tags?: string[]
+  sidePlans?: SidePlan[]
+}
 // pool SWU: the SWU tab's own Featured Decks (public/showcase/SWU/featured-decks.json, not in git)
 function FeatureButton(props: { deck: Deck; onNote: (note: string) => void; pool?: 'SWU' }) {
   const { deck, onNote, pool } = props
@@ -4702,9 +4850,14 @@ function FeatureButton(props: { deck: Deck; onNote: (note: string) => void; pool
     leader: deck.leader,
     base: deck.base,
     cards: deck.cards.map(({ id, count }) => ({ id, count })),
+    ...(deck.sideboard.length > 0 && { sideboard: deck.sideboard.map(({ id, count }) => ({ id, count })) }),
+    ...(deck.tags?.length && { tags: deck.tags }),
+    ...(deck.sidePlans?.length && { sidePlans: deck.sidePlans }),
   }
   const there = featured.find((d) => d.id === deck.id)
-  const same = there && JSON.stringify(there) === JSON.stringify(copy)
+  // Compared field by field, whatever order they come in (the account's saved decks come back
+  // with each sideboard plan's fields sorted)
+  const same = there && canonical(there) === canonical(copy)
   const send = async (method: 'PUT' | 'DELETE') => {
     const response = await fetch(method === 'PUT' ? `/__featured${query}` : `/__featured/${encodeURIComponent(deck.id)}${query}`, {
       method,
@@ -4869,7 +5022,7 @@ function DeckBuilder(props: {
         } catch {}
         const added: Deck[] = list
           .filter((d) => d.id && !seen.includes(d.id) && !decks.some((saved) => saved.id === d.id))
-          .map((d) => ({ id: d.id, name: d.name, sets: [], leader: d.leader, base: d.base, cards: d.cards, sideboard: [] }))
+          .map((d) => ({ id: d.id, name: d.name, sets: [], leader: d.leader, base: d.base, cards: d.cards, sideboard: d.sideboard ?? [], tags: d.tags, sidePlans: d.sidePlans }))
         try {
           localStorage.setItem(seenKey, JSON.stringify([...new Set([...seen, ...list.map((d) => d.id)])]))
         } catch {}
@@ -5553,6 +5706,16 @@ function DeckBuilder(props: {
 
           {panelTab === 'draw' && <DeckDraw key={deck.id} cards={main} />}
           {panelTab === 'math' && <DeckMath cards={main} />}
+          {panelTab === 'plans' && (
+            <SidePlans
+              key={deck.id}
+              deck={deck}
+              main={main}
+              sideboard={sideboard}
+              known={[...new Set(decks.flatMap((d) => (d.id === deck.id ? [] : (d.tags ?? []))))]}
+              onChange={changeDeck}
+            />
+          )}
           {panelTab === 'list' && deckGroups.map((group) => {
             const rows = main.filter(({ card }) => deckGroup(card) === group).sort(byCost)
             if (rows.length === 0) return null

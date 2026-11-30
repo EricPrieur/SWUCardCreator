@@ -1,0 +1,18 @@
+{
+  "id": "swu-JTL-103",
+  "frameId": "pilot-command-heroism",
+  "name": "Chewbacca",
+  "subtitle": "Faithful First Mate",
+  "trait": "Rebel, Wookiee, Pilot",
+  "text": "This unit can't be defeated or returned to hand by enemy card abilities.",
+  "pilotText": "[Piloting] [[3 Command Heroism]]\nAttached unit gains: “This unit can't be defeated or returned to hand by enemy card abilities.”",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "upgradePower": 3,
+  "upgradeHp": 3,
+  "setCode": "JTL",
+  "number": "103",
+  "rarity": "S"
+}

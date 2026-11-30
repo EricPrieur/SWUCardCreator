@@ -200,7 +200,7 @@ export type GameState = {
   phaseCount: number
   // The units that attacked this phase (phase: the phaseCount), in order ("if no other units have
   // attacked this phase")
-  attackers?: { phase: number; units: string[]; bases?: { unit: string; base: PlayerId }[] }
+  attackers?: { phase: number; units: string[]; bases?: { unit: string; base: PlayerId }[]; by?: { unit: string; player: PlayerId; def: string; traits: string[] }[] }
   // Cards named by a unit while it is in play (Galen Erso): each non-leader card its controller's
   // opponent owns with that name loses all abilities
   named?: { unit: string; name: string }[]
@@ -272,14 +272,14 @@ export type Action =
   // From the hand; from the resources using Smuggle; from the discard pile when the card says
   // so; for a Spice token instead of its cost when the card says so
   // pilot: as an upgrade, using Piloting (attachTo the Vehicle)
-  | { type: 'play'; card: string; attachTo?: string; smuggle?: boolean; discard?: boolean; spice?: boolean; awakened?: boolean; pilot?: boolean; creditsFirst?: boolean }
+  | { type: 'play'; card: string; attachTo?: string; smuggle?: boolean; discard?: boolean; spice?: boolean; awakened?: boolean; pilot?: boolean; creditsFirst?: boolean | number }
   | { type: 'attack'; attacker: string; target: string | 'base' }
   // attachTo: a pilot leader deployed as an upgrade on that Vehicle
   | { type: 'deploy'; attachTo?: string }
   // A leader's or unit's Action ability, by its number on the card
-  // creditsFirst: its cost paid with Credit tokens before resources (by default, resources
+  // creditsFirst: its cost paid with Credit tokens before resources, all of them or that many (by default, resources
   // first, Credit tokens only for what they can't pay). Not listed among the legal actions.
-  | { type: 'ability'; source: string; index: number; creditsFirst?: boolean }
+  | { type: 'ability'; source: string; index: number; creditsFirst?: boolean | number }
   | { type: 'answer'; picks: string[] }
   // Taking back the action a question that allows it interrupted
   | { type: 'cancel' }

@@ -1,0 +1,14 @@
+{
+  "id": "swu-LAW-146",
+  "frameId": "unit-command-heroism",
+  "name": "Massassi Group Marines",
+  "trait": "Rebel, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "146",
+  "rarity": "C"
+}

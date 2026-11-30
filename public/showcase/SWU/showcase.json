@@ -45,6 +45,21 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-ASH-025",
+      "image": "Emperor's Observatory",
+      "name": "Emperor's Observatory",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Pillio"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "025"
+    },
+    {
       "id": "swu-ASH-026",
       "image": "Freetown",
       "name": "Freetown",
@@ -296,6 +311,26 @@
       "arena": "Space"
     },
     {
+      "id": "swu-ASH-110",
+      "image": "Admiral Ackbar - Assume Attack Coordinates",
+      "name": "Admiral Ackbar",
+      "subtitle": "Assume Attack Coordinates",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "when played: you may defeat this unit. if you do, search the top 10 cards of your deck for any number of space units with combined cost 5 or less and play each of them for free.",
+      "set": "ASH",
+      "number": "110",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-ASH-112",
       "image": "Luke Skywalker - Answering the Call",
       "name": "Luke Skywalker",
@@ -370,6 +405,25 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-ASH-117",
+      "image": "Outland Protector",
+      "name": "Outland Protector",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "sentinel",
+      "set": "ASH",
+      "number": "117",
+      "arena": "Space"
+    },
+    {
       "id": "swu-ASH-118",
       "image": "8D8 - Daimyo's Majordomo",
       "name": "8D8",
@@ -424,6 +478,67 @@
       "text": "attach to a unique non-vehicle unit.\nattached unit is a leader unit and gains the mandalorian trait.\nattached unit gains: \"while you are paying costs, this unit provides its aspect icons.\"",
       "set": "ASH",
       "number": "135"
+    },
+    {
+      "id": "swu-ASH-146",
+      "image": "Justifier - Relentless",
+      "name": "Justifier",
+      "subtitle": "Relentless",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played/on attack: you may deal 1 damage to a unit. if that unit is defeated this way, give an advantage token to a unit.",
+      "set": "ASH",
+      "number": "146",
+      "arena": "Space"
+    },
+    {
+      "id": "swu-ASH-147",
+      "image": "The Cyborg Mech - Mysterious Threat",
+      "name": "The Cyborg Mech",
+      "subtitle": "Mysterious Threat",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "grit\nwhen played: either deal 2 damage to an undamaged ground unit or 5 damage to a damaged ground unit.",
+      "set": "ASH",
+      "number": "147",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-ASH-148",
+      "image": "Ninth Sister - Hulking Inquisitor",
+      "name": "Ninth Sister",
+      "subtitle": "Hulking Inquisitor",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Inquisitor"
+      ],
+      "text": "overwhelm\nwhen played: an opponent discards a card from their hand. you may deal damage equal to its cost divided as you choose among any number of units.",
+      "set": "ASH",
+      "number": "148",
+      "arena": "Ground"
     },
     {
       "id": "swu-ASH-153",
@@ -520,6 +635,25 @@
       "text": "support\non attack: deal 1 damage to the defending unit. if this unit is upgraded, deal 2 damage to the defending unit instead.",
       "set": "ASH",
       "number": "168",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-ASH-179",
+      "image": "Boba Fett's Rancor - Emotionally Complex Creature",
+      "name": "Boba Fett's Rancor",
+      "subtitle": "Emotionally Complex Creature",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 8,
+      "traits": [
+        "Underworld",
+        "Creature"
+      ],
+      "text": "when played: deal 5 damage to your base. then, deal 5 damage to an enemy ground unit. then, deal 5 damage to the same unit.\non attack: choose a base. you may deal 1 damage to it for every 5 damage on your base.",
+      "set": "ASH",
+      "number": "179",
       "arena": "Ground"
     },
     {
@@ -734,6 +868,27 @@
       "arena": "Space"
     },
     {
+      "id": "swu-HMW-011",
+      "image": "Darth Sidious - There Is No Mercy",
+      "back": "Darth Sidious - There Is No Mercy (unit)",
+      "name": "Darth Sidious",
+      "subtitle": "There Is No Mercy",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Sith"
+      ],
+      "text": "when you deal 4 or more damage to a unit or a base: you may exhaust this leader. if you do, deal 1 damage to a different unit or base.",
+      "set": "HMW",
+      "number": "011",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-HMW-014",
       "image": "Wicket - Few Greater Battles to Fight",
       "back": "Wicket - Few Greater Battles to Fight (unit)",
@@ -814,6 +969,21 @@
       "number": "023"
     },
     {
+      "id": "swu-HMW-024",
+      "image": "Origin Tree",
+      "name": "Origin Tree",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Kashyyyk"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "024"
+    },
+    {
       "id": "swu-HMW-029",
       "image": "Dendroid Wilds",
       "name": "Dendroid Wilds",
@@ -827,6 +997,21 @@
       "text": "",
       "set": "HMW",
       "number": "029"
+    },
+    {
+      "id": "swu-HMW-030",
+      "image": "Shadowlands",
+      "name": "Shadowlands",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Kashyyyk"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "030"
     },
     {
       "id": "swu-HMW-034",
@@ -881,6 +1066,50 @@
       "number": "038"
     },
     {
+      "id": "swu-HMW-043",
+      "image": "Darth Vader - Any Methods Necessary",
+      "name": "Darth Vader",
+      "subtitle": "Any Methods Necessary",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 9,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith"
+      ],
+      "text": "saboteur\nwhen played: search the top 8 cards of your deck for up to 2 units that each cost 4 or less, play them for free, and deal 2 damage to each of them.",
+      "set": "HMW",
+      "number": "043",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-044",
+      "image": "Ima-Gun Di - Holding Out For Resupply",
+      "name": "Ima-Gun Di",
+      "subtitle": "Holding Out For Resupply",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when defeated: if you control fewer resources than an opponent, you may resource a card from your hand. if you do, resource the top card of your deck.",
+      "set": "HMW",
+      "number": "044",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-HMW-045",
       "image": "Logray - Bright Tree Shaman",
       "name": "Logray",
@@ -897,6 +1126,26 @@
       "text": "when another friendly unit that costs 3 or less is dealt damage: you may deal 1 damage to an enemy unit.",
       "set": "HMW",
       "number": "045",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-046",
+      "image": "Krrsantan - Santo",
+      "name": "Krrsantan",
+      "subtitle": "Santo",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Wookiee"
+      ],
+      "text": "when played: you may deal damage equal to the number of resources you control minus 3 to a ground unit.",
+      "set": "HMW",
+      "number": "046",
       "arena": "Ground"
     },
     {
@@ -959,6 +1208,25 @@
       "text": "on attack: you may deal 1 damage to an upgrade unit.",
       "set": "HMW",
       "number": "064",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-073",
+      "image": "Peppi Bow - Shaak Herder",
+      "name": "Peppi Bow",
+      "subtitle": "Shaak Herder",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Gungan"
+      ],
+      "text": "restore 1\nwhile this unit is upgraded, she gets +1/+1.",
+      "set": "HMW",
+      "number": "073",
       "arena": "Ground"
     },
     {
@@ -1151,6 +1419,23 @@
       "text": "hidden\nthis unit gains each friendly leader's traits except force, even while she's not in play.",
       "set": "HMW",
       "number": "134",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-136",
+      "image": "Lifetree Caravan",
+      "name": "Lifetree Caravan",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "when played: if you control 3 or more units, you may resource the top card of your deck.",
+      "set": "HMW",
+      "number": "136",
       "arena": "Ground"
     },
     {
@@ -1526,6 +1811,22 @@
       "arena": "Space"
     },
     {
+      "id": "swu-HMW-253",
+      "image": "Forced Pacification",
+      "name": "Forced Pacification",
+      "type": "Event",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Plan"
+      ],
+      "text": "defeat any number of friendly units. for each friendly unit defeated this way, exhaust 2 enemy units.",
+      "set": "HMW",
+      "number": "253"
+    },
+    {
       "id": "swu-HMW-254",
       "image": "Captain Tarpals - Grand Army Captain",
       "name": "Captain Tarpals",
@@ -1815,6 +2116,47 @@
       "arena": "Space"
     },
     {
+      "id": "swu-IC27-065",
+      "image": "Darth Maul - Mindful Apprentice",
+      "name": "Darth Maul",
+      "subtitle": "Mindful Apprentice",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Sith"
+      ],
+      "text": "sentinel\noverwhelm\nraid 3",
+      "set": "IC27",
+      "number": "065",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-IC27-067",
+      "image": "Darth Vader - Useless to Resist",
+      "name": "Darth Vader",
+      "subtitle": "Useless to Resist",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith"
+      ],
+      "text": "ambush\neach other friendly unit gains ambush.",
+      "set": "IC27",
+      "number": "067",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-IC27-068",
       "image": "Devastator - Lord Vader's Flagship",
       "name": "Devastator",
@@ -1875,6 +2217,26 @@
       "set": "IC27",
       "number": "075",
       "arena": "Space"
+    },
+    {
+      "id": "swu-IC27-077",
+      "image": "Mon Mothma - Truth is an Abyss",
+      "name": "Mon Mothma",
+      "subtitle": "Truth is an Abyss",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "when played: you may attack with another unit, even if it's exhausted. for this attack, it gains overwhelm and can't attack bases.",
+      "set": "IC27",
+      "number": "077",
+      "arena": "Ground"
     },
     {
       "id": "swu-IC27-079",
@@ -1953,6 +2315,69 @@
       "text": "reveal the top card of your deck. if it's a unit, draw it.\ngive an experience token to a friendly unit.\nresource this event.",
       "set": "IC27",
       "number": "087"
+    },
+    {
+      "id": "swu-IC27-098",
+      "image": "Commander Pyre - Golden Menace",
+      "name": "Commander Pyre",
+      "subtitle": "Golden Menace",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "First Order",
+        "Trooper"
+      ],
+      "text": "saboteur",
+      "set": "IC27",
+      "number": "098",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-IC27-109",
+      "image": "Supreme Leader Snoke - Darkness Rising",
+      "name": "Supreme Leader Snoke",
+      "subtitle": "Darkness Rising",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "First Order",
+        "Official"
+      ],
+      "text": "overwhelm\nwhen played: deal 4 damage to each other unit. draw a card for each friendly unit defeated this way.",
+      "set": "IC27",
+      "number": "109",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-IC27-113",
+      "image": "Ezra Bridger - Down With the Freedom",
+      "name": "Ezra Bridger",
+      "subtitle": "Down With the Freedom",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "raid 2\non attack: give another friendly heroism unit raid 2 for this phase.",
+      "set": "IC27",
+      "number": "113",
+      "arena": "Ground"
     },
     {
       "id": "swu-IC27-114",
@@ -2070,6 +2495,26 @@
       "text": "saboteur\nwhen played: ready up to 3 units with combined cost 7 or less. they each gain saboteur for this phase.",
       "set": "IC27",
       "number": "123",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-IC27-124",
+      "image": "K-2SO - Evacuate the Vault Door",
+      "name": "K-2SO",
+      "subtitle": "Evacuate the Vault Door",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 9,
+      "traits": [
+        "Rebel",
+        "Droid"
+      ],
+      "text": "when defeated: deal 5 damage to each enemy unit and each enemy base.",
+      "set": "IC27",
+      "number": "124",
       "arena": "Ground"
     },
     {
@@ -2318,6 +2763,26 @@
       "number": "168"
     },
     {
+      "id": "swu-IC27-172",
+      "image": "Razor Crest - Stay Off the Ice",
+      "name": "Razor Crest",
+      "subtitle": "Stay Off the Ice",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "each unit loses all \"when defeated \" abilities.",
+      "set": "IC27",
+      "number": "172",
+      "arena": "Space"
+    },
+    {
       "id": "swu-JTL-002",
       "image": "Grand Admiral Thrawn - ...How Unfortunate",
       "back": "Grand Admiral Thrawn - ...How Unfortunate (unit)",
@@ -2357,6 +2822,51 @@
       "text": "action arrow: play a capital ship unit from your hand. it costs 1 less.",
       "set": "JTL",
       "number": "005",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-JTL-006",
+      "image": "Darth Vader - Victor Squadron Leader",
+      "back": "Darth Vader - Victor Squadron Leader (unit)",
+      "name": "Darth Vader",
+      "subtitle": "Victor Squadron Leader",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith",
+        "Pilot"
+      ],
+      "text": "action arrow: if you attacked with a non-token vehicle unit this phase, create a tie fighter token.",
+      "set": "JTL",
+      "number": "006",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-JTL-012",
+      "image": "Luke Skywalker - Hero of Yavin",
+      "back": "Luke Skywalker - Hero of Yavin (unit)",
+      "name": "Luke Skywalker",
+      "subtitle": "Hero of Yavin",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Rebel",
+        "Pilot"
+      ],
+      "text": "action arrow: if you attacked with a fighter unit this phase, deal 1 damage to a unit.",
+      "set": "JTL",
+      "number": "012",
       "arena": "Ground"
     },
     {
@@ -2522,6 +3032,47 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-JTL-081",
+      "image": "First Order TIE Fighter",
+      "name": "First Order TIE Fighter",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "First Order",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "while you control a token unit, this unit gains raid 1.",
+      "set": "JTL",
+      "number": "081",
+      "arena": "Space"
+    },
+    {
+      "id": "swu-JTL-085",
+      "image": "Victor Leader - Leading from the Front",
+      "name": "Victor Leader",
+      "subtitle": "Leading from the Front",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "each other friendly space unit gets +1/+1.",
+      "set": "JTL",
+      "number": "085",
+      "arena": "Space"
+    },
+    {
       "id": "swu-JTL-088",
       "image": "Captain Phasma - On My Command",
       "name": "Captain Phasma",
@@ -2563,6 +3114,26 @@
       "arena": "Space"
     },
     {
+      "id": "swu-JTL-095",
+      "image": "Phoenix Squadron A-Wing",
+      "name": "Phoenix Squadron A-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "",
+      "set": "JTL",
+      "number": "095",
+      "arena": "Space"
+    },
+    {
       "id": "swu-JTL-096",
       "image": "Blue Leader - Scarif Air Support",
       "name": "Blue Leader",
@@ -2581,6 +3152,66 @@
       "text": "ambush\nwhen played: you may pay 2. if you do, move this unit to the ground arena and give 2 experience tokens to it.",
       "set": "JTL",
       "number": "096",
+      "arena": "Space"
+    },
+    {
+      "id": "swu-JTL-102",
+      "image": "Resistance Blue Squadron",
+      "name": "Resistance Blue Squadron",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Resistance",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: you may deal damage to a unit equal to the number of friendly space units.",
+      "set": "JTL",
+      "number": "102",
+      "arena": "Space"
+    },
+    {
+      "id": "swu-JTL-103",
+      "image": "Chewbacca - Faithful First Mate",
+      "name": "Chewbacca",
+      "subtitle": "Faithful First Mate",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Wookiee",
+        "Pilot"
+      ],
+      "text": "this unit can't be defeated or returned to hand by enemy card abilities.",
+      "set": "JTL",
+      "number": "103",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-JTL-115",
+      "image": "Clone Combat Squadron",
+      "name": "Clone Combat Squadron",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "this unit gets +1/+1 for each other friendly space unit.",
+      "set": "JTL",
+      "number": "115",
       "arena": "Space"
     },
     {
@@ -2603,6 +3234,22 @@
       "arena": "Space"
     },
     {
+      "id": "swu-JTL-125",
+      "image": "Air Superiority",
+      "name": "Air Superiority",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "if you control more space units than an opponent, deal 4 damage to a ground unit that opponent controls.",
+      "set": "JTL",
+      "number": "125"
+    },
+    {
       "id": "swu-JTL-131",
       "image": "Turbolaser Salvo",
       "name": "Turbolaser Salvo",
@@ -2617,6 +3264,27 @@
       "text": "choose an arena. a friendly space unit deals damage equal to its power to each enemy unit in that arena.",
       "set": "JTL",
       "number": "131"
+    },
+    {
+      "id": "swu-JTL-140",
+      "image": "IG-2000 - Assassin's Aggressor",
+      "name": "IG-2000",
+      "subtitle": "Assassin's Aggressor",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "overwhelm\nwhen played: deal 1 damage to each of up to 3 units.",
+      "set": "JTL",
+      "number": "140",
+      "arena": "Space"
     },
     {
       "id": "swu-JTL-143",
@@ -2640,6 +3308,23 @@
       "arena": "Space"
     },
     {
+      "id": "swu-JTL-144",
+      "image": "No Disintegrations",
+      "name": "No Disintegrations",
+      "type": "Event",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Plan"
+      ],
+      "text": "deal damage to a non-leader unit equal to 1 less than its remaining hp.",
+      "set": "JTL",
+      "number": "144"
+    },
+    {
       "id": "swu-JTL-147",
       "image": "Black One - Straight At Them",
       "name": "Black One",
@@ -2658,6 +3343,26 @@
       "text": "while this unit is upgraded, it gets +1/+0.\non attack: if you control poe dameron, you may deal 1 damage to a unit.",
       "set": "JTL",
       "number": "147",
+      "arena": "Space"
+    },
+    {
+      "id": "swu-JTL-149",
+      "image": "Red Squadron Y-Wing",
+      "name": "Red Squadron Y-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: deal 3 indirect damage to the defending player.",
+      "set": "JTL",
+      "number": "149",
       "arena": "Space"
     },
     {
@@ -2738,6 +3443,22 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-JTL-174",
+      "image": "Hotshot Maneuver",
+      "name": "Hotshot Maneuver",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "choose a friendly unit. for each of its \"on attack\" abilities, deal 2 damage to a different enemy unit. then, attack with the chosen unit.",
+      "set": "JTL",
+      "number": "174"
+    },
+    {
       "id": "swu-JTL-181",
       "image": "Planetary Bombardment",
       "name": "Planetary Bombardment",
@@ -2811,6 +3532,25 @@
       "number": "207"
     },
     {
+      "id": "swu-JTL-221",
+      "image": "Stolen AT-Hauler",
+      "name": "Stolen AT-Hauler",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when defeated: choose an opponent. for this phase, they may play this unit from its owner's discard pile for free.",
+      "set": "JTL",
+      "number": "221",
+      "arena": "Space"
+    },
+    {
       "id": "swu-JTL-235",
       "image": "Commandeer",
       "name": "Commandeer",
@@ -2866,6 +3606,26 @@
       "set": "JTL",
       "number": "250",
       "arena": "Space"
+    },
+    {
+      "id": "swu-LAW-006",
+      "image": "Vel Sartha - Aldhani Insurgent",
+      "back": "Vel Sartha - Aldhani Insurgent (unit)",
+      "name": "Vel Sartha",
+      "subtitle": "Aldhani Insurgent",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "action arrow: give an experience token to a unit. an opponent creates a credit token.",
+      "set": "LAW",
+      "number": "006",
+      "arena": "Ground"
     },
     {
       "id": "swu-LAW-018",
@@ -2938,6 +3698,48 @@
       "text": "choose a friendly unit and give it +2/+2 for this phase. then, you may defeat a non-leader unit with power equal to or less than the chosen unit.",
       "set": "LAW",
       "number": "041"
+    },
+    {
+      "id": "swu-LAW-045",
+      "image": "Zeb Orellios - Spectre Four",
+      "name": "Zeb Orellios",
+      "subtitle": "Spectre Four",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "sentinel\nwhen played: you may deal 3 damage to a ground unit. if you control a command or cunning unit, you may deal 5 damage to a ground unit instead.",
+      "set": "LAW",
+      "number": "045",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-LAW-053",
+      "image": "Dengar - Take Your Shot",
+      "name": "Dengar",
+      "subtitle": "Take Your Shot",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "when a unit with the highest cost among enemy units is defeated: create a credit token. use this ability only once each round.",
+      "set": "LAW",
+      "number": "053",
+      "arena": "Ground"
     },
     {
       "id": "swu-LAW-058",
@@ -3108,6 +3910,25 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-LAW-105",
+      "image": "Cinta Kaz - Stone Cold and Fearless",
+      "name": "Cinta Kaz",
+      "subtitle": "Stone Cold and Fearless",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "while this unit is upgraded, she gains sentinel.",
+      "set": "LAW",
+      "number": "105",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LAW-129",
       "image": "Mastery",
       "name": "Mastery",
@@ -3160,6 +3981,25 @@
       "arena": "Space"
     },
     {
+      "id": "swu-LAW-146",
+      "image": "Massassi Group Marines",
+      "name": "Massassi Group Marines",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Trooper"
+      ],
+      "text": "",
+      "set": "LAW",
+      "number": "146",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LAW-149",
       "image": "Rey - Skywalker",
       "name": "Rey",
@@ -3195,6 +4035,46 @@
       "text": "give an experience token to a friendly unit. that unit deals damage equal to its power to an enemy unit in the same arena.",
       "set": "LAW",
       "number": "168"
+    },
+    {
+      "id": "swu-LAW-173",
+      "image": "BT-1 - Blastomech",
+      "name": "BT-1",
+      "subtitle": "Blastomech",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "on attack: discard a card from your deck. if it's aggression, you may deal 1 damage to a ground unit.",
+      "set": "LAW",
+      "number": "173",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-LAW-174",
+      "image": "0-0-0 - Translation and Torture",
+      "name": "0-0-0",
+      "subtitle": "Translation and Torture",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "on attack: you may put a aggression card from your discard pile on the bottom of your deck. if you do, deal 1 damage to each enemy base.",
+      "set": "LAW",
+      "number": "174",
+      "arena": "Ground"
     },
     {
       "id": "swu-LAW-180",
@@ -3252,6 +4132,26 @@
       "set": "LAW",
       "number": "191",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-LAW-211",
+      "image": "Black Sun Patroller",
+      "name": "Black Sun Patroller",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "shielded",
+      "set": "LAW",
+      "number": "211",
+      "arena": "Space"
     },
     {
       "id": "swu-LAW-217",
@@ -3350,6 +4250,22 @@
       "set": "LAW",
       "number": "224",
       "arena": "Space"
+    },
+    {
+      "id": "swu-LAW-246",
+      "image": "The Axe Forgets",
+      "name": "The Axe Forgets",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "return a non-leader unit that costs 3 or less to its owner's hand.",
+      "set": "LAW",
+      "number": "246"
     },
     {
       "id": "swu-LOF-002",
@@ -3581,6 +4497,24 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-LOF-084",
+      "image": "Knight of Ren",
+      "name": "Knight of Ren",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "First Order"
+      ],
+      "text": "",
+      "set": "LOF",
+      "number": "084",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LOF-091",
       "image": "Craving Power",
       "name": "Craving Power",
@@ -3719,6 +4653,42 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-LOF-128",
+      "image": "Protect the Pod",
+      "name": "Protect the Pod",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "a friendly non-vehicle unit deals damage equal to its remaining hp to an enemy unit.",
+      "set": "LOF",
+      "number": "128"
+    },
+    {
+      "id": "swu-LOF-130",
+      "image": "HK-47 - Exclamation Die, Meatbag!",
+      "name": "HK-47",
+      "subtitle": "Exclamation: Die, Meatbag!",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Sith",
+        "Droid"
+      ],
+      "text": "when an enemy unit is defeated: deal 1 damage to its controller's base.",
+      "set": "LOF",
+      "number": "130",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LOF-138",
       "image": "Sith Holocron",
       "name": "Sith Holocron",
@@ -3756,6 +4726,27 @@
       "set": "LOF",
       "number": "142",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-LOF-144",
+      "image": "Jedi Starfighter",
+      "name": "Jedi Starfighter",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: you may deal 1 damage to a space unit.",
+      "set": "LOF",
+      "number": "144",
+      "arena": "Space"
     },
     {
       "id": "swu-LOF-147",
@@ -4137,6 +5128,22 @@
       "number": "052"
     },
     {
+      "id": "swu-SEC-069",
+      "image": "Nimble Prowess",
+      "name": "Nimble Prowess",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Innate"
+      ],
+      "text": "attach to a friendly unit.\nwhen played: you may exhaust a unit in attached unit's arena.",
+      "set": "SEC",
+      "number": "069"
+    },
+    {
       "id": "swu-SEC-078",
       "image": "Hyperspace Disaster",
       "name": "Hyperspace Disaster",
@@ -4251,6 +5258,26 @@
       "text": "when played: create 2 spy tokens.\nif damage would be dealt to this unit, you may defeat another friendly unit that shares a trait with this unit. if you do, prevent that damage.",
       "set": "SEC",
       "number": "101",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-SEC-103",
+      "image": "Mon Mothma - Clinging To Hope",
+      "name": "Mon Mothma",
+      "subtitle": "Clinging To Hope",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "restore 3\nwhen played: you may attack with any number of other units, even if those units are exhausted. they can't attack bases for these attacks.",
+      "set": "SEC",
+      "number": "103",
       "arena": "Ground"
     },
     {
@@ -4466,6 +5493,26 @@
       "number": "180"
     },
     {
+      "id": "swu-SEC-185",
+      "image": "Screeching TIE Fighter",
+      "name": "Screeching TIE Fighter",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: you may choose a ground unit. if you do, it loses its keywordkeywords/keyword for this phase.",
+      "set": "SEC",
+      "number": "185",
+      "arena": "Space"
+    },
+    {
       "id": "swu-SEC-186",
       "image": "Garindan - Information Broker",
       "name": "Garindan",
@@ -4483,6 +5530,26 @@
       "set": "SEC",
       "number": "186",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-SEC-189",
+      "image": "Lurking Snub Fighter",
+      "name": "Lurking Snub Fighter",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: you may exhaust a unit.\nplot",
+      "set": "SEC",
+      "number": "189",
+      "arena": "Space"
     },
     {
       "id": "swu-SEC-198",
@@ -4582,6 +5649,24 @@
       "text": "search the top 3 cards of your deck for a card and draw it. then, you may disclose cunningcunningcunningheroismheroism. if you do, create 2 spy tokens.",
       "set": "SEC",
       "number": "211"
+    },
+    {
+      "id": "swu-SEC-213",
+      "image": "A-Wing",
+      "name": "A-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 1,
+      "traits": [
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "raid 1",
+      "set": "SEC",
+      "number": "213",
+      "arena": "Space"
     },
     {
       "id": "swu-SEC-233",
@@ -4805,22 +5890,6 @@
       "text": "choose up to 3 units that share the same trait. each of those units gets +2/+0 for this phase.",
       "set": "TWI",
       "number": "153"
-    },
-    {
-      "id": "swu-TWI-174",
-      "image": "Open Fire",
-      "name": "Open Fire",
-      "type": "Event",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 3,
-      "traits": [
-        "Tactic"
-      ],
-      "text": "deal 4 damage to a unit.",
-      "set": "TWI",
-      "number": "174"
     },
     {
       "id": "swu-TWI-224",

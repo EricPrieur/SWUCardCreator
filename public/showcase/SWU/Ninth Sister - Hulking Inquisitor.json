@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-148",
+  "frameId": "unit-aggression-villainy",
+  "name": "Ninth Sister",
+  "subtitle": "Hulking Inquisitor",
+  "trait": "Force, Imperial, Inquisitor",
+  "text": "[Overwhelm]\n[When Played:] An opponent discards a card from their hand. You may deal damage equal to its cost divided as you choose among any number of units.",
+  "unique": true,
+  "cost": 7,
+  "power": 8,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "148",
+  "rarity": "L"
+}

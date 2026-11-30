@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-179",
+  "frameId": "unit-aggression",
+  "name": "Boba Fett's Rancor",
+  "subtitle": "Emotionally Complex Creature",
+  "trait": "Underworld, Creature",
+  "text": "[When Played:] Deal 5 damage to your base. Then, deal 5 damage to an enemy ground unit. Then, deal 5 damage to the same unit.\n[On Attack:] Choose a base. You may deal 1 damage to it for every 5 damage on your base.",
+  "unique": true,
+  "cost": 8,
+  "power": 8,
+  "hp": 9,
+  "setCode": "ASH",
+  "number": "179",
+  "rarity": "L"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "swu-LAW-045",
+  "frameId": "unit-vigilance-aggression-heroism",
+  "name": "Zeb Orellios",
+  "subtitle": "Spectre Four",
+  "trait": "Rebel, Spectre",
+  "text": "[Sentinel]\n[When Played:] You may deal 3 damage to a ground unit. If you control a [Command] or [Cunning] unit, you may deal 5 damage to a ground unit instead.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "045",
+  "rarity": "U"
+}

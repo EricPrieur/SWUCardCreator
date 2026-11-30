@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-067",
+  "frameId": "unit-command-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Useless to Resist",
+  "trait": "Force, Imperial, Sith",
+  "text": "[Ambush]\nEach other friendly unit gains [Ambush].",
+  "unique": true,
+  "cost": 8,
+  "power": 8,
+  "hp": 8,
+  "setCode": "IC27",
+  "number": "067",
+  "rarity": "L"
+}

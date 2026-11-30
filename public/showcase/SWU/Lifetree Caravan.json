@@ -1,0 +1,14 @@
+{
+  "id": "swu-HMW-136",
+  "frameId": "unit-command",
+  "name": "Lifetree Caravan",
+  "trait": "Ewok",
+  "text": "[When Played:] If you control 3 or more units, you may resource the top card of your deck.",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "136",
+  "rarity": "C"
+}

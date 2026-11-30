@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-073",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Peppi Bow",
+  "subtitle": "Shaak Herder",
+  "trait": "Gungan",
+  "text": "[Restore 1]\nWhile this unit is upgraded, she gets +1/+1.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "073",
+  "rarity": "U"
+}

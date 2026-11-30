@@ -1,0 +1,18 @@
+{
+  "id": "swu-JTL-012",
+  "frameId": "leader-aggression-heroism-pilot",
+  "name": "Luke Skywalker",
+  "subtitle": "Hero of Yavin",
+  "trait": "Force, Rebel, Pilot",
+  "text": "[Action [Arrow]:] If you attacked with a [{Fighter}] unit this phase, deal 1 damage to a unit.",
+  "pilotText": "This upgrade can't be defeated by enemy card abilities.\nAttached unit is a leader unit. If it's a [{Fighter}], it gains: \"[On Attack:] You may deal 3 damage to a unit.\"",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "upgradePower": 4,
+  "upgradeHp": 5,
+  "setCode": "JTL",
+  "number": "012",
+  "rarity": "C"
+}

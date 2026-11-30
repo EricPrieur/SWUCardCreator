@@ -1,0 +1,14 @@
+{
+  "id": "swu-JTL-095",
+  "frameId": "unit-command-heroism-space",
+  "name": "Phoenix Squadron A-Wing",
+  "trait": "Rebel, Vehicle, Fighter",
+  "text": "",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "JTL",
+  "number": "095",
+  "rarity": "C"
+}

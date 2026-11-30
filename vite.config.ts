@@ -105,7 +105,8 @@ const swuFeaturedFile = resolve(import.meta.dirname, 'public/showcase/SWU/featur
 // For the Deck Builder's Feature button, on this computer only: puts a deck in the Simulator's
 // Featured Decks, public/sim/featured-decks.json, which the site serves once committed (so a
 // deck is featured once, here, and reaches the site with the next push).
-//   PUT    /__featured        a deck: { id, name, leader, base, cards }, added or replacing its old copy
+//   PUT    /__featured        a deck: { id, name, leader, base, cards, and its sideboard, tags and
+//                              sideboard plans when it has them }, added or replacing its old copy
 //   DELETE /__featured/<id>   the deck taken out
 function featuredDecks(): Plugin {
   return {
@@ -120,7 +121,9 @@ function featuredDecks(): Plugin {
         const chunks: Buffer[] = []
         req.on('data', (chunk: Buffer) => chunks.push(chunk))
         req.on('end', () => {
-          type Featured = { id: string; name: string; leader: string; base: string; cards: { id: string; count: number }[] }
+          type Count = { id: string; count: number }
+          type Plan = { tag: string; out: Record<string, number>; in: Record<string, number> }
+          type Featured = { id: string; name: string; leader: string; base: string; cards: Count[]; sideboard?: Count[]; tags?: string[]; sidePlans?: Plan[] }
           // ?pool=SWU: the SWU tab's own list, beside its imported cards
           const file = /[?&]pool=SWU\b/.test(req.url ?? '') ? swuFeaturedFile : featuredFile
           const list: Featured[] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : []
@@ -133,7 +136,12 @@ function featuredDecks(): Plugin {
             try {
               const body = JSON.parse(Buffer.concat(chunks).toString())
               deck = { id: String(body.id), name: String(body.name), leader: String(body.leader), base: String(body.base), cards: [] }
-              deck.cards = body.cards.map((c: { id: string; count: number }) => ({ id: String(c.id), count: Number(c.count) }))
+              const counts = (list: Count[]) => list.map((c) => ({ id: String(c.id), count: Number(c.count) }))
+              const byId = (map: Record<string, number>) => Object.fromEntries(Object.entries(map ?? {}).map(([id, n]) => [String(id), Number(n)]))
+              deck.cards = counts(body.cards)
+              if (body.sideboard?.length) deck.sideboard = counts(body.sideboard)
+              if (body.tags?.length) deck.tags = body.tags.map(String)
+              if (body.sidePlans?.length) deck.sidePlans = body.sidePlans.map((p: Plan) => ({ tag: String(p.tag), out: byId(p.out), in: byId(p.in) }))
             } catch {
               return fail(400, 'Bad deck')
             }

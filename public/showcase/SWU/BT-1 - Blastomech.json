@@ -1,0 +1,15 @@
+{
+  "id": "swu-LAW-173",
+  "frameId": "unit-aggression-villainy",
+  "name": "BT-1",
+  "subtitle": "Blastomech",
+  "trait": "Underworld, Droid",
+  "text": "[On Attack:] Discard a card from your deck. If it's [Aggression], you may deal 1 damage to a ground unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "173",
+  "rarity": "U"
+}

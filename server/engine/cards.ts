@@ -85,7 +85,8 @@ const attachedGainsLine = /^Attached unit gains ((?:\[[^\]]+\](?:,? and |, )?)+)
 // A pilot's Piloting box: "[Piloting] [[2 Command Villainy]]", its cost and aspects;
 // "Attached unit is a leader unit."
 const pilotingLine = /^\[Piloting\]\s*\[\[(\d+)[^\]]*\]\]$/i
-const makesLeaderLine = /^Attached unit is a leader unit\.$/i
+// (Luke Skywalker, Hero of Yavin's goes on: "If it's a Fighter, it gains: …")
+const makesLeaderLine = /^Attached unit is a leader unit\.(?: If it's a .*)?$/i
 const cannotPilotLine = /^Can only be played as a unit\.$/i
 export function pilotingCost(pilotText = '') {
   for (const line of pilotText.split('\n')) {

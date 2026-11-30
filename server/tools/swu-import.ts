@@ -85,6 +85,10 @@ async function image(path: string, to: string) {
 // out, {sentinel} / {restore:2} keywords, {trait}X{/trait} and {force} traits, {R1} costs, {T} exhaust
 export function markup(text = '') {
   const lines: string[] = []
+  // Text before the first {p} (Luke Skywalker, Hero of Yavin's Action ability) is a line too
+  text = text.replace(/^(?!\{p)([^{][\s\S]*?)(?=\n?\{p|$)/, (_, first: string) => `{p}${first.trim()}{/p}`)
+  // and after the last (Chewbacca, Faithful First Mate's "Attached unit gains: …" under his Piloting)
+  text = text.replace(/\{\/p\}\s*([^{\s][^{]*)$/, (_, last: string) => `{/p}\n{p}${last.trim()}{/p}`)
   for (const [, kind, body] of text.matchAll(/\{p([^}]*)\}([\s\S]*?)\{\/p\}/g)) {
     // The leader's deploy line ({p-epic-action-yellow}): its cost, which the engine knows
     if (kind.startsWith('-epic-action')) continue
@@ -102,6 +106,8 @@ export function markup(text = '') {
       // Bold first (held as …), so the tag rule below doesn't take {b} for a keyword
       .replace(/\{b\}([\s\S]*?)\{\/b\}/g, '$1')
       .replace(/\{trait\}([^{]+)\{\/trait\}/g, '[{$1}]')
+      // A trait swudb capitalised ({Fighter})
+      .replace(/\{([A-Z][a-z]+)\}/g, '[{$1}]')
       .replace(/\{R(\d+)\}/g, '[$1]')
       .replace(/\{T\}/g, 'Arrow')
       .replace(/\{([a-z]+)(?::(\d+))?\}/g, (_, word: string, n?: string) => {
@@ -116,6 +122,8 @@ export function markup(text = '') {
       .replace(/\[(When [^\]]*?)\]\s*:/g, '[$1:]')
       // A trigger swudb didn't bold (Mon Cal Cruiser's "When Played: Choose one:")
       .replace(/^(When Played|On Attack|When Defeated|When Deployed)((?:\/[A-Z][A-Za-z ]+)*):/gm, '[$1$2:]')
+      // An Action ability swudb didn't bold ("Action [Arrow]:")
+      .replace(/^Action \[([^\]]*)\]:/gm, '[Action [$1]:]')
     line = line
       .split('\n')
       .map((l) => l.replace(/\s+/g, ' ').trim())
@@ -149,6 +157,14 @@ async function card(set: string, number: string) {
   const p = await printing(set, number)
   const id = `swu-${set}-${number}`
   const name = fileName(p)
+  // Another printing of a card already here (Open Fire: TWI 174 and IC27 136): the card keeps the
+  // id it was first imported with, the one its file and script have. Overwritten, the decks
+  // naming the first id lost the card (Mace-red Endor and Icons Veiled Vel played 47 cards).
+  if (existsSync(`${dir}${name}.json`)) {
+    const old: { id: string } = JSON.parse(readFileSync(`${dir}${name}.json`, 'utf8'))
+    const entry = old.id !== id ? showcase.cards.find((c) => c.id === old.id) : undefined
+    if (entry) return { id: old.id, entry: entry as typeof showcase.cards[number] & Record<string, unknown> }
+  }
   const hyper = p.alternativePrintings.find((a) => a.variantType === 2 && !a.foil && a.language === 0)
   const art = hyper ? await printing(hyper.expansionAbbreviation, hyper.cardNumber) : p
   const front = art.frontImagePath ?? p.frontImagePath
@@ -159,6 +175,9 @@ async function card(set: string, number: string) {
   // A pilot (Han Solo, Has His Moments): a unit with an upgrade's +power/+HP too. Its Piloting box,
   // from the Piloting line on, is its pilotText, the cost as the Creator writes one: [[2 Cunning Heroism]]
   const pilot = type === 'Unit' && p.powerBonus != null
+  // A pilot leader (Darth Vader, Victor Squadron Leader): its Leader Unit side deploys as an
+  // upgrade too, giving its +power/+HP; that side's text is what it does attached (its pilotText)
+  const pilotLeader = type === 'Leader' && p.powerBonus != null
   const text = markup(p.frontAbilityText).split('\n')
   const box = pilot ? text.findIndex((line) => line.startsWith('[Piloting]')) : -1
   const pilotText =
@@ -170,20 +189,20 @@ async function card(set: string, number: string) {
       : undefined
   const saved = {
     id,
-    frameId: pilot ? frameOf(p).replace(/^unit-/, 'pilot-') : frameOf(p),
+    frameId: pilot ? frameOf(p).replace(/^unit-/, 'pilot-') : pilotLeader ? `${frameOf(p)}-pilot` : frameOf(p),
     name: p.cardName,
     ...(p.title && { subtitle: p.title }),
     trait: (p.traits ?? []).join(', '),
     text: box >= 0 ? text.slice(0, box).join('\n') : text.join('\n'),
     ...(pilotText && { pilotText }),
-    ...(p.backAbilityText && { backText: markup(p.backAbilityText) }),
+    ...(p.backAbilityText && (pilotLeader ? { pilotText: markup(p.backAbilityText) } : { backText: markup(p.backAbilityText) })),
     unique: p.isUnique,
     ...(p.cost !== null && { cost: p.cost }),
     ...(p.power !== null && { power: p.power }),
     ...(p.hitPoints !== null && { hp: p.hitPoints }),
     // An upgrade's +power/+HP are its stats; a pilot's, its upgrade stats
-    ...(p.powerBonus != null && (pilot ? { upgradePower: p.powerBonus } : { power: p.powerBonus })),
-    ...(p.hitPointBonus != null && (pilot ? { upgradeHp: p.hitPointBonus } : { hp: p.hitPointBonus })),
+    ...(p.powerBonus != null && (pilot || pilotLeader ? { upgradePower: p.powerBonus } : { power: p.powerBonus })),
+    ...(p.hitPointBonus != null && (pilot || pilotLeader ? { upgradeHp: p.hitPointBonus } : { hp: p.hitPointBonus })),
     setCode: set,
     number,
     rarity: RARITY[p.alternativePrintings.find((a) => a.isCurrent)?.rarity ?? 0] ?? '',
@@ -212,9 +231,15 @@ const showcase: { title: string; cards: { id: string }[] } = existsSync(showcase
   ? JSON.parse(readFileSync(showcaseFile, 'utf8'))
   : { title: 'Star Wars: Unlimited', cards: [] }
 const featuredFile = `${dir}featured-decks.json`
-const featured: { id?: string; name: string; leader: string; base: string; cards: { id: string; count: number }[] }[] = existsSync(featuredFile)
-  ? JSON.parse(readFileSync(featuredFile, 'utf8'))
-  : []
+type FeaturedEntry = { id?: string; name: string; leader: string; base: string; cards: { id: string; count: number }[]; sideboard?: unknown; tags?: unknown; sidePlans?: unknown }
+const featured: FeaturedEntry[] = existsSync(featuredFile) ? JSON.parse(readFileSync(featuredFile, 'utf8')) : []
+// A deck imported again keeps the sideboard, tags and sideboard plans its Featured copy has (set
+// in the Deck Builder)
+function feature(deck: FeaturedEntry) {
+  const old = featured.find((d) => d.id === deck.id || d.name === deck.name)
+  const kept = old && { ...(old.sideboard ? { sideboard: old.sideboard } : {}), ...(old.tags ? { tags: old.tags } : {}), ...(old.sidePlans ? { sidePlans: old.sidePlans } : {}) }
+  featured.splice(0, featured.length, ...featured.filter((d) => d.id !== deck.id && d.name !== deck.name), { ...deck, ...kept })
+}
 
 async function add(set: string, number: string) {
   const { id, entry } = await card(set, number)
@@ -302,7 +327,7 @@ for (const arg of process.argv.slice(2)) {
     for (const id of [leader, base, ...cards.map((c) => c.id)]) await tokensOf(id)
     const name = deck.name
     const id = `forge-${forgeId}`
-    featured.splice(0, featured.length, ...featured.filter((d) => d.id !== id && d.name !== name), { id, name, leader, base, cards })
+    feature({ id, name, leader, base, cards })
     console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
     continue
   }
@@ -342,7 +367,7 @@ for (const arg of process.argv.slice(2)) {
     for (const id of [leader, base, ...cards.map((c) => c.id)]) await tokensOf(id)
     const name = deck.metadata.name
     const id = `hub-${hubId}`
-    featured.splice(0, featured.length, ...featured.filter((d) => d.id !== id && d.name !== name), { id, name, leader, base, cards })
+    feature({ id, name, leader, base, cards })
     console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
     continue
   }
@@ -361,7 +386,7 @@ for (const arg of process.argv.slice(2)) {
   const name = deck.deckName
   // Its id is swudb's: importing it again replaces it, and the SWU Deck Builder knows it
   const id = `swudb-${deckId}`
-  featured.splice(0, featured.length, ...featured.filter((d) => d.id !== id && d.name !== name), { id, name, leader, base, cards })
+  feature({ id, name, leader, base, cards })
   console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
 }
 showcase.cards.sort((a, b) => (a as unknown as { set: string; number: string }).set.localeCompare((b as unknown as { set: string }).set) || (a as unknown as { number: string }).number.localeCompare((b as unknown as { number: string }).number))

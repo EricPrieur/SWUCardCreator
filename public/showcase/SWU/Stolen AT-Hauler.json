@@ -1,0 +1,14 @@
+{
+  "id": "swu-JTL-221",
+  "frameId": "unit-cunning-space",
+  "name": "Stolen AT-Hauler",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[When Defeated:] Choose an opponent. For this phase, they may play this unit from its owner's discard pile for free.",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 5,
+  "setCode": "JTL",
+  "number": "221",
+  "rarity": "L"
+}

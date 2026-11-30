@@ -1,0 +1,14 @@
+{
+  "id": "swu-LAW-211",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Black Sun Patroller",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[Shielded]",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "211",
+  "rarity": "C"
+}

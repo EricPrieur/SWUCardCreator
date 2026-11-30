@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-030",
+  "frameId": "base-aggression-text",
+  "name": "Shadowlands",
+  "trait": "Kashyyyk",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "030",
+  "rarity": "C"
+}

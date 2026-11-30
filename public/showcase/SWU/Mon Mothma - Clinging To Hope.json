@@ -1,0 +1,15 @@
+{
+  "id": "swu-SEC-103",
+  "frameId": "unit-command-heroism",
+  "name": "Mon Mothma",
+  "subtitle": "Clinging To Hope",
+  "trait": "Rebel, Official",
+  "text": "[Restore 3]\n[When Played:] You may attack with any number of other units, even if those units are exhausted. They can't attack bases for these attacks.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 8,
+  "setCode": "SEC",
+  "number": "103",
+  "rarity": "R"
+}

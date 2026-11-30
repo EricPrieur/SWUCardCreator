@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-043",
+  "frameId": "unit-command-aggression-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Any Methods Necessary",
+  "trait": "Force, Imperial, Sith",
+  "text": "[Saboteur]\n[When Played:] Search the top 8 cards of your deck for up to 2 units that each cost 4 or less, play them for free, and deal 2 damage to each of them.",
+  "unique": true,
+  "cost": 9,
+  "power": 9,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "043",
+  "rarity": "L"
+}

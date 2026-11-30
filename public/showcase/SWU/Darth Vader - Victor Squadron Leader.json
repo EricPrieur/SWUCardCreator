@@ -1,0 +1,18 @@
+{
+  "id": "swu-JTL-006",
+  "frameId": "leader-command-villainy-pilot",
+  "name": "Darth Vader",
+  "subtitle": "Victor Squadron Leader",
+  "trait": "Force, Imperial, Sith, Pilot",
+  "text": "[Action [Arrow]:] If you attacked with a non-token [{Vehicle}] unit this phase, create a TIE Fighter token.",
+  "pilotText": "Attached unit is a leader unit.\n[When deployed as an upgrade:] Create 2 TIE Fighter tokens.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "upgradePower": 5,
+  "upgradeHp": 5,
+  "setCode": "JTL",
+  "number": "006",
+  "rarity": "C"
+}

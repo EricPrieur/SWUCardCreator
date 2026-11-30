@@ -65,8 +65,9 @@ export const baseHits = (state: GameState, p: PlayerId) => (state.players[p].bas
 
 // 5.2: bases and leaders in play, a random player chosen to decide who starts with the
 // initiative; then, actions of their own, that choice, the 6 cards drawn, the mulligans and the
-// 2 resources
-export function createGame(options: { seed: number; decks: [DeckList, DeckList]; defs: CardDef[] }): GameState {
+// 2 resources. chooser: the player who decides instead of a random one (the loser of the last
+// game of a match, 5.2.1a), the coin still flipped so the rest of the game's draws stay the same
+export function createGame(options: { seed: number; decks: [DeckList, DeckList]; defs: CardDef[]; chooser?: PlayerId }): GameState {
   // The set's own tokens, or the official ones
   const tokens = builtInTokens.filter((t) => !options.defs.some((d) => d.token && d.name === t.name))
   const defs = Object.fromEntries([...options.defs, ...tokens].map((d) => [d.id, d]))
@@ -130,7 +131,8 @@ export function createGame(options: { seed: number; decks: [DeckList, DeckList];
     const start = (def(state, base).startSpice ?? 0) + (def(state, leader).startSpice ?? 0)
     if (start) createSpice(state, p, start)
   }
-  state.chooser = random(state) < 0.5 ? 0 : 1
+  const coin: PlayerId = random(state) < 0.5 ? 0 : 1
+  state.chooser = options.chooser ?? coin
   state.initiative = state.active = state.chooser
   log(state, `${state.players[state.chooser].name} decides who goes first`, state.chooser)
   return state
@@ -293,14 +295,15 @@ export function powerOf(state: GameState, unit: UnitState, attacking = false) {
 const readyResources = (player: PlayerState) => player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
 
 // Resources first, then Credit tokens for what they can't pay; or Credit tokens first
-// (creditsFirst: the player's choice, keeping resources ready)
-function pay(state: GameState, p: PlayerId, amount: number, creditsFirst = false) {
+// (creditsFirst: the player's choice, keeping resources ready: true for all of them, a number for
+// that many, the Credit tokens a player set aside for the card on their coin)
+function pay(state: GameState, p: PlayerId, amount: number, creditsFirst: boolean | number = false) {
   const player = state.players[p]
   const spend = (n: number) => {
     for (let i = 0; i < n && player.credits?.length; i++) defeatCredit(state, p)
     return n
   }
-  if (creditsFirst) amount -= spend(Math.min(amount, player.credits?.length ?? 0))
+  if (creditsFirst) amount -= spend(Math.min(amount, player.credits?.length ?? 0, creditsFirst === true ? Infinity : creditsFirst))
   for (const resource of player.resources) {
     if (amount <= 0) break
     if (!resource.exhausted) {
@@ -424,6 +427,18 @@ function endAdvantage(state: GameState, unitId: string) {
   unit.upgrades = unit.upgrades.filter((u) => !tokens.includes(u))
   log(state, `${nameOf(state, unit)}'s Advantage token${tokens.length > 1 ? 's are' : ' is'} defeated`, controllerOf(state, unit))
   checkDefeats(state)
+}
+
+// "When you deal 4 or more damage to a unit or a base:" (Darth Sidious, There Is No Mercy): each
+// time a player deals damage, with a card's ability or in combat, once for all it hits at once
+// (an attack's combat damage to a unit and its Overwhelm to the base; indirect damage). other:
+// what took the most (a unit, or base0 / base1); dealt: how much; hit: all that took some, which
+// "a different unit or base" can't be (the user, 2026-11-29)
+function dealtDamage(state: GameState, p: PlayerId, hits: [string, number][]) {
+  const took = hits.filter(([, n]) => n > 0)
+  if (!took.length) return
+  const [target, amount] = took.reduce((a, b) => (b[1] > a[1] ? b : a))
+  trigger(state, p, 'whenYouDealDamage', { other: target, dealt: amount, hit: took.map(([id]) => id) })
 }
 
 // Damage to a unit, unless a Shield token on it prevents it and is defeated instead, one Shield
@@ -619,6 +634,9 @@ export function blanked(state: GameState, inst: Inst, known?: PlayerId) {
   return false
 }
 const unitScript = (state: GameState, unit: UnitState) => scriptOf(state, unit, unit.leader ? 'back' : 'front')
+// A unit's When Defeated ability, unless a unit in play takes them all away (Razor Crest)
+const whenDefeatedOf = (state: GameState, unit: UnitState) =>
+  [...state.players[0].units, ...state.players[1].units].some((u) => unitScript(state, u).noWhenDefeated) ? undefined : unitScript(state, unit).whenDefeated
 
 // What has abilities on a player's side: their base, their leader's leader side until it
 // deploys, their units and the upgrades on them, the Fortifications on their base
@@ -651,6 +669,7 @@ type Hook =
   | 'whenOpponentPlays'
   | 'whenEnemyAttacks'
   | 'whenCombatDamageBase'
+  | 'whenYouDealDamage'
   | 'regroupStart'
   | 'actionStart'
 
@@ -674,6 +693,7 @@ const hookNames: Record<Hook, string> = {
   whenOpponentPlays: 'when an opponent plays a card',
   whenEnemyAttacks: 'when an enemy unit attacks',
   whenCombatDamageBase: 'when combat damage is dealt to a base',
+  whenYouDealDamage: 'when you deal damage',
   regroupStart: 'start of the regroup phase',
   actionStart: 'start of the action phase',
 }
@@ -853,7 +873,7 @@ function defeatUnit(state: GameState, unit: UnitState) {
   log(state, `${nameOf(state, unit)} is defeated`, p)
   // A unit defeated in an attack knows it: "If this unit was defending, …"
   const inAttack = state.attack && (state.attack.attacker === unit.id || state.attack.target === unit.id) ? state.attack : undefined
-  queue(state, p, nameOf(state, unit), 'When Defeated', unitScript(state, unit).whenDefeated, {
+  queue(state, p, nameOf(state, unit), 'When Defeated', whenDefeatedOf(state, unit), {
     id: unit.id,
     controller: p,
     def: def(state, unit),
@@ -1109,7 +1129,7 @@ export function applyAction(game: GameState, p: PlayerId, action: Action): GameS
   const legal = legalActions(game, p)
   // A resource choice may list its cards in any order; how a cost is paid (Credit tokens first)
   // isn't part of which action it is
-  const { creditsFirst: _, ...plain } = action as Action & { creditsFirst?: boolean }
+  const { creditsFirst: _, ...plain } = action as Action & { creditsFirst?: boolean | number }
   const normal = action.type === 'resource' ? { ...action, cards: [...action.cards].sort() } : (plain as Action)
   const allowed = legal.some((a) => sameAction(a.type === 'resource' ? { ...a, cards: [...a.cards].sort() } : a, normal))
   if (!allowed) throw new IllegalAction(`${game.players[p].name} can't ${action.type} now`)
@@ -1358,7 +1378,7 @@ export type PlayedFrom = 'hand' | 'discard' | 'smuggle' | 'plot' | 'deck'
 // pilot: using Piloting, its Piloting cost
 // target: the unit an upgrade goes on, which may change its cost
 // prefer: for an upgrade, the unit the AI puts it on (a Plot upgrade on the leader just deployed)
-type PlayOptions = { prefer?: string; creditsFirst?: boolean; discount?: number; free?: boolean; ignoreAdditional?: boolean; spiceInstead?: boolean; awakened?: boolean; pilot?: boolean; target?: string }
+type PlayOptions = { prefer?: string; creditsFirst?: boolean | number; discount?: number; free?: boolean; ignoreAdditional?: boolean; spiceInstead?: boolean; awakened?: boolean; pilot?: boolean; target?: string }
 
 // The next card of a trait a player plays this phase costs less (Bene Gesserit Sister); each
 // such discount waiting applies to that card
@@ -1585,7 +1605,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
 
 // Paying for a card: the Spice tokens that may make it cheaper defeated first, as many as its
 // controller chooses (the AI as few as it needs)
-function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, creditsFirst = false) {
+function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, creditsFirst: boolean | number = false) {
   const room = Math.min(spiceRoom(state, p, card), price)
   let spent = 0
   if (room > 0) {
@@ -1791,6 +1811,8 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   exhaustUnit(state, attacker)
   if (state.attackers?.phase !== state.phaseCount) state.attackers = { phase: state.phaseCount, units: [] }
   state.attackers.units.push(attackerId)
+  // As it was: a token defeated since is still "a non-token Vehicle" or not (Darth Vader)
+  ;(state.attackers.by ??= []).push({ unit: attackerId, player: p, def: attacker.def, traits: traitsOf(state, attacker) })
   if (target === 'base') (state.attackers.bases ??= []).push({ unit: attackerId, base: other(p) })
   const self: Self = { id: attackerId, controller: p, def: def(state, attacker), attack: { attacker: attackerId, target } }
   queue(state, p, nameOf(state, attacker), 'On Attack', unitScript(state, attacker).onAttack, self)
@@ -1841,6 +1863,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     if (!defender) {
       toBase = power
       hitBase(state, other(p), power)
+      dealtDamage(state, p, [[baseId(other(p)), power]])
       log(state, `${nameOf(state, still)} deals ${power} damage to ${nameOf(state, enemy.base)}`, p)
       if (power > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
     } else {
@@ -1853,6 +1876,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       if (second) {
         log(state, `${nameOf(state, defender)} deals its combat damage first`, p)
         taken = damageUnit(state, still, back, true)
+        dealtDamage(state, other(p), [[still.id, taken]])
         checkDefeats(state)
         hit = findUnit(state, still.id) ? powerOf(state, still, true) : 0
       }
@@ -1863,6 +1887,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
         checkDefeats(state)
         if (findUnit(state, defender.id)) taken = damageUnit(state, still, back, true)
       } else if (!second) taken = damageUnit(state, still, back, true)
+      if (!second) dealtDamage(state, other(p), [[still.id, taken]])
       // "When this unit deals combat damage to an enemy unit:", each that did
       if (dealt > 0)
         queue(state, p, nameOf(state, still), 'deals combat damage to a unit', unitScript(state, still).whenCombatDamageUnit, {
@@ -1887,6 +1912,10 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
         hitBase(state, other(p), hit - remaining)
         trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
       }
+      dealtDamage(state, p, [
+        [defender.id, dealt],
+        [baseId(other(p)), toBase],
+      ])
     }
     checkDefeats(state)
     // "When this unit attacks and defeats a unit:" (The Mandalorian), whether it survived or not
@@ -2020,7 +2049,7 @@ export function abilityLabel(state: GameState, p: PlayerId, source: string, inde
 }
 
 // An Action ability: pay its cost, exhausting the card when it says so, then resolve it
-function useAbility(state: GameState, p: PlayerId, source: string, index: number, creditsFirst = false) {
+function useAbility(state: GameState, p: PlayerId, source: string, index: number, creditsFirst: boolean | number = false) {
   const player = state.players[p]
   const { unit, card, abilities } = abilitySource(state, p, source)
   const ability = abilities.actions?.[index]
@@ -2227,6 +2256,7 @@ export class Game {
       const unit = this.unit(target)
       if (!unit || !damageUnit(this.state, unit, amount)) return 0
     }
+    if (from) dealtDamage(this.state, from.controller, [[target, amount]])
     this.log(`${from ? `${from.def.name} deals` : 'Dealt'} ${amount} damage to ${this.name(target)}`, from?.controller)
     checkDefeats(this.state)
     return amount
@@ -2268,6 +2298,7 @@ export class Game {
       }
       this.log(`${from.def.name} deals ${n} indirect damage to ${this.name(id)}`, dealer)
     }
+    dealtDamage(this.state, dealer, Object.entries(dealt))
     checkDefeats(this.state)
   }
   // How many times a player's base was dealt damage this phase
@@ -2318,6 +2349,12 @@ export class Game {
     for (const unit of this.units()) {
       const upgrade = unit.upgrades.find((u) => u.id === upgradeId)
       if (!upgrade) continue
+      // "This upgrade can't be defeated by enemy card abilities." (Luke Skywalker, Hero of
+      // Yavin): an ability on the opponent's turn is taken for theirs
+      if (upgradeScript(this.state, upgrade).cantBeDefeatedByEnemyAbilities && this.state.active !== upgrade.owner) {
+        this.log(`${nameOf(this.state, upgrade)} can't be defeated by enemy card abilities`)
+        continue
+      }
       unit.upgrades = unit.upgrades.filter((u) => u !== upgrade)
       discardUpgrade(this.state, upgrade)
       this.log(`${nameOf(this.state, upgrade)} on ${nameOf(this.state, unit)} is defeated`)
@@ -2507,6 +2544,11 @@ export class Game {
     if (!unit) return
     for (let i = 0; i < count; i++) giveToken(this.state, unit, name, i === 0)
     checkDefeats(this.state)
+  }
+  // What a player attacked with this phase, as each unit was as it attacked
+  attackedThisPhaseBy(p: PlayerId) {
+    if (this.state.attackers?.phase !== this.state.phaseCount) return []
+    return (this.state.attackers.by ?? []).filter((a) => a.player === p).map((a) => ({ unit: a.unit, def: def(this.state, { def: a.def }), traits: a.traits }))
   }
   // The units that attacked this phase, in order
   attackedThisPhase() {
@@ -2739,11 +2781,11 @@ export class Game {
   }
   hasWhenDefeated(unitId: string) {
     const unit = this.unit(unitId)
-    return !!unit && !!unitScript(this.state, unit).whenDefeated
+    return !!unit && !!whenDefeatedOf(this.state, unit)
   }
   useWhenDefeated(unitId: string) {
     const unit = this.unit(unitId)
-    const ability = unit && unitScript(this.state, unit).whenDefeated
+    const ability = unit && whenDefeatedOf(this.state, unit)
     if (!unit || !ability) return
     const p = controllerOf(this.state, unit)
     const self = { id: unit.id, controller: p, def: def(this.state, unit), upgrades: unit.upgrades.map((u) => u.id) }
@@ -2772,6 +2814,16 @@ export class Game {
     player.discard = player.discard.filter((c) => c !== card)
     player.hand.push(card)
     this.log(`${player.name} returns ${nameOf(this.state, card)} from their discard pile to their hand`, p)
+  }
+  // A card from a hand put into play as a resource, exhausted (2.4.1, 7: an ability's resourcing)
+  resourceFromHand(p: PlayerId, cardId: string) {
+    const player = this.state.players[p]
+    const card = player.hand.find((c) => c.id === cardId)
+    if (!card) return false
+    player.hand = player.hand.filter((c) => c !== card)
+    player.resources.push({ card, exhausted: true })
+    this.log(`${player.name} resources a card from their hand`, p)
+    return true
   }
   // The top card of a deck put into play as a resource, exhausted (2.4.1b)
   resourceFromDeck(p: PlayerId) {

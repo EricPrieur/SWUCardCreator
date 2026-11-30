@@ -29,13 +29,20 @@ export function loadDefs(): CardDef[] {
   return defs
 }
 
-type Featured = { name: string; leader: string; base: string; cards: { id: string; count: number }[] }
+type Count = { id: string; count: number }
+export type SidePlan = { tag: string; out: Record<string, number>; in: Record<string, number> }
+type Featured = { name: string; leader: string; base: string; cards: Count[]; sideboard?: Count[]; tags?: string[]; sidePlans?: SidePlan[] }
 // FEATURED: another list of decks, to compare versions of a deck
 export const featured: Featured[] = JSON.parse(readFileSync(process.env.FEATURED ?? (pool === 'SWU' ? `${setDir}featured-decks.json` : `${root}public/sim/featured-decks.json`), 'utf8'))
 
 // A Featured Deck as the engine takes it, by its name (any case, any part of it)
+// A Featured Deck as it is listed: its sideboard, tags and sideboard plans included
+export function featuredDeck(name: string) {
+  return featured.find((d) => d.name.toLowerCase().includes(name.toLowerCase()))
+}
+
 export function deckList(name: string, defs: CardDef[]): DeckList {
-  const deck = featured.find((d) => d.name.toLowerCase().includes(name.toLowerCase()))
+  const deck = featuredDeck(name)
   if (!deck) throw new Error(`No Featured Deck named ${name}: ${featured.map((d) => d.name).join(', ')}`)
   const known = new Set(defs.map((d) => d.id))
   return {

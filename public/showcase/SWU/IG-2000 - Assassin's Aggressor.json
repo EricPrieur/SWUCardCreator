@@ -1,0 +1,15 @@
+{
+  "id": "swu-JTL-140",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "IG-2000",
+  "subtitle": "Assassin's Aggressor",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[Overwhelm]\n[When Played:] Deal 1 damage to each of up to 3 units.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 4,
+  "setCode": "JTL",
+  "number": "140",
+  "rarity": "R"
+}

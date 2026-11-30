@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-146",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Justifier",
+  "subtitle": "Relentless",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[When Played/On Attack:] You may deal 1 damage to a unit. If that unit is defeated this way, give an Advantage token to a unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "146",
+  "rarity": "U"
+}
