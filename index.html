@@ -4,10 +4,41 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SWU Card Creator</title>
+    <title>SWU Card Creator – Make Custom Star Wars: Unlimited Cards</title>
+    <!-- What search engines and link previews (Discord, YouTube, Reddit) read: the page itself is
+         drawn by script, so without these it says nothing about the site -->
+    <meta name="description" content="Free Star Wars: Unlimited custom card maker. Design units, leaders, bases, events and upgrades on official-style frames, share them with the community, build decks and play them in the browser simulator." />
+    <meta name="keywords" content="SWU card creator, Star Wars Unlimited card maker, custom SWU cards, Star Wars Unlimited custom cards, SWU proxy, SWU simulator, SWU deck builder" />
+    <link rel="canonical" href="https://ericprieur.github.io/SWUCardCreator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SWU Card Creator" />
+    <meta property="og:title" content="SWU Card Creator – Make Custom Star Wars: Unlimited Cards" />
+    <meta property="og:description" content="Free custom card maker for Star Wars: Unlimited: official-style frames, a community gallery, a deck builder and a browser simulator." />
+    <meta property="og:url" content="https://ericprieur.github.io/SWUCardCreator/" />
+    <meta property="og:image" content="https://ericprieur.github.io/SWUCardCreator/SSCardsDuneSWU.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SWU Card Creator",
+        "url": "https://ericprieur.github.io/SWUCardCreator/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free Star Wars: Unlimited custom card maker with a community gallery, deck builder and browser simulator."
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app starts (and to crawlers that don't run script); the app replaces it -->
+      <main style="max-width: 40rem; margin: 3rem auto; font-family: sans-serif; color: #ddd">
+        <h1>SWU Card Creator</h1>
+        <p>A free custom card maker for <strong>Star Wars: Unlimited</strong>. Design units, leaders, bases, events and upgrades on official-style frames, with your own art and game text.</p>
+        <p>Share your cards in the Community gallery, browse fan-made sets like Dune SWU, build decks in the Deck Builder, and play them against the AI or friends in the browser simulator.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
