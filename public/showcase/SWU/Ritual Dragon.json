@@ -1,0 +1,14 @@
+{
+  "id": "swu-HMW-234",
+  "frameId": "unit-cunning",
+  "name": "Ritual Dragon",
+  "trait": "Creature",
+  "text": "[Saboteur]\nWhile you control a [[{Tatooine}]] base, friendly units enter play ready.",
+  "unique": false,
+  "cost": 8,
+  "power": 6,
+  "hp": 9,
+  "setCode": "HMW",
+  "number": "234",
+  "rarity": "L"
+}

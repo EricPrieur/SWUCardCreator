@@ -1,0 +1,14 @@
+{
+  "id": "swu-LAW-172",
+  "frameId": "unit-aggression-villainy",
+  "name": "Storm Raider",
+  "trait": "Underworld, Nihil",
+  "text": "[Raid 1]",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "172",
+  "rarity": "C"
+}

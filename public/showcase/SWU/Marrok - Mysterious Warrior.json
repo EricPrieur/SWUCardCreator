@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-030",
+  "frameId": "unit-vigilance-aggression-villainy",
+  "name": "Marrok",
+  "subtitle": "Mysterious Warrior",
+  "trait": "Force, Inquisitor",
+  "text": "[Sentinel]\nWhile this unit is upgraded, he loses [Sentinel] and gains [Saboteur].",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "030",
+  "rarity": "R"
+}

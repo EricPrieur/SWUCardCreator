@@ -1,0 +1,14 @@
+{
+  "id": "swu-LAW-097",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Imperial Door Technician",
+  "trait": "Imperial, Trooper",
+  "text": "[When Defeated:] Heal 2 damage from your base.",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "097",
+  "rarity": "C"
+}

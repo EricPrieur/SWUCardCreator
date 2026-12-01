@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-027",
+  "frameId": "base-aggression-text",
+  "name": "Bioweapons Lab",
+  "trait": "Naboo",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "027",
+  "rarity": "C"
+}

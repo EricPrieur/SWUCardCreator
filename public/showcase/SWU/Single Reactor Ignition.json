@@ -1,0 +1,12 @@
+{
+  "id": "swu-LAW-044",
+  "frameId": "event-vigilance-aggression-villainy",
+  "name": "Single Reactor Ignition",
+  "trait": "Disaster, Tactic",
+  "text": "Defeat all units. For each enemy unit defeated this way, deal 1 damage to its controller's base.",
+  "unique": false,
+  "cost": 8,
+  "setCode": "LAW",
+  "number": "044",
+  "rarity": "L"
+}

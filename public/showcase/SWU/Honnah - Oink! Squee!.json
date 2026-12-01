@@ -1,0 +1,15 @@
+{
+  "id": "swu-LAW-050",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Honnah",
+  "subtitle": "Oink! Squee!",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Raid 2]\n[Restore 2]",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "050",
+  "rarity": "U"
+}

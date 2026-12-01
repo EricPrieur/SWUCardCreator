@@ -51,14 +51,30 @@ const baseOwner = (id: string): PlayerId | undefined => (id === 'base0' ? 0 : id
 // The Fortifications on a player's base
 export const baseUpgrades = (state: GameState, p: PlayerId) => (state.players[p].base.upgrades ??= [])
 
-// Damage to a player's base, counted as one more time it was dealt damage this phase
-export function hitBase(state: GameState, p: PlayerId, amount: number) {
-  if (amount <= 0) return
+// Damage to a player's base, counted as one more time it was dealt damage this phase. Damage
+// that can be prevented (preventable: combat and abilities, not indirect damage nor an empty
+// deck's) may be, by a Fortification guarding it (Alliance Shield Generator). How much was dealt.
+export function hitBase(state: GameState, p: PlayerId, amount: number, preventable = false) {
+  if (amount <= 0) return 0
   const base = state.players[p].base
+  if (preventable) {
+    const guard = (base.upgrades ?? []).find((u) => {
+      const at = scriptOf(state, u).guardsBase
+      return at !== undefined && amount >= at
+    })
+    if (guard) {
+      base.upgrades = base.upgrades!.filter((u) => u !== guard)
+      if (!def(state, guard).token) state.players[guard.owner].discard.push({ id: guard.id, def: guard.def })
+      log(state, `${def(state, guard).name} prevents ${amount} damage to ${def(state, base).name}, and is defeated`, p)
+      draw(state, p, 1)
+      return 0
+    }
+  }
   base.damage += amount
   if (base.hitPhase !== state.phaseCount) base.hits = 0
   base.hitPhase = state.phaseCount
   base.hits = (base.hits ?? 0) + 1
+  return amount
 }
 // How many times a player's base was dealt damage this phase
 export const baseHits = (state: GameState, p: PlayerId) => (state.players[p].base.hitPhase === state.phaseCount ? state.players[p].base.hits ?? 0 : 0)
@@ -621,6 +637,8 @@ function ownerOfId(state: GameState, id: string): PlayerId | undefined {
 // known: its owner, for a card in no zone (an event resolving: Overgrowth named, still played
 // with all its text, 2026-11-27)
 export function blanked(state: GameState, inst: Inst, known?: PlayerId) {
+  // "An enemy unit loses all abilities for this phase." (The Tree Remembers), a leader unit too
+  if (state.blankUnits?.some((b) => b.unit === inst.id && b.phase === state.phaseCount)) return true
   if (!state.named?.length) return false
   const d = def(state, inst)
   if (d.type === 'leader' || (inst as UnitState).leader) return false
@@ -881,7 +899,7 @@ function defeatUnit(state: GameState, unit: UnitState) {
     ...(inAttack && { attack: { ...inAttack } }),
   })
   trigger(state, p, 'whenFriendlyDefeated', { other: unit.id, otherDef: def(state, unit) })
-  trigger(state, other(p), 'whenEnemyDefeated', { other: unit.id, otherDef: def(state, unit) })
+  trigger(state, other(p), 'whenEnemyDefeated', { other: unit.id, otherDef: def(state, unit), otherUpgrades: unit.upgrades.map((u) => u.def) })
 }
 
 function heal(state: GameState, p: PlayerId, amount: number) {
@@ -889,7 +907,7 @@ function heal(state: GameState, p: PlayerId, amount: number) {
   const base = state.players[p].base
   const before = base.damage
   base.damage = Math.max(0, base.damage - amount)
-  if (base.damage < before) trigger(state, p, 'whenBaseHealed')
+  if (base.damage < before) trigger(state, p, 'whenBaseHealed', { dealt: before - base.damage })
 }
 
 // 8.6: drawing from an empty deck deals 3 damage to your base instead
@@ -1301,7 +1319,8 @@ function moveToResources(player: PlayerState, cards: string[], exhausted: boolea
 // What lasts "this phase" ends with it
 function endPhase(state: GameState) {
   state.discounts = []
-  state.banned = []
+  // A ban for while a unit is in play lasts as long as it does
+  state.banned = state.banned.filter((b) => b.unit && findUnit(state, b.unit))
   state.awakened = []
   state.defeatedThisPhase = []
   state.fallen = []
@@ -1470,7 +1489,8 @@ function queueWakeUp(state: GameState, p: PlayerId, id: string) {
 }
 
 // A card name opponents can't play this phase (The Voice)
-const isBanned = (state: GameState, p: PlayerId, card: CardDef) => state.banned.some((b) => b.player === p && b.name === card.name)
+const isBanned = (state: GameState, p: PlayerId, card: CardDef) =>
+  state.banned.some((b) => b.player === p && b.name === card.name && (!b.unit || !!findUnit(state, b.unit)))
 
 // An upgrade's "Attach to a friendly unit." or "Attach to a non-[{Vehicle}] unit."
 function canAttach(state: GameState, p: PlayerId, card: CardDef, unit: UnitState) {
@@ -1683,7 +1703,8 @@ function queueAmbush(state: GameState, p: PlayerId, unit: UnitState) {
         ai: good?.id ?? 'none',
         source: still.def,
       })
-      if (pick) attack(state, p, still.id, pick)
+      // "While attacking using [Ambush], this unit gets +2/+0." (Heroic Purrgil)
+      if (pick) attack(state, p, still.id, pick, { power: unitScript(state, still).ambushPower })
     },
   })
 }
@@ -1734,8 +1755,11 @@ function queuePlots(state: GameState, p: PlayerId) {
 // only). Jar Jar Binks and Chancellor Palpatine (5) over Unveiled Might (4) on 5 resources, Might
 // over two Jar Jars (2 + 0.8), Might and Jar Jar on 6 (the user, 2026-11-25). Dearest first.
 const SECOND_COPY = 0.4
-const BIG_FLIP_COST = 8
-const BIG_FLIP = 1.5
+// A 7-cost card or more counts double that (the user, 2026-12-01: "they have to play a big card
+// most of the time when they flip"; Galen Erso using Plot and a 5-cost card went before Luke
+// Skywalker at 8)
+const BIG_FLIP_COST = 7
+const BIG_FLIP = 4
 const PLOT_REPLACED = 1
 function plotPlan(state: GameState, p: PlayerId, ids: string[]) {
   const player = state.players[p]
@@ -1862,11 +1886,10 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     // Restore (7.5.9): when it attacks, heal that much damage from your base
     if (keywords.restore) heal(state, p, keywords.restore)
     if (!defender) {
-      toBase = power
-      hitBase(state, other(p), power)
-      dealtDamage(state, p, [[baseId(other(p)), power]])
-      log(state, `${nameOf(state, still)} deals ${power} damage to ${nameOf(state, enemy.base)}`, p)
-      if (power > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
+      toBase = hitBase(state, other(p), power, true)
+      dealtDamage(state, p, [[baseId(other(p)), toBase]])
+      if (toBase || !power) log(state, `${nameOf(state, still)} deals ${power} damage to ${nameOf(state, enemy.base)}`, p)
+      if (toBase > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
     } else {
       const back = quiet ? 0 : powerOf(state, defender)
       // The defender's combat damage first (The Stranger): its own after, with the power it has
@@ -1909,9 +1932,8 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       // Overwhelm (7.5.7): damage beyond what defeats the defender goes to its controller's base,
       // unless a Shield token prevented it (7.5.7e)
       if (keywords.overwhelm && dealt && hit > remaining) {
-        toBase = hit - remaining
-        hitBase(state, other(p), hit - remaining)
-        trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
+        toBase = hitBase(state, other(p), hit - remaining, true)
+        if (toBase) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
       }
       dealtDamage(state, p, [
         [defender.id, dealt],
@@ -2252,8 +2274,9 @@ export class Game {
   damage(target: string, amount: number, from?: Self) {
     if (amount <= 0) return 0
     const owner = baseOwner(target)
-    if (owner !== undefined) hitBase(this.state, owner, amount)
-    else {
+    if (owner !== undefined) {
+      if (!hitBase(this.state, owner, amount, true)) return 0
+    } else {
       const unit = this.unit(target)
       if (!unit || !damageUnit(this.state, unit, amount)) return 0
     }
@@ -2317,7 +2340,7 @@ export class Game {
     const healed = Math.min(amount, damaged.damage)
     damaged.damage -= healed
     this.log(`${from ? `${from.def.name} heals` : 'Healed'} ${healed} damage from ${this.name(target)}`, from?.controller)
-    if (owner !== undefined && healed > 0) trigger(this.state, owner, 'whenBaseHealed')
+    if (owner !== undefined && healed > 0) trigger(this.state, owner, 'whenBaseHealed', { dealt: healed })
   }
   // A unit an upgrade keeps from being defeated by enemy card abilities isn't; nor one a card
   // on its side keeps from being defeated by the card whose ability it is (`from`)
@@ -2698,6 +2721,16 @@ export class Game {
   ban(p: PlayerId, name: string) {
     this.state.banned.push({ player: p, name })
     this.log(`${this.state.players[p].name} can't play ${name} this phase`)
+  }
+  // "… loses all abilities for this phase." (The Tree Remembers)
+  blankForPhase(unitId: string) {
+    this.state.blankUnits = [...(this.state.blankUnits ?? []).filter((b) => b.phase === this.state.phaseCount), { unit: unitId, phase: this.state.phaseCount }]
+    this.log(`${this.name(unitId)} loses all abilities for this phase`)
+  }
+  // "While this unit is in play, opponents can't play cards with that name." (Ryder Azadi)
+  banWhile(p: PlayerId, name: string, unitId: string) {
+    this.state.banned.push({ player: p, name, unit: unitId })
+    this.log(`${this.state.players[p].name} can't play ${name} while ${this.name(unitId)} is in play`)
   }
   // "For this phase, you may play a unit with that name from your discard pile for free."
   awaken(p: PlayerId, name: string) {

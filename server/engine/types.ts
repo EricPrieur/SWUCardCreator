@@ -204,6 +204,8 @@ export type GameState = {
   // Cards named by a unit while it is in play (Galen Erso): each non-leader card its controller's
   // opponent owns with that name loses all abilities
   named?: { unit: string; name: string }[]
+  // Units that lose all abilities for a phase (The Tree Remembers): phase is the phaseCount
+  blankUnits?: { unit: string; phase: number }[]
   // Units whose combat damage, dealt and taken, is prevented for a phase (Yoda, A Disturbing Puzzle)
   noCombat?: { unit: string; phase: number }[]
   // Once a game (an Epic Action on a base: Aldhani Garrison): what has been used
@@ -235,7 +237,8 @@ export type GameState = {
   // What lasts this phase: cost reductions not yet used, card names opponents can't play, the
   // units defeated (their card ids)
   discounts: Discount[]
-  banned: { player: PlayerId; name: string }[]
+  // Names a player can't play: this phase, or while a unit stays in play (Ryder Azadi)
+  banned: { player: PlayerId; name: string; unit?: string }[]
   // Unit names a player may play from their discard pile for free this phase, readied as they
   // are played (The Sleeper Has Awakened); a game saved before it had none
   awakened?: { player: PlayerId; name: string }[]

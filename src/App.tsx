@@ -5,6 +5,9 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSPropert
 import { createPortal, flushSync } from 'react-dom'
 import artFiles from 'virtual:art-list'
 import { asset } from './asset'
+// A file's name in a URL path: encoded, its commas kept ("No Glory, Only Results.jpg": Vite's dev
+// server serves %2C as no file, the page instead)
+const fileUrl = (name: string) => encodeURIComponent(name).replace(/%2C/gi, ',')
 import { DeckGlance, type GlanceCard, type GlanceKind } from './DeckGlance'
 import './App.css'
 import { CardView, iconParts, partBoxes } from './CardView'
@@ -1451,7 +1454,7 @@ type ExportTarget = {
 // On this computer (the dev server): public/showcase/<SET>, which is the site once committed
 function devTarget(): ExportTarget {
   const send = async (set: string, file: string, body: BodyInit, method = 'PUT') => {
-    const response = await fetch(`/__publish/${set}/${encodeURIComponent(file)}`, { method, body })
+    const response = await fetch(`/__publish/${set}/${fileUrl(file)}`, { method, body })
     if (!response.ok) throw new Error(await response.text())
   }
   return {
@@ -2046,7 +2049,7 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
   const [prescient, setPrescient] = useState(false)
   const [foil, setFoil] = useState(false)
   const file = back && card.back ? card.back : card.image
-  const src = asset(`${folder}/${encodeURIComponent(file)}.jpg`)
+  const src = asset(`${folder}/${fileUrl(file)}.jpg`)
   if (code && !back) {
     const drawn = <ShowcaseDrawn folder={folder} image={card.image} fallback={src} code={code} />
     return (
@@ -2069,9 +2072,9 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
   // Its Prescient (full art) and foil versions, as the Deck Builder shows them, for anyone
   const side = (name: string, second: boolean) =>
     prescient ? (
-      <ShowcaseDrawn folder={folder} image={card.image} fallback={asset(`${folder}/${encodeURIComponent(name)}.jpg`)} prescient back={second} />
+      <ShowcaseDrawn folder={folder} image={card.image} fallback={asset(`${folder}/${fileUrl(name)}.jpg`)} prescient back={second} />
     ) : (
-      <img className="showcase-image" src={asset(`${folder}/${encodeURIComponent(name)}.jpg`)} alt="" />
+      <img className="showcase-image" src={asset(`${folder}/${fileUrl(name)}.jpg`)} alt="" />
     )
   const foiled = (face: ReactNode) => (foil ? <div className="foil">{face}</div> : face)
   const sides = card.back
@@ -2840,7 +2843,7 @@ function PrintFiles(props: { folder: string; cards: ShowcaseCard[]; load?: (entr
                           <ShowcaseDrawn
                             folder={folder}
                             image={entry.image}
-                            fallback={asset(`${folder}/${encodeURIComponent(entry.image)}.jpg`)}
+                            fallback={asset(`${folder}/${fileUrl(entry.image)}.jpg`)}
                             prescient
                             code={`${runLetter} SHOWDOWN`}
                             showdown={place}
@@ -2895,10 +2898,10 @@ function PrintFiles(props: { folder: string; cards: ShowcaseCard[]; load?: (entr
                           >
                             {prescient && canBePrescient(card.type) ? (
                               <div className="event-face">
-                                <ShowcasePrescient folder={folder} image={card.image} fallback={asset(`${folder}/${encodeURIComponent(card.image)}.jpg`)} />
+                                <ShowcasePrescient folder={folder} image={card.image} fallback={asset(`${folder}/${fileUrl(card.image)}.jpg`)} />
                               </div>
                             ) : (
-                              <img src={asset(`${folder}/${encodeURIComponent(card.image)}.jpg`)} alt={card.name} loading="lazy" />
+                              <img src={asset(`${folder}/${fileUrl(card.image)}.jpg`)} alt={card.name} loading="lazy" />
                             )}
                             <span>{slot === 'Wild' ? `Wild ${card.rarity ?? ''}, Prescient` : prescient ? `${slot}, Prescient` : slot}</span>
                             <span className="event-code">{printCode(runLetter, number, index + 1)}</span>
@@ -3835,7 +3838,7 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
     })
   }
   const label = [card.name, card.subtitle].filter(Boolean).join(', ')
-  const src = asset(`${folder}/${encodeURIComponent(card.image)}.jpg`)
+  const src = asset(`${folder}/${fileUrl(card.image)}.jpg`)
   const deckCard: DeckCard = {
     id: card.id ?? card.image,
     name: card.name,
@@ -3854,12 +3857,12 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
     face: <img className="showcase-image" src={src} alt={label} loading="lazy" />,
     backFace:
       card.type === 'Leader' && card.back ? (
-        <img className="showcase-image" src={asset(`${folder}/${encodeURIComponent(card.back)}.jpg`)} alt={card.backName ?? label} loading="lazy" />
+        <img className="showcase-image" src={asset(`${folder}/${fileUrl(card.back)}.jpg`)} alt={card.backName ?? label} loading="lazy" />
       ) : undefined,
     prescientFace: canBePrescient(card.type) ? <ShowcasePrescient folder={folder} image={card.image} fallback={src} /> : undefined,
     prescientBackFace:
       card.type === 'Leader' && card.back ? (
-        <ShowcaseDrawn folder={folder} image={card.image} fallback={asset(`${folder}/${encodeURIComponent(card.back)}.jpg`)} prescient back />
+        <ShowcaseDrawn folder={folder} image={card.image} fallback={asset(`${folder}/${fileUrl(card.back)}.jpg`)} prescient back />
       ) : undefined,
   }
   // The deck image is laid out out of sight, where a lazy image never loads: loaded first
@@ -3890,7 +3893,7 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
 
 // A Showcase card as its .json has it, its art found in the Showcase's folder
 async function loadShowcaseCard(folder: string, image: string): Promise<Card | null> {
-  const inFolder = (art?: Art) => art && { ...art, src: asset(`${folder}/${encodeURIComponent(art.src)}`) }
+  const inFolder = (art?: Art) => art && { ...art, src: asset(`${folder}/${fileUrl(art.src)}`) }
   try {
     const res = await fetch(asset(`${folder}/${encodeURIComponent(image)}.json`), { cache: 'no-cache' })
     if (!res.ok) return null

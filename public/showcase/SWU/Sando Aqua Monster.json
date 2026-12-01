@@ -1,0 +1,14 @@
+{
+  "id": "swu-HMW-094",
+  "frameId": "unit-vigilance",
+  "name": "Sando Aqua Monster",
+  "trait": "Creature",
+  "text": "[Grit]\n[When Played:] If you control a [[{Naboo}]] base, you may defeat any number of ground units with combined power equal to or less than this unit's power. Deal damage to this unit equal to the combined power of the defeated units.",
+  "unique": false,
+  "cost": 8,
+  "power": 5,
+  "hp": 9,
+  "setCode": "HMW",
+  "number": "094",
+  "rarity": "L"
+}

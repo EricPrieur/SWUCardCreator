@@ -1,0 +1,12 @@
+{
+  "id": "swu-SOR-170",
+  "frameId": "event-aggression",
+  "name": "Power Failure",
+  "trait": "Tactic",
+  "text": "Defeat any number of upgrades on a unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "SOR",
+  "number": "170",
+  "rarity": "U"
+}

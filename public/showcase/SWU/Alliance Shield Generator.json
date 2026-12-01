@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-081",
+  "frameId": "upgrade-vigilance-heroism",
+  "name": "Alliance Shield Generator",
+  "trait": "Fortification",
+  "text": "[Fortify]\nIf attached base would be dealt 5 or more damage, prevent that damage. If you do, defeat this upgrade and draw a card.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "081",
+  "rarity": "U"
+}

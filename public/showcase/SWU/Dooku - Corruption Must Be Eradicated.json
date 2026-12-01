@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-042",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Dooku",
+  "subtitle": "Corruption Must Be Eradicated",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Overwhelm]\n[When Played:] You may ready another unit. If you do, heal damage from a base equal to that unit's cost.",
+  "unique": true,
+  "cost": 8,
+  "power": 8,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "042",
+  "rarity": "L"
+}

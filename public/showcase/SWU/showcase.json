@@ -75,6 +75,27 @@
       "number": "026"
     },
     {
+      "id": "swu-ASH-030",
+      "image": "Marrok - Mysterious Warrior",
+      "name": "Marrok",
+      "subtitle": "Mysterious Warrior",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Inquisitor"
+      ],
+      "text": "sentinel\nwhile this unit is upgraded, he loses sentinel and gains saboteur.",
+      "set": "ASH",
+      "number": "030",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-ASH-034",
       "image": "Wicket - Yub Nub!",
       "name": "Wicket",
@@ -115,6 +136,28 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-ASH-043",
+      "image": "Corona Four - Justice for Alderaan",
+      "name": "Corona Four",
+      "subtitle": "Justice for Alderaan",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: you may give a unit -2/-0 for this phase.\nwhen defeated: you may defeat a non‑leader unit with 0 power.",
+      "set": "ASH",
+      "number": "043",
+      "arena": "Space"
+    },
+    {
       "id": "swu-ASH-048",
       "image": "Imperial Armored Commando",
       "name": "Imperial Armored Commando",
@@ -131,6 +174,25 @@
       "text": "sentinel\nshielded",
       "set": "ASH",
       "number": "048",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-ASH-049",
+      "image": "Shin Hati - Going Somewhere",
+      "name": "Shin Hati",
+      "subtitle": "Going Somewhere?",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force"
+      ],
+      "text": "while this is the only friendly non-leader ground unit, she gains sentinel.",
+      "set": "ASH",
+      "number": "049",
       "arena": "Ground"
     },
     {
@@ -232,6 +294,25 @@
       "set": "ASH",
       "number": "065",
       "arena": "Space"
+    },
+    {
+      "id": "swu-ASH-077",
+      "image": "Ryder Azadi - Restored Governor",
+      "name": "Ryder Azadi",
+      "subtitle": "Restored Governor",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "New Republic",
+        "Official"
+      ],
+      "text": "restore 1\nwhen played: name a card. while this unit is in play, opponents can't play cards with that name.",
+      "set": "ASH",
+      "number": "077",
+      "arena": "Ground"
     },
     {
       "id": "swu-ASH-090",
@@ -755,6 +836,24 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-ASH-207",
+      "image": "Heroic Purrgil",
+      "name": "Heroic Purrgil",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Creature"
+      ],
+      "text": "ambush\nwhile attacking using ambush, this unit gets +2/+0.",
+      "set": "ASH",
+      "number": "207",
+      "arena": "Space"
+    },
+    {
       "id": "swu-ASH-208",
       "image": "Sabine Wren - I Learned the Hard Way",
       "name": "Sabine Wren",
@@ -833,6 +932,22 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-ASH-236",
+      "image": "Far Far Away",
+      "name": "Far Far Away",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "return a friendly non-leader unit to its owner's hand. if you do, return an enemy non-leader unit to its owner's hand.",
+      "set": "ASH",
+      "number": "236"
+    },
+    {
       "id": "swu-ASH-247",
       "image": "One Must Destroy to Create",
       "name": "One Must Destroy to Create",
@@ -866,6 +981,27 @@
       "set": "ASH",
       "number": "253",
       "arena": "Space"
+    },
+    {
+      "id": "swu-HMW-003",
+      "image": "Doctor Hemlock - Emotion Has No Place Here",
+      "back": "Doctor Hemlock - Emotion Has No Place Here (unit)",
+      "name": "Doctor Hemlock",
+      "subtitle": "Emotion Has No Place Here",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action 1, arrow: give a weakness token to a unit without a weakness token on it.",
+      "set": "HMW",
+      "number": "003",
+      "arena": "Ground"
     },
     {
       "id": "swu-HMW-011",
@@ -984,6 +1120,21 @@
       "number": "024"
     },
     {
+      "id": "swu-HMW-027",
+      "image": "Bioweapons Lab",
+      "name": "Bioweapons Lab",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Naboo"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "027"
+    },
+    {
       "id": "swu-HMW-029",
       "image": "Dendroid Wilds",
       "name": "Dendroid Wilds",
@@ -1064,6 +1215,27 @@
       "text": "when played: if attached unit is a creature or a force unit, create a beast token.",
       "set": "HMW",
       "number": "038"
+    },
+    {
+      "id": "swu-HMW-042",
+      "image": "Dooku - Corruption Must Be Eradicated",
+      "name": "Dooku",
+      "subtitle": "Corruption Must Be Eradicated",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "overwhelm\nwhen played: you may ready another unit. if you do, heal damage from a base equal to that unit's cost.",
+      "set": "HMW",
+      "number": "042",
+      "arena": "Ground"
     },
     {
       "id": "swu-HMW-043",
@@ -1190,6 +1362,47 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-HMW-056",
+      "image": "Yoda - Trickster in Exile",
+      "name": "Yoda",
+      "subtitle": "Trickster in Exile",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Fringe",
+        "Jedi"
+      ],
+      "text": "hidden\nwhen defeated: you may put this card from your discard pile on top of your deck. if you do, heal 2 damage from your base.",
+      "set": "HMW",
+      "number": "056",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-062",
+      "image": "Nuvo Vindi - Blue Shadow Perfected",
+      "name": "Nuvo Vindi",
+      "subtitle": "Blue Shadow Perfected",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Separatist"
+      ],
+      "text": "when played: you may give a weakness token to a unit.\nwhen an enemy unit with a weakness token on it is defeated: you may give a weakness token to a unit. use this ability only once each round.",
+      "set": "HMW",
+      "number": "062",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-HMW-064",
       "image": "Scorch - Imperial Commando",
       "name": "Scorch",
@@ -1248,6 +1461,40 @@
       "text": "grit\nwhen played: you may defeat a unit that attacked your base this phase. if it's a leader unit, defeat this unit.",
       "set": "HMW",
       "number": "078",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-081",
+      "image": "Alliance Shield Generator",
+      "name": "Alliance Shield Generator",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nif attached base would be dealt 5 or more damage, prevent that damage. if you do, defeat this upgrade and draw a card.",
+      "set": "HMW",
+      "number": "081"
+    },
+    {
+      "id": "swu-HMW-094",
+      "image": "Sando Aqua Monster",
+      "name": "Sando Aqua Monster",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 8,
+      "traits": [
+        "Creature"
+      ],
+      "text": "grit\nwhen played: if you control a naboo base, you may defeat any number of ground units with combined power equal to or less than this unit's power. deal damage to this unit equal to the combined power of the defeated units.",
+      "set": "HMW",
+      "number": "094",
       "arena": "Ground"
     },
     {
@@ -1759,6 +2006,23 @@
       "arena": "Space"
     },
     {
+      "id": "swu-HMW-234",
+      "image": "Ritual Dragon",
+      "name": "Ritual Dragon",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 8,
+      "traits": [
+        "Creature"
+      ],
+      "text": "saboteur\nwhile you control a tatooine base, friendly units enter play ready.",
+      "set": "HMW",
+      "number": "234",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-HMW-235",
       "image": "Gaderffii Stick",
       "name": "Gaderffii Stick",
@@ -1846,6 +2110,22 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-IBH-052",
+      "image": "Watch This",
+      "name": "Watch This",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "return a non-leader unit that costs 6 or less to its owner's hand. exhaust each other enemy unit in the same arena.",
+      "set": "IBH",
+      "number": "052"
+    },
+    {
       "id": "swu-IC27-003",
       "image": "Kylo Ren - Supreme Leader",
       "back": "Kylo Ren - Supreme Leader (unit)",
@@ -1909,6 +2189,27 @@
       "text": "draw 2 more cards in your starting hand.",
       "set": "IC27",
       "number": "006",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-IC27-026",
+      "image": "Darth Sidious - Move Against the Jedi",
+      "name": "Darth Sidious",
+      "subtitle": "Move Against the Jedi",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Separatist",
+        "Sith"
+      ],
+      "text": "restore 3\nwhen you heal damage from your base: deal that much damage to an enemy unit.",
+      "set": "IC27",
+      "number": "026",
       "arena": "Ground"
     },
     {
@@ -2746,6 +3047,25 @@
       "number": "166"
     },
     {
+      "id": "swu-IC27-167",
+      "image": "Lando Calrissian - Check This Out",
+      "name": "Lando Calrissian",
+      "subtitle": "Check This Out",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Official"
+      ],
+      "text": "when played: return 3 friendly resources to their owners' hands. then, you may resource up to 3 cards from your hand.",
+      "set": "IC27",
+      "number": "167",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-IC27-168",
       "image": "Cunning Ploy",
       "name": "Cunning Ploy",
@@ -3030,6 +3350,22 @@
       "set": "JTL",
       "number": "060",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-JTL-078",
+      "image": "Direct Hit",
+      "name": "Direct Hit",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "defeat a non-leader vehicle unit.",
+      "set": "JTL",
+      "number": "078"
     },
     {
       "id": "swu-JTL-081",
@@ -3700,6 +4036,25 @@
       "number": "041"
     },
     {
+      "id": "swu-LAW-044",
+      "image": "Single Reactor Ignition",
+      "name": "Single Reactor Ignition",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Disaster",
+        "Tactic"
+      ],
+      "text": "defeat all units. for each enemy unit defeated this way, deal 1 damage to its controller's base.",
+      "set": "LAW",
+      "number": "044"
+    },
+    {
       "id": "swu-LAW-045",
       "image": "Zeb Orellios - Spectre Four",
       "name": "Zeb Orellios",
@@ -3718,6 +4073,26 @@
       "text": "sentinel\nwhen played: you may deal 3 damage to a ground unit. if you control a command or cunning unit, you may deal 5 damage to a ground unit instead.",
       "set": "LAW",
       "number": "045",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-LAW-050",
+      "image": "Honnah - Oink! Squee!",
+      "name": "Honnah",
+      "subtitle": "Oink! Squee!",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "raid 2\nrestore 2",
+      "set": "LAW",
+      "number": "050",
       "arena": "Ground"
     },
     {
@@ -3910,6 +4285,25 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-LAW-097",
+      "image": "Imperial Door Technician",
+      "name": "Imperial Door Technician",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "when defeated: heal 2 damage from your base.",
+      "set": "LAW",
+      "number": "097",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LAW-105",
       "image": "Cinta Kaz - Stone Cold and Fearless",
       "name": "Cinta Kaz",
@@ -3943,6 +4337,22 @@
       "text": "this upgrade costs 1 less to play on a unique unit.",
       "set": "LAW",
       "number": "129"
+    },
+    {
+      "id": "swu-LAW-132",
+      "image": "The Tree Remembers",
+      "name": "The Tree Remembers",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "an enemy unit loses all abilities for this phase. if it costs 3 or less, defeat it.",
+      "set": "LAW",
+      "number": "132"
     },
     {
       "id": "swu-LAW-133",
@@ -4035,6 +4445,25 @@
       "text": "give an experience token to a friendly unit. that unit deals damage equal to its power to an enemy unit in the same arena.",
       "set": "LAW",
       "number": "168"
+    },
+    {
+      "id": "swu-LAW-172",
+      "image": "Storm Raider",
+      "name": "Storm Raider",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Underworld",
+        "Nihil"
+      ],
+      "text": "raid 1",
+      "set": "LAW",
+      "number": "172",
+      "arena": "Ground"
     },
     {
       "id": "swu-LAW-173",
@@ -4252,6 +4681,24 @@
       "arena": "Space"
     },
     {
+      "id": "swu-LAW-229",
+      "image": "The Master Codebreaker - High Stakes",
+      "name": "The Master Codebreaker",
+      "subtitle": "High Stakes",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "the first gambit card you play each round costs 1 less.\nwhen played: search the top 8 cards of your deck for a gambit card, reveal it, and draw it.",
+      "set": "LAW",
+      "number": "229",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LAW-246",
       "image": "The Axe Forgets",
       "name": "The Axe Forgets",
@@ -4398,6 +4845,24 @@
       "text": "restore 1\non attack: each other friendly jedi unit gains restore 1 for this phase.",
       "set": "LOF",
       "number": "045",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-LOF-057",
+      "image": "Owen Lars - Devoted Uncle",
+      "name": "Owen Lars",
+      "subtitle": "Devoted Uncle",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "restore 2\nwhen defeated: search the top 5 cards of your deck for a force unit, reveal it, and draw it.",
+      "set": "LOF",
+      "number": "057",
       "arena": "Ground"
     },
     {
@@ -5719,6 +6184,39 @@
       "set": "SEC",
       "number": "252",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-SHD-055",
+      "image": "Moisture Farmer",
+      "name": "Moisture Farmer",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "restore 2",
+      "set": "SHD",
+      "number": "055",
+      "arena": "Ground"
+    },
+    {
+      "id": "swu-SOR-170",
+      "image": "Power Failure",
+      "name": "Power Failure",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "defeat any number of upgrades on a unit.",
+      "set": "SOR",
+      "number": "170"
     },
     {
       "id": "swu-SOR-236",

@@ -1,0 +1,12 @@
+{
+  "id": "swu-ASH-236",
+  "frameId": "event-cunning",
+  "name": "Far Far Away",
+  "trait": "Gambit",
+  "text": "Return a friendly non-leader unit to its owner's hand. If you do, return an enemy non-leader unit to its owner's hand.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "ASH",
+  "number": "236",
+  "rarity": "U"
+}

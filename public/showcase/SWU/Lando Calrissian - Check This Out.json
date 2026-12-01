@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-167",
+  "frameId": "unit-cunning",
+  "name": "Lando Calrissian",
+  "subtitle": "Check This Out",
+  "trait": "Official",
+  "text": "[When Played:] Return 3 friendly resources to their owners' hands. Then, you may resource up to 3 cards from your hand.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "167",
+  "rarity": "R"
+}

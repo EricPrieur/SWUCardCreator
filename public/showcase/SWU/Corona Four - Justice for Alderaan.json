@@ -1,0 +1,15 @@
+{
+  "id": "swu-ASH-043",
+  "frameId": "unit-cunning-vigilance-heroism-space",
+  "name": "Corona Four",
+  "subtitle": "Justice for Alderaan",
+  "trait": "Rebel, Vehicle, Fighter",
+  "text": "[On Attack:] You may give a unit -2/-0 for this phase.\n[When Defeated:] You may defeat a non‑leader unit with 0 power.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "043",
+  "rarity": "R"
+}

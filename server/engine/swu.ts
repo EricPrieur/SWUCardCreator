@@ -642,7 +642,49 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const p = self.controller
         const top = g.top(p, 7)
         const units = top.filter((c) => g.def(c).type === 'unit' && g.canPlay(p, c.id, { discount: 3 })).map((c) => c.id)
-        const pick = g.chooseOne(p, 'Kelleran Beq: a unit from the top 7 cards of your deck to play for 3 less', units, { ai: 'best', source: self.def.id, seen: top.map((c) => c.id) })
+        // The AI: the 4-drop that hits as it lands, paid for with the 8th resource (Dino's deck
+        // tech, the user, 2026-12-01: "bringing out 4 drops its first turn instead of a 3 drop";
+        // the best plays are Krrsantan's damage, Sabine Wren's, or Mon Mothma letting Kelleran
+        // attack a unit for 7 with Overwhelm). It took Captain Typho, Obi-Wan Kenobi or Blue
+        // Leader over them 37 times in 130. Each unit is worth its cost, and what it does now:
+        // Krrsantan the dearest enemy ground unit his damage defeats, Mon Mothma the dearest one
+        // Kelleran's attack defeats (a leader counts more), Sabine Wren a little (her damage is
+        // random); with nothing for them to hit, only their cost. In danger of dying (the enemy
+        // units' power reaches the base's HP left), a Sentinel comes first, Captain Typho (the user,
+        // 2026-12-01: "a good pick if you need a sentinel", otherwise the ping or kill)
+        const d = (id: string) => g.def(g.card(id)!)
+        const foesGround = enemy(g, self, (u) => u.arena === 'ground')
+        const worthOf = (id: string) => g.cost(g.unit(id)!) + (g.isLeader(g.unit(id)!) ? 4 : 0)
+        // The dearest enemy ground unit a hit of that much defeats (no Shield token), if any
+        const dearestKill = (amount: number) =>
+          foesGround.filter((u) => g.tokens(u, 'Shield') === 0 && left(g, u) <= amount).sort((a, b) => worthOf(b) - worthOf(a))[0]
+        const killOf = (id: string) => {
+          const text = d(id).text ?? ''
+          if (/resources you control minus 3/.test(text)) return { kill: dearestKill(g.player(p).resources.length - 3), hits: true }
+          if (/You may attack with another unit, even if it's exhausted/.test(text) && g.unit(self.id)) return { kill: dearestKill(g.power(g.unit(self.id)!)), hits: true }
+          if (/Discard 2 cards from a deck. You may deal damage to a unit equal to the difference/i.test(text)) return { kill: undefined, hits: false, random: enemy(g, self).length > 0 }
+          return { kill: undefined, hits: false }
+        }
+        const myBase = g.player(p).base
+        const baseLeft = g.def(myBase).hp - myBase.damage
+        const threat = enemy(g, self).reduce((sum, id) => sum + g.power(g.unit(id)!), 0)
+        const SAVES = 8
+        const punch = (id: string) => {
+          const k = killOf(id) as { kill?: string; hits: boolean; random?: boolean }
+          const kill = k.kill ? 2 + worthOf(k.kill) : k.hits && foesGround.length ? 1 : k.random ? 2 : 0
+          // In danger of dying: a Sentinel saves the base; so does a kill that brings their power
+          // below what the base has left
+          const saves = threat >= baseLeft && (d(id).keywords.sentinel || (k.kill && threat - g.power(g.unit(k.kill)!) < baseLeft)) ? SAVES : 0
+          return kill + saves
+        }
+        const scored = units.map((id) => ({ id, punch: punch(id), worth: d(id).cost + punch(id) })).sort((x, y) => y.worth - x.worth)
+        const hint = scored[0]
+        const pick = g.chooseOne(p, 'Kelleran Beq: a unit from the top 7 cards of your deck to play for 3 less', units, {
+          ai: hint?.id ?? 'best',
+          firm: !!hint?.punch,
+          source: self.def.id,
+          seen: top.map((c) => c.id),
+        })
         if (pick) {
           g.reveal(p, [pick], self)
           g.playCard(p, pick, { discount: 3 })
@@ -4581,8 +4623,15 @@ export const swuScripts: (CardScript & { card: string })[] = [
         // The AI: the enemy unit it takes the most from, the dearest on a tie. Its own Grit unit
         // only when that makes an attack on the base lethal (the user, 2026-11-30: legit at the
         // end, as a finisher; liberal use is not)
-        const foes = ids.filter((id) => g.controller(g.unit(id)!) !== self.controller)
-        const best = [...foes].sort((a, b) => left(g, b) - left(g, a) || g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        // Not into a Shield token, which takes the whole hit (the AI spent it on a shielded Axe
+        // Woves and on Finn: 2026-11-30), unless every enemy target has one
+        const enemies = ids.filter((id) => g.controller(g.unit(id)!) !== self.controller)
+        const unshielded = enemies.filter((id) => !g.unit(id)!.upgrades.some((u) => g.def(u).token && g.def(u).name === 'Shield'))
+        const foes = unshielded.length ? unshielded : enemies
+        // With Doctor Hemlock's Action still to come, one without a Weakness token: left at 1
+        // HP, the token defeats it (the user, 2026-11-30: a 2-action combo for 4 resources)
+        const clean = weaknessFollows(g, self.controller) ? foes.filter((id) => !g.unit(id)!.upgrades.some((u) => g.def(u).name === 'Weakness')) : []
+        const best = [...(clean.length ? clean : foes)].sort((a, b) => left(g, b) - left(g, a) || g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
         const lethal = gritLethal(g, self, ids)
         const pick = g.chooseOne(self.controller, 'No Disintegrations: deal damage to a non-leader unit, 1 less than its remaining HP', ids, { ai: lethal ?? best ?? ids[0], firm: true, source: self.def.id })
         if (pick && g.unit(pick)) g.damage(pick, left(g, pick) - 1, self)
@@ -4653,6 +4702,470 @@ export const swuScripts: (CardScript & { card: string })[] = [
     front: {
       triggersIf: { whenEnemyDefeated: (g, self) => !!g.unit(self.id) },
       whenEnemyDefeated: (g, self) => g.damage(baseOf(g.other(self.controller)), 1, self),
+    },
+  },
+  // --- Hemlock Bioweapons (melee.gg cd665813: Doctor Hemlock, Bioweapons Lab) ---
+  {
+    card: 'swu-HMW-003',
+    name: 'Doctor Hemlock',
+    subtitle: 'Emotion Has No Place Here',
+    text: '[Action [[1], Arrow]:] Give a Weakness token to a unit without a Weakness token on it.',
+    backText: '[On Attack:] You may give a Weakness token to a unit.',
+    front: {
+      actions: [
+        {
+          label: 'give a Weakness token to a unit without one',
+          resources: 1,
+          exhaust: true,
+          can: (g) => all(g, (u) => g.tokens(u.id, 'Weakness') === 0).length > 0,
+          run: (g, self) => {
+            const ids = all(g, (u) => g.tokens(u.id, 'Weakness') === 0)
+            const pick = g.chooseOne(self.controller, 'Doctor Hemlock: give a Weakness token to a unit without one', ids, { ai: weaknessTarget(g, self, ids) ?? 'harm', source: self.def.id })
+            if (pick) g.giveToken(pick, 'Weakness')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => giveWeakness(g, self, 'Doctor Hemlock: you may give a Weakness token to a unit'),
+    },
+  },
+  {
+    card: 'swu-HMW-042',
+    name: 'Dooku',
+    subtitle: 'Corruption Must Be Eradicated',
+    text: "[Overwhelm]\n[When Played:] You may ready another unit. If you do, heal damage from a base equal to that unit's cost.",
+    front: {
+      // Only an exhausted unit is readied. The AI: its dearest exhausted unit (the most healed,
+      // a Darth Sidious, Move Against the Jedi, turning it into damage), healing its own base
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const ids = all(g, (u) => u.id !== self.id && u.exhausted)
+        if (!ids.length) return
+        const mine = friendly(g, self, (u) => u.id !== self.id && u.exhausted).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const pick = g.chooseOne(p, "Dooku: you may ready another unit, then heal damage from a base equal to its cost", ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (!pick) return
+        const cost = g.cost(g.unit(pick)!)
+        g.ready(pick)
+        // Either base, damaged or not ("Choose" in the rules: what matches "a base"): an undamaged one of its own
+        // heals nothing, so readying never forces a heal on the enemy base (the AI declined to
+        // ready Darth Sidious for a second attack, its own base unhurt: 2026-11-30)
+        const bases = [baseOf(p), baseOf(g.other(p))]
+        const base = g.chooseOne(p, `Dooku: heal ${cost} damage from a base`, bases, { ai: baseOf(p), firm: true, source: self.def.id })
+        if (base) g.heal(base, cost, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-030',
+    name: 'Marrok',
+    subtitle: 'Mysterious Warrior',
+    text: '[Sentinel]\nWhile this unit is upgraded, he loses [Sentinel] and gains [Saboteur].',
+    front: {
+      gives: (_g, self, unit) => (unit.id === self.id && unit.upgrades.length > 0 ? { keywords: { saboteur: true }, loses: ['sentinel'] } : undefined),
+    },
+  },
+  {
+    card: 'swu-HMW-062',
+    name: 'Nuvo Vindi',
+    subtitle: 'Blue Shadow Perfected',
+    text: '[When Played:] You may give a Weakness token to a unit.\n[When an enemy unit with a Weakness token on it is defeated:] You may give a Weakness token to a unit. Use this ability only once each round.',
+    front: {
+      whenPlayed: (g, self) => giveWeakness(g, self, 'Nuvo Vindi: you may give a Weakness token to a unit'),
+      triggersIf: {
+        whenEnemyDefeated: (g, self) => !g.used(self) && !!self.otherUpgrades?.some((id) => g.def({ def: id }).name === 'Weakness'),
+      },
+      whenEnemyDefeated: (g, self) => {
+        if (g.used(self)) return
+        g.use(self)
+        giveWeakness(g, self, 'Nuvo Vindi: you may give a Weakness token to a unit')
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-057',
+    name: 'Owen Lars',
+    subtitle: 'Devoted Uncle',
+    text: '[Restore 2]\n[When Defeated:] Search the top 5 cards of your deck for a [{Force}] unit, reveal it, and draw it.',
+    front: {
+      whenDefeated: (g, self) => {
+        searchDeck(g, self, 5, (d) => d.type === 'unit' && d.traits.includes('Force'), 'a Force unit')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-049',
+    name: 'Shin Hati',
+    subtitle: 'Going Somewhere?',
+    text: 'While this is the only friendly non-leader ground unit, she gains [Sentinel].',
+    front: {
+      gives: (g, self, unit) =>
+        unit.id === self.id && friendly(g, self, (u) => u.arena === 'ground' && !g.isLeader(u)).length === 1 ? { keywords: { sentinel: true } } : undefined,
+    },
+  },
+  {
+    card: 'swu-IC27-026',
+    name: 'Darth Sidious',
+    subtitle: 'Move Against the Jedi',
+    text: '[Restore 3]\n[When you heal damage from your base:] Deal that much damage to an enemy unit.',
+    front: {
+      triggersIf: { whenBaseHealed: (g, self) => (self.dealt ?? 0) > 0 && enemy(g, self).length > 0 },
+      // The AI: the dearest enemy unit it defeats, else the biggest threat
+      whenBaseHealed: (g, self) => {
+        const amount = self.dealt ?? 0
+        const foes = enemy(g, self)
+        if (!amount || !foes.length) return
+        const kill = foes.filter((id) => g.tokens(id, 'Shield') === 0 && left(g, id) <= amount).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, `Darth Sidious: deal ${amount} damage to an enemy unit`, foes, { ai: kill ?? mostThreat(g, foes), source: self.def.id })
+        if (pick) g.damage(pick, amount, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-097',
+    name: 'Imperial Door Technician',
+    text: '[When Defeated:] Heal 2 damage from your base.',
+    front: {
+      whenDefeated: (g, self) => g.heal(baseOf(self.controller), 2, self),
+    },
+  },
+  {
+    card: 'swu-LAW-044',
+    name: 'Single Reactor Ignition',
+    text: "Defeat all units. For each enemy unit defeated this way, deal 1 damage to its controller's base.",
+    front: {
+      play: (g, self) => {
+        const foe = g.other(self.controller)
+        const theirs = enemy(g, self)
+        for (const id of all(g)) g.defeat(id, self)
+        const gone = theirs.filter((id) => !g.unit(id)).length
+        if (gone) g.damage(baseOf(foe), gone, self)
+      },
+    },
+  },
+  {
+    card: 'swu-JTL-078',
+    name: 'Direct Hit',
+    text: 'Defeat a non-leader [{Vehicle}] unit.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.hasTrait(u, 'Vehicle'))
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && g.hasTrait(u, 'Vehicle')).sort((a, b) => g.cost(g.unit(b)!) + threat(g, b) - g.cost(g.unit(a)!) - threat(g, a))
+        const pick = g.chooseOne(self.controller, 'Direct Hit: defeat a non-leader Vehicle unit', ids, { ai: foes[0] ?? 'harm', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SOR-170',
+    name: 'Power Failure',
+    text: 'Defeat any number of upgrades on a unit.',
+    front: {
+      // The AI: an enemy unit's upgrades that help it (not a Weakness token or a Condition), or a
+      // friendly unit's that hurt it, whichever unit gains the most
+      play: (g, self) => {
+        const p = self.controller
+        const ids = all(g, (u) => u.upgrades.length > 0)
+        if (!ids.length) return
+        const worth = (upgrade: { def: string }) => {
+          const d = g.def(upgrade)
+          return (d.power ?? 0) + (d.hp ?? 0) + (d.traits.includes('Condition') ? -3 : d.token ? 0 : 1)
+        }
+        const gain = (id: string) => {
+          const u = g.unit(id)!
+          const mine = g.controller(u) === p
+          return u.upgrades.reduce((s, up) => s + Math.max(0, mine ? -worth(up) : worth(up)), 0)
+        }
+        const best = [...ids].sort((a, b) => gain(b) - gain(a))[0]
+        const target = g.chooseOne(p, 'Power Failure: choose a unit to defeat upgrades on', ids, { ai: gain(best) > 0 ? best : 'harm', source: self.def.id })
+        if (!target) return
+        const unit = g.unit(target)!
+        const mine = g.controller(unit) === p
+        const ups = unit.upgrades.map((u) => u.id)
+        const wanted = unit.upgrades.filter((up) => (mine ? -worth(up) : worth(up)) > 0).map((u) => u.id)
+        const picks = g.choose(p, `Power Failure: defeat any number of upgrades on ${g.name(target)}`, ups, {
+          min: 0,
+          max: ups.length,
+          ai: wanted.length ? `ids:${wanted.join(',')}` : 'none',
+          source: self.def.id,
+        })
+        for (const id of picks) g.defeatUpgrade(id)
+      },
+    },
+  },
+  // --- Lando Blue (darkcamillus) and Lando Yellow (swu-competitivehub.com 39567, 39570) ---
+  {
+    card: 'swu-HMW-081',
+    name: 'Alliance Shield Generator',
+    text: "[Fortify]\nIf attached base would be dealt 5 or more damage, prevent that damage. If you do, defeat this upgrade and draw a card.",
+    front: { guardsBase: 5 },
+  },
+  {
+    card: 'swu-ASH-207',
+    name: 'Heroic Purrgil',
+    text: "[Ambush]\nWhile attacking using [Ambush], this unit gets +2/+0.",
+    front: { ambushPower: 2 },
+  },
+  {
+    card: 'swu-HMW-094',
+    name: 'Sando Aqua Monster',
+    text: "[Grit]\n[When Played:] If you control a [[{Naboo}]] base, you may defeat any number of ground units with combined power equal to or less than this unit's power. Deal damage to this unit equal to the combined power of the defeated units.",
+    front: {
+      // The AI: the enemy ground units worth the most (a leader unit counts more) whose power fits
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.def(g.player(p).base).traits.includes('Naboo')) return
+        const me = g.unit(self.id)
+        if (!me) return
+        const budget = g.power(me)
+        const ids = all(g, (u) => u.arena === 'ground' && u.id !== self.id)
+        const foes = enemy(g, self, (u) => u.arena === 'ground').slice(0, 12)
+        // Each unit a card off their board (it eats 2 or 3 small ones, or 1: the user,
+        // 2026-11-30; it left Spy tokens of 0 power behind, worth nothing to it)
+        const worth = (id: string) => 1 + g.cost(g.unit(id)!) + (g.isLeader(g.unit(id)!) ? 4 : 0) + 0.3 * g.power(g.unit(id)!)
+        let best: string[] = []
+        let bestWorth = 0
+        for (let mask = 1; mask < 1 << foes.length; mask++) {
+          const set = foes.filter((_, i) => mask & (1 << i))
+          const power = set.reduce((s, id) => s + g.power(g.unit(id)!), 0)
+          const w = set.reduce((s, id) => s + worth(id), 0)
+          if (power <= budget && w > bestWorth) [best, bestWorth] = [set, w]
+        }
+        const picks = g.choose(p, `Sando Aqua Monster: you may defeat any number of ground units with combined power ${budget} or less`, ids, {
+          min: 0,
+          max: ids.length,
+          ai: best.length ? `ids:${best.join(',')}` : 'none',
+          source: self.def.id,
+        })
+        // Those that fit, in the order chosen
+        let power = 0
+        const taken: string[] = []
+        for (const id of picks) {
+          const u = g.unit(id)
+          if (!u || power + g.power(u) > budget) continue
+          power += g.power(u)
+          taken.push(id)
+        }
+        for (const id of taken) g.defeat(id, self)
+        if (power > 0 && g.unit(self.id)) g.damage(self.id, power, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-043',
+    name: 'Corona Four',
+    subtitle: 'Justice for Alderaan',
+    text: "[On Attack:] You may give a unit -2/-0 for this phase.\n[When Defeated:] You may defeat a non‑leader unit with 0 power.",
+    front: {
+      // The AI: the unit it attacks (less damage back), else the enemy unit that does the most
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => g.power(u) > 0)
+        const target = self.attack?.target
+        const defender = target && target !== 'base' && g.unit(target) && g.power(g.unit(target)!) > 0 ? target : undefined
+        const pick = g.chooseOne(self.controller, 'Corona Four: you may give a unit -2/-0 for this phase', ids, {
+          optional: true,
+          ai: defender ?? mostThreat(g, enemy(g, self, (u) => g.power(u) > 0)) ?? 'none',
+          source: self.def.id,
+        })
+        if (pick) g.buff(pick, -2, 0, 'phase')
+      },
+      whenDefeated: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.power(u) <= 0)
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && g.power(u) <= 0).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Corona Four: you may defeat a non-leader unit with 0 power', ids, { optional: true, ai: foes[0] ?? 'none', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-056',
+    name: 'Yoda',
+    subtitle: 'Trickster in Exile',
+    text: "[Hidden]\n[When Defeated:] You may put this card from your discard pile on top of your deck. If you do, heal 2 damage from your base.",
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const owner = ([p, g.other(p)] as PlayerId[]).find((q) => g.player(q).discard.some((c) => c.id === self.id))
+        if (owner === undefined) return
+        if (!g.may(p, 'Yoda: put this card from your discard pile on top of your deck, and heal 2 damage from your base?', { ai: true, source: self.def.id })) return
+        const pl = g.player(owner)
+        const card = pl.discard.find((c) => c.id === self.id)!
+        pl.discard = pl.discard.filter((c) => c !== card)
+        pl.deck.unshift(card)
+        g.log(`${pl.name} puts Yoda on top of their deck`, owner)
+        g.heal(baseOf(p), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-234',
+    name: 'Ritual Dragon',
+    text: "[Saboteur]\nWhile you control a [[{Tatooine}]] base, friendly units enter play ready.",
+    front: {
+      // Each friendly unit played while it is in play, itself too (it doesn't say "other": the
+      // user, 2026-11-30), with a Tatooine base
+      whenYouPlay: (g, self) => {
+        if (self.otherDef?.type !== 'unit') return
+        if (!g.def(g.player(self.controller).base).traits.includes('Tatooine')) return
+        const u = self.other ? g.unit(self.other) : undefined
+        if (u && u.exhausted && g.controller(u) === self.controller) g.ready(u.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-229',
+    name: 'The Master Codebreaker',
+    subtitle: 'High Stakes',
+    text: "The first [[{Gambit}]] card you play each round costs [1] less.\n[When Played:] Search the top 8 cards of your deck for a [[{Gambit}]] card, reveal it, and draw it.",
+    front: {
+      // The first Gambit card each round: counted from when he is in play
+      costsLess: (g, self, card) => (card.traits.includes('Gambit') && !g.used(self, 'gambit') ? 1 : 0),
+      costedLess: (g, self) => g.use(self, 'gambit'),
+      whenPlayed: (g, self) => {
+        searchDeck(g, self, 8, (card) => card.traits.includes('Gambit'), 'a [Gambit] card')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-167',
+    name: 'Lando Calrissian',
+    subtitle: 'Check This Out',
+    text: "[When Played:] Return 3 friendly resources to their owners' hands. Then, you may resource up to 3 cards from your hand.",
+    front: {
+      // The AI returns exhausted resources first, not its Plot cards, the dearest it can play;
+      // then resources as many: its Plot cards first while its leader is to deploy, then the
+      // dearest cards in hand, not those just returned unless it must
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const pl = g.player(p)
+        const count = Math.min(3, pl.resources.length)
+        if (!count) return
+        const plot = (c: { def: string }) => !!g.def(c).keywords?.plot
+        const back = [...pl.resources]
+          .sort((a, b) => Number(b.exhausted) - Number(a.exhausted) || Number(plot(a.card)) - Number(plot(b.card)) || g.def(b.card).cost - g.def(a.card).cost)
+          .slice(0, count)
+          .map((r) => r.card.id)
+        const ids = pl.resources.map((r) => r.card.id)
+        const picks = g.choose(p, 'Lando Calrissian: return 3 friendly resources to their owner’s hand', ids, { min: count, max: count, ai: `ids:${back.join(',')}`, firm: true, source: self.def.id })
+        for (const id of picks) {
+          const r = pl.resources.find((x) => x.card.id === id)
+          if (!r) continue
+          pl.resources = pl.resources.filter((x) => x !== r)
+          pl.hand.push(r.card)
+        }
+        g.log(`${pl.name} returns ${picks.length} resources to their hand`, p)
+        const returned = new Set(picks)
+        const deploys = !pl.leader.deployed
+        const hand = [...pl.hand].sort(
+          (a, b) => Number(returned.has(a.id)) - Number(returned.has(b.id)) || (deploys ? Number(plot(b)) - Number(plot(a)) : 0) || g.def(b).cost - g.def(a).cost,
+        )
+        const again = hand.slice(0, picks.length).map((c) => c.id)
+        const resourced = g.choose(p, 'Lando Calrissian: you may resource up to 3 cards from your hand', pl.hand.map((c) => c.id), {
+          min: 0,
+          max: 3,
+          ai: again.length ? `ids:${again.join(',')}` : 'none',
+          source: self.def.id,
+        })
+        for (const id of resourced) g.resourceFromHand(p, id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-077',
+    name: 'Ryder Azadi',
+    subtitle: 'Restored Governor',
+    text: "[Restore 1]\n[When Played:] Name a card. While this unit is in play, opponents can't play cards with that name.",
+    front: {
+      // The AI: the name the opponent is likeliest to play and most hurt to lose, by their cards
+      // in hand and deck (its dearer events first)
+      whenPlayed: (g, self) => {
+        const foe = g.other(self.controller)
+        const pl = g.player(foe)
+        const cards = [...pl.hand, ...pl.deck, ...pl.resources.filter((r) => g.def(r.card).keywords?.plot || g.def(r.card).keywords?.smuggle).map((r) => r.card)]
+        const score: Record<string, number> = {}
+        for (const c of cards) {
+          const d = g.def(c)
+          if (d.type === 'leader' || d.token) continue
+          score[d.name] = (score[d.name] ?? 0) + 1 + 0.3 * d.cost + (d.type === 'event' ? 1 : 0)
+        }
+        for (const c of pl.hand) {
+          const d = g.def(c)
+          if (score[d.name] !== undefined) score[d.name] += 1
+        }
+        const names = Object.keys(score).sort()
+        if (!names.length) return
+        const wanted = [...names].sort((a, b) => score[b] - score[a])[0]
+        const pick = g.option(self.controller, 'Ryder Azadi: name a card', names, { ai: names.indexOf(wanted), source: self.def.id })
+        g.banWhile(foe, names[pick], self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IBH-052',
+    name: 'Watch This',
+    text: "Return a non-leader unit that costs 6 or less to its owner's hand. Exhaust each other enemy unit in the same arena.",
+    front: {
+      // The AI: the dearest enemy unit it can return (its upgrades go with it)
+      play: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.cost(u) <= 6)
+        const worth = (id: string) => g.cost(g.unit(id)!) + g.unit(id)!.upgrades.length * 1.5 + 0.2 * threat(g, id)
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && g.cost(u) <= 6).sort((a, b) => worth(b) - worth(a))
+        const pick = g.chooseOne(self.controller, 'Watch This: return a non-leader unit that costs 6 or less to its owner’s hand', ids, { ai: foes[0] ?? ids[0], firm: true, source: self.def.id })
+        if (!pick) return
+        const arena = g.unit(pick)!.arena
+        g.returnToHand(pick)
+        for (const id of enemy(g, self, (u) => u.arena === arena && !u.exhausted)) g.exhaust(id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-236',
+    name: 'Far Far Away',
+    text: "Return a friendly non-leader unit to its owner's hand. If you do, return an enemy non-leader unit to its owner's hand.",
+    front: {
+      // The AI: its own unit worth replaying (a When Played, the most damaged, the cheapest), then
+      // the dearest enemy unit
+      play: (g, self) => {
+        const mine = friendly(g, self, (u) => !g.isLeader(u))
+        if (!mine.length) return
+        const again = (id: string) => {
+          const u = g.unit(id)!
+          return (/\[When Played/.test(g.def(u).text ?? '') ? 3 : 0) + u.damage * 0.5 - 0.3 * g.cost(u) - u.upgrades.length * 1.5
+        }
+        const own = g.chooseOne(self.controller, 'Far Far Away: return a friendly non-leader unit to its owner’s hand', mine, {
+          ai: [...mine].sort((a, b) => again(b) - again(a))[0],
+          firm: true,
+          source: self.def.id,
+        })
+        if (!own) return
+        g.returnToHand(own)
+        const worth = (id: string) => g.cost(g.unit(id)!) + g.unit(id)!.upgrades.length * 1.5
+        const foes = enemy(g, self, (u) => !g.isLeader(u)).sort((a, b) => worth(b) - worth(a))
+        const pick = g.chooseOne(self.controller, 'Far Far Away: return an enemy non-leader unit to its owner’s hand', foes, { ai: foes[0], firm: true, source: self.def.id })
+        if (pick) g.returnToHand(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-132',
+    name: 'The Tree Remembers',
+    text: "An enemy unit loses all abilities for this phase. If it costs 3 or less, defeat it.",
+    front: {
+      // The AI: the dearest enemy unit that costs 3 or less (defeated), else the one doing most
+      play: (g, self) => {
+        const foes = enemy(g, self)
+        const cheap = foes.filter((id) => g.cost(g.unit(id)!) <= 3 && !g.isLeader(g.unit(id)!)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'The Tree Remembers: an enemy unit loses all abilities for this phase; if it costs 3 or less, defeat it', foes, {
+          ai: cheap[0] ?? mostThreat(g, foes),
+          firm: true,
+          source: self.def.id,
+        })
+        if (!pick) return
+        g.blankForPhase(pick)
+        const u = g.unit(pick)
+        if (u && g.cost(u) <= 3) g.defeat(pick, self)
+      },
     },
   },
 ]
@@ -4892,7 +5405,7 @@ function annihilator(g: Game, self: Self) {
 
 // A When Defeated worth taking (No Glory, Only Results) or using again (Chimaera): divided
 // damage, an enemy unit defeated
-const STEAL_DEFEATED = /When Defeated:\] (?:Deal \d+ damage divided|You may defeat an enemy unit)/
+const STEAL_DEFEATED = /When Defeated:\] (?:Deal \d+ damage divided|You may defeat an enemy unit|Deal \d+ damage to each enemy unit)/
 const STEAL_WORTH = 6
 // What a friendly unit's When Defeated would do now, for Chimaera's AI: an enemy unit defeated,
 // the divided damage, else about half its cost; nothing for one with nothing to do it to
@@ -4995,4 +5508,31 @@ function justifier(g: Game, self: Self) {
   const best = [...(ready.length ? ready : mine)].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
   const to = g.chooseOne(p, 'Justifier: give an Advantage token to a unit', all(g), { ai: best ?? 'help', source: self.def.id })
   if (to) g.giveToken(to, 'Advantage')
+}
+
+// --- Hemlock Bioweapons's helpers ---
+
+// Where the AI puts a Weakness token (-1/-1): an enemy unit it defeats (the dearest), the enemy
+// unit it is attacking, else the biggest threat
+function weaknessTarget(g: Game, self: Self, ids: string[]) {
+  const foes = enemy(g, self).filter((id) => ids.includes(id))
+  if (!foes.length) return undefined
+  const kill = foes.filter((id) => left(g, id) <= 1).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+  const target = self.attack?.target
+  const defender = target && target !== 'base' && foes.includes(target) ? target : undefined
+  return kill ?? defender ?? mostThreat(g, foes)
+}
+// "You may give a Weakness token to a unit."
+function giveWeakness(g: Game, self: Self, text: string) {
+  const ids = all(g)
+  if (!ids.length) return
+  const pick = g.chooseOne(self.controller, text, ids, { optional: true, ai: weaknessTarget(g, self, ids) ?? 'none', source: self.def.id })
+  if (pick) g.giveToken(pick, 'Weakness')
+}
+// Doctor Hemlock's Action still to come this round: his leader side ready and a resource to pay
+// its 1 (the card being played already paid for)
+function weaknessFollows(g: Game, p: PlayerId) {
+  const player = g.player(p)
+  if (player.leader.deployed || g.def(player.leader).name !== 'Doctor Hemlock' || !g.leaderReady(p)) return false
+  return player.resources.filter((r) => !r.exhausted).length + g.credits(p) >= 1
 }

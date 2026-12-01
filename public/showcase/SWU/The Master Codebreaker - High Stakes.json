@@ -1,0 +1,15 @@
+{
+  "id": "swu-LAW-229",
+  "frameId": "unit-cunning",
+  "name": "The Master Codebreaker",
+  "subtitle": "High Stakes",
+  "trait": "Underworld",
+  "text": "The first [[{Gambit}]] card you play each round costs [1] less.\n[When Played:] Search the top 8 cards of your deck for a [[{Gambit}]] card, reveal it, and draw it.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "229",
+  "rarity": "R"
+}

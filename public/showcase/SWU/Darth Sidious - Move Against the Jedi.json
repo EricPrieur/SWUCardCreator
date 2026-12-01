@@ -1,0 +1,15 @@
+{
+  "id": "swu-IC27-026",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Darth Sidious",
+  "subtitle": "Move Against the Jedi",
+  "trait": "Force, Separatist, Sith",
+  "text": "[Restore 3]\n[When you heal damage from your base:] Deal that much damage to an enemy unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 8,
+  "setCode": "IC27",
+  "number": "026",
+  "rarity": "R"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "swu-SHD-055",
+  "frameId": "unit-vigilance",
+  "name": "Moisture Farmer",
+  "trait": "Fringe",
+  "text": "[Restore 2]",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 4,
+  "setCode": "SHD",
+  "number": "055",
+  "rarity": "C"
+}

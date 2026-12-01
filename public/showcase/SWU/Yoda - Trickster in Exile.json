@@ -1,0 +1,15 @@
+{
+  "id": "swu-HMW-056",
+  "frameId": "unit-cunning-vigilance-heroism",
+  "name": "Yoda",
+  "subtitle": "Trickster in Exile",
+  "trait": "Force, Fringe, Jedi",
+  "text": "[Hidden]\n[When Defeated:] You may put this card from your discard pile on top of your deck. If you do, heal 2 damage from your base.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "056",
+  "rarity": "L"
+}

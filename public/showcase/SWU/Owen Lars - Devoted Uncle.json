@@ -1,0 +1,15 @@
+{
+  "id": "swu-LOF-057",
+  "frameId": "unit-vigilance",
+  "name": "Owen Lars",
+  "subtitle": "Devoted Uncle",
+  "trait": "Fringe",
+  "text": "[Restore 2]\n[When Defeated:] Search the top 5 cards of your deck for a [{Force}] unit, reveal it, and draw it.",
+  "unique": true,
+  "cost": 1,
+  "power": 0,
+  "hp": 3,
+  "setCode": "LOF",
+  "number": "057",
+  "rarity": "U"
+}

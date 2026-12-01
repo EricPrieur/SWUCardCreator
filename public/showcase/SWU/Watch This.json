@@ -1,0 +1,12 @@
+{
+  "id": "swu-IBH-052",
+  "frameId": "event-cunning",
+  "name": "Watch This",
+  "trait": "Gambit",
+  "text": "Return a non-leader unit that costs 6 or less to its owner's hand. Exhaust each other enemy unit in the same arena.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "IBH",
+  "number": "052",
+  "rarity": "S"
+}

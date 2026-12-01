@@ -1,0 +1,12 @@
+{
+  "id": "swu-JTL-078",
+  "frameId": "event-vigilance",
+  "name": "Direct Hit",
+  "trait": "Tactic",
+  "text": "Defeat a non-leader [{Vehicle}] unit.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "JTL",
+  "number": "078",
+  "rarity": "C"
+}

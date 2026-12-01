@@ -6,14 +6,14 @@
 //
 //   node tools/swu-import.ts <swudb deck id or URL> [more decks…]
 //   node tools/swu-import.ts https://swuforge.com/decks/<id> [more decks…]   (SWU Forge, id forge-<id>)
-//   node tools/swu-import.ts https://www.swu-competitivehub.com/decklist/<id>/   (id hub-<id>)
+//   node tools/swu-import.ts https://www.swu-competitivehub.com/decklist/<id>/   (id hub-<id>, its sideboard too; NAME=… names it)
 //   node tools/swu-import.ts https://swudb.com/card/LAW/222 [more cards…]   (single cards, in no deck)
 //
 // Cached: each printing's data in public/showcase/SWU/raw, each image once. The card text is
 // put in the Creator's markup ([When Played:], [Sentinel], [{Trait}]), so the engine reads its
 // keywords and scripts (engine/swu.ts) are keyed by it as for DUNE.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
@@ -106,6 +106,8 @@ export function markup(text = '') {
       // Bold first (held as …), so the tag rule below doesn't take {b} for a keyword
       .replace(/\{b\}([\s\S]*?)\{\/b\}/g, '$1')
       .replace(/\{trait\}([^{]+)\{\/trait\}/g, '[{$1}]')
+      // A keyword tagged {keyword}…{/keyword} (Alliance Shield Generator's Fortify)
+      .replace(/\{keyword\}([^{]+)\{\/keyword\}/gi, '[$1]')
       // A trait swudb capitalised ({Fighter})
       .replace(/\{([A-Z][a-z]+)\}/g, '[{$1}]')
       .replace(/\{R(\d+)\}/g, '[$1]')
@@ -353,7 +355,7 @@ for (const arg of process.argv.slice(2)) {
         break
       }
     }
-    type HubDeck = { metadata: { name: string }; leader: { id: string }; base: { id: string }; deck: { id: string; count: number }[] }
+    type HubDeck = { metadata: { name: string }; leader: { id: string }; base: { id: string }; deck: { id: string; count: number }[]; sideboard?: { id: string; count: number }[] }
     const deck: HubDeck = JSON.parse(tail.slice(0, end))
     writeFileSync(`${raw}hub-${hubId}.json`, JSON.stringify(deck))
     const card = (code: string) => {
@@ -364,11 +366,63 @@ for (const arg of process.argv.slice(2)) {
     const base = await card(deck.base.id)
     const cards: { id: string; count: number }[] = []
     for (const { id: code, count } of deck.deck) if (count > 0) cards.push({ id: await card(code), count })
-    for (const id of [leader, base, ...cards.map((c) => c.id)]) await tokensOf(id)
-    const name = deck.metadata.name
+    // Its sideboard too, as the Deck Builder's Sideboard tab keeps one
+    const sideboard: { id: string; count: number }[] = []
+    for (const { id: code, count } of deck.sideboard ?? []) if (count > 0) sideboard.push({ id: await card(code), count })
+    for (const id of [leader, base, ...cards.map((c) => c.id), ...sideboard.map((c) => c.id)]) await tokensOf(id)
+    // NAME: the deck's name in the Featured Decks (one deck at a time), else the hub's
+    const name = process.env.NAME ?? deck.metadata.name
     const id = `hub-${hubId}`
-    feature({ id, name, leader, base, cards })
+    feature({ id, name, leader, base, cards, ...(sideboard.length ? { sideboard } : {}) })
     console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
+    continue
+  }
+  // A decklist as text, as melee.gg shows one (its pages refuse scripts, so it is copied from
+  // the page): "# Deck name" and "id: melee-…" lines, then "3 Dooku | Corruption Must Be
+  // Eradicated" lines under headings ("Leader (1)", "Base (1)", "Sideboard (10)"). Each card is
+  // found on swudb by its name and subtitle.
+  if (/\.txt$/i.test(arg)) {
+    const lines = readFileSync(arg, 'utf8').split(/\r?\n/).map((l) => l.trim())
+    const name = lines.find((l) => l.startsWith('# '))?.slice(2).trim()
+    const id = lines.find((l) => /^id:/i.test(l))?.replace(/^id:\s*/i, '')
+    if (!name || !id) throw new Error(`${arg}: a "# Deck name" line and an "id: …" line are needed`)
+    const found = async (cardName: string, title?: string) => {
+      const response = await fetch(`https://swudb.com/api/search/${encodeURIComponent(`"${cardName}"`)}?sortdir=asc&grouping=cards&sortorder=name`)
+      const result: { printings: { cardName: string; cardTitle: string | null; isToken: boolean; expansionAbbreviation: string; cardNumber: string }[] } = await response.json()
+      // Matched whatever the case (melee.gg prints Honnah's "OINK! SQUEE!", swudb "Oink! Squee!")
+      const same = (x: string | null | undefined, y: string | undefined) => (x ?? '').toLowerCase() === (y ?? '').toLowerCase()
+      const p = result.printings.find((p) => !p.isToken && same(p.cardName, cardName) && same(p.cardTitle, title))
+      if (!p) throw new Error(`Not on swudb: ${cardName}${title ? ` | ${title}` : ''}`)
+      return add(p.expansionAbbreviation, p.cardNumber)
+    }
+    let section = ''
+    let leader = ''
+    let base = ''
+    const cards: { id: string; count: number }[] = []
+    const sideboard: { id: string; count: number }[] = []
+    for (const line of lines) {
+      const heading = line.match(/^([A-Za-z ]+) \(\d+\)$/)
+      if (heading) {
+        section = heading[1].toLowerCase()
+        continue
+      }
+      const entry = line.match(/^(\d+) (.+?)(?: \| (.+))?$/)
+      if (!entry || !section) continue
+      const cardId = await found(entry[2], entry[3])
+      const count = Number(entry[1])
+      if (section === 'leader') leader = cardId
+      else if (section === 'base') base = cardId
+      else {
+        const list = section === 'sideboard' ? sideboard : cards
+        const had = list.find((c) => c.id === cardId)
+        if (had) had.count += count
+        else list.push({ id: cardId, count })
+      }
+    }
+    if (!leader || !base) throw new Error(`${arg}: no leader or base`)
+    for (const cardId of [leader, base, ...cards.map((c) => c.id), ...sideboard.map((c) => c.id)]) await tokensOf(cardId)
+    feature({ id, name, leader, base, cards, ...(sideboard.length && { sideboard }) })
+    console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, sideboard ${sideboard.reduce((s, c) => s + c.count, 0)}`)
     continue
   }
   const deckId = arg.replace(/^.*\/deck\//, '').replace(/[/?#].*$/, '')
@@ -390,6 +444,12 @@ for (const arg of process.argv.slice(2)) {
   console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
 }
 showcase.cards.sort((a, b) => (a as unknown as { set: string; number: string }).set.localeCompare((b as unknown as { set: string }).set) || (a as unknown as { number: string }).number.localeCompare((b as unknown as { number: string }).number))
-writeFileSync(showcaseFile, JSON.stringify(showcase, null, 2))
-writeFileSync(featuredFile, JSON.stringify(featured, null, 2))
+// Each written whole, then put in place: a simulation run starting meanwhile (a gauntlet) never
+// reads half a file
+const writeWhole = (file: string, data: unknown) => {
+  writeFileSync(`${file}.tmp`, JSON.stringify(data, null, 2))
+  renameSync(`${file}.tmp`, file)
+}
+writeWhole(showcaseFile, showcase)
+writeWhole(featuredFile, featured)
 console.log(`${showcase.cards.length} SWU cards in ${dir}`)

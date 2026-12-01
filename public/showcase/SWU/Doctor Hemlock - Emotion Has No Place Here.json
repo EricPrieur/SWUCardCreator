@@ -1,0 +1,16 @@
+{
+  "id": "swu-HMW-003",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Doctor Hemlock",
+  "subtitle": "Emotion Has No Place Here",
+  "trait": "Imperial, Official",
+  "text": "[Action [[1], Arrow]:] Give a Weakness token to a unit without a Weakness token on it.",
+  "backText": "[On Attack:] You may give a Weakness token to a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "003",
+  "rarity": "C"
+}

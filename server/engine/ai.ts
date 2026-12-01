@@ -1,5 +1,5 @@
 import { applyAction, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, traitsOf, waitingFor } from './game.ts'
-import type { Action, CardDef, GameState, PlayerId, Prompt, UnitState } from './types.ts'
+import type { Action, CardDef, GameState, PlayerId, PlayerState, Prompt, UnitState } from './types.ts'
 
 // The opponent to play against. Before the action phase it follows a few rules of thumb. In it,
 // it looks ahead: each move it may make is played out on a copy of the game, the questions the
@@ -12,7 +12,18 @@ import type { Action, CardDef, GameState, PlayerId, Prompt, UnitState } from './
 // rank, when given, orders the moves worth making (those that gain enough) instead of their gain.
 export type Weighed = { action: Action; gain: number; rank?: number }
 export function chooseAction(state: GameState, p: PlayerId, why?: Weighed[]): Action | undefined {
-  const move = chooseMove(state, p, why)
+  let move = chooseMove(state, p, why)
+  // ON flipdeep (on trial, 2026-12-01): on the leader's flip turn (its deploy among the moves), the
+  // move chosen is checked against sequences of its own moves (the user: "give 2-3 more times to
+  // the AI to figure out the best path, and allow it to go deeper"): Lando's ability, deploy, then
+  // the big card, where each move judged alone put a smaller card first
+  if (ON.has('flipdeep') && move && !state.prompt && state.phase === 'action' && legalActions(state, p).some((a) => a.type === 'deploy')) {
+    const better = flipPlan(state, p, move)
+    if (better) {
+      why?.push({ action: better.move, gain: better.gain })
+      move = better.move
+    }
+  }
   // Its Credit tokens at risk (an enemy Arvel Skeen): it pays with them first, its resources kept
   if (move && (move.type === 'play' || move.type === 'ability') && !state.prompt && creditsAtRisk(state, p) && state.players[p].credits?.length) return { ...move, creditsFirst: true }
   return move
@@ -263,6 +274,84 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
     done,
     why,
   )
+}
+
+// The flip-turn plan (ON flipdeep): each first move worth a look (the most promising at a
+// glance, the deploy and the leader's ability always among them, and the move the AI chose), then
+// its own best next moves, up to FLIP_DEPTH in all, the opponent's most obvious reply in between:
+// the move on their board (an attack, an ability, a deploy; their hand unseen) that hurts it most,
+// or passing (the user, 2026-12-01: "make sure the plan include at least the first most obvious
+// move from the opponent board"). A beam of FLIP_BEAM moves at each step, each judged at a glance;
+// the first move's timing counted. The usual choice stands unless another's line beats its own by
+// FLIP_MARGIN, and a winning move always stands. FLIP_BUDGET times the usual time, past which it
+// goes by what it has. Only the first move is made: at its next action, the AI plans again from
+// the board as the opponent left it.
+const FLIP_DEPTH = 3
+const FLIP_FIRST = 6
+const FLIP_BEAM = 4
+const FLIP_BUDGET = 3
+const FLIP_MARGIN = 1.5
+function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
+  const deadline = performance.now() + BUDGET * FLIP_BUDGET
+  const foe: PlayerId = p === 0 ? 1 : 0
+  const actions = legalActions(state, p)
+  const ownTurn = (s: GameState) => s.phase === 'action' && !s.prompt && !s.players[p].passedForPhase
+  const next = (s: GameState) => legalActions(s, p).filter((a) => a.type !== 'pass' && a.type !== 'initiative')
+  // The opponent's most obvious reply on their board, the board after it, its turn again
+  const reply = (s: GameState): GameState => {
+    if (s.phase !== 'action' || s.prompt || !waitingFor(s).includes(foe)) return s
+    let worst: GameState | undefined
+    let worstValue = evaluate(s, p)
+    for (const r of legalActions(s, foe)) {
+      if (r.type === 'play' || r.type === 'pass' || r.type === 'initiative' || performance.now() > deadline) continue
+      const after = outcome(s, foe, r, p, false)
+      if (!after) continue
+      const value = evaluate(after, p)
+      if (value < worstValue) [worst, worstValue] = [after, value]
+    }
+    const back = worst ?? s
+    return back.phase === 'action' && !back.prompt ? { ...back, active: p } : back
+  }
+  // The best value reachable from its turn in `depth` more moves of its own (it may stop there)
+  const reach = (s: GameState, depth: number): number => {
+    const here = evaluate(s, p)
+    if (depth <= 0 || !ownTurn(s) || performance.now() > deadline) return here
+    const base = { ...s, active: p }
+    const scored: { after: GameState; value: number }[] = []
+    for (const m of next(base)) {
+      if (performance.now() > deadline) break
+      const after = outcome(base, p, m, p, false)
+      if (after) scored.push({ after, value: evaluate(after, p) })
+    }
+    let best = here
+    for (const t of scored.sort((a, b) => b.value - a.value).slice(0, FLIP_BEAM)) best = Math.max(best, reach(reply(t.after), depth - 1))
+    return best
+  }
+  const line = (m: Action) => {
+    if (m.type === 'pass' || m.type === 'initiative') return evaluate(reply({ ...state, active: foe }), p)
+    const after = outcome(state, p, m, p, false)
+    return after ? reach(reply(after), FLIP_DEPTH - 1) + timing(state, p, m, actions) : -Infinity
+  }
+  const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
+  // A move that wins stands
+  const won = chosen.type !== 'pass' && chosen.type !== 'initiative' ? outcome(state, p, chosen, p, false) : undefined
+  if (won?.phase === 'over' && won.winner === p) return undefined
+  const glance = next(state)
+    .map((m) => ({ m, after: outcome(state, p, m, p, false) }))
+    .filter((t) => t.after)
+    .map((t) => ({ m: t.m, value: evaluate(t.after!, p) + timing(state, p, t.m, actions) }))
+    .sort((a, b) => b.value - a.value)
+  const firsts = glance.filter((t, i) => i < FLIP_FIRST || t.m.type === 'deploy' || (t.m.type === 'ability' && t.m.source === 'leader')).map((t) => t.m)
+  const own = line(chosen)
+  let best: { move: Action; value: number } | undefined
+  for (const m of firsts) {
+    if (performance.now() > deadline) break
+    if (same(m, chosen)) continue
+    const value = line(m)
+    if (!best || value > best.value) best = { move: m, value }
+  }
+  if (!best || best.value - own <= FLIP_MARGIN) return undefined
+  return { move: best.move, gain: Math.round((best.value - own) * 100) / 100 }
 }
 
 // A leader's action that plays a card (Shaddam IV's): it comes back each round, so a card played
@@ -542,8 +631,216 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     upgradesForLeader(state, p, move) -
     upgradeIntoCostRemoval(state, p, move) -
     playsBlanked(state, p, move) +
-    pilotsItsKind(state, p, move, actions)
+    pilotsItsKind(state, p, move, actions) -
+    wipesOwnBoard(state, p, move) +
+    condemnsLeader(state, p, move) +
+    roundOnePing(state, p, move, actions) -
+    intoSteal(state, p, move) -
+    oneShortOfWeakness(state, p, move) +
+    leftAtOne(state, p, move) +
+    deploysWithCredit(state, p, move, actions) -
+    feedsRamp(state, p, move)
   )
+}
+
+// An enemy Ima-Gun Di (When Defeated: fewer resources, resource 2) without a target to die into:
+// the first unit played in her arena that defeats her as she attacks gives her one. Her side then
+// skips a resource, she trades into it and ramps back 2 ahead, its leader deployed a turn sooner
+// (the user, 2026-12-01, of Luke's Captain Typho into Mace Red: "its a blowout when that
+// happens"). Not while her side has more resources than ours (no ramp), and less once its leader
+// is out. Off: AI_OFF=feedramp
+const FEEDS_RAMP = 14
+const FEEDS_RAMP_DEPLOYED = 2
+function feedsRamp(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('feedramp') || move.type !== 'play' || move.attachTo) return 0
+  const mine = state.players[p]
+  const foe = state.players[p === 0 ? 1 : 0]
+  const card = mine.hand.find((c) => c.id === move.card)
+  const d = card && state.defs[card.def]
+  if (!d || d.type !== 'unit') return 0
+  if (foe.resources.length > mine.resources.length) return 0
+  const fed = foe.units.some((u) => {
+    if (u.leader || u.arena !== (d.arena ?? 'ground') || !RAMP_WHEN_DEFEATED.test(state.defs[u.def].text ?? '')) return false
+    const left = hpOf(state, u) - u.damage
+    // A target already there: this one changes nothing
+    if (mine.units.some((m) => m.arena === u.arena && powerOf(state, m) >= left)) return false
+    return (d.power ?? 0) >= left
+  })
+  if (!fed) return 0
+  return foe.leader.deployed ? FEEDS_RAMP_DEPLOYED : FEEDS_RAMP
+}
+// Lando Calrissian (Full Sabacc) deploys with a Credit token: one defeated, 3 created, +2 for that
+// round's big play (a 7-, 8- or 9-cost card that turns the board around). The user, 2026-12-01:
+// he spent his Credit tokens (Liberty, Lieutenant Gorn) and deployed with none, 39% of Lando
+// Yellow's deploys. So, while he can deploy this round or the next: a play or ability that spends
+// the last Credit token waits, and a deploy that pays for a big card in hand comes first, the card
+// right after. Not when the game is going very badly (spend what wins the board now) or the
+// opponent's credit hate is in play (Arvel Skeen, Lieutenant Gorn: a Credit kept is likely gone).
+const MULTIPLIES_CREDIT = /defeat a friendly Credit token\. If you do, create 3 Credit tokens/
+const LAST_CREDIT = 4
+const DEPLOY_FOR_BIG = 5
+const BIG_SWING = 7
+const BADLY_LEFT = 8
+function deploysWithCredit(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
+  if (OFF.has('landocredit')) return 0
+  const player = state.players[p]
+  if (player.leader.deployed || player.leader.epicUsed) return 0
+  const leader = state.defs[player.leader.def]
+  if (!MULTIPLIES_CREDIT.test(leader.backText ?? '')) return 0
+  if (inDanger(state, p)) return 0
+  // The opponent's credit hate in play (Arvel Skeen, Lieutenant Gorn): no Credit token held into
+  // another turn, but on the flip turn itself he still deploys first and spends them at once (the
+  // user, 2026-12-01: the deep search's line, deploy then the big card, kept)
+  const atRisk = creditsAtRisk(state, p)
+  if (state.defs[player.base.def].hp - player.base.damage <= BADLY_LEFT) return 0
+  // What a player pays for now, and right after the deploy (a Credit token into 3: +2)
+  const pay = (pl: PlayerState) => pl.resources.filter((r) => !r.exhausted).length + (pl.credits?.length ?? 0)
+  // Without a Credit token, his leader side's ability makes one first (1 resource, a Credit on a
+  // match, as it mostly is): the deploy then turns it into 3, +2 all the same
+  const flipPay = (pl: PlayerState) => pay(pl) + ((pl.credits?.length ?? 0) > 0 || (!pl.leader.exhausted && pay(pl) > 0) ? 2 : 0)
+  const bigs = (pl: PlayerState) => pl.hand.filter((c) => state.defs[c.def].cost >= BIG_SWING).map((c) => playCost(state, p, state.defs[c.def]))
+  const flipBig = (pl: PlayerState) => bigs(pl).some((cost) => cost <= flipPay(pl))
+  const canDeploy = actions.some((a) => a.type === 'deploy' && !a.attachTo)
+  // No Credit token yet: the leader side's ability first (its Credit, then the deploy's +2), the
+  // deploy after it. Deployed with none, he gained nothing (Lando7 at 8 resources, no Credit,
+  // Bo-Katan Kryze at 9 left in hand)
+  const credits = player.credits?.length ?? 0
+  const abilityFirst = !credits && flipBig(player) && actions.some((a) => a.type === 'ability' && a.source === 'leader')
+  if (move.type === 'deploy') return move.attachTo ? 0 : abilityFirst ? -FLIP_FOR_BIG : credits && flipBig(player) ? DEPLOY_FOR_BIG : 0
+  if (move.type === 'ability' && move.source === 'leader' && abilityFirst) return DEPLOY_FOR_BIG
+  if (move.type !== 'play' && move.type !== 'ability') return 0
+  if (!canDeploy && (atRisk || player.resources.length + 1 < (leader.cost ?? 99))) return 0
+  let after: GameState
+  try {
+    after = applyAction(state, p, move)
+  } catch {
+    return 0
+  }
+  const spendsLast = credits > 0 && !(after.players[p].credits?.length ?? 0)
+  const card = move.type === 'play' ? player.hand.find((c) => c.id === move.card) : undefined
+  // The big card itself: after the deploy, if its Credit token would go into it
+  if (card && state.defs[card.def].cost >= BIG_SWING) return canDeploy && spendsLast ? -LAST_CREDIT : 0
+  // The flip turn: Lando deploys, then plays the big card. A play or ability before the deploy
+  // that leaves the big card out of reach waits (the user, 2026-12-01: "they have to play a big
+  // card most of the time when they flip"; Lando Yellow paid for Cunning Ploy, Depa Billaba or
+  // Watch This first in 183 of the 185 flips it couldn't pay for the big card after)
+  const leaderAbility = move.type === 'ability' && move.source === 'leader'
+  if (canDeploy && !leaderAbility && flipBig(player) && !flipBig(after.players[p])) return -FLIP_FOR_BIG
+  return spendsLast ? -LAST_CREDIT : 0
+}
+// As much as a big play is worth: Depa Billaba's Ambush kill (6) went first at 6 (Lando Yellow vs
+// Mace Blue, 2026-12-01)
+const FLIP_FOR_BIG = 12
+// No Disintegrations' target, left at 1 HP, is as good as dead by the next round or so: any
+// damage finishes it (the user, 2026-11-30: early plays are fine, "assume that the target is
+// killed the next round or so"), so the play counts part of its worth now. Its target as the card
+// picks it: an enemy non-leader unit without a Shield token, the most HP left. Into a Shield token
+// only (the whole hit taken, nothing else done), it waits.
+const SOON_DEAD = 0.6
+const INTO_SHIELD = 2
+function leftAtOne(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || OFF.has('toone')) return 0
+  const card = state.players[p].hand.find((c) => c.id === move.card)
+  if (!card || !TO_ONE_HP.test(state.defs[card.def].text ?? '')) return 0
+  const shielded = (u: UnitState) => u.upgrades.some((x) => state.defs[x.def].token && state.defs[x.def].name === 'Shield')
+  const left = (u: UnitState) => hpOf(state, u) - u.damage
+  const targets = state.players[p === 0 ? 1 : 0].units.filter((u) => !isLeaderUnit(state, u) && left(u) > 1)
+  if (!targets.length) return 0
+  const open = targets.filter((u) => !shielded(u))
+  if (!open.length) return -INTO_SHIELD
+  const target = open.sort((a, b) => left(b) - left(a))[0]
+  return SOON_DEAD * unitWorth(state, target)
+}
+// No Disintegrations leaves a unit at 1 HP; Doctor Hemlock's Weakness token then defeats it, 4
+// resources in all (the user, 2026-11-30). Without the Action to follow (his leader side
+// exhausted, or no resource left for its 1), it waits for a round it has, unless under pressure
+// (played without it 6 times in 52, each unit living on)
+const TO_ONE_HP = /^Deal damage to a non-leader unit equal to 1 less than its remaining HP/
+const WAIT_FOR_WEAKNESS = 1.5
+function oneShortOfWeakness(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || OFF.has('nodis')) return 0
+  const player = state.players[p]
+  const card = player.hand.find((c) => c.id === move.card)
+  if (!card || !TO_ONE_HP.test(state.defs[card.def].text ?? '')) return 0
+  if (player.leader.deployed || !LEADER_WEAKNESS.test(state.defs[player.leader.def].text ?? '')) return 0
+  const ready = player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
+  if (!player.leader.exhausted && ready >= playCost(state, p, state.defs[card.def]) + 1) return 0
+  return underPressure(state, p) ? 0 : WAIT_FOR_WEAKNESS
+}
+// Doctor Hemlock's round 1 (the user, 2026-11-30): a 1-drop and the leader's Weakness on an enemy
+// unit, killing it if it can; not a second 1-drop (it played two Imperial Door Technicians 16
+// times in 80 games, an enemy unit there to weaken in 14)
+const LEADER_WEAKNESS = /^\[Action \[\[1\], Arrow\]:\] Give a Weakness token to a unit/
+const ROUND_ONE_PING = 3
+function roundOnePing(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
+  const player = state.players[p]
+  if (state.round !== 1 || OFF.has('r1ping') || player.leader.deployed) return 0
+  if (!LEADER_WEAKNESS.test(state.defs[player.leader.def].text ?? '')) return 0
+  const foe = state.players[p === 0 ? 1 : 0]
+  const target = foe.units.some((u) => !isLeaderUnit(state, u) && !u.upgrades.some((up) => state.defs[up.def].name === 'Weakness'))
+  if (!target) return 0
+  if (move.type === 'ability' && move.source === 'leader') return ROUND_ONE_PING
+  const canPing = actions.some((a) => a.type === 'ability' && a.source === 'leader')
+  const card = move.type === 'play' ? player.hand.find((c) => c.id === move.card) : undefined
+  if (canPing && card && state.defs[card.def].type === 'unit' && player.units.length) return -ROUND_ONE_PING
+  return 0
+}
+// A unit whose When Defeated hits each enemy unit (K-2SO, Evacuate the Vault Door: 5 to each enemy
+// unit and base) against a deck that takes control of a unit, then defeats it (No Glory, Only
+// Results): taken, it hits its own side, "probably suicidal" (the user, 2026-11-30). By the odds
+// the opponent holds one it can pay for, from their decklist.
+const STEALS = /take control of a non-leader unit, then defeat it/i
+const BACKFIRE = /When Defeated:\]? Deal (\d+) damage to each enemy unit( and each enemy base)?/i
+const STEAL_RISK = 1.5
+function intoSteal(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || OFF.has('steal')) return 0
+  const player = state.players[p]
+  const card = player.hand.find((c) => c.id === move.card)
+  const d = card && state.defs[card.def]
+  const m = d?.type === 'unit' ? (d.text ?? '').match(BACKFIRE) : null
+  if (!d || !m) return 0
+  const foe = state.players[p === 0 ? 1 : 0]
+  const unseen = [...foe.hand, ...foe.deck]
+  if (!unseen.length || !foe.hand.length) return 0
+  const affords = foe.resources.length + 1 + (foe.credits?.length ?? 0)
+  const copies = unseen.filter((c) => STEALS.test(state.defs[c.def].text ?? '') && state.defs[c.def].cost <= affords).length
+  if (!copies) return 0
+  const odds = 1 - (1 - copies / unseen.length) ** foe.hand.length
+  const amount = Number(m[1])
+  const backfire =
+    player.units.reduce((sum, u) => sum + (hpOf(state, u) - u.damage <= amount ? unitWorth(state, u) : 0.3 * amount), 0) + (m[2] ? 0.5 * amount : 0)
+  const worth = 1 + 0.7 * (d.power ?? 0) + 0.25 * d.cost + 0.5 * (d.hp ?? 0)
+  return STEAL_RISK * odds * (worth + backfire)
+}
+// Single Reactor Ignition ("Defeat all units"): a comeback, played from behind, the first thing
+// in a round, then the threats dealt with as they come back (the user, 2026-11-30). Not on a board
+// worth as much as the opponent's: in a quick run it wiped 8 units of its own against 2.
+const WIPE_ALL = /^Defeat all units\b/
+const WIPE_EVEN = 0.8
+const WIPE_HOLD = 6
+function wipesOwnBoard(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || OFF.has('wipe')) return 0
+  const card = state.players[p].hand.find((c) => c.id === move.card)
+  if (!card || !WIPE_ALL.test(state.defs[card.def].text ?? '')) return 0
+  const worth = (units: UnitState[]) =>
+    units.reduce((sum, u) => sum + Math.max(state.defs[u.def].cost ?? 0, (powerOf(state, u) + hpOf(state, u) - u.damage) / 3), 0)
+  const mine = worth(state.players[p].units)
+  const theirs = worth(state.players[p === 0 ? 1 : 0].units)
+  return mine >= WIPE_EVEN * theirs ? WIPE_HOLD : 0
+}
+// Condemn ("While attached unit is attacking … the defending player may disclose [Vigilance]
+// [Villainy]. If they do, this unit gets -6/-0"): best on a leader unit, which is hard to remove
+// (the user, 2026-11-30); on another unit only when nothing better is
+const CONDEMN = /While attached unit is attacking, it gains: "\[On Attack:\] The defending player may disclose/
+const CONDEMN_LEADER = 2
+const CONDEMN_OTHER = 1
+function condemnsLeader(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || !move.attachTo || OFF.has('condemn')) return 0
+  const card = state.players[p].hand.find((c) => c.id === move.card)
+  if (!card || !CONDEMN.test(state.defs[card.def].text ?? '')) return 0
+  const target = state.players[p === 0 ? 1 : 0].units.find((u) => u.id === move.attachTo)
+  if (!target) return 0
+  return isLeaderUnit(state, target) ? CONDEMN_LEADER : -CONDEMN_OTHER
 }
 // A card an enemy Galen Erso named has no abilities (the user, 2026-11-27: "make sure the AI doesn't
 // play blank cards most of the time; a blank unit could work but would be inferior usually"). An
@@ -684,11 +981,18 @@ function holdsRemoval(state: GameState, p: PlayerId, move: Action) {
   const steals = /^Take control/.test(d.text ?? '')
   const prize = (c: { def: string }) => STEAL_DEFEATED.test(state.defs[c.def].text ?? '')
   if (steals && !inDanger(state, p) && !foe.units.some(prize) && [...foe.hand, ...foe.deck].some(prize)) return HOLD_REMOVAL
+  // A late-game card for their bombs (Lost and Forgotten at 6: a unit costing 5 or more, the
+  // user, 2026-11-30): on less, only in danger. It played 166 of 336 on 3- and 4-costs (Cinta
+  // Kaz, The Mandalorian, Galen Erso), mostly in rounds 4 to 6. Held hardest while dear cards are
+  // still to come; a deck without any, a little. No Glory, which takes the unit, as before: a
+  // target worth its cost, held while a 7+ card is to come
+  const want = steals ? d.cost : d.cost - 1
   const dearest = Math.max(0, ...foe.units.filter((u) => !u.leader).map((u) => state.defs[u.def].cost))
-  if (dearest >= d.cost || inDanger(state, p)) return 0
-  const big = [...foe.hand, ...foe.deck].some((c) => state.defs[c.def].cost >= BIG_CARD)
-  return big ? HOLD_REMOVAL : 0
+  if (dearest >= want || inDanger(state, p)) return 0
+  const big = [...foe.hand, ...foe.deck].some((c) => state.defs[c.def].cost >= (steals ? BIG_CARD : want))
+  return big ? HOLD_REMOVAL : steals ? 0 : HOLD_REMOVAL_LITTLE
 }
+const HOLD_REMOVAL_LITTLE = 1
 // A unit played into a sweeper the foe can pay for this round or the next (Bo-Katan Kryze, Alone:
 // -3/-3 to each enemy unit, at 9): dying to it, it's worth less now, by the odds the foe holds one
 // (its copies unseen, deck and hand alike, so it doesn't peek, and the foe's hand size).
@@ -1295,6 +1599,32 @@ function onAttackPlayReady(state: GameState, p: PlayerId, card: CardDef) {
   return player.units.some((u) => traitsOf(state, u).includes(kind ?? 'Vehicle'))
 }
 
+// A big card that makes a combo the deck is built for, kept over a dearer one (Hemlock: Darth
+// Sidious, Move Against the Jedi, deals the damage its base is healed; Dooku readies him and
+// heals his cost, 7, and he attacks again: the user, 2026-11-30. Sidious was resourced 45 times
+// in 78 seen, the two 8-costs kept)
+const HEAL_DAMAGE = /\[When you heal damage from your base:\] Deal that much damage/
+const READY_HEAL = /ready another unit\. If you do, heal damage from a base/
+function comboBig(state: GameState, p: PlayerId, d: CardDef) {
+  if (OFF.has('combo')) return 0
+  const text = d.text ?? ''
+  if (HEAL_DAMAGE.test(text)) return 1
+  if (!READY_HEAL.test(text)) return 0
+  const player = state.players[p]
+  const owned = [...player.deck, ...player.hand, ...player.discard, ...player.units, ...player.resources.map((r) => r.card)]
+  return owned.some((c) => HEAL_DAMAGE.test(state.defs[c.def].text ?? '')) ? 1 : 0
+}
+// With its Condemn on an enemy unit, the card in hand it keeps to disclose [Vigilance][Villainy]:
+// the cheapest showing both
+function discloseKept(state: GameState, p: PlayerId) {
+  const foe = state.players[p === 0 ? 1 : 0]
+  const condemned = foe.units.some((u) => u.upgrades.some((up) => up.owner === p && CONDEMN.test(state.defs[up.def].text ?? '')))
+  if (!condemned) return undefined
+  return state.players[p].hand
+    .filter((c) => ['Vigilance', 'Villainy'].every((a) => state.defs[c.def].aspects.includes(a as never)))
+    .sort((a, b) => (state.defs[a.def].cost ?? 0) - (state.defs[b.def].cost ?? 0))[0]?.id
+}
+
 // The cards it resources: first those it can't play before the plan's target, then those it
 // can't play soon unless they are its dearest (kept for later), then its cheapest, which matter
 // least once the game goes on
@@ -1304,6 +1634,12 @@ const BIG_KEPT = 2
 // 8, then 9 (Awesome Sidious: Ninth Sister, Devastator, Darth Vader; the user, 2026-11-30), the
 // cheapest of each cost; past those, the rest go first. Otherwise the two dearest.
 const BIG_CURVE = 3
+// A slow game: from this round, with no more than this much damage on either base
+const SLOW_ROUND = 4
+const SLOW_DAMAGE = 8
+// Under pressure: this much damage on its base at least, and this much a round
+const PRESSED_DAMAGE = 8
+const PRESSED_PER_ROUND = 3
 export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   const player = state.players[p]
   const plan = deckPlan(state, p)
@@ -1320,7 +1656,8 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
       else extraBig.add(c.id)
     }
   } else
-    for (const c of bigs.sort((a, b) => state.defs[b.def].cost - state.defs[a.def].cost)) {
+    // Combo pieces first, then the dearest
+    for (const c of bigs.sort((a, b) => comboBig(state, p, state.defs[b.def]) - comboBig(state, p, state.defs[a.def]) || state.defs[b.def].cost - state.defs[a.def].cost)) {
       const name = state.defs[c.def].name
       if (keptBig.size < BIG_KEPT && !keptBig.has(name)) keptBig.add(name)
       else extraBig.add(c.id)
@@ -1332,6 +1669,14 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
     const base = /If you control an? \[\{(\w+)\}\] base, you may attack/.exec(d.text ?? "")?.[1]
     return !base || state.defs[player.base.def].traits.includes(base)
   })?.id
+  // The game's pace (the user, 2026-11-30): a long game, little damage on either base by round 4
+  // or so, keeps its big cards (they win it); under pressure, damage piling up, it uses all its
+  // resources on what it can play now, curving out, and the big cards are resourced first
+  const foeBase = state.players[p === 0 ? 1 : 0].base
+  const slow = !OFF.has('pace') && state.round >= SLOW_ROUND && player.base.damage <= SLOW_DAMAGE && foeBase.damage <= SLOW_DAMAGE
+  const pressed = !OFF.has('pace') && !slow && (underPressure(state, p) || (player.base.damage >= PRESSED_DAMAGE && player.base.damage >= PRESSED_PER_ROUND * state.round))
+  if (slow) extraBig.clear()
+  const keptDisclose = discloseKept(state, p)
   const rank = (id: string) => {
     const cost = price(id)
     // A card that ramps (CHOAM Dividend) once its leader is deployed: a resource and no more
@@ -1359,12 +1704,15 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
     // Endor base): one copy kept, as a resource it was thrown away (Mace-red resourced 450 of 590
     // seen; played, its deck won 69% against 37%: 2026-11-30)
     if (!OFF.has("attack") && keptAttackEvent === id) return -1
+    // A card to disclose for its Condemn on an enemy unit, while there is one (the user, 2026-11-30)
+    if (!OFF.has('condemn') && keptDisclose === id) return -1
     // Hotshot Maneuver stays in hand while it has a unit it does 4 or more with (see onAttackPlay)
     if (!OFF.has('hotshot') && ON_ATTACK_PLAY.test(d.text ?? '') && onAttackPlayReady(state, p, d)) return -1
     // Big cards past the two it keeps (no second copy of one): one a turn is all it plays, so
     // the rest go first (the same game: two Trask Walkers, Home One and Bo-Katan Kryze held to
     // the end while its mid-curve went to the resources)
     if (!OFF.has('res') && extraBig.has(id)) return 2500 + cost
+    if (pressed && cost > soon) return 2400 + cost
     if (cost > plan.target) return 3000 + cost
     if (cost > soon && cost < plan.target - 1) return 2000 + cost
     if (cost <= soon) return 1000 - cost
@@ -1797,7 +2145,7 @@ function creditWorth(state: GameState, p: PlayerId) {
 // token kept is likely gone before it is spent, so it is spent first, on whatever it buys now
 // (the user, 2026-11-28: "if they dont immediately spend the credits they will lose it")
 const CREDIT_AT_RISK = 0.4
-const DEFEATS_CREDITS = /On Attack:\][^\n]*defeat a Credit token/i
+const DEFEATS_CREDITS = /On Attack:\][^\n]*(?:defeat a Credit token|take control of an enemy Credit token)/i
 function creditsAtRisk(state: GameState, p: PlayerId) {
   return state.players[p === 0 ? 1 : 0].units.some((u) => DEFEATS_CREDITS.test(state.defs[u.def].text ?? ''))
 }

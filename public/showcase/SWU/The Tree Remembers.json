@@ -1,0 +1,12 @@
+{
+  "id": "swu-LAW-132",
+  "frameId": "event-vigilance",
+  "name": "The Tree Remembers",
+  "trait": "Tactic",
+  "text": "An enemy unit loses all abilities for this phase. If it costs 3 or less, defeat it.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "LAW",
+  "number": "132",
+  "rarity": "U"
+}

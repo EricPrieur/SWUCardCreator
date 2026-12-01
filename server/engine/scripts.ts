@@ -23,6 +23,9 @@ export type Self = {
   otherDef?: CardDef
   // An upgrade's unit
   attachedTo?: string
+  // A unit defeated, to whoever's abilities trigger on it: the upgrades that were on it (their
+  // cards: "an enemy unit with a Weakness token on it")
+  otherUpgrades?: string[]
   // A unit defeated: the upgrades that were on it (card ids)
   upgrades?: string[]
   // A Spice token defeated: whose, and by whom
@@ -31,7 +34,8 @@ export type Self = {
   survived?: boolean
   // When a friendly unit's attack ends: the combat damage it dealt to a base
   baseDamage?: number
-  // When you deal damage: how much (other: what took it), and all that took some at once
+  // When you deal damage: how much (other: what took it), and all that took some at once; when
+  // you heal damage from your base: how much
   dealt?: number
   hit?: string[]
 }
@@ -141,6 +145,12 @@ export type Abilities = {
   // "If damage would be dealt to this unit, you may …. If you do, prevent that damage.": whether
   // it was prevented
   preventsDamage?: (g: Game, self: Self, amount: number) => boolean
+  // A Fortification's "If attached base would be dealt N or more damage, prevent that damage. If
+  // you do, defeat this upgrade and draw a card." (Alliance Shield Generator): N. Not indirect
+  // damage, which can't be prevented.
+  guardsBase?: number
+  // "While attacking using [Ambush], this unit gets +N/+0." (Heroic Purrgil): N
+  ambushPower?: number
   // An upgrade's: when the unit it is on becomes exhausted; when that unit is defeated; the On
   // Attack that unit gains ("Attached unit gains: "[On Attack:] …""), the unit's own when it attacks
   whenAttachedExhausted?: Ability
