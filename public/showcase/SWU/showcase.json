@@ -1135,6 +1135,21 @@
       "number": "027"
     },
     {
+      "id": "swu-HMW-028",
+      "image": "Jundland Wastes",
+      "name": "Jundland Wastes",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Tatooine"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "028"
+    },
+    {
       "id": "swu-HMW-029",
       "image": "Dendroid Wilds",
       "name": "Dendroid Wilds",
@@ -1741,6 +1756,23 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-HMW-172",
+      "image": "Heavy Ion Cannon",
+      "name": "Heavy Ion Cannon",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nwhen played: draw a card.\nattached base gains: \"action discard a card from your hand: deal 2 damage to a unit. use this ability only once each phase.\"",
+      "set": "HMW",
+      "number": "172"
+    },
+    {
       "id": "swu-HMW-173",
       "image": "Rebel Operation",
       "name": "Rebel Operation",
@@ -1812,6 +1844,24 @@
       "set": "HMW",
       "number": "177",
       "arena": "Ground"
+    },
+    {
+      "id": "swu-HMW-186",
+      "image": "Mining Guild Trespasser",
+      "name": "Mining Guild Trespasser",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may deal 2 damage to a base and 2 damage to an enemy unit.",
+      "set": "HMW",
+      "number": "186",
+      "arena": "Space"
     },
     {
       "id": "swu-HMW-193",
@@ -4563,6 +4613,38 @@
       "arena": "Ground"
     },
     {
+      "id": "swu-LAW-205",
+      "image": "Flash the Vents",
+      "name": "Flash the Vents",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "attack with a unit. it gets +2/+0 and gains overwhelm for this attack. after completing this attack, if that unit damaged a base, defeat that unit.",
+      "set": "LAW",
+      "number": "205"
+    },
+    {
+      "id": "swu-LAW-206",
+      "image": "That's a Rock",
+      "name": "That's a Rock",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "deal 1 damage to a unit.\nwhen this event is discarded from your hand or deck: you may deal 1 damage to a unit.",
+      "set": "LAW",
+      "number": "206"
+    },
+    {
       "id": "swu-LAW-211",
       "image": "Black Sun Patroller",
       "name": "Black Sun Patroller",
@@ -5236,6 +5318,27 @@
       "arena": "Space"
     },
     {
+      "id": "swu-LOF-148",
+      "image": "Rey - With Palpatine's Power",
+      "name": "Rey",
+      "subtitle": "With Palpatine's Power",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Resistance"
+      ],
+      "text": "when you draw this card during the action phase: if you control a aggression leader or base, you may reveal this card from your hand. if you do, deal 2 damage to a unit and 2 damage to a base.",
+      "set": "LOF",
+      "number": "148",
+      "arena": "Ground"
+    },
+    {
       "id": "swu-LOF-151",
       "image": "Knight's Saber",
       "name": "Knight's Saber",
@@ -5500,6 +5603,28 @@
       "text": "attach to a force unit.\nif attached unit is a heroism unit, it gains restore 2.\nif attached unit is a villainy unit, it gains raid 2.\nif attached unit is a non-heroism, non-villainy unit, it gains sentinel.",
       "set": "LOF",
       "number": "261"
+    },
+    {
+      "id": "swu-SEC-016",
+      "image": "Padmé Amidala - What Do You Have To Hide",
+      "back": "Padmé Amidala - What Do You Have To Hide (unit)",
+      "name": "Padmé Amidala",
+      "subtitle": "What Do You Have To Hide?",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Naboo",
+        "Republic",
+        "Official"
+      ],
+      "text": "when you reveal or discard 1 or more cards from your hand: you may exhaust this leader. if you do, deal 1 damage to a unit.",
+      "set": "SEC",
+      "number": "016",
+      "arena": "Ground"
     },
     {
       "id": "swu-SEC-028",

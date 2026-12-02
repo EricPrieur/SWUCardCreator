@@ -1215,5 +1215,123 @@
         "count": 2
       }
     ]
+  },
+  {
+    "id": "forge-cmx5wds9y118c01o30e6zhj90",
+    "name": "PADME Red - Youtube",
+    "leader": "swu-SEC-016",
+    "base": "swu-HMW-028",
+    "cards": [
+      {
+        "id": "swu-HMW-172",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-186",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-238",
+        "count": 1
+      },
+      {
+        "id": "swu-IC27-119",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-155",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-157",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-163",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-168",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-151",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-205",
+        "count": 1
+      },
+      {
+        "id": "swu-LAW-206",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-224",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-229",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-246",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-079",
+        "count": 2
+      },
+      {
+        "id": "swu-LOF-148",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-200",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-148",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-164",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-176",
+        "count": 1
+      },
+      {
+        "id": "swu-SEC-209",
+        "count": 1
+      },
+      {
+        "id": "swu-SEC-211",
+        "count": 3
+      }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-HMW-238",
+        "count": 1
+      },
+      {
+        "id": "swu-JTL-207",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-191",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-078",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-204",
+        "count": 2
+      }
+    ]
   }
 ]

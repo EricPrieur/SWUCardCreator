@@ -640,8 +640,109 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     leftAtOne(state, p, move) +
     deploysWithCredit(state, p, move, actions) -
     feedsRamp(state, p, move) -
-    bounceGain(state, p, move)
+    bounceGain(state, p, move) +
+    discloseFirst(state, p, move) +
+    creditCurve(state, p, move) +
+    searchesDiscount(state, p, move) +
+    fortAction(state, p, move)
   )
+}
+
+// A Fortification that gives its base a repeatable Action (Heavy Ion Cannon: a card discarded for
+// 2 damage to a unit, each phase, no resources) is a turn 2 play: every round after, damage for
+// free while the board develops (the user, 2026-12-02: "the cannon is considered a very good turn
+// 2 for padme"; in hand on round 2 in 27 of 60 games, played then in none, first on rounds 4 to
+// 8). And its Action is used each round it hits a unit (used in 23 of the 65 rounds it was there),
+// more so with a card in hand that pays off as it is discarded (That's a Rock's 1). Off: AI_OFF=fortaction
+const BASE_GAINS_ACTION = /Attached base gains: "\[Action/
+const EARLY_FORT = 9
+const LATE_FORT = 2
+const FREE_ACTION = 3
+const DISCARD_PAYOFF = 2
+function fortAction(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('fortaction')) return 0
+  const player = state.players[p]
+  if (move.type === 'play') {
+    const card = player.hand.find((c) => c.id === move.card)
+    const d = card && state.defs[card.def]
+    if (!d || d.type !== 'upgrade' || !d.keywords.fortify || !BASE_GAINS_ACTION.test(d.text ?? '')) return 0
+    return state.round <= 3 ? EARLY_FORT : state.round <= 5 ? LATE_FORT : 0
+  }
+  if (move.type === 'ability') {
+    const fort = (player.base.upgrades ?? []).find((u) => u.id === move.source)
+    if (!fort || !BASE_GAINS_ACTION.test(state.defs[fort.def].text ?? '')) return 0
+    if (!state.players[p === 0 ? 1 : 0].units.length) return 0
+    const payoff = player.hand.some((c) => /\[When this (?:event|card|unit) is discarded from your hand/.test(state.defs[c.def].text ?? ''))
+    return FREE_ACTION + (payoff ? DISCARD_PAYOFF : 0)
+  }
+  return 0
+}
+
+// A unit that finds a card of a trait and makes the first one each round cost 1 less (The Master
+// Codebreaker: a Gambit card from the top 8): on turn 2, 3 resources, it and the card it finds
+// (Faith in Your Friends or The Axe Forgets, 1 each then) in the same turn (the user, 2026-12-02:
+// "code breaker also should get a bonus at being played at 3 ressources"; 1,100 games: 436 to 441
+// wins, the Credit rule's 440 to 436, both even). Off: AI_OFF=codebreaker
+const SEARCH_DISCOUNT = /The first \[\[\{(\w+)\}\]\] card you play each round costs \[1\] less\.[^]*Search the top \d+ cards of your deck for an? \[\[\{\1\}\]\] card/
+const DISCOUNT_TURN = 3
+const SEARCH_FIRST = 3
+function searchesDiscount(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('codebreaker') || move.type !== 'play') return 0
+  const player = state.players[p]
+  if (player.resources.length !== DISCOUNT_TURN) return 0
+  const card = player.hand.find((c) => c.id === move.card)
+  const d = card && state.defs[card.def]
+  if (!d || d.type !== 'unit' || !SEARCH_DISCOUNT.test(d.text ?? '')) return 0
+  const ready = player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
+  return ready - playCost(state, p, d) >= 1 ? SEARCH_FIRST : 0
+}
+
+// Lando Calrissian's Credit token spent on a 4-cost unit or dearer, above what the resources pay,
+// while his deploy is still far off: his ability makes another one each round, so the Credit held
+// for the deploy (CREDIT_BEFORE_DEPLOY) is not lost by it. The user, 2026-12-02: "a 1 drop + credit
+// followed by a strong 4 drop is typical of the lando decks and thats probably the strongest
+// play" (Kelleran Beq's Ambush, The Mandalorian); with a Credit, 3 resources and a 4-cost unit on
+// round 2, the AI played a 3-cost card and kept the Credit 30% of the time. Off: AI_OFF=creditcurve
+const CURVE_UNIT = 4
+const DEPLOY_NEAR = 2
+function creditCurve(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('creditcurve') || move.type !== 'play' || move.attachTo) return 0
+  const player = state.players[p]
+  if (!player.credits?.length || player.leader.deployed) return 0
+  const leader = state.defs[player.leader.def]
+  if (!MULTIPLIES_CREDIT.test(leader.backText ?? '')) return 0
+  if (player.resources.length + DEPLOY_NEAR >= (leader.cost ?? 0)) return 0
+  const card = player.hand.find((c) => c.id === move.card)
+  const d = card && state.defs[card.def]
+  if (!d || d.type !== 'unit') return 0
+  const cost = playCost(state, p, d)
+  const ready = player.resources.filter((r) => !r.exhausted).length
+  return cost >= CURVE_UNIT && cost > ready && cost <= ready + player.credits.length ? CREDIT_BEFORE_DEPLOY + 1 : 0
+}
+
+// An event that discloses for tokens (Faith in Your Friends: a card from the top 3, then
+// [Cunning]x3 [Heroism]x2 for 2 Spy tokens) is a turn 1 play when the rest of its hand already
+// shows the icons: two units and a card for 2 resources (the user, 2026-12-02: "faith in your
+// friends should be a turn 1 play also, if you are pretty sure you can make the reveal"). Weighed
+// alone it led, but Lando's Credit and a 1-cost unit after it ranked higher together.
+// Off by default: against the field it lost games (82 to 62 wins in the 214 games it changed, 2026-12-02); AI_ON=faithfirst
+const DISCLOSE_TOKENS = /you may disclose ((?:\[[A-Za-z]+\])+)\. If you do, create \w+ \w+ tokens?/
+const DISCLOSE_FIRST = 6
+function discloseFirst(state: GameState, p: PlayerId, move: Action) {
+  if (!ON.has('faithfirst') || move.type !== 'play' || state.round !== 1) return 0
+  const hand = state.players[p].hand
+  const card = hand.find((c) => c.id === move.card)
+  const m = card && state.defs[card.def].type === 'event' ? (state.defs[card.def].text ?? '').match(DISCLOSE_TOKENS) : null
+  if (!m) return 0
+  const need = [...m[1].matchAll(/\[([A-Za-z]+)\]/g)].map((x) => x[1])
+  for (const c of hand) {
+    if (c.id === card!.id) continue
+    for (const a of state.defs[c.def].aspects ?? []) {
+      const i = need.indexOf(a)
+      if (i >= 0) need.splice(i, 1)
+    }
+  }
+  return need.length ? 0 : DISCLOSE_FIRST
 }
 
 // Far Far Away (a friendly unit back to hand, then an enemy one): played to bounce a big unit

@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-172",
+  "frameId": "upgrade-aggression-heroism",
+  "name": "Heavy Ion Cannon",
+  "trait": "Fortification",
+  "text": "[Fortify]\n[When Played:] Draw a card.\nAttached base gains: \"[Action [discard a card from your hand]:] Deal 2 damage to a unit. Use this ability only once each phase.\"",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "172",
+  "rarity": "U"
+}

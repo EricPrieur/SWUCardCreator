@@ -1,0 +1,14 @@
+{
+  "id": "swu-HMW-186",
+  "frameId": "unit-aggression-space",
+  "name": "Mining Guild Trespasser",
+  "trait": "Vehicle, Transport",
+  "text": "[When Played:] You may deal 2 damage to a base and 2 damage to an enemy unit.",
+  "unique": false,
+  "cost": 6,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "186",
+  "rarity": "C"
+}

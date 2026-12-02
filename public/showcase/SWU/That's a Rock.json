@@ -1,0 +1,12 @@
+{
+  "id": "swu-LAW-206",
+  "frameId": "event-aggression",
+  "name": "That's a Rock",
+  "trait": "Gambit",
+  "text": "Deal 1 damage to a unit.\n[When this event is discarded from your hand or deck:] You may deal 1 damage to a unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "LAW",
+  "number": "206",
+  "rarity": "U"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "swu-HMW-028",
+  "frameId": "base-aggression-text",
+  "name": "Jundland Wastes",
+  "trait": "Tatooine",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "028",
+  "rarity": "C"
+}

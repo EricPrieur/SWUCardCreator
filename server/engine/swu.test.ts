@@ -258,6 +258,17 @@ const defs: CardDef[] = [
   swu('swu-HMW-234', { cost: 8, power: 6, hp: 9, unique: false, traits: ['Creature'], aspects: [] }),
   swu('swu-LAW-221', { cost: 3, power: 4, hp: 4, traits: ['Underworld'], aspects: [] }),
   swu('swu-IC27-151', { cost: 1, power: 1, hp: 3, traits: ['Droid'], aspects: [] }),
+  swu('swu-SEC-211', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Gambit'], aspects: [] }),
+  card('cunhero', { cost: 5, power: 4, hp: 4, aspects: ['Cunning', 'Heroism'] }),
+  card('cunning3', { cost: 3, power: 3, hp: 3, aspects: ['Cunning'] }),
+  card('cunone', { cost: 1, power: 1, hp: 3, aspects: [] }),
+  card('three', { cost: 3, power: 2, hp: 3 }),
+  card('redbase', { type: 'base', hp: 30, aspects: ['Aggression'] }),
+  card('tough', { cost: 6, power: 2, hp: 12 }),
+  swu('swu-SEC-016', { type: 'leader', cost: 6, traits: ['Naboo', 'Republic', 'Official'], aspects: [], unit: { power: 3, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-HMW-172', { type: 'upgrade', cost: 3, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
+  swu('swu-LAW-206', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Gambit'], aspects: [] }),
+  swu('swu-LOF-148', { cost: 5, power: 5, hp: 5, traits: ['Force', 'Jedi', 'Resistance'], aspects: [] }),
   swu('swu-LAW-229', { cost: 2, power: 1, hp: 4, traits: ['Underworld'], aspects: [] }),
   swu('swu-IC27-167', { cost: 3, power: 4, hp: 4, traits: ['Official'], aspects: [] }),
   swu('swu-ASH-077', { cost: 3, power: 2, hp: 5, traits: ['New Republic', 'Official'], aspects: [] }),
@@ -2250,6 +2261,66 @@ test('Lando Calrissian (Full Sabacc): an enemy Lieutenant Gorn on the board, no 
   const calm = structuredClone(state)
   calm.players[1].units = []
   assert.notEqual(chooseAction(calm, 0)?.type, 'play')
+})
+test('Faith in Your Friends on turn 1, its disclose shown by the rest of the hand: before Lando’s Credit and a 1-cost unit (R2-D2) (AI_ON=faithfirst, on trial)', { skip: !process.env.AI_ON?.includes('faithfirst') }, () => {
+  const state = table({ leader0: 'swu-LAW-018', hand0: ['swu-SEC-211', 'swu-IC27-151', 'cunhero', 'cunhero', 'cunning3'], deck0: Array(20).fill('cunning3') })
+  state.round = 1
+  state.players[0].resources = state.players[0].resources.slice(0, 2)
+  const move = chooseAction(state, 0)!
+  assert.equal(move.type === 'play' && move.card, 'h0', 'Faith in Your Friends first')
+  // Short of a Cunning icon, the Credit and the 1-cost unit as before
+  const short = structuredClone(state)
+  short.players[0].hand = short.players[0].hand.filter((c) => c.def !== 'cunning3')
+  const other = chooseAction(short, 0)!
+  assert.ok(!(other.type === 'play' && other.card === 'h0'), 'no disclose: not first')
+})
+test('Lando Calrissian (Full Sabacc), round 2: his Credit token pays for a 4-cost unit, not kept behind a 3-cost one', () => {
+  const state = table({ leader0: 'swu-LAW-018', hand0: ['three', 'four'] })
+  state.round = 2
+  state.players[0].resources = state.players[0].resources.slice(0, 3)
+  state.players[0].credits = [{ id: 'c1', def: 'credit' }]
+  const move = chooseAction(state, 0)!
+  assert.equal(move.type === 'play' && move.card, 'h1', 'the 4-cost unit with the Credit')
+  // Near the deploy (5 resources), the Credit is kept for it
+  const near = structuredClone(state)
+  near.players[0].resources = state.players[0].resources.concat(table().players[0].resources.slice(0, 2))
+  for (const r of near.players[0].resources.slice(3)) r.exhausted = true
+  assert.notEqual(chooseAction(near, 0)?.type === 'play' && (chooseAction(near, 0) as any).card, 'h1')
+})
+test("Heavy Ion Cannon: its base's Action discards That's a Rock for 2 damage, the Rock's 1 and Padmé Amidala's 1", () => {
+  let state = table({ leader0: 'swu-SEC-016', units1: ['tough'], hand0: ['swu-LAW-206', 'small'] })
+  state.players[0].base.upgrades = [{ id: 'hic', def: 'swu-HMW-172', owner: 0 }]
+  const use = legalActions(state, 0).find((a) => a.type === 'ability' && a.source === 'hic')
+  assert.ok(use, 'the base has the Action')
+  state = byAI(act(state, 0, use!))
+  assert.ok(state.players[0].discard.some((c) => c.def === 'swu-LAW-206'), "That's a Rock discarded")
+  assert.equal(unit(state, 'u10')!.damage, 4, '2 + 1 + 1')
+  assert.ok(state.players[0].leader.exhausted, 'Padmé exhausted for her 1')
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'hic'), 'once each phase')
+})
+test("Rey (With Palpatine's Power): drawn in the action phase with an Aggression base, revealed for 2 damage to a unit and 2 to a base", () => {
+  let state = table({ leader0: 'swu-SEC-016', base0: 'redbase', units1: ['tough'], hand0: ['swu-HMW-172'] })
+  state.players[0].deck.unshift({ id: 'rey', def: 'swu-LOF-148' })
+  const play = legalActions(state, 0).find((a) => a.type === 'play' && a.card === 'h0')
+  assert.ok(play, JSON.stringify(legalActions(state, 0)))
+  state = byAI(act(state, 0, play!))
+  assert.ok(state.players[0].hand.some((c) => c.def === 'swu-LOF-148'), 'Rey drawn')
+  assert.equal(state.players[1].base.damage, 2)
+  assert.equal(unit(state, 'u10')!.damage, 3, "Rey's 2 and Padmé's 1 on the reveal")
+})
+test('Heavy Ion Cannon: a turn 2 play over a 3-cost unit, then its free Action used with an enemy unit to hit', () => {
+  const state = table({ leader0: 'swu-SEC-016', units1: ['tough'], hand0: ['swu-HMW-172', 'three', 'small'] })
+  state.round = 2
+  state.players[0].resources = state.players[0].resources.slice(0, 3)
+  const move = chooseAction(state, 0)!
+  assert.equal(move.type === 'play' && move.card, 'h0', 'the Cannon on turn 2')
+  const later = table({ leader0: 'swu-SEC-016', units1: ['tough'], hand0: ['swu-LAW-206', 'big'] })
+  later.round = 4
+  later.players[0].resources = later.players[0].resources.slice(0, 5)
+  for (const r of later.players[0].resources) r.exhausted = true
+  later.players[0].base.upgrades = [{ id: 'hic', def: 'swu-HMW-172', owner: 0 }]
+  const use = chooseAction(later, 0)!
+  assert.ok(use.type === 'ability' && use.source === 'hic', `its Action, not ${JSON.stringify(use)}`)
 })
 test('Kelleran Beq (The Sabered Hand) with 8 resources: the 4-drop that hits as it lands (Krrsantan), not a plain one', () => {
   let state = table({ hand0: ['swu-LOF-100'], units1: ['big'], deck0: ['four', 'swu-HMW-046', 'four', ...Array(17).fill('small')] })

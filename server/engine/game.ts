@@ -688,6 +688,7 @@ type Hook =
   | 'whenEnemyAttacks'
   | 'whenCombatDamageBase'
   | 'whenYouDealDamage'
+  | 'whenYouRevealOrDiscard'
   | 'regroupStart'
   | 'actionStart'
 
@@ -712,6 +713,7 @@ const hookNames: Record<Hook, string> = {
   whenEnemyAttacks: 'when an enemy unit attacks',
   whenCombatDamageBase: 'when combat damage is dealt to a base',
   whenYouDealDamage: 'when you deal damage',
+  whenYouRevealOrDiscard: 'when you reveal or discard cards from your hand',
   regroupStart: 'start of the regroup phase',
   actionStart: 'start of the action phase',
 }
@@ -918,8 +920,19 @@ function draw(state: GameState, p: PlayerId, count: number) {
     if (card) {
       player.hand.push(card)
       player.drawn++
+      drawnTrigger(state, p, card)
     } else hitBase(state, p, EMPTY_DECK_DAMAGE)
   }
+}
+
+// "[When you draw this card during the action phase:]" (Rey, With Palpatine's Power)
+function drawnTrigger(state: GameState, p: PlayerId, card: { id: string; def: string }) {
+  if (state.phase !== 'action') return
+  queue(state, p, nameOf(state, card), 'When Drawn', scriptOf(state, card).whenDrawn, { id: card.id, controller: p, def: def(state, card) })
+}
+// "[When this event is discarded from your hand or deck:]" (That's a Rock)
+function discardedTrigger(state: GameState, p: PlayerId, card: { id: string; def: string }) {
+  queue(state, p, nameOf(state, card), 'When Discarded', scriptOf(state, card).whenDiscarded, { id: card.id, controller: p, def: def(state, card) })
 }
 
 // --- What a player may do ---
@@ -985,6 +998,8 @@ function actionAbilities(state: GameState, p: PlayerId) {
     offer(unit.id, unitScript(state, unit), unit.exhausted, { id: unit.id, controller: p, def: def(state, unit) })
   // A base's Action abilities (an Epic Action: Aldhani Garrison)
   offer(baseId(p), scriptOf(state, player.base), false, { id: baseId(p), controller: p, def: def(state, player.base) })
+  // A Fortification's Action ability its base gains (Heavy Ion Cannon)
+  for (const upgrade of player.base.upgrades ?? []) offer(upgrade.id, scriptOf(state, upgrade), false, { id: upgrade.id, controller: p, def: def(state, upgrade), attachedTo: baseId(p) })
   // Spice tokens are all alike: one stands for them
   const spice = player.spice[0]
   if (spice) offer(spice.id, scriptOf(state, spice), false, { id: spice.id, controller: p, def: def(state, spice) })
@@ -2057,6 +2072,8 @@ function deploy(state: GameState, p: PlayerId, attachTo?: string) {
 function abilitySource(state: GameState, p: PlayerId, source: string) {
   const player = state.players[p]
   if (source === baseId(p)) return { unit: undefined, card: player.base, abilities: scriptOf(state, player.base) }
+  const fort = player.base.upgrades?.find((u) => u.id === source)
+  if (fort) return { unit: undefined, card: fort, abilities: scriptOf(state, fort) }
   const unit = source === 'leader' ? undefined : findUnit(state, source)
   const spice = player.spice.find((t) => t.id === source)
   const card = unit ?? spice ?? player.leader
@@ -2269,6 +2286,7 @@ export class Game {
     this.state.revealed ??= [null, null]
     this.state.revealed[p] = { cards, by: by.def.id }
     this.log(`${this.player(p).name} reveals ${cards.map((d) => this.state.defs[d].name).join(', ')}`, p)
+    if (cardIds.some((id) => this.player(p).hand.some((c) => c.id === id))) trigger(this.state, p, 'whenYouRevealOrDiscard')
   }
   // To a unit or a base (base0, base1): the damage dealt, none when a Shield token prevents it
   damage(target: string, amount: number, from?: Self) {
@@ -2421,7 +2439,8 @@ export class Game {
     checkDefeats(this.state)
   }
   // From a hand to its owner's discard pile
-  discard(p: PlayerId, cardId: string) {
+  // quiet: one of several discarded together, which trigger "when you discard" once
+  discard(p: PlayerId, cardId: string, quiet = false) {
     const player = this.state.players[p]
     const card = player.hand.find((c) => c.id === cardId)
     if (!card) return
@@ -2430,6 +2449,8 @@ export class Game {
     if (this.state.handDiscards?.phase !== this.state.phaseCount) this.state.handDiscards = { phase: this.state.phaseCount, ids: [] }
     this.state.handDiscards.ids.push(card.id)
     this.log(`${player.name} discards ${nameOf(this.state, card)}`, p)
+    discardedTrigger(this.state, p, card)
+    if (!quiet) trigger(this.state, p, 'whenYouRevealOrDiscard')
   }
   discardedFromHandThisPhase(cardId: string) {
     return this.state.handDiscards?.phase === this.state.phaseCount && this.state.handDiscards.ids.includes(cardId)
@@ -2458,7 +2479,8 @@ export class Game {
   discardChosen(p: PlayerId, count: number, text = `Choose ${count === 1 ? 'a card' : `${count} cards`} to discard`, source?: string) {
     const hand = this.state.players[p].hand.map((c) => c.id)
     const picks = this.choose(p, text, hand, { min: count, max: count, ai: 'discard', source })
-    for (const id of picks) this.discard(p, id)
+    for (const id of picks) this.discard(p, id, true)
+    if (picks.length) trigger(this.state, p, 'whenYouRevealOrDiscard')
     return picks.length
   }
   // The top cards of a deck, which stay there
@@ -2485,6 +2507,7 @@ export class Game {
     player.deck = player.deck.filter((c) => c !== card)
     player.discard.push(card)
     this.log(`${player.name} discards ${nameOf(this.state, card)} from their deck`, p)
+    discardedTrigger(this.state, p, card)
   }
   // From a hand to the top or bottom of its deck
   putBack(p: PlayerId, cardId: string, where: 'top' | 'bottom') {
@@ -2505,6 +2528,7 @@ export class Game {
     player.hand.push(card)
     player.drawn++
     this.log(`${player.name} draws a card`, p)
+    drawnTrigger(this.state, p, card)
   }
   // A card of a deck put on top of it
   toTop(p: PlayerId, cardId: string) {

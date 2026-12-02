@@ -2344,6 +2344,8 @@ function Table(props: {
     // Your own base is a target for a Fortification being played
     const target = asked ? askedOn(id) : side === opp ? isTarget('base') : mode?.kind === 'attach' && isTarget(id)
     const forts = side.base.upgrades ?? []
+    // Its own Actions and its Fortifications': clicking your base offers them
+    const baseUses = side === me ? [...abilitiesOf(id), ...forts.flatMap((f) => abilitiesOf(f.id))] : []
     // Your Spice tokens are alike: their Action is used on the first one that can
     const spiceUse = side === me ? side.spice.flatMap((t) => abilitiesOf(t.id))[0] : undefined
     const spice = side.spice.length
@@ -2358,20 +2360,31 @@ function Table(props: {
         {/* Its Fortifications, tucked under its top edge: a banner with each one's name */}
         {!!forts.length && (
           <div className="sim-fortifications">
-            {forts.map((f) => (
-              <span key={f.id} className={`sim-fortification${aspectClass(defOf(f.def).aspects)}`} onMouseEnter={lookAt(f)} onMouseLeave={leave}>
-                {defOf(f.def).name}
-              </span>
-            ))}
+            {forts.map((f) => {
+              // A Fortification's Action its base gains (Heavy Ion Cannon), used by clicking it
+              const uses = side === me ? abilitiesOf(f.id) : []
+              return (
+                <span
+                  key={f.id}
+                  className={`sim-fortification${aspectClass(defOf(f.def).aspects)}${uses.length ? ' can-act' : ''}`}
+                  title={uses.length ? uses.map((u) => u.label).join(' / ') : undefined}
+                  onMouseEnter={lookAt(f)}
+                  onMouseLeave={leave}
+                  onClick={uses.length ? () => offer(f.id, uses, true) : undefined}
+                >
+                  {defOf(f.def).name}
+                </span>
+              )
+            })}
           </div>
         )}
         <button
           type="button"
-          className={`sim-landscape base${target ? ' target' : ''}${asked && picked.includes(id) ? ' chosen' : ''}`}
+          className={`sim-landscape base${target ? ' target' : ''}${asked && picked.includes(id) ? ' chosen' : ''}${!target && baseUses.length ? ' can-act' : ''}`}
           title={`${hp - side.base.damage} of ${hp} HP left`}
           onMouseEnter={look(image, true)}
           onMouseLeave={leave}
-          onClick={() => clickBase(side === opp && !asked ? 'base' : id)}
+          onClick={() => (!asked && !mode && baseUses.length ? offer(id, baseUses, true) : clickBase(side === opp && !asked ? 'base' : id))}
         >
           <img src={img(image ?? '')} alt={defOf(side.base.def).name} />
           <span className="sim-base-hp">{hp - side.base.damage}</span>
@@ -2620,6 +2633,34 @@ function Table(props: {
     </>
   )
 
+  // A disclose (Faith in Your Friends: Cunning x3, Heroism x2): the icons it asks for, each lit
+  // green once a card picked shows it, red while still missing (the user, 2026-12-02)
+  const discloseNeed = asked && /disclose ([A-Za-z, ]+?): choose cards/.exec(asked.text)?.[1].split(/,\s*/).filter(Boolean)
+  const discloseMeter = discloseNeed?.length
+    ? (() => {
+        const shownIcons = picked.flatMap((id) => {
+          const d = asked!.options.find((o) => o.id === id)?.def
+          return d ? defOf(d).aspects : []
+        })
+        const left = [...shownIcons]
+        const met = discloseNeed.map((a) => {
+          const i = left.indexOf(a as (typeof left)[number])
+          if (i < 0) return false
+          left.splice(i, 1)
+          return true
+        })
+        const done = met.every(Boolean)
+        return (
+          <div className={`sim-disclose ${done ? 'met' : 'short'}`} title={done ? 'Disclosed: every icon shown' : 'Pick cards from your hand until every icon is green'}>
+            <span className="sim-disclose-label">{done ? 'Disclose reached' : 'Disclose'}</span>
+            {discloseNeed.map((a, i) => (
+              <img key={i} className={met[i] ? 'met' : 'short'} src={asset(`/icons/aspect/${a.toLowerCase()}.png`)} alt={a} />
+            ))}
+          </div>
+        )
+      })()
+    : null
+
   const result =
     view.winner === null
       ? ''
@@ -2831,6 +2872,7 @@ function Table(props: {
           onMouseDown={drag}
         >
           <p>{prompt}</p>
+          {discloseMeter}
           <div className="sim-choice-cards">
             {asked.card && (
               <img src={img(imageOf(asked.card) ?? '')} alt={defOf(asked.card).name} onMouseEnter={look(imageOf(asked.card))} onMouseLeave={leave} />

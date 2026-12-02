@@ -5,7 +5,7 @@
 // Featured Decks (public/showcase/SWU/featured-decks.json).
 //
 //   node tools/swu-import.ts <swudb deck id or URL> [more decks…]
-//   node tools/swu-import.ts https://swuforge.com/decks/<id> [more decks…]   (SWU Forge, id forge-<id>)
+//   node tools/swu-import.ts https://swuforge.com/decks/<id> [more decks…]   (SWU Forge, id forge-<id>, its sideboard too; NAME=… names it)
 //   node tools/swu-import.ts https://www.swu-competitivehub.com/decklist/<id>/   (id hub-<id>, its sideboard too; NAME=… names it)
 //   node tools/swu-import.ts https://swudb.com/card/LAW/222 [more cards…]   (single cards, in no deck)
 //
@@ -289,7 +289,7 @@ for (const arg of process.argv.slice(2)) {
     const doc: { nodes: ({ type: string; data: unknown[] } | null)[] } = await response.json()
     writeFileSync(`${raw}forge-${forgeId}.json`, JSON.stringify(doc))
     type ForgeCard = { cardNumber: number; title: string; type: { name: string }; expansion: { code: string } }
-    type ForgeDeck = { name: string; mainDeck: { card: ForgeCard; count: number }[] }
+    type ForgeDeck = { name: string; mainDeck: { card: ForgeCard; count: number }[]; sideboard?: { card: ForgeCard; count: number }[] }
     let deck: ForgeDeck | undefined
     for (const node of doc.nodes) {
       if (node?.type !== 'data') continue
@@ -318,7 +318,7 @@ for (const arg of process.argv.slice(2)) {
     }
     if (!deck) throw new Error(`SWU Forge deck ${forgeId}: no deck in its data`)
     const card = (c: ForgeCard) => add(c.expansion.code, String(c.cardNumber).padStart(3, '0'))
-    // Its leader and base are in its main deck, one copy each; the sideboard stays out
+    // Its leader and base are in its main deck, one copy each
     const leaderCard = deck.mainDeck.find((e) => e.card.type?.name === 'Leader')?.card
     const baseCard = deck.mainDeck.find((e) => e.card.type?.name === 'Base')?.card
     if (!leaderCard || !baseCard) throw new Error(`SWU Forge deck ${forgeId}: no leader or base`)
@@ -326,11 +326,14 @@ for (const arg of process.argv.slice(2)) {
     const base = await card(baseCard)
     const cards: { id: string; count: number }[] = []
     for (const { count, card: c } of deck.mainDeck) if (c !== leaderCard && c !== baseCard && count > 0) cards.push({ id: await card(c), count })
-    for (const id of [leader, base, ...cards.map((c) => c.id)]) await tokensOf(id)
-    const name = deck.name
+    // Its sideboard too, as the Deck Builder's Sideboard tab keeps one
+    const sideboard: { id: string; count: number }[] = []
+    for (const { count, card: c } of deck.sideboard ?? []) if (count > 0) sideboard.push({ id: await card(c), count })
+    for (const id of [leader, base, ...cards.map((c) => c.id), ...sideboard.map((c) => c.id)]) await tokensOf(id)
+    const name = process.env.NAME ?? deck.name
     const id = `forge-${forgeId}`
-    feature({ id, name, leader, base, cards })
-    console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct`)
+    feature({ id, name, leader, base, cards, ...(sideboard.length ? { sideboard } : {}) })
+    console.log(`${name}: ${cards.reduce((s, c) => s + c.count, 0)} cards, ${cards.length + 2} distinct, sideboard ${sideboard.reduce((s, c) => s + c.count, 0)}`)
     continue
   }
   // A decklist on SWU Competitive Hub: swu-competitivehub.com/decklist/<id>/, its "Copy JSON"

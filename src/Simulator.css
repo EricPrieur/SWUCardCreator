@@ -2048,6 +2048,15 @@
 .sim-fortification:first-child {
   margin-bottom: 0;
 }
+/* A Fortification with an Action to use (Heavy Ion Cannon): framed green, clicked to use it */
+.sim-fortification.can-act {
+  cursor: pointer;
+  border-color: #7cd66b;
+  box-shadow: 0 0 1.2vh rgba(124, 214, 107, 0.8);
+}
+.sim-fortification.can-act:hover {
+  filter: brightness(1.2);
+}
 
 /* A deck searched: the cards you may take framed green, the others dimmed */
 .sim-choice-cards button.can-pick {
@@ -2297,4 +2306,45 @@
   top: 0.4vh;
   left: 0.4vh;
   z-index: 3;
+}
+
+/* A disclose's target: the icons asked for, red until a card picked shows each, then green */
+.sim-disclose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6vh;
+  margin: 0 auto 1vh;
+  padding: 0.6vh 1.2vh;
+  width: fit-content;
+  border: 2px solid #d9534f;
+  border-radius: 1vh;
+  background: rgba(120, 20, 20, 0.35);
+  transition: border-color 0.15s, background 0.15s;
+}
+.sim-disclose.met {
+  border-color: #6dd66b;
+  background: rgba(30, 110, 30, 0.35);
+}
+.sim-disclose-label {
+  margin-right: 0.4vh;
+  font-size: 1.5vh;
+  font-weight: 800;
+  color: #ffb3ad;
+}
+.sim-disclose.met .sim-disclose-label {
+  color: #c8f7c5;
+}
+.sim-disclose img {
+  width: 3.2vh;
+  height: 3.2vh;
+  border-radius: 50%;
+  transition: filter 0.15s, box-shadow 0.15s;
+}
+.sim-disclose img.short {
+  filter: grayscale(0.7) brightness(0.6);
+  box-shadow: 0 0 0 2px #d9534f;
+}
+.sim-disclose img.met {
+  box-shadow: 0 0 0 2px #6dd66b, 0 0 1vh rgba(109, 214, 107, 0.8);
 }

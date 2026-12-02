@@ -1612,6 +1612,131 @@ export const swuScripts: (CardScript & { card: string })[] = [
     },
   },
   {
+    card: 'swu-SEC-016',
+    name: 'Padmé Amidala',
+    subtitle: 'What Do You Have To Hide?',
+    text: '[When you reveal or discard 1 or more cards from your hand:] You may exhaust this leader. If you do, deal 1 damage to a unit.',
+    backText: '[When you reveal or discard 1 or more cards from your hand:] You may deal 1 damage to a unit.',
+    front: {
+      triggersIf: { whenYouRevealOrDiscard: (g, self) => g.leaderReady(self.controller) },
+      whenYouRevealOrDiscard: (g, self) => {
+        const p = self.controller
+        if (!g.leaderReady(p)) return
+        const ids = g.units(() => true).map((u) => u.id)
+        const best = bestHit(g, self, ids, 1)
+        if (!ids.length || !g.may(p, 'Padmé Amidala: exhaust this leader to deal 1 damage to a unit?', { yes: 'Exhaust', no: 'Skip', ai: !!best, source: self.def.id })) return
+        g.exhaustLeader(p)
+        const pick = g.chooseOne(p, 'Padmé Amidala: deal 1 damage to a unit', ids, { ai: best ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+    back: {
+      whenYouRevealOrDiscard: (g, self) => {
+        const ids = g.units(() => true).map((u) => u.id)
+        const pick = g.chooseOne(self.controller, 'Padmé Amidala: you may deal 1 damage to a unit', ids, { optional: true, ai: bestHit(g, self, ids, 1), source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-172',
+    name: 'Heavy Ion Cannon',
+    text: '[Fortify]\n[When Played:] Draw a card.\nAttached base gains: "[Action [discard a card from your hand]:] Deal 2 damage to a unit. Use this ability only once each phase."',
+    front: {
+      whenPlayed: (g, self) => g.draw(self.controller, 1),
+      actions: [
+        {
+          label: 'discard a card: 2 damage to a unit',
+          can: (g, self) => !g.used(self) && g.player(self.controller).hand.length > 0 && g.units(() => true).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            g.use(self)
+            // The card it discards: That's a Rock first (its own 1 damage as it goes), else the one needed least
+            const rock = g.player(p).hand.find((c) => g.def(c).name === "That's a Rock")
+            const card = g.chooseOne(p, 'Heavy Ion Cannon: discard a card from your hand', g.player(p).hand.map((c) => c.id), { ai: rock?.id ?? 'discard', firm: !!rock, source: self.def.id })
+            if (!card) return
+            g.discard(p, card)
+            const ids = g.units(() => true).map((u) => u.id)
+            const pick = g.chooseOne(p, 'Heavy Ion Cannon: deal 2 damage to a unit', ids, { ai: bestHit(g, self, ids, 2) ?? 'harm', source: self.def.id })
+            if (pick) g.damage(pick, 2, self)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-HMW-186',
+    name: 'Mining Guild Trespasser',
+    text: '[When Played:] You may deal 2 damage to a base and 2 damage to an enemy unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.may(p, 'Mining Guild Trespasser: deal 2 damage to a base and 2 damage to an enemy unit?', { yes: 'Deal the damage', no: 'Skip', ai: true, source: self.def.id })) return
+        const base = g.chooseOne(p, 'Mining Guild Trespasser: deal 2 damage to a base', [baseOf(0), baseOf(1)], { ai: baseOf(g.other(p)), source: self.def.id })
+        if (base) g.damage(base, 2, self)
+        const foes = g.units((u) => g.controller(u) !== p).map((u) => u.id)
+        const pick = g.chooseOne(p, 'Mining Guild Trespasser: deal 2 damage to an enemy unit', foes, { ai: bestHit(g, self, foes, 2) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-205',
+    name: 'Flash the Vents',
+    text: 'Attack with a unit. It gets +2/+0 and gains [Overwhelm] for this attack. After completing this attack, if that unit damaged a base, defeat that unit.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        const pick = g.chooseOne(p, 'Flash the Vents: attack with a unit; it gets +2/+0 and Overwhelm', units, { ai: 'help', source: self.def.id })
+        if (!pick) return
+        const foeBase = g.player(g.other(p)).base
+        const before = foeBase.damage
+        g.grant(pick, { overwhelm: true }, 'attack')
+        g.attackWith(pick, { power: 2 })
+        if (g.player(g.other(p)).base.damage > before && g.unit(pick)) g.defeat(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-206',
+    name: "That's a Rock",
+    text: 'Deal 1 damage to a unit.\n[When this event is discarded from your hand or deck:] You may deal 1 damage to a unit.',
+    front: {
+      play: (g, self) => {
+        const ids = g.units(() => true).map((u) => u.id)
+        const pick = g.chooseOne(self.controller, "That's a Rock: deal 1 damage to a unit", ids, { ai: bestHit(g, self, ids, 1) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+      whenDiscarded: (g, self) => {
+        const ids = g.units(() => true).map((u) => u.id)
+        const pick = g.chooseOne(self.controller, "That's a Rock: you may deal 1 damage to a unit", ids, { optional: true, ai: bestHit(g, self, ids, 1), source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-148',
+    name: 'Rey',
+    subtitle: "With Palpatine's Power",
+    text: '[When you draw this card during the action phase:] If you control a [{Aggression}] leader or base, you may reveal this card from your hand. If you do, deal 2 damage to a unit and 2 damage to a base.',
+    front: {
+      whenDrawn: (g, self) => {
+        const p = self.controller
+        const pl = g.player(p)
+        if (!pl.hand.some((c) => c.id === self.id)) return
+        if (!g.def(pl.leader).aspects.includes('Aggression') && !g.def(pl.base).aspects.includes('Aggression')) return
+        if (!g.may(p, 'Rey: reveal her from your hand to deal 2 damage to a unit and 2 damage to a base?', { yes: 'Reveal', no: 'Skip', ai: true, source: self.def.id })) return
+        g.reveal(p, [self.id], self)
+        const ids = g.units(() => true).map((u) => u.id)
+        const pick = g.chooseOne(p, 'Rey: deal 2 damage to a unit', ids, { ai: bestHit(g, self, ids, 2) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+        const base = g.chooseOne(p, 'Rey: deal 2 damage to a base', [baseOf(0), baseOf(1)], { ai: baseOf(g.other(p)), source: self.def.id })
+        if (base) g.damage(base, 2, self)
+      },
+    },
+  },
+  {
     card: 'swu-IC27-155',
     name: 'Han Solo',
     subtitle: "Gamblin' Man",

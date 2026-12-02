@@ -1,0 +1,12 @@
+{
+  "id": "swu-LAW-205",
+  "frameId": "event-aggression",
+  "name": "Flash the Vents",
+  "trait": "Gambit",
+  "text": "Attack with a unit. It gets +2/+0 and gains [Overwhelm] for this attack. After completing this attack, if that unit damaged a base, defeat that unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "LAW",
+  "number": "205",
+  "rarity": "C"
+}

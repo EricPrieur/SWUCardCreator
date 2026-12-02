@@ -1,0 +1,16 @@
+{
+  "id": "swu-SEC-016",
+  "frameId": "leader-cunning-heroism",
+  "name": "Padmé Amidala",
+  "subtitle": "What Do You Have To Hide?",
+  "trait": "Naboo, Republic, Official",
+  "text": "[When you reveal or discard 1 or more cards from your hand:] You may exhaust this leader. If you do, deal 1 damage to a unit.",
+  "backText": "[When you reveal or discard 1 or more cards from your hand:] You may deal 1 damage to a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 8,
+  "setCode": "SEC",
+  "number": "016",
+  "rarity": "S"
+}

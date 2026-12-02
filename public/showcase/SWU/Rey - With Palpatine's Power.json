@@ -1,0 +1,15 @@
+{
+  "id": "swu-LOF-148",
+  "frameId": "unit-aggression-heroism",
+  "name": "Rey",
+  "subtitle": "With Palpatine's Power",
+  "trait": "Force, Jedi, Resistance",
+  "text": "[When you draw this card during the action phase:] If you control a [{Aggression}] leader or base, you may reveal this card from your hand. If you do, deal 2 damage to a unit and 2 damage to a base.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 5,
+  "setCode": "LOF",
+  "number": "148",
+  "rarity": "R"
+}

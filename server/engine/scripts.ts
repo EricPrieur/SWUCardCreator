@@ -79,6 +79,12 @@ export type Abilities = {
   // "Each opponent can't ready more than 1 ground unit and 1 space unit during the regroup phase."
   limitsRegroupReady?: boolean
   whenDeployed?: Ability
+  // A card's own, in its owner's hand or deck: "[When you draw this card during the action
+  // phase:]" (Rey); "[When this event is discarded from your hand or deck:]" (That's a Rock)
+  whenDrawn?: Ability
+  whenDiscarded?: Ability
+  // "[When you reveal or discard 1 or more cards from your hand:]" (Padmé Amidala)
+  whenYouRevealOrDiscard?: Ability
   actions?: ActionAbility[]
   // When another friendly unit attacks; self.other is the attacker
   whenFriendlyAttacks?: Ability
