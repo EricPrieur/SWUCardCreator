@@ -4503,7 +4503,18 @@ input.picker-button::placeholder {
   color: var(--sand-dim);
 }
 
+/* A plan row: its change, the card, the copies there are, the cost, the buttons */
+.side-plan-row {
+  grid-template-columns: 2rem minmax(0, 1fr) auto auto auto;
+}
+
+.side-plan-copies {
+  font-size: 0.85rem;
+  color: var(--sand-dim);
+}
+
 .side-plan-idle .deck-row-name,
-.side-plan-idle .deck-row-cost {
+.side-plan-idle .deck-row-cost,
+.side-plan-idle .side-plan-copies {
   opacity: 0.55;
 }

@@ -520,18 +520,27 @@ function yodaPuzzle(g: Game, self: Self) {
 // R2-D2 (The First Protagonist). The AI readies a resource it has spent when that resource gets
 // used: its leader's ability that costs [1] (Lando's Credit token), or a card in hand just 1 short
 // (the user, 2026-11-25: resources all spent first, R2 attacks, Lando makes a Credit with the one
-// readied); else it defeats a ground unit with the 1 damage; else readies one anyway; else looks
+// readied); else the 1 damage: on the unit it attacks when that makes the trade (a 3/2 that would
+// kill it for free next, the user 2026-12-01: "r2 should attack right now and ping the enemy unit
+// so that it trade evenly"), on a unit it defeats, else on the enemy ground unit doing most; with
+// no enemy ground unit, it looks at the top card. A resource readied for nothing it no longer
+// takes (it did, in Lando Yellow's games, attacking the base with nothing left to pay for)
 function r2Protagonist(g: Game, self: Self) {
   const p = self.controller
   const pl = g.player(p)
   const kill = enemy(g, self, (u) => u.arena === 'ground' && g.hp(u) - u.damage <= 1)
+  const target = self.attack?.target
+  const defender = target && target !== 'base' ? g.unit(target) : undefined
+  const me = g.unit(self.id)
+  const trade = defender && defender.arena === 'ground' && me && g.hp(defender) - defender.damage <= g.power(me) + 1 ? [defender.id] : []
+  const foesGround = enemy(g, self, (u) => u.arena === 'ground')
   const spent = pl.resources.some((r) => r.exhausted)
   const canPay = pl.resources.filter((r) => !r.exhausted).length + g.credits(p)
   const leaderUse = !pl.leader.deployed && g.leaderReady(p) && /^\[Action \[\[1\], Arrow\]:\]/.test(g.def(pl.leader).text ?? '')
   const oneShort = pl.hand.some((c) => g.price(p, c.id) === canPay + 1)
   const ready = spent && (leaderUse || oneShort)
   const pick = g.option(p, 'R2-D2: choose one', ['Ready a resource', 'Deal 1 damage to a ground unit', 'Look at the top card of your deck; you may discard it'], {
-    ai: ready ? 0 : kill.length ? 1 : spent ? 0 : 2,
+    ai: ready ? 0 : trade.length || kill.length || foesGround.length ? 1 : 2,
     // The board score doesn't see what the resource readied pays for
     firm: ready,
     source: self.def.id,
@@ -543,8 +552,8 @@ function r2Protagonist(g: Game, self: Self) {
       g.log(`${g.player(p).name} readies a resource`, p)
     }
   } else if (pick === 1) {
-    const target = g.chooseOne(p, 'R2-D2: deal 1 damage to a ground unit', all(g, (u) => u.arena === 'ground'), { ai: kill[0] ?? 'harm', source: self.def.id })
-    if (target) g.damage(target, 1, self)
+    const ping = g.chooseOne(p, 'R2-D2: deal 1 damage to a ground unit', all(g, (u) => u.arena === 'ground'), { ai: trade[0] ?? kill[0] ?? (defender?.arena === 'ground' ? defender.id : undefined) ?? mostThreat(g, foesGround) ?? 'harm', source: self.def.id })
+    if (ping) g.damage(ping, 1, self)
   } else {
     const top = g.top(p, 1)[0]
     if (!top) return
@@ -5033,17 +5042,26 @@ export const swuScripts: (CardScript & { card: string })[] = [
     subtitle: 'Check This Out',
     text: "[When Played:] Return 3 friendly resources to their owners' hands. Then, you may resource up to 3 cards from your hand.",
     front: {
-      // The AI returns exhausted resources first, not its Plot cards, the dearest it can play;
-      // then resources as many: its Plot cards first while its leader is to deploy, then the
-      // dearest cards in hand, not those just returned unless it must
+      // The AI returns exhausted resources first, not its Plot cards, then those best in hand (a
+      // card it can play within 2 resources, the dearer the better); then resources as many, those
+      // worst in hand: its Plot cards first while its leader is to deploy, then cards out of reach
+      // or a unique copy already in play, the cheapest. Not a card just returned unless it must
+      // (it returned Liberty to resource it again, a swap for nothing; the user 2026-12-01)
       whenPlayed: (g, self) => {
         const p = self.controller
         const pl = g.player(p)
         const count = Math.min(3, pl.resources.length)
         if (!count) return
         const plot = (c: { def: string }) => !!g.def(c).keywords?.plot
+        const reach = pl.resources.length + 2
+        const inPlay = new Set(g.player(p).units.map((u) => g.def(u).name))
+        const inHand = (c: { def: string }) => {
+          const d = g.def(c)
+          if (d.unique && inPlay.has(d.name)) return 0
+          return d.cost <= reach ? 2 + d.cost : 1
+        }
         const back = [...pl.resources]
-          .sort((a, b) => Number(b.exhausted) - Number(a.exhausted) || Number(plot(a.card)) - Number(plot(b.card)) || g.def(b.card).cost - g.def(a.card).cost)
+          .sort((a, b) => Number(b.exhausted) - Number(a.exhausted) || Number(plot(a.card)) - Number(plot(b.card)) || inHand(b.card) - inHand(a.card))
           .slice(0, count)
           .map((r) => r.card.id)
         const ids = pl.resources.map((r) => r.card.id)
@@ -5058,7 +5076,7 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const returned = new Set(picks)
         const deploys = !pl.leader.deployed
         const hand = [...pl.hand].sort(
-          (a, b) => Number(returned.has(a.id)) - Number(returned.has(b.id)) || (deploys ? Number(plot(b)) - Number(plot(a)) : 0) || g.def(b).cost - g.def(a).cost,
+          (a, b) => Number(returned.has(a.id)) - Number(returned.has(b.id)) || (deploys ? Number(plot(b)) - Number(plot(a)) : 0) || inHand(a) - inHand(b) || g.def(a).cost - g.def(b).cost,
         )
         const again = hand.slice(0, picks.length).map((c) => c.id)
         const resourced = g.choose(p, 'Lando Calrissian: you may resource up to 3 cards from your hand', pl.hand.map((c) => c.id), {
@@ -5124,14 +5142,15 @@ export const swuScripts: (CardScript & { card: string })[] = [
     name: 'Far Far Away',
     text: "Return a friendly non-leader unit to its owner's hand. If you do, return an enemy non-leader unit to its owner's hand.",
     front: {
-      // The AI: its own unit worth replaying (a When Played, the most damaged, the cheapest), then
-      // the dearest enemy unit
+      // The AI: its own cheapest unit to replay (a When Played worth a little, damage too), then
+      // the dearest enemy unit (the user, 2026-12-01: "play a small unit and bounce a big unit");
+      // when it plays it at all: ai.ts (bounceGain)
       play: (g, self) => {
         const mine = friendly(g, self, (u) => !g.isLeader(u))
         if (!mine.length) return
         const again = (id: string) => {
           const u = g.unit(id)!
-          return (/\[When Played/.test(g.def(u).text ?? '') ? 3 : 0) + u.damage * 0.5 - 0.3 * g.cost(u) - u.upgrades.length * 1.5
+          return (/\[When Played/.test(g.def(u).text ?? '') ? 1 : 0) + u.damage * 0.5 - g.cost(u) - u.upgrades.length * 1.5
         }
         const own = g.chooseOne(self.controller, 'Far Far Away: return a friendly non-leader unit to its owner’s hand', mine, {
           ai: [...mine].sort((a, b) => again(b) - again(a))[0],

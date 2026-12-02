@@ -257,6 +257,7 @@ const defs: CardDef[] = [
   swu('swu-HMW-056', { cost: 3, power: 4, hp: 4, traits: ['Force', 'Fringe', 'Jedi'], aspects: [] }),
   swu('swu-HMW-234', { cost: 8, power: 6, hp: 9, unique: false, traits: ['Creature'], aspects: [] }),
   swu('swu-LAW-221', { cost: 3, power: 4, hp: 4, traits: ['Underworld'], aspects: [] }),
+  swu('swu-IC27-151', { cost: 1, power: 1, hp: 3, traits: ['Droid'], aspects: [] }),
   swu('swu-LAW-229', { cost: 2, power: 1, hp: 4, traits: ['Underworld'], aspects: [] }),
   swu('swu-IC27-167', { cost: 3, power: 4, hp: 4, traits: ['Official'], aspects: [] }),
   swu('swu-ASH-077', { cost: 3, power: 2, hp: 5, traits: ['New Republic', 'Official'], aspects: [] }),
@@ -2185,6 +2186,22 @@ test('Far Far Away: a friendly unit back to hand, then an enemy one', () => {
   assert.equal(unit(state, 'u00'), undefined)
   assert.equal(unit(state, 'u10'), undefined)
   assert.ok(state.players[0].hand.some((c) => c.def === 'cheap'))
+})
+test('Far Far Away: its cheapest unit for the dearest enemy one, held while the gain is small', () => {
+  let state = table({ units0: ['big', 'small'], units1: ['big'], hand0: ['swu-ASH-236'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'u00'), 'the 5-cost stays')
+  assert.ok(state.players[0].hand.some((c) => c.def === 'small'))
+  // A 2-cost for a 4-cost: held
+  const held = table({ units0: ['swu-LAW-229'], units1: ['four'], hand0: ['swu-ASH-236'] })
+  assert.notDeepEqual(chooseAction(held, 0), { type: 'play', card: 'h0' })
+})
+test('R2-D2 (The First Protagonist): attacking a unit it can trade with, pings it first; nothing to pay for, no resource readied', () => {
+  let state = table({ units0: ['swu-IC27-151'], units1: ['cheap'] })
+  for (const r of state.players[0].resources) r.exhausted = true
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(state, 'u10'), undefined, 'the 2/2 defeated: 1 ping and 1 combat damage')
+  assert.equal(ready(state, 0), 0, 'no resource readied for nothing')
 })
 test('The Tree Remembers: a unit costing 3 or less defeated; a dearer one loses its abilities for this phase', () => {
   let state = table({ units1: ['cheap'], hand0: ['swu-LAW-132', 'swu-LAW-132'] })

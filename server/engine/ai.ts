@@ -639,8 +639,28 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     oneShortOfWeakness(state, p, move) +
     leftAtOne(state, p, move) +
     deploysWithCredit(state, p, move, actions) -
-    feedsRamp(state, p, move)
+    feedsRamp(state, p, move) -
+    bounceGain(state, p, move)
   )
+}
+
+// Far Far Away (a friendly unit back to hand, then an enemy one): played to bounce a big unit
+// with a small one (the user, 2026-12-01: "play a small unit and bounce a big unit"); held while
+// the dearest enemy unit costs less than BOUNCE_GAIN more than its cheapest own unit (it bounced
+// its Master Codebreaker for a Captain Typho on round 3, its whole turn for nothing). In danger,
+// as usual. Off: AI_OFF=bouncegain
+const SWAP_BOUNCE = /^Return a friendly non-leader unit to its owner's hand\. If you do, return an enemy non-leader unit/
+const BOUNCE_GAIN = 3
+const HOLD_BOUNCE = 6
+function bounceGain(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('bouncegain') || move.type !== 'play') return 0
+  const card = state.players[p].hand.find((c) => c.id === move.card)
+  if (!card || !SWAP_BOUNCE.test(state.defs[card.def].text ?? '') || inDanger(state, p)) return 0
+  const cost = (u: UnitState) => (state.defs[u.def].cost ?? 0) + 1.5 * (u.upgrades?.length ?? 0)
+  const mine = state.players[p].units.filter((u) => !u.leader).map(cost)
+  const theirs = state.players[p === 0 ? 1 : 0].units.filter((u) => !u.leader).map(cost)
+  if (!mine.length || !theirs.length) return 0
+  return Math.max(...theirs) - Math.min(...mine) >= BOUNCE_GAIN ? 0 : HOLD_BOUNCE
 }
 
 // An enemy Ima-Gun Di (When Defeated: fewer resources, resource 2) without a target to die into:

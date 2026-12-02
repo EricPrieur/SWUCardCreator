@@ -4320,6 +4320,10 @@ function SidePlans(props: { deck: Deck; main: DeckCards; sideboard: DeckCards; k
           <HoverPreview enabled preview={card.face}>
             <span className="deck-row-name">{card.label}</span>
           </HoverPreview>
+          {/* The copies in the deck (out) or the sideboard (in) */}
+          <span className="side-plan-copies" title={side === 'out' ? 'Copies in the deck' : 'Copies in the sideboard'}>
+            ×{count}
+          </span>
           <span className="deck-row-cost">{card.cost ?? ''}</span>
           <span className="deck-row-buttons">
             <button className="deck-button" type="button" aria-label="One copy fewer" disabled={!n} onClick={() => change(-1)}>
@@ -4858,14 +4862,21 @@ type FeaturedDeck = {
   sidePlans?: SidePlan[]
 }
 // pool SWU: the SWU tab's own Featured Decks (public/showcase/SWU/featured-decks.json, not in git)
-function FeatureButton(props: { deck: Deck; onNote: (note: string) => void; pool?: 'SWU' }) {
-  const { deck, onNote, pool } = props
+// onList: the Featured Decks as written, each time they are read (the Deck menu's " · Featured" marks)
+function FeatureButton(props: { deck: Deck; onNote: (note: string) => void; pool?: 'SWU'; onList?: (list: FeaturedDeck[]) => void }) {
+  const { deck, onNote, pool, onList } = props
   const [featured, setFeatured] = useState<FeaturedDeck[] | null>(null)
   const query = pool ? `?pool=${pool}` : ''
   const load = () =>
     fetch(asset(pool ? `/showcase/${pool}/featured-decks.json` : '/sim/featured-decks.json'), { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : []))
-      .then(setFeatured, () => setFeatured([]))
+      .then(
+        (list: FeaturedDeck[]) => {
+          setFeatured(list)
+          onList?.(list)
+        },
+        () => setFeatured([]),
+      )
   useEffect(() => {
     load()
   }, [])
@@ -5054,6 +5065,23 @@ function DeckBuilder(props: {
   const [currentId, setCurrentId] = useRemembered(`${prefix}.current`, '')
   // On each time the Deck Builder opens: cards a deck can't play at their cost are left out
   const [onAspect, setOnAspect] = useState(true)
+  // The Deck list shows only the decks in the Featured Decks (kept for this tab's Deck Builder)
+  const featuredOnlyKey = `${storageKey ?? DECKS_KEY}.featured-only`
+  const [featuredOnly, setFeaturedOnly] = useState(() => {
+    try {
+      return localStorage.getItem(featuredOnlyKey) === '1'
+    } catch {
+      return false
+    }
+  })
+  const showFeaturedOnly = (on: boolean) => {
+    setFeaturedOnly(on)
+    try {
+      localStorage.setItem(featuredOnlyKey, on ? '1' : '0')
+    } catch {
+      // Not kept: this browser's storage is full or off
+    }
+  }
   // The author last typed, for the next new deck
   const [lastAuthor, setLastAuthor] = useRemembered('decks.author', '')
   const [deleting, setDeleting] = useState(false)
@@ -5480,7 +5508,8 @@ function DeckBuilder(props: {
         <div className="deck-bar">
           <ChoiceDropdown
             label="Deck"
-            options={allDecks.map(({ id, name, leader, base, cards }) => ({
+            // Featured only: the decks in the Featured Decks, and the one open
+            options={allDecks.filter(({ id }) => !featuredOnly || id === deck.id || featuredList.some((d) => d.id === id)).map(({ id, name, leader, base, cards }) => ({
               value: id,
               label: `${name || 'Unnamed deck'}${drafts[id] ? ' (not saved)' : ''}${featuredMark(id)}`,
               icons: [...(leader ? (byId.get(leader)?.icons ?? []) : []), ...(base ? (byId.get(base)?.icons ?? []) : [])],
@@ -5499,6 +5528,12 @@ function DeckBuilder(props: {
               setChanging(null)
             }}
           />
+          {props.featured && (
+            <label className="toggle deck-toggle" title="Show only the Featured Decks in the Deck list">
+              <input type="checkbox" checked={featuredOnly} onChange={(event) => showFeaturedOnly(event.target.checked)} />
+              Featured only
+            </label>
+          )}
           <input
             className="deck-name"
             aria-label="Deck name"
@@ -5638,7 +5673,7 @@ function DeckBuilder(props: {
             <CommunityFeatureButton deck={deck} onNote={setNote} />
           ) : (
             // The SWU tab's decks go in its own Featured Decks
-            import.meta.env.DEV && account?.user.isAdmin && <FeatureButton deck={deck} onNote={setNote} {...(props.featured && { pool: 'SWU' as const })} />
+            import.meta.env.DEV && account?.user.isAdmin && <FeatureButton deck={deck} onNote={setNote} {...(props.featured && { pool: 'SWU' as const, onList: setFeaturedList })} />
           )}
           <input ref={importInput} type="file" accept=".json,application/json" hidden onChange={importDeck} />
           <button
