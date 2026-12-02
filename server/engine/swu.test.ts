@@ -53,6 +53,7 @@ const defs: CardDef[] = [
   swu('swu-SEC-098', { cost: 4, power: 4, hp: 5, traits: ['Naboo', 'Republic', 'Trooper'] }),
   swu('swu-IC27-081', { cost: 6, power: 5, hp: 5, traits: jedi }),
   swu('swu-ASH-056', { cost: 2, power: 2, hp: 4, traits: ['Jedi', 'Droid'] }),
+  swu('swu-IC27-044', { type: 'event', cost: 3, arena: undefined, unique: false, aspects: [], traits: ['Trick'] }),
   swu('swu-HMW-151', { type: 'event', cost: 5, arena: undefined, unique: false, traits: ['Disaster'] }),
   swu('swu-LOF-096', { cost: 3, power: 3, hp: 5, traits: jedi }),
   swu('swu-SEC-094', { cost: 2, power: 2, hp: 4, traits: ['Separatist', 'Official'] }),
@@ -264,6 +265,9 @@ const defs: CardDef[] = [
   card('cunone', { cost: 1, power: 1, hp: 3, aspects: [] }),
   card('three', { cost: 3, power: 2, hp: 3 }),
   card('redbase', { type: 'base', hp: 30, aspects: ['Aggression'] }),
+  card('ploy2', { type: 'event', cost: 9, aspects: ['Cunning', 'Cunning'] }),
+  card('hanlike', { cost: 9, power: 1, hp: 1, aspects: ['Cunning', 'Heroism'] }),
+  card('red5like', { cost: 9, power: 1, hp: 1, aspects: ['Aggression', 'Heroism'] }),
   card('tough', { cost: 6, power: 2, hp: 12 }),
   swu('swu-SEC-016', { type: 'leader', cost: 6, traits: ['Naboo', 'Republic', 'Official'], aspects: [], unit: { power: 3, hp: 8, arena: 'ground', keywords: {} } }),
   swu('swu-HMW-172', { type: 'upgrade', cost: 3, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
@@ -320,6 +324,24 @@ const unit = (state: GameState, id: string) => [...state.players[0].units, ...st
 const tokensOn = (state: GameState, id: string, name: string) => unit(state, id)!.upgrades.filter((u) => state.defs[u.def].name === name).length
 const played = (state: GameState, name: string) => state.players[0].units.find((u) => state.defs[u.def].name === name)!
 const ready = (state: GameState, p: PlayerId) => state.players[p].resources.filter((r) => !r.exhausted).length
+
+test('Hello There: the enemy unit that entered play this phase gets -4/-4, not one already there', () => {
+  let state = table({ units1: ['big', 'big'], hand0: ['swu-IC27-044'] })
+  state.players[1].units[1].entered = state.phaseCount
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(powerOf(state, unit(state, 'u11')!), 1)
+  assert.equal(powerOf(state, unit(state, 'u10')!), 5)
+})
+test('Hello There: the AI plays it on an enemy unit that just entered play, and holds it with none', () => {
+  const fresh = table({ units1: ['cheap'], hand0: ['swu-IC27-044'] })
+  fresh.players[1].units[0].entered = fresh.phaseCount
+  const pick = chooseAction(fresh, 0)
+  assert.equal(pick?.type === 'play' && pick.card, 'h0')
+  const old = table({ units0: ['cheap'], units1: ['cheap'], hand0: ['swu-IC27-044'] })
+  old.players[0].units[0].entered = old.phaseCount
+  const hold = chooseAction(old, 0)
+  assert.ok(!(hold?.type === 'play' && hold.card === 'h0'))
+})
 
 test('every scripted SWU card is scripted for its text', () => {
   for (const d of defs.filter((d) => d.id.startsWith('swu-') && !d.token)) assert.equal(scriptStatus(d), 'scripted', d.name)
@@ -2333,6 +2355,11 @@ test('Faith in Your Friends on turn 1 against a space deck (its units can’t re
   for (const c of [...ground.players[1].deck, ...ground.players[1].hand, ...ground.players[1].resources.map((r) => r.card)]) c.def = 'big'
   const other = chooseAction(ground, 0)!
   assert.ok(!(other.type === 'play' && other.card === 'h0'), 'against ground: the Credit and R2-D2')
+})
+test('Faith in Your Friends: a card with a double Cunning icon (Cunning Ploy) counts twice, so Han Solo, Red Five and it disclose Cunning x3 Heroism x2', () => {
+  let state = table({ hand0: ['swu-SEC-211', 'hanlike', 'red5like', 'ploy2'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[0].units.filter((u) => state.defs[u.def].name === 'Spy').length, 2)
 })
 test('Kelleran Beq (The Sabered Hand) with 8 resources: the 4-drop that hits as it lands (Krrsantan), not a plain one', () => {
   let state = table({ hand0: ['swu-LOF-100'], units1: ['big'], deck0: ['four', 'swu-HMW-046', 'four', ...Array(17).fill('small')] })

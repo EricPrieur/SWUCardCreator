@@ -5,6 +5,10 @@
   "trait": "Innate",
   "text": "Draw a card.\nYou may deal 3 damage to a unit.\nGive a friendly unit +3/+0 and [Overwhelm] for this phase.",
   "unique": false,
+  "aspects": [
+    "Aggression",
+    "Aggression"
+  ],
   "cost": 4,
   "setCode": "IC27",
   "number": "127",

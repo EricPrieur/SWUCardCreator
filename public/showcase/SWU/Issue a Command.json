@@ -5,6 +5,10 @@
   "trait": "Plan",
   "text": "Reveal the top card of your deck. If it's a unit, draw it.\nGive an Experience token to a friendly unit.\nResource this event.",
   "unique": false,
+  "aspects": [
+    "Command",
+    "Command"
+  ],
   "cost": 4,
   "setCode": "IC27",
   "number": "087",

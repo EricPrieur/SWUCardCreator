@@ -199,6 +199,8 @@ async function card(set: string, number: string) {
     ...(pilotText && { pilotText }),
     ...(p.backAbilityText && (pilotLeader ? { pilotText: markup(p.backAbilityText) } : { backText: markup(p.backAbilityText) })),
     unique: p.isUnique,
+    // A doubled aspect icon (Cunning Ploy's two Cunning), which the frame's name gives once
+    ...(new Set(p.aspects).size < p.aspects.length && { aspects: p.aspects.map((a) => ASPECTS[a]) }),
     ...(p.cost !== null && { cost: p.cost }),
     ...(p.power !== null && { power: p.power }),
     ...(p.hitPoints !== null && { hp: p.hitPoints }),

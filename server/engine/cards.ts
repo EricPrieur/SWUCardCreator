@@ -19,6 +19,9 @@ export type SavedCard = {
   cost?: number
   power?: number
   hp?: number
+  // Its aspect icons when one is printed twice (SWU's Cunning Ploy: Cunning, Cunning), which its
+  // frame's name gives only once
+  aspects?: string[]
   // The art, a file beside the card's image
   art?: { src?: string }
 }
@@ -176,7 +179,8 @@ export function cardDef(card: SavedCard): CardDef | undefined {
     cost: num(card.cost),
     power: front.type === 'leader' ? 0 : num(card.power),
     hp: front.type === 'leader' ? 0 : num(card.hp),
-    aspects: front.aspects,
+    // Each icon as printed: a double one counts twice for a disclose and the aspect penalty
+    aspects: card.aspects?.length && card.aspects.every((a) => aspectNames.includes(a as Aspect)) ? (card.aspects as Aspect[]) : front.aspects,
     traits,
     unique: front.type === 'leader' || !!card.unique,
     ...readText(card.text),

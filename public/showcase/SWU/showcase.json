@@ -2406,6 +2406,23 @@
       "arena": "Space"
     },
     {
+      "id": "swu-IC27-044",
+      "image": "Hello There",
+      "name": "Hello There",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Trick"
+      ],
+      "text": "choose a unit that entered play this phase. it gets -4/-4 for this phase.",
+      "set": "IC27",
+      "number": "044"
+    },
+    {
       "id": "swu-IC27-056",
       "image": "Allegiant General Pryde - Heartless Efficiency",
       "name": "Allegiant General Pryde",

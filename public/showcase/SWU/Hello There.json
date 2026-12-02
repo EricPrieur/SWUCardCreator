@@ -1,0 +1,12 @@
+{
+  "id": "swu-IC27-044",
+  "frameId": "event-vigilance-heroism",
+  "name": "Hello There",
+  "trait": "Trick",
+  "text": "Choose a unit that entered play this phase. It gets -4/-4 for this phase.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "IC27",
+  "number": "044",
+  "rarity": "U"
+}

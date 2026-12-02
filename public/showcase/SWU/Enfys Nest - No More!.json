@@ -6,6 +6,10 @@
   "trait": "Underworld",
   "text": "[Ambush]\nWhile attacking a unit that costs 3 or less, this unit gets +2/+0 and gains [Overwhelm].",
   "unique": true,
+  "aspects": [
+    "Command",
+    "Command"
+  ],
   "cost": 5,
   "power": 4,
   "hp": 6,

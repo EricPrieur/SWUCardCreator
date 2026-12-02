@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { chooseAction } from './ai.ts'
 import { applyAction, createGame, legalActions, powerOf } from './game.ts'
-import { readText } from './cards.ts'
+import { cardDef, readText } from './cards.ts'
 import { scripts } from './scripts.ts'
 import { viewFor } from './view.ts'
 import type { Action, CardDef, GameState, PlayerId, UnitState } from './types.ts'
@@ -543,4 +543,10 @@ test('A unit defeated takes the HP it gave with it: another unit that now has le
   assert.equal(state.players[1].units.length, 2, '2 damage on 3 HP with the Burseg')
   state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u11' })
   assert.deepEqual(state.players[1].units, [], 'the Recruit goes with the Burseg')
+})
+
+test('a card saved with its aspect icons (a doubled one: Cunning Ploy) keeps both, the frame naming it once', () => {
+  const d = cardDef({ id: 'swu-x', frameId: 'event-cunning', name: 'Cunning Ploy', aspects: ['Cunning', 'Cunning'] })!
+  assert.deepEqual(d.aspects, ['Cunning', 'Cunning'])
+  assert.deepEqual(cardDef({ id: 'swu-y', frameId: 'event-cunning', name: 'Other' })!.aspects, ['Cunning'])
 })

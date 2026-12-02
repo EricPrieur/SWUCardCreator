@@ -6,6 +6,10 @@
   "trait": "Underworld",
   "text": "",
   "unique": true,
+  "aspects": [
+    "Cunning",
+    "Cunning"
+  ],
   "cost": 1,
   "power": 3,
   "hp": 3,

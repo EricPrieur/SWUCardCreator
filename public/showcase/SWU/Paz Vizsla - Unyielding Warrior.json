@@ -6,6 +6,10 @@
   "trait": "Mandalorian",
   "text": "This unit gets [+2/+0] for each damage on him.",
   "unique": true,
+  "aspects": [
+    "Aggression",
+    "Aggression"
+  ],
   "cost": 5,
   "power": 3,
   "hp": 6,

@@ -1612,6 +1612,30 @@ export const swuScripts: (CardScript & { card: string })[] = [
     },
   },
   {
+    // The AI: an enemy unit that entered play this phase, the dearest it defeats, else the one that
+    // threatens most; its own only when no enemy one is there (the play then scores badly)
+    card: 'swu-IC27-044',
+    name: 'Hello There',
+    text: 'Choose a unit that entered play this phase. It gets -4/-4 for this phase.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const fresh = all(g, (u) => g.enteredThisPhase(u))
+        if (!fresh.length) return
+        const enemies = fresh.filter((id) => g.controller(g.unit(id)!) !== p)
+        const kills = enemies.filter((id) => g.hp(g.unit(id)!) - g.unit(id)!.damage <= 4).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const own = [...fresh].sort((a, b) => g.hp(g.unit(b)!) - g.unit(b)!.damage - (g.hp(g.unit(a)!) - g.unit(a)!.damage))
+        const target = g.chooseOne(p, 'Hello There: a unit that entered play this phase gets -4/-4 for this phase', fresh, {
+          ai: kills[0] ?? mostThreat(g, enemies) ?? own[0],
+          source: self.def.id,
+        })
+        if (!target) return
+        g.log(`${g.name(target)} gets -4/-4 for this phase`, p)
+        g.buff(target, -4, -4, 'phase')
+      },
+    },
+  },
+  {
     card: 'swu-SEC-016',
     name: 'Padmé Amidala',
     subtitle: 'What Do You Have To Hide?',
@@ -5178,12 +5202,23 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const count = Math.min(3, pl.resources.length)
         if (!count) return
         const plot = (c: { def: string }) => !!g.def(c).keywords?.plot
-        const reach = pl.resources.length + 2
         const inPlay = new Set(g.player(p).units.map((u) => g.def(u).name))
+        // The answer it can use (a good player, 2026-12-02: "aller chercher la reponse optimale"):
+        // a card it can pay for within 2 rounds, its Credit tokens counted (the user: "its ok to
+        // prepare for the next 2-3 turns with big units ... he fixes your late game if you had to
+        // ressources big bombs early"), dearer the better, more so one that answers the enemy board
+        // (removal, damage, "each enemy unit" against 2 or more). Old pick: SWU_CTO=old
+        const foes = g.units((u) => g.controller(u) !== p)
+        const old = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.SWU_CTO === 'old'
+        const reach = old ? pl.resources.length + 2 : pl.resources.length + g.credits(p) + 2
+        const answers = (text: string) =>
+          (foes.length && /(defeat (?:an?|a non-leader|each|all)|deal \d+ damage to (?:an? |each )?(?:enemy |ground |space )?unit|-\d+\/-\d+)/i.test(text) ? 3 : 0) +
+          (foes.length >= 2 && /each enemy (?:ground |space )?unit/i.test(text) ? 3 : 0)
         const inHand = (c: { def: string }) => {
           const d = g.def(c)
           if (d.unique && inPlay.has(d.name)) return 0
-          return d.cost <= reach ? 2 + d.cost : 1
+          if (old) return d.cost <= reach ? 2 + d.cost : 1
+          return d.cost <= reach ? 2 + d.cost + answers(d.text ?? '') : 1
         }
         const back = [...pl.resources]
           .sort((a, b) => Number(b.exhausted) - Number(a.exhausted) || Number(plot(a.card)) - Number(plot(b.card)) || inHand(b.card) - inHand(a.card))

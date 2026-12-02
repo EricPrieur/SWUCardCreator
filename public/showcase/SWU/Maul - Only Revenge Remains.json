@@ -6,6 +6,10 @@
   "trait": "Force, Underworld",
   "text": "",
   "unique": true,
+  "aspects": [
+    "Aggression",
+    "Aggression"
+  ],
   "cost": 4,
   "power": 6,
   "hp": 6,
