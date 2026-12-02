@@ -85,6 +85,33 @@
         "id": "swu-IC27-119",
         "count": 3
       }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-ASH-153",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-163",
+        "count": 1
+      }
+    ],
+    "tags": [
+      "Aggro"
+    ],
+    "sidePlans": [
+      {
+        "tag": "Space",
+        "out": {
+          "swu-JTL-153": 1,
+          "swu-ASH-168": 2,
+          "swu-HMW-126": 1
+        },
+        "in": {
+          "swu-ASH-153": 3,
+          "swu-SEC-163": 1
+        }
+      }
     ]
   },
   {
@@ -654,7 +681,7 @@
   },
   {
     "id": "melee-cfffb7b2",
-    "name": "Luke Pilot Green",
+    "name": "Luke Pilot Green Kashyyk",
     "leader": "swu-JTL-012",
     "base": "swu-HMW-024",
     "cards": [
