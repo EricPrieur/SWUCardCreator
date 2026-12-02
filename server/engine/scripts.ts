@@ -81,6 +81,9 @@ export type Abilities = {
   whenDeployed?: Ability
   // A card's own, in its owner's hand or deck: "[When you draw this card during the action
   // phase:]" (Rey); "[When this event is discarded from your hand or deck:]" (That's a Rock)
+  // A card that does something with the resources paid for it (Lando Calrissian, Check This Out,
+  // returns 3, the exhausted first): the resources it pays with, the highest first
+  paysWith?: (g: Game, p: PlayerId) => (card: { id: string; def: string }) => number
   whenDrawn?: Ability
   whenDiscarded?: Ability
   // "[When you reveal or discard 1 or more cards from your hand:]" (Padmé Amidala)

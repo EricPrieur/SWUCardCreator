@@ -119,6 +119,8 @@ export type PlayerState = {
   setupResourced: boolean
   // Regroup: has chosen whether to resource a card
   regroupDone: boolean
+  // Regroup: chose not to resource a card this round (shown to the opponent, who decides next)
+  skippedResource?: boolean
   // Took the initiative: passes for the rest of the action phase
   passedForPhase: boolean
   // Every card drawn this game, the starting hand and a mulligan's included: open

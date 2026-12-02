@@ -6,6 +6,8 @@ import type { Action, CardDef, GameState, Inst, Keywords, LogEntry, Phase, Playe
 // and only the size of everything hidden (the opponent's hand and resources, both decks)
 export type SideView = {
   name: string
+  // Regroup: chose not to resource a card this round
+  skippedResource: boolean
   leader: GameState['players'][0]['leader']
   base: GameState['players'][0]['base']
   deckCount: number
@@ -67,6 +69,7 @@ export function viewFor(state: GameState, you: PlayerId, watching = false): Play
     const mine = !watching && p === you
     return {
       name: player.name,
+      skippedResource: !!player.skippedResource,
       leader: { ...player.leader },
       base: { ...player.base, upgrades: (player.base.upgrades ?? []).map((u) => ({ ...u })) },
       deckCount: player.deck.length,

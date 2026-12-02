@@ -5,6 +5,7 @@ import { chooseAction, resourcePicks } from './ai.ts'
 import { readText } from './cards.ts'
 import { swuScripts } from './swu.ts'
 import { scriptStatus } from './scripts.ts'
+import { viewFor } from './view.ts'
 import type { Action, CardDef, GameState, PlayerId, UnitState } from './types.ts'
 
 // The real SWU cards scripted in swu.ts, built here from their scripts with the stats swudb gives
@@ -341,6 +342,18 @@ test('Hello There: the AI plays it on an enemy unit that just entered play, and 
   old.players[0].units[0].entered = old.phaseCount
   const hold = chooseAction(old, 0)
   assert.ok(!(hold?.type === 'play' && hold.card === 'h0'))
+})
+
+test('a regroup without a resource is logged and shown to the opponent, cleared at the next regroup', () => {
+  let state = table({ hand0: ['cheap', 'small'] })
+  state.phase = 'regroup'
+  for (const pl of state.players) pl.regroupDone = false
+  state.initiative = state.active = 1
+  state = act(state, 1, { type: 'resource', cards: [] })
+  assert.equal(viewFor(state, 0).players[1].skippedResource, true)
+  assert.ok(state.log.some((l) => l.player === 1 && /doesn't resource a card$/.test(l.text)))
+  state = act(state, 0, { type: 'resource', cards: ['h0'] })
+  assert.equal(viewFor(state, 0).players[0].skippedResource, false)
 })
 
 test('every scripted SWU card is scripted for its text', () => {
@@ -2008,6 +2021,27 @@ test("the AI skips a regroup resource with Ima-Gun Di about to die, to ramp 2 wh
   state.players[1].units = []
   assert.equal((chooseAction(state, 0) as { cards: string[] }).cards.length, 1)
 })
+test("Ima-Gun Di's skip: never 2 resources behind, nor without the initiative against a deck that bounces him", () => {
+  const at = (mine: number, theirs: number) => {
+    const state = table({ units0: ['swu-HMW-044'], units1: ['big'], hand0: ['cheap', 'small', 'big'] })
+    state.players[0].resources = state.players[0].resources.slice(0, mine)
+    state.players[1].resources = state.players[1].resources.slice(0, theirs)
+    state.phase = 'regroup'
+    for (const pl of state.players) pl.regroupDone = false
+    state.initiative = state.active = 0
+    return state
+  }
+  assert.deepEqual(chooseAction(at(3, 3), 0), { type: 'resource', cards: [] }, 'one behind once they resource')
+  assert.equal((chooseAction(at(3, 4), 0) as { cards: string[] }).cards.length, 1, 'two behind: resource')
+  const bounce = at(3, 3)
+  bounce.players[1].deck.push({ id: 'wt', def: 'swu-IBH-052' })
+  assert.deepEqual(chooseAction(bounce, 0), { type: 'resource', cards: [] }, 'its initiative: it acts first')
+  // Their initiative: they resourced first, 4 against 3
+  bounce.initiative = 1
+  bounce.players[1].resources.push({ card: { id: 'r4', def: 'big' }, exhausted: false })
+  bounce.players[1].regroupDone = true
+  assert.equal((chooseAction(bounce, 0) as { cards: string[] }).cards.length, 1, 'their initiative and Watch This: resource')
+})
 test("the AI doesn't give an enemy Ima-Gun Di a unit to trade into and ramp: a space unit instead", () => {
   const state = table({ units1: ['swu-HMW-044'], hand0: ['swu-IC27-167', 'fighter'] })
   for (const p of [0, 1] as const) state.players[p].resources = state.players[p].resources.slice(0, 3)
@@ -2197,6 +2231,14 @@ test('Lando Calrissian (Check This Out): 3 resources back to hand, 3 cards from 
   assert.equal(state.players[0].resources.length, 10)
   assert.equal(state.players[0].hand.length, 3)
   assert.equal(ready(state, 0), 7, 'the 3 paid for were returned')
+})
+test('Lando Calrissian (Check This Out): paid for with the resources holding the cards it wants back', () => {
+  let state = table({ hand0: ['swu-IC27-167', 'small', 'cheap', 'cheap'] })
+  const pl = state.players[0]
+  pl.resources = pl.resources.slice(0, 6).map((r, i) => ({ ...r, card: { id: `res${i}`, def: 'small' } }))
+  pl.resources[5].card = { id: 'want', def: 'big' }
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(state.players[0].hand.some((c) => c.id === 'want'), 'the 5-cost card, last in the row, came back')
 })
 test('Ryder Azadi: the opponent can\'t play the named card while he is in play', () => {
   let state = table({ hand0: ['swu-ASH-077'] })

@@ -595,6 +595,29 @@ function galenErso(g: Game, self: Self) {
   g.nameCard(self, names[pick])
 }
 
+// Lando Calrissian, Check This Out: how much a card in the resources is worth back in hand. The
+// answer it can use (a good player, 2026-12-02: "aller chercher la reponse optimale"): a card it
+// can pay for within 2 rounds, its Credit tokens counted (the user: "its ok to prepare for the
+// next 2-3 turns with big units ... he fixes your late game if you had to ressources big bombs
+// early"), dearer the better, more so one that answers the enemy board (removal, damage, "each
+// enemy unit" against 2 or more); 0 for a unique copy in play. Old pick: SWU_CTO=old
+const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {}
+function checkThisOutWant(g: Game, p: PlayerId) {
+  const pl = g.player(p)
+  const inPlay = new Set(pl.units.map((u) => g.def(u).name))
+  const foes = g.units((u) => g.controller(u) !== p)
+  const old = env.SWU_CTO === 'old'
+  const reach = old ? pl.resources.length + 2 : pl.resources.length + g.credits(p) + 2
+  const answers = (text: string) =>
+    (foes.length && /(defeat (?:an?|a non-leader|each|all)|deal \d+ damage to (?:an? |each )?(?:enemy |ground |space )?unit|-\d+\/-\d+)/i.test(text) ? 3 : 0) +
+    (foes.length >= 2 && /each enemy (?:ground |space )?unit/i.test(text) ? 3 : 0)
+  return (c: { def: string }) => {
+    const d = g.def(c)
+    if (d.unique && inPlay.has(d.name)) return 0
+    if (old) return d.cost <= reach ? 2 + d.cost : 1
+    return d.cost <= reach ? 2 + d.cost + answers(d.text ?? '') : 1
+  }
+}
 export const swuScripts: (CardScript & { card: string })[] = [
   // --- Veiled Icons Mace (swudb.com/deck/bzfAdNnzUAHd) ---
   {
@@ -5195,31 +5218,22 @@ export const swuScripts: (CardScript & { card: string })[] = [
       // card it can play within 2 resources, the dearer the better); then resources as many, those
       // worst in hand: its Plot cards first while its leader is to deploy, then cards out of reach
       // or a unique copy already in play, the cheapest. Not a card just returned unless it must
-      // (it returned Liberty to resource it again, a swap for nothing; the user 2026-12-01)
+      // (it returned Liberty to resource it again, a swap for nothing; the user 2026-12-01).
+      // Paid for with the resources it wants back, so they are the exhausted ones it returns (a
+      // Plot card last while its leader is to deploy). SWU_CTO_PAY=off: in order
+      paysWith: (g, p) => {
+        if (env.SWU_CTO_PAY === 'off') return () => 0
+        const want = checkThisOutWant(g, p)
+        const deploys = !g.player(p).leader.deployed
+        return (c) => (deploys && g.def(c).keywords?.plot ? -1 : want(c))
+      },
       whenPlayed: (g, self) => {
         const p = self.controller
         const pl = g.player(p)
         const count = Math.min(3, pl.resources.length)
         if (!count) return
         const plot = (c: { def: string }) => !!g.def(c).keywords?.plot
-        const inPlay = new Set(g.player(p).units.map((u) => g.def(u).name))
-        // The answer it can use (a good player, 2026-12-02: "aller chercher la reponse optimale"):
-        // a card it can pay for within 2 rounds, its Credit tokens counted (the user: "its ok to
-        // prepare for the next 2-3 turns with big units ... he fixes your late game if you had to
-        // ressources big bombs early"), dearer the better, more so one that answers the enemy board
-        // (removal, damage, "each enemy unit" against 2 or more). Old pick: SWU_CTO=old
-        const foes = g.units((u) => g.controller(u) !== p)
-        const old = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.SWU_CTO === 'old'
-        const reach = old ? pl.resources.length + 2 : pl.resources.length + g.credits(p) + 2
-        const answers = (text: string) =>
-          (foes.length && /(defeat (?:an?|a non-leader|each|all)|deal \d+ damage to (?:an? |each )?(?:enemy |ground |space )?unit|-\d+\/-\d+)/i.test(text) ? 3 : 0) +
-          (foes.length >= 2 && /each enemy (?:ground |space )?unit/i.test(text) ? 3 : 0)
-        const inHand = (c: { def: string }) => {
-          const d = g.def(c)
-          if (d.unique && inPlay.has(d.name)) return 0
-          if (old) return d.cost <= reach ? 2 + d.cost : 1
-          return d.cost <= reach ? 2 + d.cost + answers(d.text ?? '') : 1
-        }
+        const inHand = checkThisOutWant(g, p)
         const back = [...pl.resources]
           .sort((a, b) => Number(b.exhausted) - Number(a.exhausted) || Number(plot(a.card)) - Number(plot(b.card)) || inHand(b.card) - inHand(a.card))
           .slice(0, count)

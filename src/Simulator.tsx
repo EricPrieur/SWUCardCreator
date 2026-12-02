@@ -1468,6 +1468,9 @@ function fly(image: string, from: DOMRect, to: DOMRect) {
   return card
 }
 
+// How long a passing notice between the bases stays (an opponent's skipped resource)
+const SKIP_NOTICE_MS = 5000
+
 function Table(props: {
   set: SetCards
   // The game against the AI, in full; online, the game is the server's and only `online` shows it
@@ -1616,6 +1619,21 @@ function Table(props: {
   }, [game?.defs, game?.players, online ? view.defs : null, setDefs])
   const me = view.players[ME]
   const opp = view.players[THEM]
+
+  // The opponent's regroup without a resource (the user, 2026-12-02): decided before yours, a
+  // warning stays under your regroup question; decided after yours (you had the initiative), a
+  // notice between the bases for a few seconds
+  const oppSkips = view.log.filter((l) => l.player === THEM && /doesn't resource a card$/.test(l.text)).length
+  const seenSkips = useRef(oppSkips)
+  const [skipNotice, setSkipNotice] = useState('')
+  useEffect(() => {
+    const fresh = oppSkips > seenSkips.current && view.phase !== 'regroup'
+    seenSkips.current = oppSkips
+    if (!fresh) return
+    setSkipNotice(`${opp.name} didn't resource a card this round: ${opp.resources.length} resources to your ${me.resources.length}`)
+    const timer = setTimeout(() => setSkipNotice(''), SKIP_NOTICE_MS)
+    return () => clearTimeout(timer)
+  }, [oppSkips])
 
   // A unit that goes Hidden vanishes in a puff
   const hiddenUnits = view.players.flatMap((side) => side.units.filter((u) => u.hidden).map((u) => u.id))
@@ -1788,6 +1806,7 @@ function Table(props: {
           : false
 
   let prompt = ''
+  let regroupWarning = ''
   let buttons: { label: string; kind?: string; onClick?: () => void; disabled?: boolean }[] = []
   let numbers: { value: string; options: { id: string; label: string }[]; onChange: (id: string) => void } | null = null
   let typeIn: { text: string; options: string[]; onChange: (text: string) => void; onEnter: () => void } | null = null
@@ -1876,6 +1895,8 @@ function Table(props: {
       break
     case 'regroup':
       prompt = !mine ? waitText : picked.length ? `Regroup: resource ${pickedNames}?` : 'Regroup: choose a card to resource, or skip'
+      if (mine && opp.skippedResource)
+        regroupWarning = `${opp.name} didn't resource a card: ${opp.resources.length} resources to your ${me.resources.length}`
       buttons = [
         { label: 'Skip', disabled: !mine, onClick: () => act(ME, { type: 'resource', cards: [] }) },
         {
@@ -2721,7 +2742,19 @@ function Table(props: {
           <div className="sim-centre">
             {leaderCard(opp)}
             {baseCard(opp)}
-            <div className="sim-prompt">{prompt && !setup && <span>{windowed ? 'Choose…' : promptText}</span>}</div>
+            <div className="sim-prompt">
+              {prompt && !setup && (
+                <span>
+                  {windowed ? 'Choose…' : promptText}
+                  {regroupWarning && <em className="sim-warn">⚠ {regroupWarning}</em>}
+                </span>
+              )}
+              {skipNotice && (
+                <strong className="sim-notice" role="status">
+                  ⚠ {skipNotice}
+                </strong>
+              )}
+            </div>
             {baseCard(me)}
             {leaderCard(me)}
           </div>

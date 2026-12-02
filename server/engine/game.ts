@@ -313,14 +313,15 @@ const readyResources = (player: PlayerState) => player.resources.filter((r) => !
 // Resources first, then Credit tokens for what they can't pay; or Credit tokens first
 // (creditsFirst: the player's choice, keeping resources ready: true for all of them, a number for
 // that many, the Credit tokens a player set aside for the card on their coin)
-function pay(state: GameState, p: PlayerId, amount: number, creditsFirst: boolean | number = false) {
+function pay(state: GameState, p: PlayerId, amount: number, creditsFirst: boolean | number = false, rank?: (card: { id: string; def: string }) => number) {
   const player = state.players[p]
   const spend = (n: number) => {
     for (let i = 0; i < n && player.credits?.length; i++) defeatCredit(state, p)
     return n
   }
   if (creditsFirst) amount -= spend(Math.min(amount, player.credits?.length ?? 0, creditsFirst === true ? Infinity : creditsFirst))
-  for (const resource of player.resources) {
+  const order = rank ? [...player.resources].sort((a, b) => rank(b.card) - rank(a.card)) : player.resources
+  for (const resource of order) {
     if (amount <= 0) break
     if (!resource.exhausted) {
       resource.exhausted = true
@@ -1297,7 +1298,9 @@ function regroupResource(state: GameState, p: PlayerId, cards: string[]) {
   const player = state.players[p]
   moveToResources(player, cards, true)
   player.regroupDone = true
+  player.skippedResource = !cards.length
   if (cards.length) log(state, `${player.name} resources a card`, p)
+  else log(state, `${player.name} doesn't resource a card`, p)
   if (!state.players.every((pl) => pl.regroupDone)) return
   for (const [i, pl] of state.players.entries()) {
     const limited = holders(state, other(i as PlayerId)).find(({ abilities }) => abilities.limitsRegroupReady)
@@ -1398,7 +1401,10 @@ function startRegroup(state: GameState) {
   if (state.winner !== null) return
   for (const p of [0, 1] as const) draw(state, p, 2)
   checkDefeats(state)
-  for (const pl of state.players) pl.regroupDone = false
+  for (const pl of state.players) {
+    pl.regroupDone = false
+    pl.skippedResource = false
+  }
 }
 
 // Where a card is played from: the hand, the discard pile (when an ability says so), or the
@@ -1660,7 +1666,7 @@ function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, cre
           ]
     for (let i = 0; i < spent; i++) defeatSpice(state, p)
   }
-  pay(state, p, price - spent, creditsFirst)
+  pay(state, p, price - spent, creditsFirst, abilitiesOf(card, 'front').paysWith?.(new Game(state), p))
 }
 
 // Shielded (7.5.12): as it is played, deployed or created, it gets a Shield token, in the same

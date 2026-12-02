@@ -1207,6 +1207,41 @@
   text-align: center;
 }
 
+/* A warning under the question: the opponent didn't resource before your regroup choice */
+.sim-prompt .sim-warn {
+  display: block;
+  margin-top: 0.4vh;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #ffb347;
+}
+/* A notice that passes: shown a few seconds above the question, then fades */
+.sim-notice {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 7;
+  transform: translate(-50%, -110%);
+  width: max-content;
+  max-width: calc(var(--lw) * 1.6);
+  padding: 0.5vh 1.1vh;
+  border-radius: 12px;
+  background: rgba(60, 22, 12, 0.95);
+  border: 1px solid rgba(255, 150, 60, 0.85);
+  color: #ffd29a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5);
+  animation: sim-notice 5s ease forwards;
+  pointer-events: none;
+}
+@keyframes sim-notice {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 .sim-last {
   display: grid;
   grid-template-rows: auto auto 1fr auto auto;

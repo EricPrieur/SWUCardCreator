@@ -1603,12 +1603,34 @@ function skipsForRamp(state: GameState, p: PlayerId) {
   // The opponent's resources once this regroup is over (one more unless it is done or keeps its hand)
   const theirs = foe.resources.length + (foe.regroupDone || !foe.hand.length ? 0 : 1)
   if (have >= theirs) return false
+  // Never 2 behind (a user's game, 2026-12-02: bounced by I've Got A Bad Feeling, replayed, then
+  // skipped again at 3 against 5): one behind is the line, two is a turn lost if he never dies
+  const safe = !OFF.has('imagunsafe')
+  if (safe && theirs - have >= 2) return false
+  // Without the initiative, an opponent that can bounce or take him acts first and the skip is
+  // for nothing: a card in its deck that returns a unit to hand or takes control of one
+  const foeId = p === 0 ? 1 : 0
   const rampers = player.units.filter((u) => RAMP_WHEN_DEFEATED.test(state.defs[u.def].text ?? ''))
+  if (safe && state.initiative === foeId && rampers.some((u) => foeAnswers(state, foeId, state.defs[u.def].cost))) return false
   // Likely to die: an enemy unit in its arena with the power to defeat it
   const dies = rampers.some((u) => foe.units.some((e) => e.arena === u.arena && powerOf(state, e) >= hpOf(state, u) - u.damage))
   if (!dies) return false
   const plays = player.hand.filter((c) => state.defs[c.def].type !== 'event' && playCost(state, p, state.defs[c.def]) <= have)
   return plays.length >= 1 && player.hand.length >= 2
+}
+
+// An opponent's cards that undo Ima-Gun Di's ramp without killing him: a unit returned to its
+// owner's hand (I've Got A Bad Feeling, Far Far Away) or taken (No Glory, Only Results; Traitorous)
+const UNDOES_DEATH = /return (?:an?|that|another|target)? ?(?:non-leader |enemy |ground |space )*unit[^.]*to (?:its|their) owner'?s'? hands?|take control of (?:an? )?(?:non-leader |enemy |ground |space )*unit/i
+function foeAnswers(state: GameState, foe: PlayerId, cost: number) {
+  const fp = state.players[foe]
+  return [...fp.deck, ...fp.hand, ...fp.discard, ...fp.resources.map((r) => r.card), ...fp.units].some((c) => {
+    const text = state.defs[c.def]?.text ?? ''
+    if (!UNDOES_DEATH.test(text)) return false
+    // "costs 4 or less": the highest limit the card names (Kanan Jarrus's 2, or 4)
+    const limits = [...text.matchAll(/costs (\d+) or less/g)].map((m) => +m[1])
+    return !limits.length || Math.max(...limits) >= cost
+  })
 }
 
 export function deckPlan(state: GameState, p: PlayerId): DeckPlan {
