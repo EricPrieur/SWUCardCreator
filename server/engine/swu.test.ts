@@ -2322,6 +2322,18 @@ test('Heavy Ion Cannon: a turn 2 play over a 3-cost unit, then its free Action u
   const use = chooseAction(later, 0)!
   assert.ok(use.type === 'ability' && use.source === 'hic', `its Action, not ${JSON.stringify(use)}`)
 })
+test('Faith in Your Friends on turn 1 against a space deck (its units can’t reach the Spies), not against a ground one', () => {
+  const state = table({ leader0: 'swu-LAW-018', hand0: ['swu-SEC-211', 'swu-IC27-151', 'cunhero', 'cunhero', 'cunning3'], deck0: Array(20).fill('cunning3') })
+  state.round = 1
+  state.players[0].resources = state.players[0].resources.slice(0, 2)
+  for (const c of [...state.players[1].deck, ...state.players[1].hand, ...state.players[1].resources.map((r) => r.card)]) c.def = 'swu-ASH-222'
+  const move = chooseAction(state, 0)!
+  assert.equal(move.type === 'play' && move.card, 'h0', 'Faith first against space')
+  const ground = structuredClone(state)
+  for (const c of [...ground.players[1].deck, ...ground.players[1].hand, ...ground.players[1].resources.map((r) => r.card)]) c.def = 'big'
+  const other = chooseAction(ground, 0)!
+  assert.ok(!(other.type === 'play' && other.card === 'h0'), 'against ground: the Credit and R2-D2')
+})
 test('Kelleran Beq (The Sabered Hand) with 8 resources: the 4-drop that hits as it lands (Krrsantan), not a plain one', () => {
   let state = table({ hand0: ['swu-LOF-100'], units1: ['big'], deck0: ['four', 'swu-HMW-046', 'four', ...Array(17).fill('small')] })
   state.players[0].resources = state.players[0].resources.slice(0, 8)

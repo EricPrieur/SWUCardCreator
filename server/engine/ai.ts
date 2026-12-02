@@ -725,11 +725,25 @@ function creditCurve(state: GameState, p: PlayerId, move: Action) {
 // shows the icons: two units and a card for 2 resources (the user, 2026-12-02: "faith in your
 // friends should be a turn 1 play also, if you are pretty sure you can make the reveal"). Weighed
 // alone it led, but Lando's Credit and a 1-cost unit after it ranked higher together.
-// Off by default: against the field it lost games (82 to 62 wins in the 214 games it changed, 2026-12-02); AI_ON=faithfirst
+// Against the whole field it lost games (82 to 62 wins in the 214 games it changed, 2026-12-02);
+// AI_ON=faithfirst plays it so against every deck
+// But on by default against an opponent that can't easily attack into 2 Spy tokens: a deck that
+// mostly goes to space (Luke Pilot Green, Vader Pilot Yellow: their units can't reach the Spies,
+// which hit the base for 4 each round) or Wicket's aggro (12+ 1-cost units) (the user, 2026-12-02:
+// "turn it on only against Wicket and Space Deck"). Off: AI_OFF=faithmatch
+const SPACE_DECK = 0.5
+function spiesHold(state: GameState, p: PlayerId) {
+  const foe = p === 0 ? 1 : 0
+  const fp = state.players[foe]
+  const cards = [...fp.deck, ...fp.hand, ...fp.discard, ...fp.resources.map((r) => r.card), ...fp.units].map((c) => state.defs[c.def]).filter((d) => d?.type === 'unit')
+  const space = cards.filter((d) => d.arena === 'space').length
+  return (cards.length > 0 && space / cards.length >= SPACE_DECK) || deckPlan(state, foe).ones >= DOUBLE_ONE
+}
 const DISCLOSE_TOKENS = /you may disclose ((?:\[[A-Za-z]+\])+)\. If you do, create \w+ \w+ tokens?/
 const DISCLOSE_FIRST = 6
 function discloseFirst(state: GameState, p: PlayerId, move: Action) {
-  if (!ON.has('faithfirst') || move.type !== 'play' || state.round !== 1) return 0
+  if (move.type !== 'play' || state.round !== 1) return 0
+  if (!ON.has('faithfirst') && (OFF.has('faithmatch') || !spiesHold(state, p))) return 0
   const hand = state.players[p].hand
   const card = hand.find((c) => c.id === move.card)
   const m = card && state.defs[card.def].type === 'event' ? (state.defs[card.def].text ?? '').match(DISCLOSE_TOKENS) : null
