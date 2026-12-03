@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-024",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Grand Admiral Thrawn",
+  "subtitle": "Listen to Me Carefully",
+  "trait": "Imperial, Official",
+  "text": "[When Played / On Attack / When Defeated:] You may give an Experience token to another friendly unit. It gains [Sentinel] for this phase.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "024",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

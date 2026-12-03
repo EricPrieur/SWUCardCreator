@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-122",
+  "frameId": "unit-aggression-heroism-space",
+  "name": "The Ghost",
+  "subtitle": "Whale Watching",
+  "trait": "Rebel, Vehicle, Transport, Spectre",
+  "text": "[Overwhelm]\n[When a friendly unit deals damage to an enemy base:] If you have 7 or fewer cards in your hand, draw a card.",
+  "unique": true,
+  "cost": 7,
+  "power": 7,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "122",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

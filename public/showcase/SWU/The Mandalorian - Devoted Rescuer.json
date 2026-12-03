@@ -11,5 +11,16 @@
   "hp": 4,
   "setCode": "ASH",
   "number": "062",
-  "rarity": "L"
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

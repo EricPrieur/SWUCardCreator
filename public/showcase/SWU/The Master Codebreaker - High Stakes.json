@@ -4,12 +4,23 @@
   "name": "The Master Codebreaker",
   "subtitle": "High Stakes",
   "trait": "Underworld",
-  "text": "The first [[{Gambit}]] card you play each round costs [1] less.\n[When Played:] Search the top 8 cards of your deck for a [[{Gambit}]] card, reveal it, and draw it.",
+  "text": "The first [{Gambit}] card you play each round costs [1] less.\n[When Played:] Search the top 8 cards of your deck for a [{Gambit}] card, reveal it, and draw it.",
   "unique": true,
   "cost": 2,
   "power": 1,
   "hp": 4,
   "setCode": "LAW",
   "number": "229",
-  "rarity": "R"
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

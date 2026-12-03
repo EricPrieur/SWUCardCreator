@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-104",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "The Inquisitor's TIE",
+  "subtitle": "Would Rather Win",
+  "trait": "Imperial, Vehicle, Fighter, Inquisitor",
+  "text": "[On Attack:] Each player with 4 or more cards in their hand discards a card from their hand.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "104",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

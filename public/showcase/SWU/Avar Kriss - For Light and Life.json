@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-071",
+  "frameId": "unit-command-heroism",
+  "name": "Avar Kriss",
+  "subtitle": "For Light and Life",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Raid 1]\nThis unit gains [Raid 1] for each other friendly unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 0,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "071",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

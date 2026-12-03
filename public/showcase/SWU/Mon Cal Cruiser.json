@@ -10,5 +10,16 @@
   "hp": 7,
   "setCode": "HMW",
   "number": "232",
-  "rarity": "U"
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-144",
+  "frameId": "unit-cunning-villainy",
+  "name": "Jango Fett",
+  "subtitle": "Straight Shooter",
+  "trait": "Separatist, Bounty Hunter",
+  "text": "[Ambush]\n[When Defeated:] You may discard a card from your hand. If you do, return an event from your discard pile to your hand.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "144",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

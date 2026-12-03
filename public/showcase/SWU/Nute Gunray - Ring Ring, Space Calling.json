@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-013",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Nute Gunray",
+  "subtitle": "Ring Ring, Space Calling",
+  "trait": "Separatist, Official",
+  "text": "Each other friendly [{Separatist}] unit gains [Restore 1].",
+  "unique": true,
+  "cost": 1,
+  "power": 1,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "013",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

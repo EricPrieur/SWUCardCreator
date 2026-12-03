@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-146",
+  "frameId": "unit-cunning-villainy",
+  "name": "Boba Fett",
+  "subtitle": "Compensated If He Dies",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[When Attack Ends:] If the defending unit was defeated, you may ready 2 resources.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "146",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

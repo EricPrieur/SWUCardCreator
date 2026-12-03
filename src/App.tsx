@@ -1023,6 +1023,9 @@ type Facts = {
   cost?: number
   // The set code from the card line, as typed; empty when the card has none
   set: string
+  // A real set's full name and release date (SWU Showcase cards), for the Set dropdowns
+  setName?: string
+  released?: string
   // The card's number in its set, as typed (001/100); empty when it has none
   number: string
   // Where a unit fights; a leader's is its unit side's. None for the other cards.
@@ -1034,6 +1037,13 @@ type Facts = {
 }
 
 // A saved card's facts. A leader, or a two-sided base, counts for what either of its sides says.
+// A name as searched: with its subtitle too, as "Kylo Ren, Relentless" or "Kylo Ren Relentless"
+// (the user, 2026-12-03)
+function titled(name: string, subtitle?: string) {
+  const sub = subtitle?.trim()
+  return sub ? [`${name}, ${sub}`, `${name} ${sub}`] : [name]
+}
+
 function cardFacts(card: Card): Facts {
   const frame = findFrame(card.frameId)
   const back = backFrameOf(card) ? cardSide(card, true) : undefined
@@ -1043,7 +1053,7 @@ function cardFacts(card: Card): Facts {
     name: card.name,
     // A token unit is listed with the tokens
     type: (frame.token ? 'Token' : frame.pilotBox ? 'Pilot' : frame.type) as FrameFilter,
-    names: [card.name, back?.name ?? ''].map((name) => name.toLowerCase()),
+    names: [...titled(card.name, card.subtitle), back?.name ?? ''].map((name) => name.toLowerCase()),
     traits: traitLabels.map((trait) => trait.toLowerCase()),
     traitLabels,
     // A back's text stays saved when a card moves to a one-sided frame, but is not on the card
@@ -1079,6 +1089,34 @@ function loadCardSize(): CardSize {
 // The Set filter's choice for the cards whose card line has no set, and the Rarity
 // filter's for the cards with no rarity
 const NO_SET = '\u0000none'
+
+// When each set came out, for listing the latest first: a token set (TSEC) as its set (SEC),
+// so it stays beside it
+function setDates(cards: { set: string; released?: string }[]) {
+  const dates = new Map<string, string>()
+  for (const card of cards) if (card.set && card.released && !dates.has(card.set.toUpperCase())) dates.set(card.set.toUpperCase(), card.released)
+  for (const code of dates.keys()) if (code.startsWith('T') && dates.has(code.slice(1))) dates.set(code, dates.get(code.slice(1))!)
+  return dates
+}
+// Latest set first, then by code (SEC before TSEC); sets with no date after those with one
+const bySetDate = (dates: Map<string, string>, a: string, b: string) =>
+  (dates.get(b.toUpperCase()) ?? '').localeCompare(dates.get(a.toUpperCase()) ?? '') || a.localeCompare(b, undefined, { sensitivity: 'base' })
+
+// The Set dropdowns' choices: "ASH (Ashes of the Empire)" when the set's name is known, the
+// latest set first, the oldest last; sets with no release date (made in the Creator) after
+// them by code (the user, 2026-12-03)
+function setChoices(cards: { set: string; setName?: string; released?: string }[]) {
+  const dates = setDates(cards)
+  const sets = new Map<string, { label: string; name?: string }>()
+  for (const card of cards) {
+    if (!card.set) continue
+    const code = card.set.toUpperCase()
+    const known = sets.get(code)
+    if (!known) sets.set(code, { label: code, name: card.setName })
+    else known.name ??= card.setName
+  }
+  return [...sets].sort(([a], [b]) => bySetDate(dates, a, b)).map(([value, { label, name }]) => ({ value, label: name ? `${label} (${name})` : label }))
+}
 const NO_RARITY = '\u0000none'
 
 const sorts = [
@@ -1177,14 +1215,8 @@ function useCardFilters<T>(
     .sort((a, b) => a - b)
     .map((cost) => ({ value: cost, label: String(cost) }))
   // Each set some card is in, compared without regard to capitals, then the cards in none
-  const setNames = new Map<string, string>()
-  for (const { facts } of listed) {
-    if (facts.set && !setNames.has(facts.set.toUpperCase())) setNames.set(facts.set.toUpperCase(), facts.set)
-  }
   const setOptions = [
-    ...[...setNames]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([value, label]) => ({ value, label: label.toUpperCase() })),
+    ...setChoices(listed.map(({ facts }) => facts)),
     ...(listed.some(({ facts }) => !facts.set) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
   const creatorOptions = [...new Set(listed.flatMap(({ facts }) => (facts.creator ? [facts.creator] : [])))]
@@ -1202,7 +1234,8 @@ function useCardFilters<T>(
   // Within Type, Trait and Cost any ticked box will do; every picked aspect must be on the card
   const found = listed.filter(
     ({ item, facts }) =>
-      (search === '' || facts.names.some((name) => name.includes(search)) || facts.text.includes(search)) &&
+      // Its traits too ("rebel": every Rebel card; the user, 2026-12-03)
+      (search === '' || facts.names.some((name) => name.includes(search)) || facts.text.includes(search) || facts.traits.some((trait) => trait.includes(search))) &&
       (types.length === 0 || types.includes(facts.type)) &&
       (traits.length === 0 || traits.some((trait) => facts.traits.includes(trait))) &&
       (costs.length === 0 || (facts.cost !== undefined && costs.includes(facts.cost))) &&
@@ -1215,22 +1248,31 @@ function useCardFilters<T>(
       picked.every((aspect) => facts.aspects.includes(aspect)),
   )
   const typeOrder = typeFilters.map(({ value }) => value)
+  const setDatesOf = setDates(found.map(({ facts }) => facts))
   const compare: Record<SortKey, (a: (typeof found)[number], b: (typeof found)[number]) => number> = {
     saved: () => 0,
     name: (a, b) => a.facts.name.localeCompare(b.facts.name),
     // Cards without a cost come after the ones with one
     cost: (a, b) => (a.facts.cost ?? Infinity) - (b.facts.cost ?? Infinity),
     type: (a, b) => typeOrder.indexOf(a.facts.type) - typeOrder.indexOf(b.facts.type),
-    // Set by set, then by number as a number would count (9 before 10); cards without one come after
+    // Set by set, the latest set first (the user, 2026-12-03), then by number as a number would
+    // count (9 before 10); cards without one come after
     number: (a, b) =>
       Number(!a.facts.number) - Number(!b.facts.number) ||
-      a.facts.set.localeCompare(b.facts.set, undefined, { sensitivity: 'base' }) ||
+      bySetDate(setDatesOf, a.facts.set, b.facts.set) ||
       a.facts.number.localeCompare(b.facts.number, undefined, { numeric: true }),
     // Maker by maker, each one's cards in the first sort's order (the Community's newest first)
     creator: (a, b) => (a.facts.creator ?? '').localeCompare(b.facts.creator ?? '', undefined, { sensitivity: 'base' }),
   }
-  const shown = [...found].sort((a, b) => compare[sort](a, b) || a.index - b.index)
-  if (descending) shown.reverse()
+  // Cards that tie on cost or type: the latest set's first, then by number (the user, 2026-12-03)
+  const tie = (a: (typeof found)[number], b: (typeof found)[number]) =>
+    sort === 'cost' || sort === 'type'
+      ? bySetDate(setDatesOf, a.facts.set, b.facts.set) || a.facts.number.localeCompare(b.facts.number, undefined, { numeric: true })
+      : 0
+  // Turned around (↑), a cost or type sort turns only the cost or type: ties stay the latest set's first
+  const flipsTies = sort !== 'cost' && sort !== 'type'
+  const shown = [...found].sort((a, b) => (descending && !flipsTies ? -1 : 1) * compare[sort](a, b) || tie(a, b) || a.index - b.index)
+  if (descending && flipsTies) shown.reverse()
   // Cards with no cost (bases, tokens) or no number stay after the others, the other way round as well
   const missing = (facts: Facts) => (sort === 'cost' ? facts.cost === undefined : sort === 'number' ? !facts.number : false)
   if (descending) shown.sort((a, b) => Number(missing(a.facts)) - Number(missing(b.facts)))
@@ -1250,8 +1292,8 @@ function useCardFilters<T>(
       <input
         className="search"
         type="search"
-        placeholder="Search by name or text"
-        aria-label="Search by name or text"
+        placeholder="Search by name, trait or text"
+        aria-label="Search by name, trait or text"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -1407,6 +1449,9 @@ type ShowcaseCard = {
   traits: string[]
   text?: string
   set?: string
+  // The set's full name and release date (SWU, from tools/swu-sets.ts)
+  setName?: string
+  released?: string
   number?: string
   arena?: Arena
   rarity?: string
@@ -2028,18 +2073,24 @@ function showcaseFacts(card: ShowcaseCard): Facts {
   return {
     name: card.name,
     type: card.type,
-    names: [card.name, card.backName ?? ''].map((name) => name.toLowerCase()),
+    names: [...titled(card.name, card.subtitle), card.backName ?? ''].map((name) => name.toLowerCase()),
     traits: card.traits.map((trait) => trait.toLowerCase()),
     traitLabels: card.traits,
     text: card.text ?? '',
     aspects: [...card.aspects, ...(card.backAspects ?? [])],
     cost: card.cost,
     set: card.set ?? '',
+    ...(card.setName && { setName: card.setName }),
+    ...(card.released && { released: card.released }),
     number: card.number ?? '',
     arena: card.arena,
     rarity: card.rarity ?? '',
   }
 }
+
+// Showcases whose cards show no Prescient or foil version: SWU, until it shows the real
+// printings (normal, Hyperspace and the others; the user, 2026-12-03)
+const NO_PRINTINGS = new Set(['/showcase/SWU'])
 
 // One card of a Showcase: its image, and Flip for a leader's other side. code: shown with a
 // print run's code in place of the artist, drawn from its .json, as a Sealed event prints it.
@@ -2103,28 +2154,30 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
           {shown}
         </a>
       </HoverPreview>
-      <div className="deck-printings">
-        {canBePrescient(card.type) && (
+      {!NO_PRINTINGS.has(folder) && (
+        <div className="deck-printings">
+          {canBePrescient(card.type) && (
+            <button
+              className="deck-printing printing-prescient"
+              type="button"
+              aria-pressed={prescient}
+              title={prescient ? 'Prescient: on' : 'Prescient: show the full-art version'}
+              onClick={() => setPrescient(!prescient)}
+            >
+              ◈
+            </button>
+          )}
           <button
-            className="deck-printing printing-prescient"
+            className="deck-printing printing-foil"
             type="button"
-            aria-pressed={prescient}
-            title={prescient ? 'Prescient: on' : 'Prescient: show the full-art version'}
-            onClick={() => setPrescient(!prescient)}
+            aria-pressed={foil}
+            title={foil ? 'Foil: on' : 'Foil: show the foil version'}
+            onClick={() => setFoil(!foil)}
           >
-            ◈
+            ✦
           </button>
-        )}
-        <button
-          className="deck-printing printing-foil"
-          type="button"
-          aria-pressed={foil}
-          title={foil ? 'Foil: on' : 'Foil: show the foil version'}
-          onClick={() => setFoil(!foil)}
-        >
-          ✦
-        </button>
-      </div>
+        </div>
+      )}
       {card.back && (
         <div className="showroom-actions">
           <button className="button" type="button" onClick={() => setBack(!back)}>
@@ -2959,7 +3012,8 @@ function Showcase(props: { folder: string; promos?: Card[] }) {
     'Showcase order',
     undefined,
     undefined,
-    list && (
+    // No print files, Sealed event or print run for real SWU cards (the user, 2026-12-03)
+    list && props.folder !== 'SWU' && (
       <>
         <PrintFiles folder={folder} cards={list.cards} promos={props.promos} />
         <button
@@ -3027,7 +3081,7 @@ function Showcase(props: { folder: string; promos?: Card[] }) {
           prefix={`showcase.${props.folder}.decks`}
           storageKey={`dune-unlimited.decks.${props.folder}`}
           source="set"
-          {...(props.folder === 'SWU' && { featured: `${folder}/featured-decks.json`, noSealed: true })}
+          {...(props.folder === 'SWU' && { featured: `${folder}/featured-decks.json`, noSealed: true, noPrintings: true })}
         />
       </>
     )
@@ -4995,6 +5049,9 @@ function DeckBuilder(props: {
   featured?: string
   // No Sealed format (the SWU tab: real SWU cards have no packs here)
   noSealed?: boolean
+  // No Prescient or foil copies (the SWU tab, until it shows the real printings: normal,
+  // Hyperspace and the others; the user, 2026-12-03)
+  noPrintings?: boolean
 }) {
   const { cards, prefix = 'decks', storageKey, source = 'Showroom', sealed = false, offByDefault = [] } = props
   const fixedSet = source === 'set' || sealed
@@ -5065,6 +5122,8 @@ function DeckBuilder(props: {
   const [currentId, setCurrentId] = useRemembered(`${prefix}.current`, '')
   // On each time the Deck Builder opens: cards a deck can't play at their cost are left out
   const [onAspect, setOnAspect] = useState(true)
+  // Only the cards the deck has, main deck or sideboard (the user, 2026-12-03): those off aspect too
+  const [inDeckOnly, setInDeckOnly] = useState(false)
   // The Deck list shows only the decks in the Featured Decks (kept for this tab's Deck Builder)
   const featuredOnlyKey = `${storageKey ?? DECKS_KEY}.featured-only`
   const [featuredOnly, setFeaturedOnly] = useState(() => {
@@ -5138,6 +5197,10 @@ function DeckBuilder(props: {
   const deck = allDecks.find(({ id }) => id === currentId) ?? allDecks[0] ?? firstDeck
   const unsaved = !!drafts[deck.id]
   const byId = new Map(cards.map((card) => [card.id, card]))
+  // A deck opened with cards in it shows only its cards ("In deck" on); a new, empty one all the
+  // cards to build it from (the user, 2026-12-03). Only as a deck is opened: ticking it after stays
+  const deckHasCards = deck.cards.length + deck.sideboard.length > 0
+  useEffect(() => setInDeckOnly(deckHasCards), [deck.id])
 
   const saveDecks = (next: Deck[]) => {
     if (account) {
@@ -5208,10 +5271,7 @@ function DeckBuilder(props: {
 
   // Every set some card is in, for the deck to keep to
   const setOptions = [
-    ...[...new Set(cards.map((card) => card.set))]
-      .filter((set) => set !== NO_SET)
-      .sort()
-      .map((set) => ({ value: set, label: set })),
+    ...setChoices(cards.filter((card) => card.set !== NO_SET).map((card) => ({ ...card.facts, set: card.set }))),
     ...(cards.some((card) => card.set === NO_SET) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
 
@@ -5257,7 +5317,12 @@ function DeckBuilder(props: {
   const picking = useCardFilters(
     prefix,
     cards
-      .filter((card) => inPool(card) && deckGroup(card) !== undefined && (!onAspect || penaltyOf(card) === 0))
+      .filter(
+        (card) =>
+          inPool(card) &&
+          deckGroup(card) !== undefined &&
+          (inDeckOnly ? copiesOf(deck.cards, card.id) + copiesOf(deck.sideboard, card.id) > 0 : !onAspect || penaltyOf(card) === 0),
+      )
       .map((card) => ({ item: card, facts: card.facts })),
     'Order saved',
     'cost',
@@ -5269,7 +5334,7 @@ function DeckBuilder(props: {
   const copies = (id: string) => copiesOf(deck.cards, id) + copiesOf(deck.sideboard, id)
   // Prescient and foil copies: in Sealed those the pool has; otherwise any, once signed in
   // A Sealed pool's printings; otherwise Prescient and Foil copies are a Supporter perk
-  const printingsOn = sealed || isSupporter(account?.user)
+  const printingsOn = !props.noPrintings && (sealed || isSupporter(account?.user))
   const usedOf = (id: string, printing: Printing) => printingCopies(deck.cards, id, printing) + printingCopies(deck.sideboard, id, printing)
   const ownedOf = (card: DeckCard, printing: Printing) => (card.pooled ? printingCopies([card.pooled], card.pooled.id, printing) : Infinity)
   const room = (card: DeckCard) => (printing: Printing) => usedOf(card.id, printing) < ownedOf(card, printing)
@@ -5564,7 +5629,11 @@ function DeckBuilder(props: {
           )}
           <label className="toggle deck-toggle" title="Leave out the cards that would cost more with this leader and base">
             <input type="checkbox" checked={onAspect} onChange={(event) => setOnAspect(event.target.checked)} />
-            In aspect only
+            In aspect
+          </label>
+          <label className="toggle deck-toggle" title="Show only the cards in this deck, its sideboard included">
+            <input type="checkbox" checked={inDeckOnly} onChange={(event) => setInDeckOnly(event.target.checked)} />
+            In deck
           </label>
           {note && <p className="saved-note">{note}</p>}
         </div>

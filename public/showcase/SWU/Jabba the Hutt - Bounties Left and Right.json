@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-060",
+  "frameId": "unit-command-villainy",
+  "name": "Jabba the Hutt",
+  "subtitle": "Bounties Left and Right",
+  "trait": "Underworld, Hutt",
+  "text": "[Action [Arrow]:] Choose an enemy unit. For this phase, while that unit is defending, the attacker gets +4/+0.",
+  "unique": true,
+  "cost": 3,
+  "power": 0,
+  "hp": 8,
+  "setCode": "IC27",
+  "number": "060",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

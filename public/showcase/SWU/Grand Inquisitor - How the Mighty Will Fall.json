@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-103",
+  "frameId": "unit-aggression-villainy",
+  "name": "Grand Inquisitor",
+  "subtitle": "How the Mighty Will Fall",
+  "trait": "Force, Imperial, Inquisitor",
+  "text": "While this unit is damaged, he gains [Raid 3] and [Saboteur].",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "103",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

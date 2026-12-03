@@ -10,5 +10,16 @@
   "hp": 5,
   "setCode": "LAW",
   "number": "222",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

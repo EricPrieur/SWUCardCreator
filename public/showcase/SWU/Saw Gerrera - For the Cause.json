@@ -1,0 +1,30 @@
+{
+  "id": "swu-IC27-126",
+  "frameId": "unit-aggression",
+  "name": "Saw Gerrera",
+  "subtitle": "For the Cause",
+  "trait": "Rebel",
+  "text": "[On Attack:] You may double another friendly unit's power for this phase.",
+  "unique": true,
+  "aspects": [
+    "Aggression",
+    "Aggression"
+  ],
+  "cost": 5,
+  "power": 6,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "126",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

@@ -12,5 +12,16 @@
   "hp": 8,
   "setCode": "SEC",
   "number": "016",
-  "rarity": "S"
+  "rarity": "S",
+  "setName": "Secrets of Power",
+  "setKind": "main",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

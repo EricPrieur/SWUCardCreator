@@ -22,7 +22,11 @@
       "text": "when a friendly unit's attack ends: if it dealt 3 or more combat damage to a base, you may exhaust this leader. if you do, give an advantage token to a different unit.",
       "set": "ASH",
       "number": "013",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-017",
@@ -42,7 +46,11 @@
       "text": "when you play or create a unit: you may exhaust this leader. if you do, give an advantage token to that unit.",
       "set": "ASH",
       "number": "017",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-025",
@@ -57,7 +65,11 @@
       ],
       "text": "",
       "set": "ASH",
-      "number": "025"
+      "number": "025",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-026",
@@ -72,7 +84,11 @@
       ],
       "text": "",
       "set": "ASH",
-      "number": "026"
+      "number": "026",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-030",
@@ -93,7 +109,11 @@
       "text": "sentinel\nwhile this unit is upgraded, he loses sentinel and gains saboteur.",
       "set": "ASH",
       "number": "030",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-034",
@@ -113,7 +133,11 @@
       "text": "saboteur\nthis unit can't attack bases.",
       "set": "ASH",
       "number": "034",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-040",
@@ -133,7 +157,11 @@
       "text": "all units lose sentinel.",
       "set": "ASH",
       "number": "040",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-043",
@@ -155,7 +183,11 @@
       "text": "on attack: you may give a unit -2/-0 for this phase.\nwhen defeated: you may defeat a non‑leader unit with 0 power.",
       "set": "ASH",
       "number": "043",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-048",
@@ -174,7 +206,11 @@
       "text": "sentinel\nshielded",
       "set": "ASH",
       "number": "048",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-049",
@@ -193,7 +229,11 @@
       "text": "while this is the only friendly non-leader ground unit, she gains sentinel.",
       "set": "ASH",
       "number": "049",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-050",
@@ -213,7 +253,11 @@
       "text": "support\nwhen defeated: you may give a unit -2/-2 for this phase.",
       "set": "ASH",
       "number": "050",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-053",
@@ -233,7 +277,11 @@
       "text": "when played: defeat any number of non-leader units with a total of 6 or less remaining hp. create a mandalorian token for each unit defeated this way.",
       "set": "ASH",
       "number": "053",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-056",
@@ -253,7 +301,11 @@
       "text": "on attack: you may give an upgraded unit -4/-0 for this phase.",
       "set": "ASH",
       "number": "056",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-062",
@@ -272,7 +324,11 @@
       "text": "shielded\nif damage would be dealt to another friendly unit, you may defeat a shield token on this unit. if you do, prevent that damage.",
       "set": "ASH",
       "number": "062",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-065",
@@ -293,7 +349,11 @@
       "text": "sentinel\nwhen played: heal all damage from each friendly unit.",
       "set": "ASH",
       "number": "065",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-077",
@@ -312,7 +372,11 @@
       "text": "restore 1\nwhen played: name a card. while this unit is in play, opponents can't play cards with that name.",
       "set": "ASH",
       "number": "077",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-090",
@@ -328,7 +392,11 @@
       ],
       "text": "defeat an upgrade on a friendly unit. if you do, search the top 8 cards of your deck for an upgrade that can attach to that unit, reveal it, and play it on that unit. it costs 4 less.",
       "set": "ASH",
-      "number": "090"
+      "number": "090",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-097",
@@ -348,7 +416,11 @@
       "text": "sentinel\nwhen defeated: you may return a non-unique imperial unit from your discard pile to your hand.",
       "set": "ASH",
       "number": "097",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-099",
@@ -368,7 +440,11 @@
       "text": "support\non attack: this unit gains sentinel for this phase.",
       "set": "ASH",
       "number": "099",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-109",
@@ -389,7 +465,11 @@
       "text": "sentinel\naction arrow: give another unit +2/+2 for this phase. you may attack with that unit.",
       "set": "ASH",
       "number": "109",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-110",
@@ -409,7 +489,11 @@
       "text": "when played: you may defeat this unit. if you do, search the top 10 cards of your deck for any number of space units with combined cost 5 or less and play each of them for free.",
       "set": "ASH",
       "number": "110",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-112",
@@ -429,7 +513,11 @@
       "text": "restore 1\nwhen played: if you control at least 4 units, deal 3 damage to each enemy unit.",
       "set": "ASH",
       "number": "112",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-114",
@@ -449,7 +537,11 @@
       ],
       "text": "attach to a non-vehicle unit.\nif attached unit is sabine wren or a force unit, it gains restore 2.",
       "set": "ASH",
-      "number": "114"
+      "number": "114",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-115",
@@ -466,7 +558,11 @@
       ],
       "text": "give a friendly unit +1/+0 for this phase for each other friendly unit with less power than it.",
       "set": "ASH",
-      "number": "115"
+      "number": "115",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-116",
@@ -483,7 +579,11 @@
       "text": "when defeated: draw a card.",
       "set": "ASH",
       "number": "116",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-117",
@@ -502,7 +602,11 @@
       "text": "sentinel",
       "set": "ASH",
       "number": "117",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-118",
@@ -521,7 +625,11 @@
       "text": "hidden\naction arrow: deal 1 damage to another friendly unit. if you do, search the top 5 cards of your deck for a unit, reveal it, and draw it.",
       "set": "ASH",
       "number": "118",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-133",
@@ -539,7 +647,11 @@
       "text": "when played/on attack: choose a unit in your discard pile that costs 7 or less. either put that card on the bottom of your deck and heal 3 damage from your base or return it to your hand.",
       "set": "ASH",
       "number": "133",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-135",
@@ -558,7 +670,11 @@
       ],
       "text": "attach to a unique non-vehicle unit.\nattached unit is a leader unit and gains the mandalorian trait.\nattached unit gains: \"while you are paying costs, this unit provides its aspect icons.\"",
       "set": "ASH",
-      "number": "135"
+      "number": "135",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-146",
@@ -579,7 +695,11 @@
       "text": "when played/on attack: you may deal 1 damage to a unit. if that unit is defeated this way, give an advantage token to a unit.",
       "set": "ASH",
       "number": "146",
-      "arena": "Space"
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-147",
@@ -598,7 +718,11 @@
       "text": "grit\nwhen played: either deal 2 damage to an undamaged ground unit or 5 damage to a damaged ground unit.",
       "set": "ASH",
       "number": "147",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-148",
@@ -619,7 +743,11 @@
       "text": "overwhelm\nwhen played: an opponent discards a card from their hand. you may deal damage equal to its cost divided as you choose among any number of units.",
       "set": "ASH",
       "number": "148",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-153",
@@ -640,7 +768,11 @@
       "text": "when defeated: you may deal 2 damage to a unit.",
       "set": "ASH",
       "number": "153",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-157",
@@ -660,7 +792,11 @@
       "text": "on attack: you may give an advantage token to another unit.",
       "set": "ASH",
       "number": "157",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-159",
@@ -681,7 +817,11 @@
       "text": "overwhelm\nwhen the regroup phase starts: give an advantage token to a unit.",
       "set": "ASH",
       "number": "159",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-163",
@@ -698,7 +838,11 @@
       ],
       "text": "discard a unit from your hand. deal 5 damage to a unit that costs more than the discarded card.",
       "set": "ASH",
-      "number": "163"
+      "number": "163",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-168",
@@ -716,7 +860,11 @@
       "text": "support\non attack: deal 1 damage to the defending unit. if this unit is upgraded, deal 2 damage to the defending unit instead.",
       "set": "ASH",
       "number": "168",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-179",
@@ -735,7 +883,11 @@
       "text": "when played: deal 5 damage to your base. then, deal 5 damage to an enemy ground unit. then, deal 5 damage to the same unit.\non attack: choose a base. you may deal 1 damage to it for every 5 damage on your base.",
       "set": "ASH",
       "number": "179",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-183",
@@ -752,7 +904,11 @@
       ],
       "text": "attach to a non-vehicle unit.\nattached unit gains: \"when attack ends: if this unit dealt combat damage to an opponent's base, deal 2 damage to each unit that opponent controls in this unit's arena.\"",
       "set": "ASH",
-      "number": "183"
+      "number": "183",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-192",
@@ -772,7 +928,11 @@
       "text": "ambush\nsaboteur",
       "set": "ASH",
       "number": "192",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-194",
@@ -792,7 +952,11 @@
       "text": "ambush\nwhen played: deal 1 damage to a space unit.",
       "set": "ASH",
       "number": "194",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-203",
@@ -813,7 +977,11 @@
       "text": "support\non attack: you may exhaust a friendly leader. if you do, this unit gets +2/+0 for this attack.",
       "set": "ASH",
       "number": "203",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-206",
@@ -833,7 +1001,11 @@
       "text": "ambush\nthis unit gets +1/+0 for each other unit with 0 power.",
       "set": "ASH",
       "number": "206",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-207",
@@ -851,7 +1023,11 @@
       "text": "ambush\nwhile attacking using ambush, this unit gets +2/+0.",
       "set": "ASH",
       "number": "207",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-208",
@@ -872,7 +1048,11 @@
       "text": "shielded\nwhen 1 or more upgrades attach to this unit: you may exhaust a ground unit.",
       "set": "ASH",
       "number": "208",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-219",
@@ -891,7 +1071,11 @@
       "text": "sentinel\nwhen played: you may pay 4. if you do, choose an arena. exhaust each unit in that arena.",
       "set": "ASH",
       "number": "219",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-222",
@@ -910,7 +1094,11 @@
       "text": "support\nsaboteur",
       "set": "ASH",
       "number": "222",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-224",
@@ -929,7 +1117,11 @@
       "text": "while you control a force leader, this unit enters play ready.\nwhen played: distribute up to 5 advantage tokens among other friendly units. then, an opponent searches twice that many cards from the top of their deck for an event, reveals it, and draws it.",
       "set": "ASH",
       "number": "224",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-236",
@@ -945,7 +1137,11 @@
       ],
       "text": "return a friendly non-leader unit to its owner's hand. if you do, return an enemy non-leader unit to its owner's hand.",
       "set": "ASH",
-      "number": "236"
+      "number": "236",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-247",
@@ -961,7 +1157,11 @@
       ],
       "text": "defeat a friendly non-leader unit. then, you may play that unit from your discard pile for free.",
       "set": "ASH",
-      "number": "247"
+      "number": "247",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-ASH-253",
@@ -980,7 +1180,11 @@
       "text": "support\non attack: if this unit is upgraded, deal 2 damage to a base.",
       "set": "ASH",
       "number": "253",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-HMW-003",
@@ -1001,7 +1205,11 @@
       "text": "action 1, arrow: give a weakness token to a unit without a weakness token on it.",
       "set": "HMW",
       "number": "003",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-011",
@@ -1022,7 +1230,11 @@
       "text": "when you deal 4 or more damage to a unit or a base: you may exhaust this leader. if you do, deal 1 damage to a different unit or base.",
       "set": "HMW",
       "number": "011",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-014",
@@ -1042,7 +1254,11 @@
       "text": "when a friendly unit attacks a unit that costs more than it: you may exhaust this leader. if you do, draw a card.",
       "set": "HMW",
       "number": "014",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-019",
@@ -1057,7 +1273,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "019"
+      "number": "019",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-020",
@@ -1072,7 +1292,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "020"
+      "number": "020",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-021",
@@ -1087,7 +1311,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "021"
+      "number": "021",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-023",
@@ -1102,7 +1330,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "023"
+      "number": "023",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-024",
@@ -1117,7 +1349,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "024"
+      "number": "024",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-027",
@@ -1132,7 +1368,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "027"
+      "number": "027",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-028",
@@ -1147,7 +1387,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "028"
+      "number": "028",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-029",
@@ -1162,7 +1406,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "029"
+      "number": "029",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-030",
@@ -1177,7 +1425,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "030"
+      "number": "030",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-034",
@@ -1192,7 +1444,11 @@
       ],
       "text": "",
       "set": "HMW",
-      "number": "034"
+      "number": "034",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-035",
@@ -1212,7 +1468,11 @@
       "text": "when played: choose two. you may choose the same option more than once:\n• give a shield token to a unit.\n• attack with a unit, even if it's exhausted. it can't attack bases for this attack.",
       "set": "HMW",
       "number": "035",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-038",
@@ -1229,7 +1489,11 @@
       ],
       "text": "when played: if attached unit is a creature or a force unit, create a beast token.",
       "set": "HMW",
-      "number": "038"
+      "number": "038",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-042",
@@ -1250,7 +1514,11 @@
       "text": "overwhelm\nwhen played: you may ready another unit. if you do, heal damage from a base equal to that unit's cost.",
       "set": "HMW",
       "number": "042",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-043",
@@ -1272,7 +1540,11 @@
       "text": "saboteur\nwhen played: search the top 8 cards of your deck for up to 2 units that each cost 4 or less, play them for free, and deal 2 damage to each of them.",
       "set": "HMW",
       "number": "043",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-044",
@@ -1294,7 +1566,11 @@
       "text": "when defeated: if you control fewer resources than an opponent, you may resource a card from your hand. if you do, resource the top card of your deck.",
       "set": "HMW",
       "number": "044",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-045",
@@ -1313,7 +1589,11 @@
       "text": "when another friendly unit that costs 3 or less is dealt damage: you may deal 1 damage to an enemy unit.",
       "set": "HMW",
       "number": "045",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-046",
@@ -1333,7 +1613,11 @@
       "text": "when played: you may deal damage equal to the number of resources you control minus 3 to a ground unit.",
       "set": "HMW",
       "number": "046",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-048",
@@ -1353,7 +1637,11 @@
       "text": "sentinel\nas an additional cost to play this unit, put up to 2 units that each cost 5 or less from your discard pile on the bottom of your deck. this unit gains those units' \"when played\" abilities for this phase.",
       "set": "HMW",
       "number": "048",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-055",
@@ -1374,7 +1662,11 @@
       "text": "ambush\nshielded\ngrit",
       "set": "HMW",
       "number": "055",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-056",
@@ -1396,7 +1688,11 @@
       "text": "hidden\nwhen defeated: you may put this card from your discard pile on top of your deck. if you do, heal 2 damage from your base.",
       "set": "HMW",
       "number": "056",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-062",
@@ -1415,7 +1711,11 @@
       "text": "when played: you may give a weakness token to a unit.\nwhen an enemy unit with a weakness token on it is defeated: you may give a weakness token to a unit. use this ability only once each round.",
       "set": "HMW",
       "number": "062",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-064",
@@ -1436,7 +1736,11 @@
       "text": "on attack: you may deal 1 damage to an upgrade unit.",
       "set": "HMW",
       "number": "064",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-073",
@@ -1455,7 +1759,11 @@
       "text": "restore 1\nwhile this unit is upgraded, she gets +1/+1.",
       "set": "HMW",
       "number": "073",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-078",
@@ -1476,7 +1784,11 @@
       "text": "grit\nwhen played: you may defeat a unit that attacked your base this phase. if it's a leader unit, defeat this unit.",
       "set": "HMW",
       "number": "078",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-081",
@@ -1493,7 +1805,11 @@
       ],
       "text": "fortify\nif attached base would be dealt 5 or more damage, prevent that damage. if you do, defeat this upgrade and draw a card.",
       "set": "HMW",
-      "number": "081"
+      "number": "081",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-094",
@@ -1510,7 +1826,11 @@
       "text": "grit\nwhen played: if you control a naboo base, you may defeat any number of ground units with combined power equal to or less than this unit's power. deal damage to this unit equal to the combined power of the defeated units.",
       "set": "HMW",
       "number": "094",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-108",
@@ -1530,7 +1850,11 @@
       "text": "on attack: name a trait. enemy cards, including those not in play, lose that trait for this phase.",
       "set": "HMW",
       "number": "108",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-114",
@@ -1547,7 +1871,11 @@
       ],
       "text": "a friendly unit deals damage equal to its power to an enemy unit in its arena. if the friendly unit has overwhelm, deal deal excess damage to an enemy base.",
       "set": "HMW",
-      "number": "114"
+      "number": "114",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-115",
@@ -1567,7 +1895,11 @@
       "text": "when you play another unit that costs 3 or less: heal 1 damage from your base.",
       "set": "HMW",
       "number": "115",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-118",
@@ -1585,7 +1917,11 @@
       "text": "while you control 6 or more resources, this unit gains ambush and overwhelm.",
       "set": "HMW",
       "number": "118",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-124",
@@ -1606,7 +1942,11 @@
       "text": "when you play a unit: you may attack with a unit. it gets +2/+0 for this attack.",
       "set": "HMW",
       "number": "124",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-126",
@@ -1623,7 +1963,11 @@
       ],
       "text": "fortify\nattached base gains: \"friendly units gain raid 1 \"",
       "set": "HMW",
-      "number": "126"
+      "number": "126",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-128",
@@ -1643,7 +1987,11 @@
       "text": "",
       "set": "HMW",
       "number": "128",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-130",
@@ -1662,7 +2010,11 @@
       "text": "when played: you may deal 1 damage to another ground unit. if you control that unit, the next unit you play this phase costs 1 less.",
       "set": "HMW",
       "number": "130",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-134",
@@ -1681,7 +2033,11 @@
       "text": "hidden\nthis unit gains each friendly leader's traits except force, even while she's not in play.",
       "set": "HMW",
       "number": "134",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-136",
@@ -1698,7 +2054,11 @@
       "text": "when played: if you control 3 or more units, you may resource the top card of your deck.",
       "set": "HMW",
       "number": "136",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-151",
@@ -1714,7 +2074,11 @@
       ],
       "text": "if you control a kashyyyk base, a friendly unit deals damage equal to its power to an enemy unit.\nresource this card.",
       "set": "HMW",
-      "number": "151"
+      "number": "151",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-163",
@@ -1732,7 +2096,11 @@
       "text": "",
       "set": "HMW",
       "number": "163",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-166",
@@ -1753,7 +2121,11 @@
       "text": "grit\nwhen this unit is dealt damage and survives: you may discard a card from your hand. if you do, ready this unit.",
       "set": "HMW",
       "number": "166",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-172",
@@ -1770,7 +2142,11 @@
       ],
       "text": "fortify\nwhen played: draw a card.\nattached base gains: \"action discard a card from your hand: deal 2 damage to a unit. use this ability only once each phase.\"",
       "set": "HMW",
-      "number": "172"
+      "number": "172",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-173",
@@ -1788,7 +2164,11 @@
       ],
       "text": "this card costs 1 less to play for each friendly rebel unit and leader.\ndraw 2 cards.",
       "set": "HMW",
-      "number": "173"
+      "number": "173",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-174",
@@ -1808,7 +2188,11 @@
       "text": "",
       "set": "HMW",
       "number": "174",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-175",
@@ -1826,7 +2210,11 @@
       "text": "raid 2",
       "set": "HMW",
       "number": "175",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-177",
@@ -1843,7 +2231,11 @@
       "text": "when played: if you control another ewok unit or an endor base, you may deal 1 damage to a base and 1 damage to an enemy unit.",
       "set": "HMW",
       "number": "177",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-186",
@@ -1861,7 +2253,11 @@
       "text": "when played: you may deal 2 damage to a base and 2 damage to an enemy unit.",
       "set": "HMW",
       "number": "186",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-193",
@@ -1877,7 +2273,11 @@
       ],
       "text": "deal 1 damage to an enemy unit.\nif you control an endor base, you may attack with a unit. it gets +2/+0 for this attack.",
       "set": "HMW",
-      "number": "193"
+      "number": "193",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-202",
@@ -1897,7 +2297,11 @@
       "text": "when played/when defeated: you may deal 1 damage to a unit and give a weakness token to it.",
       "set": "HMW",
       "number": "202",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-203",
@@ -1918,7 +2322,11 @@
       "text": "this unit enters play ready.",
       "set": "HMW",
       "number": "203",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-204",
@@ -1938,7 +2346,11 @@
       "text": "when played: you may play a unit from your discard pile. it costs 3 less and enters play ready. at the start of the next regroup phase, defeat it.",
       "set": "HMW",
       "number": "204",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-208",
@@ -1958,7 +2370,11 @@
       "text": "raid 1\nwhile it's the first round of the game, this unit enters play ready.",
       "set": "HMW",
       "number": "208",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-210",
@@ -1978,7 +2394,11 @@
       "text": "shielded\non attack: this unit gains sentinel for this phase.",
       "set": "HMW",
       "number": "210",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-211",
@@ -1997,7 +2417,11 @@
       "text": "when this unit is dealt damage and survives: you may exhaust a unit.",
       "set": "HMW",
       "number": "211",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-218",
@@ -2015,7 +2439,11 @@
       ],
       "text": "choose a non-leader unit. its owner puts it on the top or bottom of their deck.",
       "set": "HMW",
-      "number": "218"
+      "number": "218",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-219",
@@ -2034,7 +2462,11 @@
       "text": "",
       "set": "HMW",
       "number": "219",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-232",
@@ -2053,7 +2485,11 @@
       "text": "when played: choose one:\n• attack with a unit. it gets +2/+0 for this attack.\n• look at an opponent's hand. you may discard a card from it. if you do, they draw a card.",
       "set": "HMW",
       "number": "232",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-234",
@@ -2070,7 +2506,11 @@
       "text": "saboteur\nwhile you control a tatooine base, friendly units enter play ready.",
       "set": "HMW",
       "number": "234",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-235",
@@ -2087,7 +2527,11 @@
       ],
       "text": "attach to a non-vehicle unit with 3 or less power.",
       "set": "HMW",
-      "number": "235"
+      "number": "235",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-238",
@@ -2103,7 +2547,11 @@
       ],
       "text": "return a non-leader unit with 6 or more power to it's owner's hand.",
       "set": "HMW",
-      "number": "238"
+      "number": "238",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-247",
@@ -2122,7 +2570,11 @@
       "text": "when played: if an opponent controls an endor, kashyyyk, naboo, or tatooine base, draw a card.",
       "set": "HMW",
       "number": "247",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-253",
@@ -2138,7 +2590,11 @@
       ],
       "text": "defeat any number of friendly units. for each friendly unit defeated this way, exhaust 2 enemy units.",
       "set": "HMW",
-      "number": "253"
+      "number": "253",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-HMW-254",
@@ -2157,7 +2613,11 @@
       "text": "shielded\nraid 2",
       "set": "HMW",
       "number": "254",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-IBH-052",
@@ -2173,7 +2633,11 @@
       ],
       "text": "return a non-leader unit that costs 6 or less to its owner's hand. exhaust each other enemy unit in the same arena.",
       "set": "IBH",
-      "number": "052"
+      "number": "052",
+      "premier": true,
+      "setName": "Intro Battle: Hoth",
+      "released": "2025-10-03",
+      "block": "A"
     },
     {
       "id": "swu-IC27-003",
@@ -2195,7 +2659,11 @@
       "text": "action arrow, discard a card from your hand: give an experience token to a unit.",
       "set": "IC27",
       "number": "003",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-004",
@@ -2217,7 +2685,11 @@
       "text": "action 1, arrow: attack with a unit. it gains restore 2 for this attack.",
       "set": "IC27",
       "number": "004",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-006",
@@ -2239,7 +2711,155 @@
       "text": "draw 2 more cards in your starting hand.",
       "set": "IC27",
       "number": "006",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-013",
+      "image": "Nute Gunray - Ring Ring, Space Calling",
+      "name": "Nute Gunray",
+      "subtitle": "Ring Ring, Space Calling",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "each other friendly separatist unit gains restore 1.",
+      "set": "IC27",
+      "number": "013",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-014",
+      "image": "Dryden Vos - Thumb-Spiking the Scale",
+      "name": "Dryden Vos",
+      "subtitle": "Thumb-Spiking the Scale",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "on attack: you may deal 1 damage to a friendly unit. if it survives, give an experience token to it.",
+      "set": "IC27",
+      "number": "014",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-019",
+      "image": "Soulless One - Soulless Fun",
+      "name": "Soulless One",
+      "subtitle": "Soulless Fun",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: choose an enemy ground unit. while this unit is in play, the chosen unit gets -3/-0.",
+      "set": "IC27",
+      "number": "019",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-021",
+      "image": "General Grievous - Four-Armed Menace",
+      "name": "General Grievous",
+      "subtitle": "Four-Armed Menace",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "when you play an upgrade on this unit: choose one that hasn't been chosen this phase:\n• give an experience token to him.\n• heal 3 damage from your base.\n• draw a card.",
+      "set": "IC27",
+      "number": "021",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-023",
+      "image": "Grand Moff Tarkin - Cracking Down on Lothal",
+      "name": "Grand Moff Tarkin",
+      "subtitle": "Cracking Down on Lothal",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "each friendly unit with sentinel gets +1/+1.",
+      "set": "IC27",
+      "number": "023",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-024",
+      "image": "Grand Admiral Thrawn - Listen to Me Carefully",
+      "name": "Grand Admiral Thrawn",
+      "subtitle": "Listen to Me Carefully",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "when played / on attack / when defeated: you may give an experience token to another friendly unit. it gains sentinel for this phase.",
+      "set": "IC27",
+      "number": "024",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-026",
@@ -2260,7 +2880,60 @@
       "text": "restore 3\nwhen you heal damage from your base: deal that much damage to an enemy unit.",
       "set": "IC27",
       "number": "026",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-029",
+      "image": "Chimaera - Grand Admiral's Might",
+      "name": "Chimaera",
+      "subtitle": "Grand Admiral's Might",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 10,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "shielded\nwhen played: give an experience token to each friendly unit for each upgrade on it. then, heal 1 damage from your base for each friendly upgrade.",
+      "set": "IC27",
+      "number": "029",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-031",
+      "image": "BB-8 - Frazzled Friend",
+      "name": "BB-8",
+      "subtitle": "Frazzled Friend",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Resistance",
+        "Droid"
+      ],
+      "text": "on attack: heal 1 damage from a friendly unit. if you do, deal 1 damage to an enemy unit.",
+      "set": "IC27",
+      "number": "031",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-032",
@@ -2279,7 +2952,11 @@
       "text": "sentinel",
       "set": "IC27",
       "number": "032",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-035",
@@ -2300,7 +2977,11 @@
       "text": "on attack: you may choose an enemy unit. prevent all combat damage that would be dealt to and dealt by that unit for this phase.",
       "set": "IC27",
       "number": "035",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-037",
@@ -2319,7 +3000,35 @@
       "text": "sentinel\nwhile this unit is upgraded, he gains restore 2.",
       "set": "IC27",
       "number": "037",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-038",
+      "image": "Admiral Holdo - We Are the Spark",
+      "name": "Admiral Holdo",
+      "subtitle": "We Are the Spark",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Resistance",
+        "Official"
+      ],
+      "text": "draw 1 more card during the regroup phase.",
+      "set": "IC27",
+      "number": "038",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-039",
@@ -2340,7 +3049,11 @@
       "text": "when played: you may defeat a unit that costs 3 or less.",
       "set": "IC27",
       "number": "039",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-041",
@@ -2361,7 +3074,11 @@
       "text": "sentinel\nshielded\nrestore 3",
       "set": "IC27",
       "number": "041",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-042",
@@ -2382,7 +3099,11 @@
       "text": "when played: you may choose one:\n• play a unit that was defeated this phase from your discard pile. it costs 5 less.\n• choose a unit that entered play this phase. it gets -5/-5 for this phase.",
       "set": "IC27",
       "number": "042",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-043",
@@ -2403,7 +3124,11 @@
       "text": "restore 3\nwhile this unit is exhausted, cards your opponents play cost 3 more.",
       "set": "IC27",
       "number": "043",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-044",
@@ -2420,7 +3145,34 @@
       ],
       "text": "choose a unit that entered play this phase. it gets -4/-4 for this phase.",
       "set": "IC27",
-      "number": "044"
+      "number": "044",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-045",
+      "image": "Qi'ra - Survivor",
+      "name": "Qi'ra",
+      "subtitle": "Survivor",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "when played: give 2 experience token sto this unit.\nwhen defeated: choose a unit. you may give an experience token to it for each experience token that was on this unit.",
+      "set": "IC27",
+      "number": "045",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-056",
@@ -2440,7 +3192,35 @@
       "text": "when defeated: give an experience token to the friendly unit with the most power.",
       "set": "IC27",
       "number": "056",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-057",
+      "image": "Director Krennic - Architect of Annihilation",
+      "name": "Director Krennic",
+      "subtitle": "Architect of Annihilation",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: play a unit that costs 7 or more from your hand. it costs 2 less.",
+      "set": "IC27",
+      "number": "057",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-058",
@@ -2460,7 +3240,59 @@
       "text": "overwhelm",
       "set": "IC27",
       "number": "058",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-IC27-060",
+      "image": "Jabba the Hutt - Bounties Left and Right",
+      "name": "Jabba the Hutt",
+      "subtitle": "Bounties Left and Right",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Hutt"
+      ],
+      "text": "action arrow: choose an enemy unit. for this phase, while that unit is defending, the attacker gets +4/+0.",
+      "set": "IC27",
+      "number": "060",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-062",
+      "image": "Admiral Motti - Conan in Command",
+      "name": "Admiral Motti",
+      "subtitle": "Conan in Command",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "hidden\non attack: give an experience token to each other friendly imperial unit.",
+      "set": "IC27",
+      "number": "062",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-063",
@@ -2481,7 +3313,11 @@
       "text": "restore 1\nwhen this unit is discarded from your hand: for this phase, you may play it from your discard pile (paying its cost).",
       "set": "IC27",
       "number": "063",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-065",
@@ -2501,7 +3337,35 @@
       "text": "sentinel\noverwhelm\nraid 3",
       "set": "IC27",
       "number": "065",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-066",
+      "image": "Mother Talzin - The Time Has Come",
+      "name": "Mother Talzin",
+      "subtitle": "The Time Has Come",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Night"
+      ],
+      "text": "when played: you may play a villainy unit that costs 4 or less from your discard pile for free. if it's not a night or undead unit, deal damage equal to its cost to this unit.",
+      "set": "IC27",
+      "number": "066",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-067",
@@ -2522,7 +3386,11 @@
       "text": "ambush\neach other friendly unit gains ambush.",
       "set": "IC27",
       "number": "067",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-068",
@@ -2543,7 +3411,11 @@
       "text": "overwhelm\nwhen played: search the top 5 cards of your deck for a villainy unit that costs 12 or less and play it for free.",
       "set": "IC27",
       "number": "068",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-070",
@@ -2563,7 +3435,36 @@
       "text": "action arrow: give an experience token to another unit. then, if it has 6 or more power, draw a card.",
       "set": "IC27",
       "number": "070",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-071",
+      "image": "Avar Kriss - For Light and Life",
+      "name": "Avar Kriss",
+      "subtitle": "For Light and Life",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "raid 1\nthis unit gains raid 1 for each other friendly unit.",
+      "set": "IC27",
+      "number": "071",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-075",
@@ -2584,7 +3485,36 @@
       "text": "sentinel\nrestore 2",
       "set": "IC27",
       "number": "075",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-076",
+      "image": "Clone Commander Cody - Loyal to the Republic",
+      "name": "Clone Commander Cody",
+      "subtitle": "Loyal to the Republic",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Republic",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "when another friendly republic unit enters play: give an experience token to it.",
+      "set": "IC27",
+      "number": "076",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-077",
@@ -2604,7 +3534,36 @@
       "text": "when played: you may attack with another unit, even if it's exhausted. for this attack, it gains overwhelm and can't attack bases.",
       "set": "IC27",
       "number": "077",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-078",
+      "image": "Anakin Skywalker - Destined for Darkness",
+      "name": "Anakin Skywalker",
+      "subtitle": "Destined for Darkness",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when defeated: search your deck for a card named darth vader, reveal it, and draw it.\nwhile this unit is in your discard pile, ignore the aspect penalties on cards you play named darth vader.",
+      "set": "IC27",
+      "number": "078",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-079",
@@ -2625,7 +3584,11 @@
       "text": "sentinel\nwhen played: give another friendly unit +2/+2 for this phase.",
       "set": "IC27",
       "number": "079",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-081",
@@ -2646,7 +3609,61 @@
       "text": "ambush\non attack: give an experience token to this unit.",
       "set": "IC27",
       "number": "081",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-083",
+      "image": "Padmé Amidala - With Great Pleasure",
+      "name": "Padmé Amidala",
+      "subtitle": "With Great Pleasure",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 8,
+      "traits": [
+        "Naboo",
+        "Republic",
+        "Official"
+      ],
+      "text": "sentinel\nother friendly heroism units get +3/+3.",
+      "set": "IC27",
+      "number": "083",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-084",
+      "image": "Negotiator - Prepare the Troops",
+      "name": "Negotiator",
+      "subtitle": "Prepare the Troops",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 9,
+      "traits": [
+        "Republic",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "sentinel\non attack/when defeated: resource the top card of your deck. then, you may return a friendly resource to its owner's hand.",
+      "set": "IC27",
+      "number": "084",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-086",
@@ -2665,7 +3682,11 @@
       "text": "ambush\nwhile attacking a unit that costs 3 or less, this unit gets +2/+0 and gains overwhelm.",
       "set": "IC27",
       "number": "086",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-087",
@@ -2682,7 +3703,11 @@
       ],
       "text": "reveal the top card of your deck. if it's a unit, draw it.\ngive an experience token to a friendly unit.\nresource this event.",
       "set": "IC27",
-      "number": "087"
+      "number": "087",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-098",
@@ -2702,7 +3727,159 @@
       "text": "saboteur",
       "set": "IC27",
       "number": "098",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-IC27-101",
+      "image": "General Hux - Fire Ventral Cannons!",
+      "name": "General Hux",
+      "subtitle": "Fire Ventral Cannons!",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "First Order",
+        "Official"
+      ],
+      "text": "overwhelm\neach other friendly first order unit gets +1/+0 and gains overwhelm.",
+      "set": "IC27",
+      "number": "101",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-102",
+      "image": "Third Sister - Reckless",
+      "name": "Third Sister",
+      "subtitle": "Reckless",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Inquisitor"
+      ],
+      "text": "on attack: deal 1 damage to a friendly ground unit and 1 damage to an enemy ground unit.",
+      "set": "IC27",
+      "number": "102",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-103",
+      "image": "Grand Inquisitor - How the Mighty Will Fall",
+      "name": "Grand Inquisitor",
+      "subtitle": "How the Mighty Will Fall",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Inquisitor"
+      ],
+      "text": "while this unit is damaged, he gains raid 3 and saboteur.",
+      "set": "IC27",
+      "number": "103",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-104",
+      "image": "The Inquisitor's TIE - Would Rather Win",
+      "name": "The Inquisitor's TIE",
+      "subtitle": "Would Rather Win",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter",
+        "Inquisitor"
+      ],
+      "text": "on attack: each player with 4 or more cards in their hand discards a card from their hand.",
+      "set": "IC27",
+      "number": "104",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-106",
+      "image": "Kylo Ren - Relentless",
+      "name": "Kylo Ren",
+      "subtitle": "Relentless",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "First Order"
+      ],
+      "text": "hidden\non attack: if this is the first time this unit has attacked this phase, ready him.",
+      "set": "IC27",
+      "number": "106",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-107",
+      "image": "Aurra Sing - Getting Even",
+      "name": "Aurra Sing",
+      "subtitle": "Getting Even",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "hidden\naction arrow: deal 4 damage to a unit.",
+      "set": "IC27",
+      "number": "107",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-109",
@@ -2723,7 +3900,36 @@
       "text": "overwhelm\nwhen played: deal 4 damage to each other unit. draw a card for each friendly unit defeated this way.",
       "set": "IC27",
       "number": "109",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-110",
+      "image": "Supremacy - Destroy the Resistance",
+      "name": "Supremacy",
+      "subtitle": "Destroy the Resistance",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 10,
+      "traits": [
+        "First Order",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played: deal damage to a base equal to half its remaining hp, rounded down.",
+      "set": "IC27",
+      "number": "110",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-113",
@@ -2745,7 +3951,11 @@
       "text": "raid 2\non attack: give another friendly heroism unit raid 2 for this phase.",
       "set": "IC27",
       "number": "113",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-114",
@@ -2764,7 +3974,11 @@
       "text": "hidden",
       "set": "IC27",
       "number": "114",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-115",
@@ -2783,7 +3997,36 @@
       "text": "when you play another resistance card: this unit gets +1/+0 for this phase.",
       "set": "IC27",
       "number": "115",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-116",
+      "image": "Black One - Draw Fire, Twice",
+      "name": "Black One",
+      "subtitle": "Draw Fire, Twice",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Resistance",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played/when defeated: draw a card.",
+      "set": "IC27",
+      "number": "116",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-117",
@@ -2804,7 +4047,11 @@
       "text": "when you play another rebel card: deal 1 damage to a base.",
       "set": "IC27",
       "number": "117",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-119",
@@ -2825,7 +4072,11 @@
       "text": "saboteur\nwhen played: discard 2 cards from a deck. you may deal damage to a unit equal to the difference in those cards' costs.",
       "set": "IC27",
       "number": "119",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-120",
@@ -2844,7 +4095,37 @@
       "text": "action 1, discard a card from your hand: attack with a unit. it gets +2/+0 for this attack.",
       "set": "IC27",
       "number": "120",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-122",
+      "image": "The Ghost - Whale Watching",
+      "name": "The Ghost",
+      "subtitle": "Whale Watching",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport",
+        "Spectre"
+      ],
+      "text": "overwhelm\nwhen a friendly unit deals damage to an enemy base: if you have 7 or fewer cards in your hand, draw a card.",
+      "set": "IC27",
+      "number": "122",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-123",
@@ -2863,7 +4144,11 @@
       "text": "saboteur\nwhen played: ready up to 3 units with combined cost 7 or less. they each gain saboteur for this phase.",
       "set": "IC27",
       "number": "123",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-124",
@@ -2883,7 +4168,34 @@
       "text": "when defeated: deal 5 damage to each enemy unit and each enemy base.",
       "set": "IC27",
       "number": "124",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-126",
+      "image": "Saw Gerrera - For the Cause",
+      "name": "Saw Gerrera",
+      "subtitle": "For the Cause",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "on attack: you may double another friendly unit's power for this phase.",
+      "set": "IC27",
+      "number": "126",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-127",
@@ -2900,7 +4212,11 @@
       ],
       "text": "draw a card.\nyou may deal 3 damage to a unit.\ngive a friendly unit +3/+0 and overwhelm for this phase.",
       "set": "IC27",
-      "number": "127"
+      "number": "127",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-129",
@@ -2917,7 +4233,11 @@
       "text": "when played: you may defeat a non-unique upgrade.",
       "set": "IC27",
       "number": "129",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-136",
@@ -2933,7 +4253,157 @@
       ],
       "text": "deal 4 damage to a unit.",
       "set": "IC27",
-      "number": "136"
+      "number": "136",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-138",
+      "image": "Banshee - Scream Machine",
+      "name": "Banshee",
+      "subtitle": "Scream Machine",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "on attack: you may search the top 5 cards of your deck for a non-unit card, reveal it, and put it on top of your deck.",
+      "set": "IC27",
+      "number": "138",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-142",
+      "image": "Greedo - Big-Timer",
+      "name": "Greedo",
+      "subtitle": "Big-Timer",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "ambush\nwhile attacking or defending, this unit deals combat damage after the other attacking or defending unit.",
+      "set": "IC27",
+      "number": "142",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-144",
+      "image": "Jango Fett - Straight Shooter",
+      "name": "Jango Fett",
+      "subtitle": "Straight Shooter",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Separatist",
+        "Bounty Hunter"
+      ],
+      "text": "ambush\nwhen defeated: you may discard a card from your hand. if you do, return an event from your discard pile to your hand.",
+      "set": "IC27",
+      "number": "144",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-145",
+      "image": "Poggle the Lesser - Secret Designs",
+      "name": "Poggle the Lesser",
+      "subtitle": "Secret Designs",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "on attack: you may pay 1 and discard a card from your hand. if you do, the next card you play this phase costs 3 less.",
+      "set": "IC27",
+      "number": "145",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-146",
+      "image": "Boba Fett - Compensated If He Dies",
+      "name": "Boba Fett",
+      "subtitle": "Compensated If He Dies",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "when attack ends: if the defending unit was defeated, you may ready 2 resources.",
+      "set": "IC27",
+      "number": "146",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-147",
+      "image": "Asajj Ventress - Death From Above",
+      "name": "Asajj Ventress",
+      "subtitle": "Death From Above",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Separatist",
+        "Sith"
+      ],
+      "text": "if a friendly non-leader ground unit would deal combat damage while attacking a base, you may reveal this unit from your hand and pay 5cunningvillainy. if you do, return the attacker to its owner's hand and put this unit into play as the attacker. she deals combat damage to that base instead.",
+      "set": "IC27",
+      "number": "147",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-148",
@@ -2955,7 +4425,36 @@
       "text": "each opponent can't ready more than 1 ground unit and 1 space unit during the regroup phase.\nwhen played: you may exhaust a unit.",
       "set": "IC27",
       "number": "148",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-149",
+      "image": "The Invisible Hand - Confederate Might",
+      "name": "The Invisible Hand",
+      "subtitle": "Confederate Might",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 10,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played/when defeated: the next card you play this phase costs 9 less.",
+      "set": "IC27",
+      "number": "149",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-151",
@@ -2975,7 +4474,11 @@
       "text": "on attack: choose one:\n• ready a resource.\n• deal 1 damage to a ground unit.\n• look at the top card of your deck. you may discard it.",
       "set": "IC27",
       "number": "151",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-155",
@@ -2994,7 +4497,11 @@
       "text": "saboteur\nwhen played: search the top 10 cards of your deck for a card and draw it, then discard a random card from your hand.",
       "set": "IC27",
       "number": "155",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-157",
@@ -3014,7 +4521,36 @@
       "text": "shielded\non attack: if the defending unit is exhausted, it gets -4/-0 for this attack.",
       "set": "IC27",
       "number": "157",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-158",
+      "image": "Millennium Falcon - Ya-Hoo!",
+      "name": "Millennium Falcon",
+      "subtitle": "Ya-Hoo!",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when attack ends: you may pay 1. if you do, return a friendly unit that costs 3 or less to its owner's hand. if it's returned to your hand, you may play it for free.",
+      "set": "IC27",
+      "number": "158",
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-159",
@@ -3034,7 +4570,11 @@
       "text": "when played/on attack: exhaust up to 2 units in the same arena with combined cost 4 or less.",
       "set": "IC27",
       "number": "159",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-160",
@@ -3055,7 +4595,11 @@
       "text": "each other friendly rebel unit gains raid 2 and saboteur.",
       "set": "IC27",
       "number": "160",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-163",
@@ -3074,7 +4618,11 @@
       "text": "shielded\nwhen played: give each enemy unit -7/-0 for this phase.",
       "set": "IC27",
       "number": "163",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-165",
@@ -3094,7 +4642,11 @@
       "text": "when played: you may put an enemy non-leader unit on the bottom of its owner's deck. its owner draws 2 cards.",
       "set": "IC27",
       "number": "165",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-166",
@@ -3111,7 +4663,11 @@
       ],
       "text": "return a non-leader unit to its owner's hand.\ngive a shield token to a friendly unit.",
       "set": "IC27",
-      "number": "166"
+      "number": "166",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-167",
@@ -3130,7 +4686,11 @@
       "text": "when played: return 3 friendly resources to their owners' hands. then, you may resource up to 3 cards from your hand.",
       "set": "IC27",
       "number": "167",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-168",
@@ -3147,7 +4707,11 @@
       ],
       "text": "look at an opponent's hand. you may discard a card from it. if you do, that player draws a card.\nexhaust an enemy unit.\nyou may attack with a unit. it gets +3/+0 for this attack.",
       "set": "IC27",
-      "number": "168"
+      "number": "168",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-IC27-172",
@@ -3167,7 +4731,59 @@
       "text": "each unit loses all \"when defeated \" abilities.",
       "set": "IC27",
       "number": "172",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-179",
+      "image": "Morgan Elsbeth - Tales Based on Truths",
+      "name": "Morgan Elsbeth",
+      "subtitle": "Tales Based on Truths",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Night"
+      ],
+      "text": "on attack: reveal the top card of your deck. if it costs 6 or more, draw it. otherwise, discard it.",
+      "set": "IC27",
+      "number": "179",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
+    },
+    {
+      "id": "swu-IC27-187",
+      "image": "Jar Jar Binks - Bumbling Representative",
+      "name": "Jar Jar Binks",
+      "subtitle": "Bumbling Representative",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Republic",
+        "Gungan",
+        "Official"
+      ],
+      "text": "on attack: discard a card from your deck. if it costs 6 or more, this unit gets +4/+0 for this attack.",
+      "set": "IC27",
+      "number": "187",
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B"
     },
     {
       "id": "swu-JTL-002",
@@ -3188,7 +4804,11 @@
       "text": "when you use a \"when defeated\" ability: you may exhaust this leader. if you do, use that ability again.",
       "set": "JTL",
       "number": "002",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-005",
@@ -3209,7 +4829,11 @@
       "text": "action arrow: play a capital ship unit from your hand. it costs 1 less.",
       "set": "JTL",
       "number": "005",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-006",
@@ -3232,7 +4856,11 @@
       "text": "action arrow: if you attacked with a non-token vehicle unit this phase, create a tie fighter token.",
       "set": "JTL",
       "number": "006",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-012",
@@ -3254,7 +4882,11 @@
       "text": "action arrow: if you attacked with a fighter unit this phase, deal 1 damage to a unit.",
       "set": "JTL",
       "number": "012",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-024",
@@ -3269,7 +4901,11 @@
       ],
       "text": "your minimum deck size is increased by 10 cards.",
       "set": "JTL",
-      "number": "024"
+      "number": "024",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-025",
@@ -3284,7 +4920,11 @@
       ],
       "text": "your minimum deck size is decreased by 5 cards.",
       "set": "JTL",
-      "number": "025"
+      "number": "025",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-030",
@@ -3299,7 +4939,11 @@
       ],
       "text": "",
       "set": "JTL",
-      "number": "030"
+      "number": "030",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-032",
@@ -3319,7 +4963,11 @@
       "text": "shielded\nthe first unit you play each round that has a \"when defeated \" ability costs 1 less.",
       "set": "JTL",
       "number": "032",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-033",
@@ -3339,7 +4987,11 @@
       "text": "when defeated: heal 2 damage from a base.",
       "set": "JTL",
       "number": "033",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-039",
@@ -3360,7 +5012,11 @@
       "text": "when played: you may use a \"when defeated \" ability on another friendly unit.\nwhen defeated: create 2 tie fighter tokens.",
       "set": "JTL",
       "number": "039",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-041",
@@ -3381,7 +5037,11 @@
       "text": "when played/when defeated: you may defeat an enemy unit. if you do, search its controller's deck and hand for each card with that unit's name and discard them.",
       "set": "JTL",
       "number": "041",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-043",
@@ -3398,7 +5058,11 @@
       ],
       "text": "take control of a non-leader unit, then defeat it.",
       "set": "JTL",
-      "number": "043"
+      "number": "043",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-060",
@@ -3416,7 +5080,11 @@
       "text": "when defeated: you may give a unit -1/-1 for this phase.",
       "set": "JTL",
       "number": "060",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-078",
@@ -3432,7 +5100,11 @@
       ],
       "text": "defeat a non-leader vehicle unit.",
       "set": "JTL",
-      "number": "078"
+      "number": "078",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-081",
@@ -3452,7 +5124,11 @@
       "text": "while you control a token unit, this unit gains raid 1.",
       "set": "JTL",
       "number": "081",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-085",
@@ -3473,7 +5149,11 @@
       "text": "each other friendly space unit gets +1/+1.",
       "set": "JTL",
       "number": "085",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-088",
@@ -3493,7 +5173,11 @@
       "text": "when played/on attack: you may give another first order unit +2/+2 for this phase.",
       "set": "JTL",
       "number": "088",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-089",
@@ -3514,7 +5198,11 @@
       "text": "when played/when this unit completes an attack: you may search the top 8 cards of your deck for a droid unit, reveal it, and draw it. if it costs 2 or less, you may play it for free.",
       "set": "JTL",
       "number": "089",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-095",
@@ -3534,7 +5222,11 @@
       "text": "",
       "set": "JTL",
       "number": "095",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-096",
@@ -3555,7 +5247,11 @@
       "text": "ambush\nwhen played: you may pay 2. if you do, move this unit to the ground arena and give 2 experience tokens to it.",
       "set": "JTL",
       "number": "096",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-102",
@@ -3575,7 +5271,11 @@
       "text": "when played: you may deal damage to a unit equal to the number of friendly space units.",
       "set": "JTL",
       "number": "102",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-103",
@@ -3596,7 +5296,11 @@
       "text": "this unit can't be defeated or returned to hand by enemy card abilities.",
       "set": "JTL",
       "number": "103",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-115",
@@ -3615,7 +5319,11 @@
       "text": "this unit gets +1/+1 for each other friendly space unit.",
       "set": "JTL",
       "number": "115",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-118",
@@ -3634,7 +5342,11 @@
       "text": "overwhelm\nraid 1",
       "set": "JTL",
       "number": "118",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-125",
@@ -3650,7 +5362,11 @@
       ],
       "text": "if you control more space units than an opponent, deal 4 damage to a ground unit that opponent controls.",
       "set": "JTL",
-      "number": "125"
+      "number": "125",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-131",
@@ -3666,7 +5382,11 @@
       ],
       "text": "choose an arena. a friendly space unit deals damage equal to its power to each enemy unit in that arena.",
       "set": "JTL",
-      "number": "131"
+      "number": "131",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-140",
@@ -3687,7 +5407,11 @@
       "text": "overwhelm\nwhen played: deal 1 damage to each of up to 3 units.",
       "set": "JTL",
       "number": "140",
-      "arena": "Space"
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-143",
@@ -3708,7 +5432,11 @@
       "text": "you assign all indirect damage you deal to opponents.\nwhen played: deal 4 indirect damage to each opponent.",
       "set": "JTL",
       "number": "143",
-      "arena": "Space"
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-144",
@@ -3725,7 +5453,11 @@
       ],
       "text": "deal damage to a non-leader unit equal to 1 less than its remaining hp.",
       "set": "JTL",
-      "number": "144"
+      "number": "144",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-147",
@@ -3746,7 +5478,11 @@
       "text": "while this unit is upgraded, it gets +1/+0.\non attack: if you control poe dameron, you may deal 1 damage to a unit.",
       "set": "JTL",
       "number": "147",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-149",
@@ -3766,7 +5502,11 @@
       "text": "on attack: deal 3 indirect damage to the defending player.",
       "set": "JTL",
       "number": "149",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-151",
@@ -3787,7 +5527,11 @@
       "text": "on attack: you may deal 2 damage to a damaged unit.",
       "set": "JTL",
       "number": "151",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-153",
@@ -3807,7 +5551,11 @@
       "text": "when played: you may deal damage to a unit equal to the number of cards in your hand.",
       "set": "JTL",
       "number": "153",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-155",
@@ -3824,7 +5572,11 @@
       ],
       "text": "an opponent creates 2 tie fighter tokens and readies them. then, play a vehicle unit from your hand. it costs 3 less.",
       "set": "JTL",
-      "number": "155"
+      "number": "155",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-164",
@@ -3843,7 +5595,11 @@
       "text": "when played: if you control fewer resources than an opponent, you may resource the top card of your deck.",
       "set": "JTL",
       "number": "164",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-174",
@@ -3859,7 +5615,11 @@
       ],
       "text": "choose a friendly unit. for each of its \"on attack\" abilities, deal 2 damage to a different enemy unit. then, attack with the chosen unit.",
       "set": "JTL",
-      "number": "174"
+      "number": "174",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-181",
@@ -3875,7 +5635,11 @@
       ],
       "text": "deal 8 indirect damage to a player. if you control a capital ship unit, deal 12 indirect damage instead.",
       "set": "JTL",
-      "number": "181"
+      "number": "181",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-201",
@@ -3895,7 +5659,11 @@
       "text": "when played: an opponent discards a card from their hand. if it's a unit, you may exhaust a unit.",
       "set": "JTL",
       "number": "201",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-203",
@@ -3915,7 +5683,11 @@
       "text": "ambush",
       "set": "JTL",
       "number": "203",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-207",
@@ -3932,7 +5704,11 @@
       ],
       "text": "look at an opponent's hand and discard an event from it.",
       "set": "JTL",
-      "number": "207"
+      "number": "207",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-221",
@@ -3951,7 +5727,11 @@
       "text": "when defeated: choose an opponent. for this phase, they may play this unit from its owner's discard pile for free.",
       "set": "JTL",
       "number": "221",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-235",
@@ -3967,7 +5747,11 @@
       ],
       "text": "take control of a non-leader vehicle unit that costs 6 or less without a pilot on it. if you do, ready it. at the start of the next regroup phase, return that unit to its owner's hand.",
       "set": "JTL",
-      "number": "235"
+      "number": "235",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-249",
@@ -3987,7 +5771,11 @@
       "text": "you may play or deploy 1 additional pilot on this unit.\nthis unit gets +1/+0 for each pilot on it.",
       "set": "JTL",
       "number": "249",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-JTL-250",
@@ -4008,7 +5796,11 @@
       "text": "on attack: if you control a:\n• vigilance unit, heal 2 damage from a base.\n• command unit, give an experience token to a unit.\n• aggression unit, deal 1 damage to a unit or base.\n• cunning unit, exhaust or ready a resource.",
       "set": "JTL",
       "number": "250",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-LAW-006",
@@ -4028,7 +5820,11 @@
       "text": "action arrow: give an experience token to a unit. an opponent creates a credit token.",
       "set": "LAW",
       "number": "006",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-018",
@@ -4048,7 +5844,11 @@
       "text": "action 1, arrow: choose an aspect, then discard a card from a deck. if it has the chosen aspect, create a credit token.",
       "set": "LAW",
       "number": "018",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-022",
@@ -4063,7 +5863,11 @@
       ],
       "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
       "set": "LAW",
-      "number": "022"
+      "number": "022",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-039",
@@ -4083,7 +5887,11 @@
       "text": "when played: give a shield token or an experience token to this unit. then, she deals damage equal to her power to an enemy ground unit.",
       "set": "LAW",
       "number": "039",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-041",
@@ -4100,7 +5908,11 @@
       ],
       "text": "choose a friendly unit and give it +2/+2 for this phase. then, you may defeat a non-leader unit with power equal to or less than the chosen unit.",
       "set": "LAW",
-      "number": "041"
+      "number": "041",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-044",
@@ -4119,7 +5931,11 @@
       ],
       "text": "defeat all units. for each enemy unit defeated this way, deal 1 damage to its controller's base.",
       "set": "LAW",
-      "number": "044"
+      "number": "044",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-045",
@@ -4140,7 +5956,11 @@
       "text": "sentinel\nwhen played: you may deal 3 damage to a ground unit. if you control a command or cunning unit, you may deal 5 damage to a ground unit instead.",
       "set": "LAW",
       "number": "045",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-050",
@@ -4160,7 +5980,11 @@
       "text": "raid 2\nrestore 2",
       "set": "LAW",
       "number": "050",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-053",
@@ -4181,7 +6005,11 @@
       "text": "when a unit with the highest cost among enemy units is defeated: create a credit token. use this ability only once each round.",
       "set": "LAW",
       "number": "053",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-058",
@@ -4200,7 +6028,11 @@
       "text": "when played: deal 1 damage to a base.\nwhen defeated: the next unit you play this phase costs 1 less.",
       "set": "LAW",
       "number": "058",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-067",
@@ -4220,7 +6052,11 @@
       "text": "when played: either give an experience token to a unit or exhaust a unit.",
       "set": "LAW",
       "number": "067",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-068",
@@ -4242,7 +6078,11 @@
       "text": "on attack: you may give a space unit -2/-0 for this phase. you may give a ground unit +2/+0 for this phase.",
       "set": "LAW",
       "number": "068",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-075",
@@ -4262,7 +6102,11 @@
       "text": "when played: exhaust an enemy unit. if you do, and that unit costs 3 or less, its controller discards a card from their hand.",
       "set": "LAW",
       "number": "075",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-078",
@@ -4284,7 +6128,11 @@
       "text": "ambush\nwhen played: you may defeat a non-unique upgrade. if you control a vigilance or command unit, you may defeat an upgrade instead.",
       "set": "LAW",
       "number": "078",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-079",
@@ -4305,7 +6153,11 @@
       "text": "ambush\non attack: you may deal 3 damage to a damaged ground unit.",
       "set": "LAW",
       "number": "079",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-086",
@@ -4326,7 +6178,11 @@
       "text": "ambush\ngrit\nwhile attacking, you may have the defending unit deal combat damage before this unit.",
       "set": "LAW",
       "number": "086",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-089",
@@ -4349,7 +6205,11 @@
       "text": "restore 1\nwhen played: you may return a non-leader unit that costs 2 or less to its owner's hand. if you control a command or aggression unit, you may return a non-leader unit that costs 4 or less instead.",
       "set": "LAW",
       "number": "089",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-097",
@@ -4368,7 +6228,11 @@
       "text": "when defeated: heal 2 damage from your base.",
       "set": "LAW",
       "number": "097",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-105",
@@ -4387,7 +6251,11 @@
       "text": "while this unit is upgraded, she gains sentinel.",
       "set": "LAW",
       "number": "105",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-129",
@@ -4403,7 +6271,11 @@
       ],
       "text": "this upgrade costs 1 less to play on a unique unit.",
       "set": "LAW",
-      "number": "129"
+      "number": "129",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-132",
@@ -4419,7 +6291,11 @@
       ],
       "text": "an enemy unit loses all abilities for this phase. if it costs 3 or less, defeat it.",
       "set": "LAW",
-      "number": "132"
+      "number": "132",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-133",
@@ -4435,7 +6311,11 @@
       ],
       "text": "defeat a non-leader unit. if you do, heal 3 damage from your base.",
       "set": "LAW",
-      "number": "133"
+      "number": "133",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-135",
@@ -4455,7 +6335,11 @@
       "text": "ambush",
       "set": "LAW",
       "number": "135",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-146",
@@ -4474,7 +6358,11 @@
       "text": "",
       "set": "LAW",
       "number": "146",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-149",
@@ -4495,7 +6383,11 @@
       "text": "opponents can't take control of this unit.\nthis unit can't be defeated by enemy card abilities.",
       "set": "LAW",
       "number": "149",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-168",
@@ -4511,7 +6403,11 @@
       ],
       "text": "give an experience token to a friendly unit. that unit deals damage equal to its power to an enemy unit in the same arena.",
       "set": "LAW",
-      "number": "168"
+      "number": "168",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-172",
@@ -4530,7 +6426,11 @@
       "text": "raid 1",
       "set": "LAW",
       "number": "172",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-173",
@@ -4550,7 +6450,11 @@
       "text": "on attack: discard a card from your deck. if it's aggression, you may deal 1 damage to a ground unit.",
       "set": "LAW",
       "number": "173",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-174",
@@ -4570,7 +6474,11 @@
       "text": "on attack: you may put a aggression card from your discard pile on the bottom of your deck. if you do, deal 1 damage to each enemy base.",
       "set": "LAW",
       "number": "174",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-180",
@@ -4589,7 +6497,11 @@
       "text": "",
       "set": "LAW",
       "number": "180",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-183",
@@ -4609,7 +6521,11 @@
       "text": "when played: deal 1 damage to each of up to 2 space units.",
       "set": "LAW",
       "number": "183",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-191",
@@ -4627,7 +6543,11 @@
       "text": "when played/on attack: you may defeat a credit token. if you do, deal 1 damage to a unit or base.",
       "set": "LAW",
       "number": "191",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-205",
@@ -4643,7 +6563,11 @@
       ],
       "text": "attack with a unit. it gets +2/+0 and gains overwhelm for this attack. after completing this attack, if that unit damaged a base, defeat that unit.",
       "set": "LAW",
-      "number": "205"
+      "number": "205",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-206",
@@ -4659,7 +6583,11 @@
       ],
       "text": "deal 1 damage to a unit.\nwhen this event is discarded from your hand or deck: you may deal 1 damage to a unit.",
       "set": "LAW",
-      "number": "206"
+      "number": "206",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-211",
@@ -4679,7 +6607,11 @@
       "text": "shielded",
       "set": "LAW",
       "number": "211",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-217",
@@ -4696,7 +6628,11 @@
       ],
       "text": "exhaust an enemy unit. if you do, look at its controller's hand and discard a card form it that shares an aspect with that unit.",
       "set": "LAW",
-      "number": "217"
+      "number": "217",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-219",
@@ -4716,7 +6652,11 @@
       "text": "ambush\nwhile attacking, if no other units have attacked this phase, this unit deals combat damage before the defending unit.",
       "set": "LAW",
       "number": "219",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-221",
@@ -4736,7 +6676,11 @@
       "text": "on attack: take control of an enemy credit token.",
       "set": "LAW",
       "number": "221",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-222",
@@ -4756,7 +6700,11 @@
       "text": "saboteur",
       "set": "LAW",
       "number": "222",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-224",
@@ -4777,7 +6725,11 @@
       "text": "sentinel\nwhen played/on attack: exhaust an enemy unit and return all upgrades on it that cost 4 or less to their owner's hands.",
       "set": "LAW",
       "number": "224",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LAW-229",
@@ -4795,7 +6747,11 @@
       "text": "the first gambit card you play each round costs 1 less.\nwhen played: search the top 8 cards of your deck for a gambit card, reveal it, and draw it.",
       "set": "LAW",
       "number": "229",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-246",
@@ -4811,7 +6767,11 @@
       ],
       "text": "return a non-leader unit that costs 3 or less to its owner's hand.",
       "set": "LAW",
-      "number": "246"
+      "number": "246",
+      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-LOF-002",
@@ -4832,7 +6792,11 @@
       "text": "action arrow, use the force: give a unit -1/-1 for this phase.",
       "set": "LOF",
       "number": "002",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-008",
@@ -4854,7 +6818,11 @@
       "text": "action arrow, use the force: give an experience token to a unit without an experience token on it.",
       "set": "LOF",
       "number": "008",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-020",
@@ -4869,7 +6837,11 @@
       ],
       "text": "when a friendly force unit attacks: the force is with you.",
       "set": "LOF",
-      "number": "020"
+      "number": "020",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-029",
@@ -4884,7 +6856,11 @@
       ],
       "text": "when a friendly force unit attacks: the force is with you.",
       "set": "LOF",
-      "number": "029"
+      "number": "029",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-031",
@@ -4904,7 +6880,11 @@
       "text": "when defeated: you may use the force. if you do, give a unit -2/-2 for this phase.",
       "set": "LOF",
       "number": "031",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-035",
@@ -4923,7 +6903,11 @@
       "text": "when played: you may use the force. if you do, give a unit -3/-3 for this phase.",
       "set": "LOF",
       "number": "035",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-045",
@@ -4944,7 +6928,11 @@
       "text": "restore 1\non attack: each other friendly jedi unit gains restore 1 for this phase.",
       "set": "LOF",
       "number": "045",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-057",
@@ -4962,7 +6950,11 @@
       "text": "restore 2\nwhen defeated: search the top 5 cards of your deck for a force unit, reveal it, and draw it.",
       "set": "LOF",
       "number": "057",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-059",
@@ -4980,7 +6972,11 @@
       "text": "when defeated: draw a card.",
       "set": "LOF",
       "number": "059",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-061",
@@ -4998,7 +6994,11 @@
       "text": "shielded",
       "set": "LOF",
       "number": "061",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-062",
@@ -5017,7 +7017,11 @@
       "text": "shielded\nthis unit gets +1/+1 for each upgrade on him.",
       "set": "LOF",
       "number": "062",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-070",
@@ -5037,7 +7041,11 @@
       "text": "when played: if there is a heroism card in your discard pile, you may give a unit -3/-3 for this phase.\nwhen played: if there is a villainy card in your discard pile, you may give a unit -3/-3 for this phase.",
       "set": "LOF",
       "number": "070",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-082",
@@ -5058,7 +7066,11 @@
       "text": "when played/on attack: you may defeat an experience token on a friendly unit. if you do, give an experience token to a friendly unit.",
       "set": "LOF",
       "number": "082",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-084",
@@ -5076,7 +7088,11 @@
       "text": "",
       "set": "LOF",
       "number": "084",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-091",
@@ -5093,7 +7109,11 @@
       ],
       "text": "attach to a friendly unit.\nwhen played: deal damage to an enemy unit equal to attached unit's power.",
       "set": "LOF",
-      "number": "091"
+      "number": "091",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-093",
@@ -5114,7 +7134,11 @@
       "text": "",
       "set": "LOF",
       "number": "093",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-096",
@@ -5135,7 +7159,11 @@
       "text": "when you play a force unit: this unit gains sentinel for this phase.",
       "set": "LOF",
       "number": "096",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-100",
@@ -5156,7 +7184,11 @@
       "text": "when played: search the top 7 cards of your deck for a unit, reveal it, and play it. it costs 3 less.",
       "set": "LOF",
       "number": "100",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-102",
@@ -5175,7 +7207,11 @@
       ],
       "text": "attach to a non-vehicle unit.\nwhen played: you may use the force. if you do, heal 3 damage from a base.",
       "set": "LOF",
-      "number": "102"
+      "number": "102",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-105",
@@ -5196,7 +7232,11 @@
       "text": "this unit gains ambush while another friendly unit has ambush. the same is true for grit, hidden, overwhelm, saboteur, sentinel, and shielded.\nthis unit gains raid 2 while another friendly unit has keywordraid/keyword. the same is true for keywordrestore/keyword.",
       "set": "LOF",
       "number": "105",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-111",
@@ -5214,7 +7254,11 @@
       "text": "when played: you may attack with a force unit. it gets +2/+0 for this attack.",
       "set": "LOF",
       "number": "111",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-128",
@@ -5230,7 +7274,11 @@
       ],
       "text": "a friendly non-vehicle unit deals damage equal to its remaining hp to an enemy unit.",
       "set": "LOF",
-      "number": "128"
+      "number": "128",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-130",
@@ -5250,7 +7298,11 @@
       "text": "when an enemy unit is defeated: deal 1 damage to its controller's base.",
       "set": "LOF",
       "number": "130",
-      "arena": "Ground"
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-138",
@@ -5268,7 +7320,11 @@
       ],
       "text": "attach to a force unit.\nattached unit gains: \"on attack: you may deal 2 damage to a friendly unit. if you do, this unit gets +2/+0 for this attack.\"",
       "set": "LOF",
-      "number": "138"
+      "number": "138",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-142",
@@ -5289,7 +7345,11 @@
       "text": "when an opponent plays an event: deal 1 damage to that player's base.",
       "set": "LOF",
       "number": "142",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-144",
@@ -5310,7 +7370,11 @@
       "text": "on attack: you may deal 1 damage to a space unit.",
       "set": "LOF",
       "number": "144",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-147",
@@ -5332,7 +7396,11 @@
       "text": "saboteur\nwhen played: you may defeat any number of upgrades on a unit.",
       "set": "LOF",
       "number": "147",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-148",
@@ -5353,7 +7421,11 @@
       "text": "when you draw this card during the action phase: if you control a aggression leader or base, you may reveal this card from your hand. if you do, deal 2 damage to a unit and 2 damage to a base.",
       "set": "LOF",
       "number": "148",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-151",
@@ -5372,7 +7444,11 @@
       ],
       "text": "attach to a jedi non-vehicle unit.",
       "set": "LOF",
-      "number": "151"
+      "number": "151",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-153",
@@ -5391,7 +7467,11 @@
       "text": "this unit gets +2/+0 for each damage on him.",
       "set": "LOF",
       "number": "153",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-183",
@@ -5411,7 +7491,11 @@
       "text": "hidden\nshielded",
       "set": "LOF",
       "number": "183",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-192",
@@ -5431,7 +7515,11 @@
       "text": "",
       "set": "LOF",
       "number": "192",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-193",
@@ -5450,7 +7538,11 @@
       "text": "when played: the force is with you.",
       "set": "LOF",
       "number": "193",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-195",
@@ -5470,7 +7562,11 @@
       "text": "when played: you may use the force. if you do, ready this unit.",
       "set": "LOF",
       "number": "195",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-199",
@@ -5491,7 +7587,11 @@
       "text": "ambush\nsaboteur",
       "set": "LOF",
       "number": "199",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-200",
@@ -5512,7 +7612,11 @@
       "text": "ambush\nwhen defeated: you may choose a non-leader ground unit. its owner puts it on the top or bottom of their deck.",
       "set": "LOF",
       "number": "200",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-213",
@@ -5532,7 +7636,11 @@
       "text": "when defeated: deal 6 damage divided as you choose among enemy units.",
       "set": "LOF",
       "number": "213",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-215",
@@ -5548,7 +7656,11 @@
       ],
       "text": "attach to a non-vehicle unit.\nattached unit gains saboteur.",
       "set": "LOF",
-      "number": "215"
+      "number": "215",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-227",
@@ -5564,7 +7676,11 @@
       ],
       "text": "return a non-leader unit to its owner's hand. you may use the force. if you do, that player discards a random card from their hand.",
       "set": "LOF",
-      "number": "227"
+      "number": "227",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-229",
@@ -5583,7 +7699,11 @@
       "text": "overwhelm\nwhen you play an upgrade on this unit: you may use the force. if you do, draw a card.",
       "set": "LOF",
       "number": "229",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-231",
@@ -5603,7 +7723,11 @@
       "text": "shielded\nwhile the force is with you, this unit gains ambush.",
       "set": "LOF",
       "number": "231",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-LOF-261",
@@ -5619,7 +7743,11 @@
       ],
       "text": "attach to a force unit.\nif attached unit is a heroism unit, it gains restore 2.\nif attached unit is a villainy unit, it gains raid 2.\nif attached unit is a non-heroism, non-villainy unit, it gains sentinel.",
       "set": "LOF",
-      "number": "261"
+      "number": "261",
+      "premier": true,
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A"
     },
     {
       "id": "swu-SEC-016",
@@ -5641,7 +7769,11 @@
       "text": "when you reveal or discard 1 or more cards from your hand: you may exhaust this leader. if you do, deal 1 damage to a unit.",
       "set": "SEC",
       "number": "016",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-028",
@@ -5660,7 +7792,11 @@
       "text": "",
       "set": "SEC",
       "number": "028",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-038",
@@ -5677,7 +7813,11 @@
       ],
       "text": "while attached unit is attacking, it gains: \"on attack: the defending player may disclose vigilancevillainy. if they do, this unit gets -6/-0 for this attack\" and loses all other abilities.",
       "set": "SEC",
-      "number": "038"
+      "number": "038",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-046",
@@ -5696,7 +7836,11 @@
       "text": "when played: name a card. while this unit is in play, each non-leader card an opponent owns with that name, including those not in play, loses all abilities.\nplot",
       "set": "SEC",
       "number": "046",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-051",
@@ -5715,7 +7859,11 @@
       "text": "when played: give each enemy unit -3/-3 for this phase.\nwhen an enemy unit is defeated: give an experience token to a friendly unit.",
       "set": "SEC",
       "number": "051",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-052",
@@ -5732,7 +7880,11 @@
       ],
       "text": "attached unit gains: \"when this unit is attacked: you may disclose vigilancevigilanceheroismheroism (reveal cards from your hand with these aspect icons among them). if you do, the attacker gets -2/-0 for this attack.\"",
       "set": "SEC",
-      "number": "052"
+      "number": "052",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-069",
@@ -5748,7 +7900,11 @@
       ],
       "text": "attach to a friendly unit.\nwhen played: you may exhaust a unit in attached unit's arena.",
       "set": "SEC",
-      "number": "069"
+      "number": "069",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-078",
@@ -5764,7 +7920,11 @@
       ],
       "text": "defeat all space units.",
       "set": "SEC",
-      "number": "078"
+      "number": "078",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-080",
@@ -5784,7 +7944,11 @@
       "text": "",
       "set": "SEC",
       "number": "080",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-082",
@@ -5804,7 +7968,11 @@
       "text": "when played: if you control a leader unit, create 2 spy tokens and give those tokens sentinel for this phase.\nplot",
       "set": "SEC",
       "number": "082",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-094",
@@ -5824,7 +7992,11 @@
       "text": "restore 1\nwhen defeated: you may disclose commandcommandheroism. if you do, draw a card.",
       "set": "SEC",
       "number": "094",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-098",
@@ -5845,7 +8017,11 @@
       "text": "sentinel\nwhen this unit is attacked: you may disclose commandheroism. if you do, heal 1 damage from your base.",
       "set": "SEC",
       "number": "098",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-101",
@@ -5865,7 +8041,11 @@
       "text": "when played: create 2 spy tokens.\nif damage would be dealt to this unit, you may defeat another friendly unit that shares a trait with this unit. if you do, prevent that damage.",
       "set": "SEC",
       "number": "101",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-103",
@@ -5885,7 +8065,11 @@
       "text": "restore 3\nwhen played: you may attack with any number of other units, even if those units are exhausted. they can't attack bases for these attacks.",
       "set": "SEC",
       "number": "103",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-104",
@@ -5902,7 +8086,11 @@
       ],
       "text": "attach to a unique unit.\nattached unit gains: \"while this unit is ready, each other friendly unit gains overwhelm, raid 1, and restore 1.\"",
       "set": "SEC",
-      "number": "104"
+      "number": "104",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-110",
@@ -5919,7 +8107,11 @@
       "text": "on attack: the next unit you play this phase costs 1 less.",
       "set": "SEC",
       "number": "110",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-111",
@@ -5940,7 +8132,11 @@
       "text": "when played: you may give another friendly unit +2/+2 for this phase.\nplot",
       "set": "SEC",
       "number": "111",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-123",
@@ -5956,7 +8152,11 @@
       ],
       "text": "plot",
       "set": "SEC",
-      "number": "123"
+      "number": "123",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-146",
@@ -5975,7 +8175,11 @@
       "text": "hidden",
       "set": "SEC",
       "number": "146",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-148",
@@ -5994,7 +8198,11 @@
       "text": "hidden\nwhen defeated: you may disclose aggressionheroism. if you do, create a spy token and ready it.",
       "set": "SEC",
       "number": "148",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-160",
@@ -6012,7 +8220,11 @@
       "text": "saboteur",
       "set": "SEC",
       "number": "160",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-163",
@@ -6030,7 +8242,11 @@
       "text": "when played: you may defeat an upgrade.",
       "set": "SEC",
       "number": "163",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-164",
@@ -6047,7 +8263,11 @@
       "text": "on attack: you may disclose aggression. if you don't, deal 2 damage to your base.",
       "set": "SEC",
       "number": "164",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-172",
@@ -6065,7 +8285,11 @@
       "text": "when played: you may attack with a unit.\nplot",
       "set": "SEC",
       "number": "172",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-176",
@@ -6081,7 +8305,11 @@
       ],
       "text": "plot",
       "set": "SEC",
-      "number": "176"
+      "number": "176",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-180",
@@ -6097,7 +8325,11 @@
       ],
       "text": "deal 3 damage to a unit. then, if you have the initiative, you may deal 2 damage to another unit in the same arena.",
       "set": "SEC",
-      "number": "180"
+      "number": "180",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-185",
@@ -6117,7 +8349,11 @@
       "text": "on attack: you may choose a ground unit. if you do, it loses its keywordkeywords/keyword for this phase.",
       "set": "SEC",
       "number": "185",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-186",
@@ -6136,7 +8372,11 @@
       "text": "when played: name a card. look at an opponent's hand and discard a card with that name from it.\nplot",
       "set": "SEC",
       "number": "186",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-189",
@@ -6156,7 +8396,11 @@
       "text": "when played: you may exhaust a unit.\nplot",
       "set": "SEC",
       "number": "189",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-198",
@@ -6176,7 +8420,11 @@
       "text": "on attack: you may discard a card from your hand. if you do, create a spy token.",
       "set": "SEC",
       "number": "198",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-204",
@@ -6197,7 +8445,11 @@
       "text": "ambush\non attack: ready an exhausted enemy unit.",
       "set": "SEC",
       "number": "204",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-207",
@@ -6218,7 +8470,11 @@
       "text": "raid 4\nwhen defeated: choose an arena. exhaust each enemy unit in that arena.",
       "set": "SEC",
       "number": "207",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-209",
@@ -6238,7 +8494,11 @@
       "text": "ambush\nwhen this unit attacks and defeats a unit: you may choose an enemy non-leader unit. this unit captures it.",
       "set": "SEC",
       "number": "209",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-211",
@@ -6255,7 +8515,11 @@
       ],
       "text": "search the top 3 cards of your deck for a card and draw it. then, you may disclose cunningcunningcunningheroismheroism. if you do, create 2 spy tokens.",
       "set": "SEC",
-      "number": "211"
+      "number": "211",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-213",
@@ -6273,7 +8537,11 @@
       "text": "raid 1",
       "set": "SEC",
       "number": "213",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-233",
@@ -6289,7 +8557,11 @@
       ],
       "text": "look at an opponent's hand. then, choose a non-leader unit that opponent controls that costs 6 or less and return it to its owner's hand.",
       "set": "SEC",
-      "number": "233"
+      "number": "233",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-238",
@@ -6307,7 +8579,11 @@
       "text": "hidden",
       "set": "SEC",
       "number": "238",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SEC-252",
@@ -6325,7 +8601,11 @@
       "text": "when defeated: give an experience token to each friendly rebel unit.",
       "set": "SEC",
       "number": "252",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A"
     },
     {
       "id": "swu-SHD-055",
@@ -6342,7 +8622,10 @@
       "text": "restore 2",
       "set": "SHD",
       "number": "055",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Shadows of the Galaxy",
+      "released": "2024-07-12"
     },
     {
       "id": "swu-SOR-170",
@@ -6358,7 +8641,10 @@
       ],
       "text": "defeat any number of upgrades on a unit.",
       "set": "SOR",
-      "number": "170"
+      "number": "170",
+      "premier": true,
+      "setName": "Spark of Rebellion",
+      "released": "2024-03-08"
     },
     {
       "id": "swu-SOR-236",
@@ -6377,7 +8663,10 @@
       "text": "when played/on attack: look at the top card of your deck. you may put it on the bottom of your deck.",
       "set": "SOR",
       "number": "236",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Spark of Rebellion",
+      "released": "2024-03-08"
     },
     {
       "id": "swu-TASH-T01",
@@ -6394,7 +8683,11 @@
       "text": "shielded",
       "set": "TASH",
       "number": "T01",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Ashes of the Empire Tokens",
+      "released": "2026-07-17",
+      "block": "B"
     },
     {
       "id": "swu-TASH-T02",
@@ -6408,7 +8701,11 @@
       ],
       "text": "when attached unit's attack or defense ends: defeat this upgrade.",
       "set": "TASH",
-      "number": "T02"
+      "number": "T02",
+      "setName": "Ashes of the Empire Tokens",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-THMW-T01",
@@ -6422,7 +8719,11 @@
       ],
       "text": "if damage would be dealt to attached unit, prevent that damage. if you do, defeat a shield token on it.",
       "set": "THMW",
-      "number": "T01"
+      "number": "T01",
+      "premier": true,
+      "setName": "Homeworlds Tokens",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-THMW-T02",
@@ -6436,7 +8737,11 @@
       ],
       "text": "",
       "set": "THMW",
-      "number": "T02"
+      "number": "T02",
+      "premier": true,
+      "setName": "Homeworlds Tokens",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-THMW-T03",
@@ -6451,7 +8756,11 @@
       "text": "",
       "set": "THMW",
       "number": "T03",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Homeworlds Tokens",
+      "released": "2026-10-09",
+      "block": "B"
     },
     {
       "id": "swu-TJTL-T01",
@@ -6469,7 +8778,11 @@
       "text": "",
       "set": "TJTL",
       "number": "T01",
-      "arena": "Space"
+      "arena": "Space",
+      "premier": true,
+      "setName": "Jump to Lightspeed Tokens",
+      "released": "2025-03-14",
+      "block": "A"
     },
     {
       "id": "swu-TLAW-T01",
@@ -6497,7 +8810,11 @@
       ],
       "text": "",
       "set": "TLAW",
-      "number": "T02"
+      "number": "T02",
+      "premier": true,
+      "setName": "A Lawless Time Tokens",
+      "released": "2026-03-06",
+      "block": "B"
     },
     {
       "id": "swu-TSEC-T01",
@@ -6512,7 +8829,11 @@
       "text": "raid 2",
       "set": "TSEC",
       "number": "T01",
-      "arena": "Ground"
+      "arena": "Ground",
+      "premier": true,
+      "setName": "Secrets of Power Tokens",
+      "released": "2025-11-14",
+      "block": "A"
     },
     {
       "id": "swu-TWI-153",
@@ -6529,7 +8850,10 @@
       ],
       "text": "choose up to 3 units that share the same trait. each of those units gets +2/+0 for this phase.",
       "set": "TWI",
-      "number": "153"
+      "number": "153",
+      "premier": true,
+      "setName": "Twilight of the Republic",
+      "released": "2024-11-05"
     },
     {
       "id": "swu-TWI-224",
@@ -6545,7 +8869,10 @@
       ],
       "text": "attack with a unit. it gets +2/+0 and gains saboteur for this attack.",
       "set": "TWI",
-      "number": "224"
+      "number": "224",
+      "premier": true,
+      "setName": "Twilight of the Republic",
+      "released": "2024-11-05"
     }
   ]
 }

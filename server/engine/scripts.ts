@@ -28,8 +28,10 @@ export type Self = {
   // A unit defeated, to whoever's abilities trigger on it: the upgrades that were on it (their
   // cards: "an enemy unit with a Weakness token on it")
   otherUpgrades?: string[]
-  // A unit defeated: the upgrades that were on it (card ids)
+  // A unit defeated: the upgrades that were on it (card ids), and their cards ("for each
+  // Experience token that was on this unit": Qi'ra)
   upgrades?: string[]
+  defeatedWith?: string[]
   // A Spice token defeated: whose, and by whom
   spice?: { owner: PlayerId; by: PlayerId }
   // When Attack Ends, When Defense Ends: whether this unit is still in play
@@ -227,6 +229,23 @@ export type Abilities = {
   startingHand?: number
   // "Cards your opponents play cost [3] more." (Raddus, while exhausted): how much more this one
   taxesOpponents?: (g: Game, self: Self, card: CardDef) => number
+  // "Draw 1 more card during the regroup phase." (Admiral Holdo)
+  regroupDraws?: number
+  // "While this unit is in your discard pile, ignore the aspect penalties on cards you play named
+  // Darth Vader." (Anakin Skywalker): whether it does for this card
+  waivesPenalty?: (card: CardDef) => boolean
+  // "While attacking or defending, this unit deals combat damage after the other attacking or
+  // defending unit." (Greedo)
+  strikesLast?: boolean
+  // A card in its owner's hand that takes the place of a friendly unit attacking a base, as it
+  // would deal combat damage (Asajj Ventress, Death From Above): whether it may for this
+  // attacker, and what it costs (aspect penalties added)
+  replacesBaseAttacker?: { fits: (g: Game, p: PlayerId, attacker: UnitState) => boolean; cost: number }
+  // When another friendly unit enters play (played, created, deployed, rescued); self.other is it
+  whenFriendlyEnters?: Ability
+  // When a friendly unit deals damage to an enemy base, in combat or by its ability; self.other
+  // is that unit, self.dealt how much
+  whenFriendlyDamagesBase?: Ability
 }
 
 export type CardScript = {

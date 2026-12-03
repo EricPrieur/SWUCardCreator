@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-066",
+  "frameId": "unit-command-villainy",
+  "name": "Mother Talzin",
+  "subtitle": "The Time Has Come",
+  "trait": "Force, Night",
+  "text": "[When Played:] You may play a [Villainy] unit that costs 4 or less from your discard pile for free. If it's not a [{Night}] or [{Undead}] unit, deal damage equal to its cost to this unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "066",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

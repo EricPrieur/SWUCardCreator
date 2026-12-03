@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-076",
+  "frameId": "unit-command-heroism",
+  "name": "Clone Commander Cody",
+  "subtitle": "Loyal to the Republic",
+  "trait": "Republic, Clone, Trooper",
+  "text": "[When another friendly [{Republic}] unit enters play:] Give an Experience token to it.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "076",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

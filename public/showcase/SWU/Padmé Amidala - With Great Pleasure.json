@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-083",
+  "frameId": "unit-command-heroism",
+  "name": "Padmé Amidala",
+  "subtitle": "With Great Pleasure",
+  "trait": "Naboo, Republic, Official",
+  "text": "[Sentinel]\nOther friendly [Heroism] units get +3/+3.",
+  "unique": true,
+  "cost": 8,
+  "power": 5,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "083",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

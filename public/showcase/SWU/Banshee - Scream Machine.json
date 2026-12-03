@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-138",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Banshee",
+  "subtitle": "Scream Machine",
+  "trait": "Separatist, Vehicle, Transport",
+  "text": "[On Attack:] You may search the top 5 cards of your deck for a non-unit card, reveal it, and put it on top of your deck.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "138",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

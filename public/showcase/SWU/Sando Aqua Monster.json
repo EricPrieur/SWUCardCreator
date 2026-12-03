@@ -3,12 +3,23 @@
   "frameId": "unit-vigilance",
   "name": "Sando Aqua Monster",
   "trait": "Creature",
-  "text": "[Grit]\n[When Played:] If you control a [[{Naboo}]] base, you may defeat any number of ground units with combined power equal to or less than this unit's power. Deal damage to this unit equal to the combined power of the defeated units.",
+  "text": "[Grit]\n[When Played:] If you control a [{Naboo}] base, you may defeat any number of ground units with combined power equal to or less than this unit's power. Deal damage to this unit equal to the combined power of the defeated units.",
   "unique": false,
   "cost": 8,
   "power": 5,
   "hp": 9,
   "setCode": "HMW",
   "number": "094",
-  "rarity": "L"
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

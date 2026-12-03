@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-107",
+  "frameId": "unit-aggression-villainy",
+  "name": "Aurra Sing",
+  "subtitle": "Getting Even",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Hidden]\n[Action [Arrow]:] Deal 4 damage to a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 1,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "107",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

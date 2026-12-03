@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-084",
+  "frameId": "unit-command-heroism-space",
+  "name": "Negotiator",
+  "subtitle": "Prepare the Troops",
+  "trait": "Republic, Vehicle, Capital Ship",
+  "text": "[Sentinel]\n[On Attack/When Defeated:] Resource the top card of your deck. Then, you may return a friendly resource to its owner's hand.",
+  "unique": true,
+  "cost": 9,
+  "power": 9,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "084",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

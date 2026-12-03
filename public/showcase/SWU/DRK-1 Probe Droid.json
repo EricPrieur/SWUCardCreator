@@ -10,5 +10,19 @@
   "hp": 3,
   "setCode": "IC27",
   "number": "129",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-155"
+  ]
 }

@@ -8,5 +8,18 @@
   "cost": 2,
   "setCode": "TWI",
   "number": "224",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Twilight of the Republic",
+  "setKind": "main",
+  "released": "2024-11-05",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IC27-176"
+  ]
 }

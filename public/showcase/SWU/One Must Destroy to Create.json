@@ -8,5 +8,16 @@
   "cost": 3,
   "setCode": "ASH",
   "number": "247",
-  "rarity": "R"
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

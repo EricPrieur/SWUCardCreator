@@ -10,5 +10,19 @@
   "hp": 2,
   "setCode": "JTL",
   "number": "060",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Jump to Lightspeed",
+  "setKind": "main",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IC27-048"
+  ]
 }

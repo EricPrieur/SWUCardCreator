@@ -8,5 +8,18 @@
   "cost": 2,
   "setCode": "SOR",
   "number": "170",
-  "rarity": "U"
+  "rarity": "U",
+  "setName": "Spark of Rebellion",
+  "setKind": "main",
+  "released": "2024-03-08",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IC27-135"
+  ]
 }

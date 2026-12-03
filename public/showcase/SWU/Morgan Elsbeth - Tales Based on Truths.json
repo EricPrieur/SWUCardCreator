@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-179",
+  "frameId": "unit-villainy",
+  "name": "Morgan Elsbeth",
+  "subtitle": "Tales Based on Truths",
+  "trait": "Force, Imperial, Night",
+  "text": "[On Attack:] Reveal the top card of your deck. If it costs 6 or more, draw it. Otherwise, discard it.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "179",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

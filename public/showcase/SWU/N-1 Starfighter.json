@@ -10,5 +10,16 @@
   "hp": 2,
   "setCode": "LOF",
   "number": "192",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "main",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

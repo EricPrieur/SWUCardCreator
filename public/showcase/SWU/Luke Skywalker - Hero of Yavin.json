@@ -14,5 +14,16 @@
   "upgradeHp": 5,
   "setCode": "JTL",
   "number": "012",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Jump to Lightspeed",
+  "setKind": "main",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

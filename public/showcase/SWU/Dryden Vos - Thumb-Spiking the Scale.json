@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-014",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Dryden Vos",
+  "subtitle": "Thumb-Spiking the Scale",
+  "trait": "Underworld",
+  "text": "[On Attack:] You may deal 1 damage to a friendly unit. If it survives, give an Experience token to it.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "014",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

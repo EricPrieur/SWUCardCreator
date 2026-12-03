@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-021",
+  "frameId": "unit-vigilance-villainy",
+  "name": "General Grievous",
+  "subtitle": "Four-Armed Menace",
+  "trait": "Separatist, Official",
+  "text": "[When you play an upgrade on this unit:] Choose one that hasn't been chosen this phase:\n• Give an Experience token to him.\n• Heal 3 damage from your base.\n• Draw a card.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "021",
+  "rarity": "L",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

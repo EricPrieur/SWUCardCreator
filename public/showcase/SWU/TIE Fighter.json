@@ -10,5 +10,16 @@
   "hp": 1,
   "setCode": "TJTL",
   "number": "T01",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Jump to Lightspeed Tokens",
+  "setKind": "tokens",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-03"
 }

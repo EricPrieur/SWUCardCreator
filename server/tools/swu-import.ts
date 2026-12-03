@@ -13,8 +13,9 @@
 // put in the Creator's markup ([When Played:], [Sentinel], [{Trait}]), so the engine reads its
 // keywords and scripts (engine/swu.ts) are keyed by it as for DUNE.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { setFields } from './swu-sets.ts'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const dir = `${root}public/showcase/SWU/`
@@ -47,15 +48,24 @@ type Printing = {
   frontImagePath?: string
   backImagePath?: string
   alternativePrintings: { expansionAbbreviation: string; cardNumber: string; variantType: number; foil: boolean; language: number; isCurrent: boolean; rarity: number }[]
+  releaseDate?: string
+  formatLegality?: number
 }
 type DeckCard = { defaultExpansionAbbreviation: string; defaultCardNumber: string; cardName: string; title?: string }
 type Deck = { deckName: string; leader: DeckCard; base: DeckCard; shuffledDeck: { count: number; card: DeckCard }[] }
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
+// A cached printing fetched again when it is a day old and swudb had no format legality for it
+// yet (Icons 2027 cached before swudb made it Premier legal), or when REFRESH=1
+const stale = (file: string) => {
+  if (process.env.REFRESH === '1') return true
+  const old = Date.now() - statSync(file).mtimeMs > 86_400_000
+  return old && !JSON.parse(readFileSync(file, 'utf8')).formatLegality
+}
 async function printing(set: string, number: string): Promise<Printing> {
   const file = `${raw}${set}-${number}.json`
-  if (!existsSync(file)) {
+  if (!existsSync(file) || stale(file)) {
     const response = await fetch('https://swudb.com/api/card/getPrintingInfo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -105,14 +115,16 @@ export function markup(text = '') {
       .replace(/\{\/b\}\s*\{b\}/g, '')
       // Bold first (held as …), so the tag rule below doesn't take {b} for a keyword
       .replace(/\{b\}([\s\S]*?)\{\/b\}/g, '$1')
-      .replace(/\{trait\}([^{]+)\{\/trait\}/g, '[{$1}]')
+      .replace(/\{trait\}([^{]+)\{\/trait\}/g, (_, t: string) => `[{${t.charAt(0).toUpperCase()}${t.slice(1)}}]`)
       // A keyword tagged {keyword}…{/keyword} (Alliance Shield Generator's Fortify)
       .replace(/\{keyword\}([^{]+)\{\/keyword\}/gi, '[$1]')
-      // A trait swudb capitalised ({Fighter})
-      .replace(/\{([A-Z][a-z]+)\}/g, '[{$1}]')
+      // A trait swudb capitalised ({Fighter}); not one {trait}…{/trait} made [{Kashyyyk}] already,
+      // which came out [[{Kashyyyk}]] (Overgrowth, The First Legion: their scripts no longer matched)
+      .replace(/(?<!\[)\{([A-Z][a-z]+)\}(?!\])/g, '[{$1}]')
       .replace(/\{R(\d+)\}/g, '[$1]')
       .replace(/\{T\}/g, 'Arrow')
-      .replace(/\{([a-z]+)(?::(\d+))?\}/g, (_, word: string, n?: string) => {
+      // Not a trait already made [{Gambit}] ({trait}gambit{/trait})
+      .replace(/(?<!\[)\{([a-z]+)(?::(\d+))?\}(?!\])/g, (_, word: string, n?: string) => {
         const name = word.charAt(0).toUpperCase() + word.slice(1)
         if (KEYWORDS.includes(word)) return `[${name}${n ? ` ${n}` : ''}]`
         if (ASPECTS.includes(name)) return `[${name}]`
@@ -210,6 +222,8 @@ async function card(set: string, number: string) {
     setCode: set,
     number,
     rarity: RARITY[p.alternativePrintings.find((a) => a.isCurrent)?.rarity ?? 0] ?? '',
+    // Its set's name, block and kind, its release, Premier legality, other printings
+    ...setFields(set, p),
   }
   writeFileSync(`${dir}${name}.json`, JSON.stringify(saved, null, 2))
   const entry = {
@@ -226,6 +240,10 @@ async function card(set: string, number: string) {
     set,
     number,
     ...(p.arenaDescription && { arena: p.arenaDescription }),
+    setName: saved.setName,
+    ...(saved.released && { released: saved.released }),
+    ...(saved.block && { block: saved.block }),
+    premier: saved.premier,
   }
   return { id, entry }
 }

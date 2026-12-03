@@ -10,5 +10,26 @@
   "hp": 0,
   "setCode": "THMW",
   "number": "T01",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Homeworlds Tokens",
+  "setKind": "tokens",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TSOR-T02",
+    "TSHD-T02",
+    "TJTL-T04",
+    "TLOF-T02",
+    "TLAW-T03",
+    "TS26-T04",
+    "TASH-T03",
+    "IC27-T02"
+  ]
 }

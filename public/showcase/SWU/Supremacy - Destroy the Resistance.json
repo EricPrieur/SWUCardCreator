@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-110",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Supremacy",
+  "subtitle": "Destroy the Resistance",
+  "trait": "First Order, Vehicle, Capital Ship",
+  "text": "[When Played:] Deal damage to a base equal to half its remaining HP, rounded down.",
+  "unique": true,
+  "cost": 10,
+  "power": 10,
+  "hp": 10,
+  "setCode": "IC27",
+  "number": "110",
+  "rarity": "L",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

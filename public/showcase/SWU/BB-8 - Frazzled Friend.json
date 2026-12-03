@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-031",
+  "frameId": "unit-vigilance-heroism",
+  "name": "BB-8",
+  "subtitle": "Frazzled Friend",
+  "trait": "Resistance, Droid",
+  "text": "[On Attack:] Heal 1 damage from a friendly unit. If you do, deal 1 damage to an enemy unit.",
+  "unique": true,
+  "cost": 1,
+  "power": 0,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "031",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

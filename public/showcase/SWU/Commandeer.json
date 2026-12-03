@@ -8,5 +8,16 @@
   "cost": 5,
   "setCode": "JTL",
   "number": "235",
-  "rarity": "R"
+  "rarity": "R",
+  "setName": "Jump to Lightspeed",
+  "setKind": "main",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

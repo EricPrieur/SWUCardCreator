@@ -6,7 +6,7 @@
 // card in two places, a question nobody can answer) and, against a "vanilla twin" of the card
 // (its stats and keywords, no script), whether its text did anything at all.
 //
-//   node tools/smoke.ts [name filter]
+//   node tools/smoke.ts [name filter | id:<id prefix>, e.g. id:swu-ic27]
 //
 // VARIANT=path/to/variant.ts plays cards not yet exported (fromdb.ts). Exit code 1 on errors or
 // broken states; quiet cards are listed to look at, not counted as failures (their condition may
@@ -407,7 +407,7 @@ function twinOf(d: CardDef): CardDef {
   return { ...d, id: `${d.id}~twin`, name: `${d.name} (twin)`, text: '', backText: d.backText === undefined ? undefined : '', pilotText: d.pilotText === undefined ? undefined : '' }
 }
 
-const cards = dune.filter((d) => !filter || `${d.name} ${d.subtitle ?? ''}`.toLowerCase().includes(filter))
+const cards = dune.filter((d) => !filter || (filter.startsWith("id:") ? d.id.toLowerCase().startsWith(filter.slice(3)) : `${d.name} ${d.subtitle ?? ""}`.toLowerCase().includes(filter)))
 const started = Date.now()
 for (const d of cards) {
   const label = `${d.name}${d.subtitle ? `, ${d.subtitle}` : ''}${d.id.includes('#back') ? ' (back)' : ''}`

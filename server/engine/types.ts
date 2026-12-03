@@ -180,8 +180,11 @@ export type Effect = {
   loses?: (keyof Keywords)[]
   // Traits gained as well ("gains the [{Harkonnen}] trait for this phase")
   traits?: string[]
-  until: 'attack' | 'phase' | 'source'
+  // 'while': while the source unit is in play
+  until: 'attack' | 'phase' | 'source' | 'while'
   source?: string
+  // "While that unit is defending, the attacker gets +4/+0." (Jabba the Hutt)
+  defendBonus?: number
 }
 
 // "The next [{Bene Gesserit}] card you play this phase costs [2] less."

@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-019",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Soulless One",
+  "subtitle": "Soulless Fun",
+  "trait": "Separatist, Vehicle, Fighter",
+  "text": "[When Played:] Choose an enemy ground unit. While this unit is in play, the chosen unit gets -3/-0.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "019",
+  "rarity": "L",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

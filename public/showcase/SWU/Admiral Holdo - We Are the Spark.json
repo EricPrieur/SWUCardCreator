@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-038",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Admiral Holdo",
+  "subtitle": "We Are the Spark",
+  "trait": "Resistance, Official",
+  "text": "Draw 1 more card during the regroup phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "038",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

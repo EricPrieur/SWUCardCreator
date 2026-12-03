@@ -8,5 +8,16 @@
   "cost": 6,
   "setCode": "IBH",
   "number": "052",
-  "rarity": "S"
+  "rarity": "S",
+  "setName": "Intro Battle: Hoth",
+  "setKind": "intro",
+  "block": "A",
+  "released": "2025-10-03",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

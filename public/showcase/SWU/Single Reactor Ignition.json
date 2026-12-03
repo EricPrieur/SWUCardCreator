@@ -8,5 +8,16 @@
   "cost": 8,
   "setCode": "LAW",
   "number": "044",
-  "rarity": "L"
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-149",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "The Invisible Hand",
+  "subtitle": "Confederate Might",
+  "trait": "Separatist, Vehicle, Capital Ship",
+  "text": "[When Played/When Defeated:] The next card you play this phase costs [9] less.",
+  "unique": true,
+  "cost": 10,
+  "power": 9,
+  "hp": 9,
+  "setCode": "IC27",
+  "number": "149",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

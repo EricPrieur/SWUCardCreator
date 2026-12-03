@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-057",
+  "frameId": "unit-command-villainy",
+  "name": "Director Krennic",
+  "subtitle": "Architect of Annihilation",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow]:] Play a unit that costs 7 or more from your hand. It costs [2] less.",
+  "unique": true,
+  "cost": 2,
+  "power": 0,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "057",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

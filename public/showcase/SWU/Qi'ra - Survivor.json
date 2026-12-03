@@ -1,0 +1,30 @@
+{
+  "id": "swu-IC27-045",
+  "frameId": "unit-vigilance",
+  "name": "Qi'ra",
+  "subtitle": "Survivor",
+  "trait": "Underworld",
+  "text": "[When Played:] Give 2 Experience token sto this unit.\n[When Defeated:] Choose a unit. You may give an Experience token to it for each Experience token that was on this unit.",
+  "unique": true,
+  "aspects": [
+    "Vigilance",
+    "Vigilance"
+  ],
+  "cost": 3,
+  "power": 1,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "045",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

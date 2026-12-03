@@ -1333,5 +1333,93 @@
         "count": 2
       }
     ]
+  },
+  {
+    "id": "swudb-tpxRhMaKy",
+    "name": "Beige Ashe",
+    "leader": "swu-HMW-011",
+    "base": "swu-HMW-024",
+    "cards": [
+      {
+        "id": "swu-HMW-151",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-130",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-091",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-108",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-173",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-144",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-098",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-058",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-147",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-053",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-046",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-067",
+        "count": 1
+      },
+      {
+        "id": "swu-LOF-084",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-140",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-043",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-146",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-148",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-174",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-143",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-136",
+        "count": 3
+      }
+    ]
   }
 ]

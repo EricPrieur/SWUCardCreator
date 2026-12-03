@@ -186,6 +186,9 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef) {
   const player = state.players[p]
   // A unit whose upgrade has it provide its aspect icons while paying costs (The Darksaber)
   const lent = player.units.filter((u) => u.upgrades.some((x) => /this unit provides its aspect icons/i.test(def(state, x).text ?? ''))).flatMap((u) => def(state, u).aspects)
+  // "While this unit is in your discard pile, ignore the aspect penalties on cards you play named
+  // Darth Vader." (Anakin Skywalker, Destined for Darkness)
+  if (player.discard.some((c) => scriptOf(state, c).waivesPenalty?.(card))) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
   const count = (list: Aspect[], aspect: Aspect) => list.filter((a) => a === aspect).length
   const missing = [...new Set(card.aspects)].reduce(
@@ -210,7 +213,8 @@ function addKeywords(keywords: Keywords, gained: Keywords | undefined) {
   }
 }
 
-const effectsOn = (state: GameState, unit: UnitState) => state.effects.filter((e) => e.unit === unit.id)
+// An effect 'while' its source unit is in play (Soulless One's -3/-0) ends when that unit leaves
+const effectsOn = (state: GameState, unit: UnitState) => state.effects.filter((e) => e.unit === unit.id && (e.until !== 'while' || !!findUnit(state, e.source ?? '')))
 
 // What the cards in play give a unit: those on its side, and those on the other side that
 // give enemy units something (each script says whom it gives to)
@@ -292,6 +296,13 @@ export function hpOf(state: GameState, unit: UnitState) {
 export const isHidden = (state: GameState, unit: UnitState) => !!keywordsOf(state, unit).hidden && unit.entered === state.phaseCount
 
 // Grit (7.5.6): +1/+0 for each damage on it; Raid (7.5.8): +N/+0 while attacking
+// "For this phase, while that unit is defending, the attacker gets +4/+0." (Jabba the Hutt): what
+// the unit it attacks gives it
+function defendedBonus(state: GameState, unit: UnitState) {
+  const a = state.attack
+  if (!a || a.attacker !== unit.id || a.target === 'base') return 0
+  return state.effects.filter((e) => e.unit === a.target && e.defendBonus).reduce((sum, e) => sum + e.defendBonus!, 0)
+}
 export function powerOf(state: GameState, unit: UnitState, attacking = false) {
   const card = def(state, unit)
   const keywords = keywordsOf(state, unit)
@@ -303,6 +314,7 @@ export function powerOf(state: GameState, unit: UnitState, attacking = false) {
       effectsOn(state, unit).reduce((sum, e) => sum + e.power, 0) +
       grantsTo(state, unit).reduce((sum, grant) => sum + (grant.power ?? 0), 0) +
       (keywords.grit ? unit.damage : 0) +
+      defendedBonus(state, unit) +
       (attacking ? (keywords.raid ?? 0) : 0),
   )
 }
@@ -408,6 +420,7 @@ function createUnitToken(state: GameState, p: PlayerId, name: string) {
   queueShielded(state, p, unit)
   queueAmbush(state, p, unit)
   trigger(state, p, 'whenYouCreate', { other: unit.id, otherDef: token }, unit.id)
+  trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: token }, unit.id)
   return unit
 }
 
@@ -692,6 +705,8 @@ type Hook =
   | 'whenYouRevealOrDiscard'
   | 'regroupStart'
   | 'actionStart'
+  | 'whenFriendlyEnters'
+  | 'whenFriendlyDamagesBase'
 
 // The trigger as the card words it, "[When you play a [{Bene Gesserit}] card:]" read as "when you
 // play a Bene Gesserit card"; a deployed leader's from its unit side
@@ -717,6 +732,8 @@ const hookNames: Record<Hook, string> = {
   whenYouRevealOrDiscard: 'when you reveal or discard cards from your hand',
   regroupStart: 'start of the regroup phase',
   actionStart: 'start of the action phase',
+  whenFriendlyEnters: 'when another friendly unit enters play',
+  whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
 }
 
 // An event on a player's side, which the abilities there that wait for it resolve after
@@ -915,6 +932,7 @@ function defeatUnit(state: GameState, unit: UnitState) {
     controller: p,
     def: def(state, unit),
     upgrades: unit.upgrades.map((u) => u.id),
+    defeatedWith: unit.upgrades.map((u) => u.def),
     ...(inAttack && { attack: { ...inAttack } }),
   })
   trigger(state, p, 'whenFriendlyDefeated', { other: unit.id, otherDef: def(state, unit) })
@@ -1415,7 +1433,8 @@ function startRegroup(state: GameState) {
   for (const p of [state.active, other(state.active)]) trigger(state, p, 'regroupStart')
   resolveTriggers(state)
   if (state.winner !== null) return
-  for (const p of [0, 1] as const) draw(state, p, 2)
+  // "Draw 1 more card during the regroup phase." (Admiral Holdo)
+  for (const p of [0, 1] as const) draw(state, p, 2 + holders(state, p).reduce((n, h) => n + (h.abilities.regroupDraws ?? 0), 0))
   checkDefeats(state)
   for (const pl of state.players) {
     pl.regroupDone = false
@@ -1440,7 +1459,8 @@ type PlayOptions = { prefer?: string; creditsFirst?: boolean | number; discount?
 // such discount waiting applies to that card
 const discountsFor = (state: GameState, p: PlayerId, card: CardDef) =>
   // trait ':unit': the next unit, whatever its traits (Emerie Karr)
-  state.discounts.filter((d) => d.player === p && (d.trait === ':unit' ? card.type === 'unit' : card.traits.includes(d.trait)))
+  // ':card': the next card, whatever it is (The Invisible Hand, Poggle the Lesser)
+  state.discounts.filter((d) => d.player === p && (d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : card.traits.includes(d.trait))))
 
 // "[Creature] cards you play cost [1] less.": what the cards on a player's side take off, and
 // the card's own, onto the unit it goes on
@@ -1626,6 +1646,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
     queue(state, p, d.name, 'When Played', scriptOf(state, card).whenPlayed, self)
     if (options.awakened) queueWakeUp(state, p, unit.id)
     queueAmbush(state, p, unit)
+    trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: d }, unit.id)
   } else if (d.keywords.fortify) {
     // 7.5.21: onto its player's own base
     baseUpgrades(state, p).push({ ...card, owner: p })
@@ -1841,6 +1862,39 @@ const sabotage: Ability = (g, self) => {
 }
 
 type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability }
+
+// "If a friendly non-leader ground unit would deal combat damage while attacking a base, you may
+// reveal this unit from your hand and pay [5][Cunning][Villainy]. If you do, return the attacker
+// to its owner's hand and put this unit into play as the attacker." (Asajj Ventress): the unit
+// put into play, ready to deal its combat damage, or none. The AI does when she hits harder.
+function swapBaseAttacker(state: GameState, p: PlayerId, attacker: UnitState) {
+  if (attacker.leader || isLeaderUnit(state, attacker) || attacker.arena !== 'ground') return undefined
+  const player = state.players[p]
+  for (const card of player.hand) {
+    const d = def(state, card)
+    const swap = scriptOf(state, card).replacesBaseAttacker
+    if (!swap) continue
+    const g = new Game(state, p)
+    const cost = swap.cost + aspectPenalty(state, p, d)
+    if (readyResources(player) < cost || !swap.fits(g, p, attacker)) continue
+    const hits = d.power > powerOf(state, attacker, true)
+    if (!g.may(p, `${d.name}: reveal her and pay ${cost} to return ${nameOf(state, attacker)} to your hand and put her into play as the attacker?`, { yes: 'Reveal and pay', no: 'Skip', ai: hits, source: d.id })) continue
+    pay(state, p, cost)
+    g.reveal(p, [card.id], { id: card.id, controller: p, def: d })
+    g.returnToHand(attacker.id)
+    player.hand = player.hand.filter((c) => c.id !== card.id)
+    const unit: UnitState = { id: card.id, def: card.def, owner: p, arena: d.arena ?? 'ground', damage: 0, exhausted: true, upgrades: [], entered: state.phaseCount }
+    player.units.push(unit)
+    log(state, `${player.name} puts ${d.name} into play as the attacker`, p, d.id)
+    state.attackers?.units.push(unit.id)
+    queueShielded(state, p, unit)
+    trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: d }, unit.id)
+    checkUnique(state, p)
+    resolveTriggers(state)
+    return findUnit(state, unit.id)
+  }
+  return undefined
+}
 // onAttack: an On Attack ability the unit gains for this attack (Strafing Run)
 
 // 6.3: exhaust the attacker, resolve its On Attack abilities and those it triggers, then both
@@ -1848,7 +1902,7 @@ type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolea
 function attack(state: GameState, p: PlayerId, attackerId: string, target: string | 'base', options: AttackOptions = {}) {
   const player = state.players[p]
   const enemy = state.players[other(p)]
-  const attacker = findUnit(state, attackerId) as UnitState
+  let attacker = findUnit(state, attackerId) as UnitState
   const outer = state.attack
   state.attack = { attacker: attackerId, target }
   // An attack an ability makes (Ambush, say) resolves its own abilities first: those already
@@ -1876,7 +1930,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   // As it was: a token defeated since is still "a non-token Vehicle" or not (Darth Vader)
   ;(state.attackers.by ??= []).push({ unit: attackerId, player: p, def: attacker.def, traits: traitsOf(state, attacker) })
   if (target === 'base') (state.attackers.bases ??= []).push({ unit: attackerId, base: other(p) })
-  const self: Self = { id: attackerId, controller: p, def: def(state, attacker), attack: { attacker: attackerId, target } }
+  let self: Self = { id: attackerId, controller: p, def: def(state, attacker), attack: { attacker: attackerId, target } }
   queue(state, p, nameOf(state, attacker), 'On Attack', unitScript(state, attacker).onAttack, self)
   if (options.onAttack) queue(state, p, nameOf(state, attacker), 'On Attack', options.onAttack, self)
   // An On Attack its upgrades give it (Maula Pistol): the unit's own, as it attacks
@@ -1912,8 +1966,16 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
 
   // The attack ends without combat when either is gone
   let toBase = 0
-  const still = findUnit(state, attackerId)
+  let still = findUnit(state, attackerId)
   const defender = target === 'base' ? undefined : findUnit(state, target)
+  // Asajj Ventress, from the hand, the attacker in its place, her combat damage to the base instead
+  const swapped = still && target === 'base' && state.phase !== 'over' ? swapBaseAttacker(state, p, still) : undefined
+  if (swapped) {
+    still = attacker = swapped
+    attackerId = swapped.id
+    self = { ...self, id: attackerId, def: def(state, swapped), attack: { attacker: attackerId, target } }
+    state.attack = { attacker: attackerId, target }
+  }
   if (state.phase !== 'over' && still && (target === 'base' || defender)) {
     const keywords = keywordsOf(state, still)
     // Combat damage prevented, dealt by or to either unit (Yoda): neither deals any
@@ -1927,11 +1989,19 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       dealtDamage(state, p, [[baseId(other(p)), toBase]])
       if (toBase || !power) log(state, `${nameOf(state, still)} deals ${power} damage to ${nameOf(state, enemy.base)}`, p)
       if (toBase > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
+      if (toBase > 0) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })
     } else {
       const back = quiet ? 0 : powerOf(state, defender)
       // The defender's combat damage first (The Stranger): its own after, with the power it has
       // then, if it survives
-      const second = !quiet && !keywords.firstStrike && !!unitScript(state, still).strikesSecond?.(new Game(state), { id: still.id, controller: p, def: def(state, still), attack: { attacker: attackerId, target } }, defender)
+      // Greedo deals his after the other unit's, attacking or defending (both such: at once)
+      const lastA = !!unitScript(state, still).strikesLast
+      const lastD = !!unitScript(state, defender).strikesLast
+      const second =
+        !quiet &&
+        !keywords.firstStrike &&
+        ((lastA && !lastD) || !!unitScript(state, still).strikesSecond?.(new Game(state), { id: still.id, controller: p, def: def(state, still), attack: { attacker: attackerId, target } }, defender))
+      const defenderLast = !quiet && !second && lastD && !lastA
       let taken = 0
       let hit = power
       if (second) {
@@ -1944,9 +2014,9 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       const remaining = Math.max(0, hpOf(state, defender) - defender.damage)
       const dealt = damageUnit(state, defender, hit, true)
       // Dealing its combat damage first, a unit that defeats the defender takes none back
-      if (keywords.firstStrike) {
+      if (keywords.firstStrike || defenderLast) {
         checkDefeats(state)
-        if (findUnit(state, defender.id)) taken = damageUnit(state, still, back, true)
+        if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast ? powerOf(state, defender) : back, true)
       } else if (!second) taken = damageUnit(state, still, back, true)
       if (!second) dealtDamage(state, other(p), [[still.id, taken]])
       // "When this unit deals combat damage to an enemy unit:", each that did
@@ -1971,6 +2041,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       if (keywords.overwhelm && dealt && hit > remaining) {
         toBase = hitBase(state, other(p), hit - remaining, true)
         if (toBase) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
+        if (toBase) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })
       }
       dealtDamage(state, p, [
         [defender.id, dealt],
@@ -2085,6 +2156,7 @@ function deploy(state: GameState, p: PlayerId, attachTo?: string) {
   })
   checkUnique(state, p)
   queueAmbush(state, p, unit)
+  trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: def(state, unit) }, unit.id)
   queuePlots(state, p)
   resolveTriggers(state)
 }
@@ -2322,6 +2394,9 @@ export class Game {
     }
     if (from) dealtDamage(this.state, from.controller, [[target, amount]])
     this.log(`${from ? `${from.def.name} deals` : 'Dealt'} ${amount} damage to ${this.name(target)}`, from?.controller)
+    // A friendly unit's ability dealing damage to the enemy base (The Ghost)
+    if (from && owner === other(from.controller) && from.def.type === 'unit' && !from.attachedTo)
+      trigger(this.state, from.controller, 'whenFriendlyDamagesBase', { other: from.id, dealt: amount })
     checkDefeats(this.state)
     return amount
   }

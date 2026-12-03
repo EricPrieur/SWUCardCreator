@@ -296,6 +296,21 @@ const defs: CardDef[] = [
   swu('swu-ASH-049', { cost: 5, power: 6, hp: 6, traits: ['Force'], aspects: [] }),
   swu('swu-IC27-026', { cost: 7, power: 5, hp: 8, traits: ['Force', 'Separatist', 'Sith'], aspects: [] }),
   swu('swu-LAW-044', { type: 'event', cost: 8, power: undefined, hp: undefined, arena: undefined, unique: false, aspects: [] }),
+  swu('swu-IC27-142', { cost: 3, power: 5, hp: 3, traits: ['Underworld', 'Bounty Hunter'], aspects: [] }),
+  swu('swu-IC27-147', { cost: 6, power: 5, hp: 7, traits: ['Force', 'Separatist', 'Sith'], aspects: [] }),
+  swu('swu-IC27-076', { cost: 4, power: 4, hp: 4, traits: ['Republic', 'Clone', 'Trooper'], aspects: [] }),
+  swu('swu-IC27-038', { cost: 5, power: 3, hp: 7, traits: ['Resistance', 'Official'], aspects: [] }),
+  swu('swu-IC27-078', { cost: 5, power: 7, hp: 4, traits: jedi, aspects: [] }),
+  card('vader', { name: 'Darth Vader', cost: 5, power: 5, hp: 5, aspects: ['Villainy', 'Villainy'] }),
+  swu('swu-IC27-060', { cost: 3, power: 0, hp: 8, traits: ['Underworld', 'Hutt'], aspects: [] }),
+  swu('swu-IC27-019', { cost: 4, power: 3, hp: 5, arena: 'space', traits: ['Separatist', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-IC27-149', { cost: 10, power: 9, hp: 9, arena: 'space', traits: ['Separatist', 'Vehicle', 'Capital Ship'], aspects: [] }),
+  swu('swu-IC27-045', { cost: 3, power: 1, hp: 1, traits: ['Underworld'], aspects: [] }),
+  swu('swu-IC27-106', { cost: 5, power: 5, hp: 5, traits: ['Force', 'First Order'], aspects: [] }),
+  swu('swu-IC27-122', { cost: 7, power: 7, hp: 7, arena: 'space', traits: ['Rebel', 'Vehicle', 'Transport', 'Spectre'], aspects: [] }),
+  swu('swu-IC27-146', { cost: 5, power: 4, hp: 7, traits: ['Underworld', 'Bounty Hunter'], aspects: [] }),
+  swu('swu-IC27-021', { cost: 4, power: 4, hp: 5, traits: ['Separatist', 'Official'], aspects: [] }),
+  card('plainup', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -2519,4 +2534,122 @@ test('Lando Calrissian (Full Sabacc): no Credit token on the flip turn, his abil
   state.players[0].resources = state.players[0].resources.slice(0, 7)
   const move = chooseAction(state, 0)!
   assert.equal(move.type, 'ability')
+})
+
+// --- Icons 2027 Rares and Legendaries (2026-12-03) ---
+test('Greedo deals his combat damage after the other unit, attacking or defending', () => {
+  let s = table({ units0: ['swu-IC27-142'], units1: ['cheap'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u00')!.damage, 2, 'he takes 2 first, survives')
+  assert.ok(!unit(s, 'u10'), 'then deals his 5')
+  s = table({ units0: ['swu-IC27-142'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u00'))
+  assert.equal(unit(s, 'u10')!.damage, 0, 'defeated first, he deals none')
+  s = table({ units0: ['big'], units1: ['swu-IC27-142'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u10'))
+  assert.equal(unit(s, 'u00')!.damage, 0, 'defending, he is defeated before he deals his')
+  s = table({ units0: ['cheap'], units1: ['swu-IC27-142'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u00'))
+  assert.equal(unit(s, 'u10')!.damage, 2)
+})
+test('Asajj Ventress: from the hand, paid for, she takes the place of a ground unit attacking a base and deals her damage instead', () => {
+  let s = table({ units0: ['cheap'], hand0: ['swu-IC27-147'] })
+  s = act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' })
+  assert.match(s.prompt?.text ?? '', /Asajj Ventress/)
+  s = resolve(yes(s))
+  assert.equal(s.players[1].base.damage, 5)
+  assert.ok(s.players[0].hand.some((c) => c.def === 'cheap'), 'the attacker back in hand')
+  assert.ok(s.players[0].units.find((u) => u.def === 'swu-IC27-147')?.exhausted, 'she is in play, the attacker')
+  assert.equal(ready(s, 0), 5)
+})
+test('Clone Commander Cody: another friendly Republic unit entering play gets an Experience token, others none', () => {
+  let s = table({ units0: ['swu-IC27-076'], hand0: ['swu-SEC-098', 'cheap'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(s, 'h0', 'Experience'), 1)
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'play', card: 'h1' }))
+  assert.equal(tokensOn(s, 'h1', 'Experience'), 0)
+})
+test('Admiral Holdo: her player draws 3 cards in the regroup phase', () => {
+  let s = table({ units0: ['swu-IC27-038'] })
+  const before = s.players.map((pl) => pl.hand.length)
+  s = act(s, 0, { type: 'pass' })
+  s = act(s, 1, { type: 'pass' })
+  assert.equal(s.players[0].hand.length - before[0], 3)
+  assert.equal(s.players[1].hand.length - before[1], 2)
+})
+test('Anakin Skywalker, Destined for Darkness: defeated, he draws Darth Vader from the deck; in the discard pile, no aspect penalty on Darth Vader', () => {
+  let s = table({ hand0: ['vader'] })
+  assert.equal(handPrice(s, 0, s.defs['vader']), 9)
+  s.players[0].discard.push({ id: 'd0', def: 'swu-IC27-078' })
+  assert.equal(handPrice(s, 0, s.defs['vader']), 5)
+  s = table({ units0: ['swu-IC27-078'], units1: ['big'], deck0: [...Array(10).fill('big'), 'vader', 'big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u00'))
+  assert.ok(s.players[0].hand.some((c) => c.def === 'vader'))
+})
+test("Jabba the Hutt: the enemy unit he marks gives its attackers +4/+0 for the phase", () => {
+  let s = table({ units0: ['swu-IC27-060', 'cheap'], units1: ['tough'] })
+  s = resolve(act(s, 0, { type: 'ability', source: 'u00', index: 0 }))
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u01', target: 'u10' }))
+  assert.equal(unit(s, 'u10')!.damage, 6)
+})
+test('Soulless One: the enemy ground unit he chooses gets -3/-0 only while he is in play', () => {
+  let s = table({ hand0: ['swu-IC27-019'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(powerOf(s, unit(s, 'u10')!), 2)
+  new Game(s, 1).defeat('h0')
+  assert.equal(powerOf(s, unit(s, 'u10')!), 5)
+})
+test('The Invisible Hand: the next card played this phase costs 9 less', () => {
+  let s = table({ hand0: ['swu-IC27-149', 'big'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(ready(s, 0), 0)
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'play', card: 'h1' }))
+  assert.ok(unit(s, 'h1'), 'played for nothing')
+})
+test("Qi'ra: 2 Experience tokens as she is played; defeated, as many to another unit", () => {
+  let s = table({ units0: ['cheap'], units1: ['big'], hand0: ['swu-IC27-045'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(s, 'h0', 'Experience'), 2)
+  s.active = 0
+  unit(s, 'h0')!.exhausted = false
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'h0', target: 'u10' }))
+  assert.ok(!unit(s, 'h0'))
+  assert.equal(tokensOn(s, 'u00', 'Experience'), 2)
+})
+test('Kylo Ren, Relentless: ready again after his first attack of the phase, not his second', () => {
+  let s = table({ units0: ['swu-IC27-106'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(!unit(s, 'u00')!.exhausted)
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(unit(s, 'u00')!.exhausted)
+  assert.equal(s.players[1].base.damage, 10)
+})
+test('The Ghost: a friendly unit dealing damage to the enemy base draws a card', () => {
+  let s = table({ units0: ['swu-IC27-122', 'cheap'] })
+  const hand = s.players[0].hand.length
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u01', target: 'base' }))
+  assert.equal(s.players[0].hand.length, hand + 1)
+})
+test('Boba Fett, Compensated If He Dies: the defender defeated, 2 resources readied', () => {
+  let s = table({ units0: ['swu-IC27-146'], units1: ['cheap'] })
+  for (const r of s.players[0].resources.slice(0, 3)) r.exhausted = true
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(ready(s, 0), 9)
+})
+test("General Grievous: each upgrade played on him chooses a mode not chosen this phase", () => {
+  let s = table({ units0: ['swu-IC27-021'], hand0: ['plainup', 'plainup'] })
+  const hand = s.players[0].hand.length
+  s = resolve(act(s, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'play', card: 'h1', attachTo: 'u00' }))
+  assert.equal(s.players[0].hand.length, hand - 2 + 1, 'a card drawn once')
+  assert.equal(tokensOn(s, 'u00', 'Experience'), 1, 'then the Experience token')
 })

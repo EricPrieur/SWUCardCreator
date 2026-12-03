@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-029",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Chimaera",
+  "subtitle": "Grand Admiral's Might",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[Shielded]\n[When Played:] Give an Experience token to each friendly unit for each upgrade on it. Then, heal 1 damage from your base for each friendly upgrade.",
+  "unique": true,
+  "cost": 10,
+  "power": 8,
+  "hp": 8,
+  "setCode": "IC27",
+  "number": "029",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

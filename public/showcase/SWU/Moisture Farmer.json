@@ -10,5 +10,18 @@
   "hp": 4,
   "setCode": "SHD",
   "number": "055",
-  "rarity": "C"
+  "rarity": "C",
+  "setName": "Shadows of the Galaxy",
+  "setKind": "main",
+  "released": "2024-07-12",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IC27-047"
+  ]
 }

@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-078",
+  "frameId": "unit-command-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "Destined for Darkness",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Defeated:] Search your deck for a card named Darth Vader, reveal it, and draw it.\nWhile this unit is in your discard pile, ignore the aspect penalties on cards you play named Darth Vader.",
+  "unique": true,
+  "cost": 5,
+  "power": 7,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "078",
+  "rarity": "L",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

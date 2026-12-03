@@ -3,12 +3,23 @@
   "frameId": "unit-cunning",
   "name": "Ritual Dragon",
   "trait": "Creature",
-  "text": "[Saboteur]\nWhile you control a [[{Tatooine}]] base, friendly units enter play ready.",
+  "text": "[Saboteur]\nWhile you control a [{Tatooine}] base, friendly units enter play ready.",
   "unique": false,
   "cost": 8,
   "power": 6,
   "hp": 9,
   "setCode": "HMW",
   "number": "234",
-  "rarity": "L"
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "main",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
 }

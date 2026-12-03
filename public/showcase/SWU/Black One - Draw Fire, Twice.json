@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-116",
+  "frameId": "unit-aggression-heroism-space",
+  "name": "Black One",
+  "subtitle": "Draw Fire, Twice",
+  "trait": "Resistance, Vehicle, Fighter",
+  "text": "[When Played/When Defeated:] Draw a card.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 2,
+  "setCode": "IC27",
+  "number": "116",
+  "rarity": "R",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}
