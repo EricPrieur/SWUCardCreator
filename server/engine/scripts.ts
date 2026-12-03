@@ -246,6 +246,11 @@ export type Abilities = {
   // When a friendly unit deals damage to an enemy base, in combat or by its ability; self.other
   // is that unit, self.dealt how much
   whenFriendlyDamagesBase?: Ability
+  // "When you resource a card:" (Maz Kanata, It Calls to You): from the hand at the regroup
+  // phase, or by a card's ability, from the hand or the deck
+  whenYouResource?: Ability
+  // An upgrade's "Attached unit can't ready." (Frozen in Carbonite)
+  attachedCantReady?: boolean
 }
 
 export type CardScript = {

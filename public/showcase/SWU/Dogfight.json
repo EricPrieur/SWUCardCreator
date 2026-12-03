@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-094",
+  "frameId": "event-command",
+  "name": "Dogfight",
+  "trait": "Tactic",
+  "text": "Attack with a unit, even if it's exhausted. That unit can't attack bases for this attack.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "094",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-123"
+  ]
+}

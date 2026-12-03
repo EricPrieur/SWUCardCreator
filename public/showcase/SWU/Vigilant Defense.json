@@ -1,0 +1,27 @@
+{
+  "id": "swu-IC27-046",
+  "frameId": "event-vigilance",
+  "name": "Vigilant Defense",
+  "trait": "Tactic",
+  "text": "Give a friendly unit +0/+3 and [Sentinel] for this phase.\nHeal 3 damage from a friendly unit or base.\nDefeat an enemy unit with 3 or less remaining HP.",
+  "unique": false,
+  "aspects": [
+    "Vigilance",
+    "Vigilance"
+  ],
+  "cost": 4,
+  "setCode": "IC27",
+  "number": "046",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

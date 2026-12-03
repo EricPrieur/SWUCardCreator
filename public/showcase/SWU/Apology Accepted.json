@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-069",
+  "frameId": "event-command-villainy",
+  "name": "Apology Accepted",
+  "trait": "Tactic",
+  "text": "Defeat a friendly unit. You may give 2 Experience tokens to a unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "069",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-091"
+  ]
+}

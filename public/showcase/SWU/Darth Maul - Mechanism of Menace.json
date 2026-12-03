@@ -1,0 +1,27 @@
+{
+  "id": "swu-IC27-005",
+  "frameId": "leader-aggression-villainy",
+  "name": "Darth Maul",
+  "subtitle": "Mechanism of Menace",
+  "trait": "Force, Sith",
+  "text": "[Action [[1], Arrow]:] Deal 1 damage to a unit.",
+  "backText": "[On Attack:] You may deal 1 damage to a unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "005",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

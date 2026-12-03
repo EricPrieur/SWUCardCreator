@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-132",
+  "frameId": "unit-aggression",
+  "name": "Insurgent Saboteurs",
+  "trait": "Rebel, Trooper",
+  "text": "[Saboteur]\n[On Attack:] You may defeat an upgrade.",
+  "unique": false,
+  "cost": 6,
+  "power": 6,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "132",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-168"
+  ]
+}

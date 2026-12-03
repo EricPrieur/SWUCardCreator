@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-097",
+  "frameId": "unit-aggression-villainy",
+  "name": "Death Star Stormtrooper",
+  "trait": "Imperial, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 1,
+  "power": 3,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "097",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-128"
+  ]
+}

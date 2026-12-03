@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-059",
+  "frameId": "unit-command-villainy-space",
+  "name": "Exegol Patroller",
+  "trait": "First Order, Sith, Vehicle, Fighter",
+  "text": "[Overwhelm]",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "059",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-080"
+  ]
+}

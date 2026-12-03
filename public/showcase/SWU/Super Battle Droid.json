@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-180",
+  "frameId": "unit-villainy",
+  "name": "Super Battle Droid",
+  "trait": "Separatist, Droid, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "180",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TWI-230"
+  ]
+}

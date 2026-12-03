@@ -22,7 +22,8 @@ const HAND_SIZE = 6
 const EMPTY_DECK_DAMAGE = 3
 
 // printings: how each card of deck looks, in the same order; null or left out, plain
-export type DeckList = { name: string; leader: string; base: string; deck: string[]; printings?: (Printing | null)[] }
+// arts: the art the deck shows each card with (SWU), by card id: a printing's "SET-NUMBER"
+export type DeckList = { name: string; leader: string; base: string; deck: string[]; printings?: (Printing | null)[]; arts?: Record<string, string> }
 
 // A seeded random number generator (mulberry32) whose state lives in the game, so a game is
 // replayed exactly from its seed and its actions
@@ -123,6 +124,7 @@ export function createGame(options: { seed: number; decks: [DeckList, DeckList];
     list.printings?.forEach((printing, i) => {
       if (printing && deck[i]) (state.printings ??= {})[deck[i].id] = printing
     })
+    if (list.arts && Object.keys(list.arts).length) (state.arts ??= [{}, {}])[p] = { ...list.arts }
     shuffle(state, deck)
     state.players[p] = {
       name: list.name,
@@ -707,6 +709,7 @@ type Hook =
   | 'actionStart'
   | 'whenFriendlyEnters'
   | 'whenFriendlyDamagesBase'
+  | 'whenYouResource'
 
 // The trigger as the card words it, "[When you play a [{Bene Gesserit}] card:]" read as "when you
 // play a Bene Gesserit card"; a deployed leader's from its unit side
@@ -734,6 +737,7 @@ const hookNames: Record<Hook, string> = {
   actionStart: 'start of the action phase',
   whenFriendlyEnters: 'when another friendly unit enters play',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
+  whenYouResource: 'when you resource a card',
 }
 
 // An event on a player's side, which the abilities there that wait for it resolve after
@@ -1318,6 +1322,12 @@ function mulligan(state: GameState, p: PlayerId, take: boolean) {
   if (state.players.every((pl) => pl.mulliganDone)) state.phase = 'resource'
 }
 
+// A unit that can't ready: held this round (Shigawire Snare), or an upgrade on it says so
+// ("Attached unit can't ready.", Frozen in Carbonite)
+function cantReady(state: GameState, unit: UnitState) {
+  return !!state.held?.includes(unit.id) || unit.upgrades.some((u) => scriptOf(state, u).attachedCantReady)
+}
+
 // 5.2.1f: exactly 2, facedown and ready
 function setupResource(state: GameState, p: PlayerId, cards: string[]) {
   const player = state.players[p]
@@ -1335,10 +1345,11 @@ function regroupResource(state: GameState, p: PlayerId, cards: string[]) {
   player.skippedResource = !cards.length
   if (cards.length) log(state, `${player.name} resources a card`, p)
   else log(state, `${player.name} doesn't resource a card`, p)
+  if (cards.length) trigger(state, p, 'whenYouResource')
   if (!state.players.every((pl) => pl.regroupDone)) return
   for (const [i, pl] of state.players.entries()) {
     const limited = holders(state, other(i as PlayerId)).find(({ abilities }) => abilities.limitsRegroupReady)
-    for (const unit of limited ? readiedUnder(state, pl, limited.self.def.name) : pl.units) if (!state.held?.includes(unit.id)) unit.exhausted = false
+    for (const unit of limited ? readiedUnder(state, pl, limited.self.def.name) : pl.units) if (!cantReady(state, unit)) unit.exhausted = false
     for (const resource of pl.resources) resource.exhausted = false
     pl.leader.exhausted = false
   }
@@ -1981,7 +1992,9 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     // Combat damage prevented, dealt by or to either unit (Yoda): neither deals any
     const calm = (id: string) => !!state.noCombat?.some((n) => n.unit === id && n.phase === state.phaseCount)
     const quiet = calm(still.id) || (!!defender && calm(defender.id))
-    const power = quiet ? 0 : powerOf(state, still, true)
+    // A unit that can't deal combat damage this phase (Betrayed Trust) deals none, but takes it
+    const mute = (id: string) => !!state.muted?.some((n) => n.unit === id && n.phase === state.phaseCount)
+    const power = quiet || mute(still.id) ? 0 : powerOf(state, still, true)
     // Restore (7.5.9): when it attacks, heal that much damage from your base
     if (keywords.restore) heal(state, p, keywords.restore)
     if (!defender) {
@@ -1991,7 +2004,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       if (toBase > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
       if (toBase > 0) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })
     } else {
-      const back = quiet ? 0 : powerOf(state, defender)
+      const back = quiet || mute(defender.id) ? 0 : powerOf(state, defender)
       // The defender's combat damage first (The Stranger): its own after, with the power it has
       // then, if it survives
       // Greedo deals his after the other unit's, attacking or defending (both such: at once)
@@ -2009,14 +2022,14 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
         taken = damageUnit(state, still, back, true)
         dealtDamage(state, other(p), [[still.id, taken]])
         checkDefeats(state)
-        hit = findUnit(state, still.id) ? powerOf(state, still, true) : 0
+        hit = findUnit(state, still.id) && !mute(still.id) ? powerOf(state, still, true) : 0
       }
       const remaining = Math.max(0, hpOf(state, defender) - defender.damage)
       const dealt = damageUnit(state, defender, hit, true)
       // Dealing its combat damage first, a unit that defeats the defender takes none back
       if (keywords.firstStrike || defenderLast) {
         checkDefeats(state)
-        if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast ? powerOf(state, defender) : back, true)
+        if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast && !mute(defender.id) ? powerOf(state, defender) : back, true)
       } else if (!second) taken = damageUnit(state, still, back, true)
       if (!second) dealtDamage(state, other(p), [[still.id, taken]])
       // "When this unit deals combat damage to an enemy unit:", each that did
@@ -2510,7 +2523,7 @@ export class Game {
   }
   ready(unitId: string) {
     const unit = this.unit(unitId)
-    if (unit && !this.state.held?.includes(unitId)) unit.exhausted = false
+    if (unit && !cantReady(this.state, unit)) unit.exhausted = false
   }
   // "It can't ready this round (including during the regroup phase)."
   hold(unitId: string) {
@@ -2809,6 +2822,19 @@ export class Game {
     this.state.noCombat = [...(this.state.noCombat ?? []).filter((n) => n.phase === this.state.phaseCount), { unit: unitId, phase: this.state.phaseCount }]
     this.log(`Combat damage dealt to and by ${this.name(unitId)} is prevented this phase`)
   }
+  // "For this phase, that unit can't deal combat damage." (Betrayed Trust)
+  muteCombat(unitId: string) {
+    this.state.muted = [...(this.state.muted ?? []).filter((n) => n.phase === this.state.phaseCount), { unit: unitId, phase: this.state.phaseCount }]
+    this.log(`${this.name(unitId)} can't deal combat damage this phase`)
+  }
+  // An exhausted resource readied ("you may ready a resource"): whether there was one
+  readyResource(p: PlayerId) {
+    const resource = this.state.players[p].resources.find((r) => r.exhausted)
+    if (!resource) return false
+    resource.exhausted = false
+    this.log(`${this.state.players[p].name} readies a resource`, p)
+    return true
+  }
   // "Name a card": each non-leader card the opponent owns with this name loses all abilities while
   // this unit is in play
   nameCard(self: Self, name: string) {
@@ -2978,6 +3004,7 @@ export class Game {
     player.hand = player.hand.filter((c) => c !== card)
     player.resources.push({ card, exhausted: true })
     this.log(`${player.name} resources a card from their hand`, p)
+    trigger(this.state, p, 'whenYouResource')
     return true
   }
   // The top card of a deck put into play as a resource, exhausted (2.4.1b)
@@ -2987,6 +3014,7 @@ export class Game {
     if (!card) return
     player.resources.push({ card, exhausted: true })
     this.log(`${player.name} puts the top card of their deck into play as a resource`, p)
+    trigger(this.state, p, 'whenYouResource')
   }
 
   // Playing a card for an ability: from the hand, the discard pile, or the resources (as if

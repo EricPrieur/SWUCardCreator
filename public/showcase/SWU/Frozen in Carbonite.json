@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-150",
+  "frameId": "upgrade-cunning-villainy",
+  "name": "Frozen in Carbonite",
+  "trait": "Condition",
+  "text": "Attach to a non-leader unit.\nAttached unit can't ready.\n[When Played:] Exhaust attached unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 0,
+  "hp": 0,
+  "setCode": "IC27",
+  "number": "150",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SHD-193"
+  ]
+}

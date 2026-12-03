@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-092",
+  "frameId": "unit-command-space",
+  "name": "Resupply Carrier",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[When Played:] You may resource the top card of your deck.",
+  "unique": false,
+  "cost": 6,
+  "power": 4,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "092",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-119"
+  ]
+}

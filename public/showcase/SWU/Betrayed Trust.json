@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-055",
+  "frameId": "event-vigilance",
+  "name": "Betrayed Trust",
+  "trait": "Trick",
+  "text": "Choose an enemy unit. For this phase, that unit can't deal combat damage.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "IC27",
+  "number": "055",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LAW-130"
+  ]
+}

@@ -4518,3 +4518,83 @@ input.picker-button::placeholder {
 .side-plan-idle .side-plan-copies {
   opacity: 0.55;
 }
+
+/* A real card's arts (SWU): a dot each, under the card, those of a set together; filled for the
+   normal art, a ring for Hyperspace, a diamond for Showcase, a star for a promo */
+.art-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0.55rem;
+  margin-top: 0.3rem;
+}
+
+.art-set {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.art-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  cursor: pointer;
+}
+
+.art-dot.art-hyperspace {
+  background: transparent;
+}
+
+.art-dot.art-showcase {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.art-dot.art-promo,
+.art-dot.art-special {
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.art-dot:hover {
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 0.75);
+}
+
+.art-dot.art-hyperspace:hover {
+  background-color: transparent;
+}
+
+.art-dot[aria-pressed='true'] {
+  border-color: #f4d79a;
+  background-color: #f4d79a;
+}
+
+.art-dot.art-hyperspace[aria-pressed='true'] {
+  background-color: transparent;
+  box-shadow: 0 0 0 1px #f4d79a;
+}
+
+.art-dot.art-prestige {
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.art-dot.art-prestige[aria-pressed='true'] {
+  background-color: #f4d79a;
+}
+
+.art-caption {
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.85);
+  color: #f4d79a;
+  font-size: 0.85rem;
+  text-align: center;
+}

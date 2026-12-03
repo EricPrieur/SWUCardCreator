@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-191",
+  "frameId": "unit-heroism-space",
+  "name": "Medical Frigate",
+  "trait": "Republic, Vehicle, Capital Ship",
+  "text": "[On Attack:] You may heal 2 damage from another unit.",
+  "unique": false,
+  "cost": 4,
+  "power": 3,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "191",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-250"
+  ]
+}

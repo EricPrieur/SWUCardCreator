@@ -285,6 +285,12 @@ export type Deck = {
   // Its sideboard plans: against a deck with that tag, from game 2 of a match, so many copies of
   // these cards out of the deck and of those in from the sideboard
   sidePlans?: SidePlan[]
+  // The art each of its cards is shown with (SWU), by card id: a printing's "SET-NUMBER"; a card
+  // not here shows the Default art (the user, 2026-12-03: kept with the deck, the Simulator too)
+  arts?: Record<string, string>
+  // Its cards' art when not picked one by one: 'Hyperspace' or 'Normal'; none, the viewer's Default
+  // art (the user, 2026-12-03: kept with the deck so an opponent sees the same)
+  artVariant?: string
 }
 
 // A sideboard plan: against decks tagged `tag`, copies out of the deck and in from the

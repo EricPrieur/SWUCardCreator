@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-040",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Rose Tico",
+  "subtitle": "In the Fight",
+  "trait": "Resistance",
+  "text": "[Shielded]\n[On Attack:] You may give a Shield token to another [{Resistance}] unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "040",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

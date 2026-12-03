@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-018",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Magistrate's Scout",
+  "trait": "Imperial, Trooper",
+  "text": "[Restore 2]",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "018",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-032"
+  ]
+}

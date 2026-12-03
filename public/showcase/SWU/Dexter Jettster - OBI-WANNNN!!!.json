@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-049",
+  "frameId": "unit-vigilance",
+  "name": "Dexter Jettster",
+  "subtitle": "OBI-WANNNN!!!",
+  "trait": "Fringe",
+  "text": "[On Attack:] You may pay [1]. If you do, look at the top 3 cards of your deck. Put any number of them on the bottom of your deck and the rest on top in any order.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "049",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

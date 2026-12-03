@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-085",
+  "frameId": "upgrade-command-heroism",
+  "name": "Inspiring Mentor",
+  "trait": "Innate",
+  "text": "Attach to a non-[{Vehicle}] unit.\nAttached unit gains: \"[On Attack/When Defeated:] Give an Experience token to another friendly unit.\"",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "085",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SHD-104"
+  ]
+}

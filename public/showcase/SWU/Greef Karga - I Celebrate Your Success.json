@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-153",
+  "frameId": "unit-cunning-heroism",
+  "name": "Greef Karga",
+  "subtitle": "I Celebrate Your Success",
+  "trait": "Official",
+  "text": "[Raid 3]",
+  "unique": true,
+  "cost": 2,
+  "power": 0,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "153",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

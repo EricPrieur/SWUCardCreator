@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-022",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Moff Gideon",
+  "subtitle": "Cold Calling",
+  "trait": "Imperial, Official",
+  "text": "If a friendly unit was defeated this phase, this unit costs [2] less to play.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "022",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

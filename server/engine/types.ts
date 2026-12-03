@@ -213,6 +213,8 @@ export type GameState = {
   blankUnits?: { unit: string; phase: number }[]
   // Units whose combat damage, dealt and taken, is prevented for a phase (Yoda, A Disturbing Puzzle)
   noCombat?: { unit: string; phase: number }[]
+  // Units that can't deal combat damage this phase (Betrayed Trust)
+  muted?: { unit: string; phase: number }[]
   // Once a game (an Epic Action on a base: Aldhani Garrison): what has been used
   usedEver?: string[]
   // The cards discarded from a hand this phase (Kylo's TIE Silencer may then be played from the
@@ -274,6 +276,8 @@ export type GameState = {
   pending: Pending | null
   // The copies that are not plain, by card id; a game saved before them had none
   printings?: Record<string, Printing>
+  // The art each player's deck shows its cards with (SWU), by card id: a printing's "SET-NUMBER"
+  arts?: [Record<string, string>, Record<string, string>]
 }
 
 export type Action =

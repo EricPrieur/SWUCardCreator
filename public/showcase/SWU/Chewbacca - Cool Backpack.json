@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-162",
+  "frameId": "unit-cunning-heroism",
+  "name": "Chewbacca",
+  "subtitle": "Cool Backpack",
+  "trait": "Rebel, Wookiee",
+  "text": "[Sentinel]\nWhile this unit is damaged, he gets +4/+0.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "162",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

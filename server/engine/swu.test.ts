@@ -311,6 +311,18 @@ const defs: CardDef[] = [
   swu('swu-IC27-146', { cost: 5, power: 4, hp: 7, traits: ['Underworld', 'Bounty Hunter'], aspects: [] }),
   swu('swu-IC27-021', { cost: 4, power: 4, hp: 5, traits: ['Separatist', 'Official'], aspects: [] }),
   card('plainup', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined }),
+  // Icons 2027 Commons and Uncommons
+  swu('swu-IC27-055', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
+  swu('swu-IC27-150', { type: 'upgrade', cost: 3, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
+  swu('swu-IC27-089', { cost: 2, power: 2, hp: 1, traits: ['Underworld'], aspects: [] }),
+  swu('swu-IC27-022', { cost: 5, power: 3, hp: 6, traits: ['Imperial', 'Official'], aspects: [] }),
+  swu('swu-IC27-185', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Gambit'], aspects: [] }),
+  swu('swu-IC27-175', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
+  swu('swu-IC27-036', { cost: 3, power: 1, hp: 4, arena: 'space', unique: false, traits: ['Mandalorian', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-IC27-007', { type: 'leader', cost: 6, aspects: [], traits: ['Force', 'Separatist', 'Sith'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
+  swu('swu-IC27-030', { type: 'event', cost: 4, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
+  swu('swu-IC27-092', { cost: 6, power: 4, hp: 5, arena: 'space', unique: false, traits: ['Imperial', 'Vehicle', 'Capital Ship'], aspects: [] }),
+  swu('swu-IC27-094', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -2652,4 +2664,93 @@ test("General Grievous: each upgrade played on him chooses a mode not chosen thi
   s = resolve(act(s, 0, { type: 'play', card: 'h1', attachTo: 'u00' }))
   assert.equal(s.players[0].hand.length, hand - 2 + 1, 'a card drawn once')
   assert.equal(tokensOn(s, 'u00', 'Experience'), 1, 'then the Experience token')
+})
+test("Betrayed Trust: the enemy unit deals no combat damage this phase, and still takes it", () => {
+  let s = table({ units0: ['big'], units1: ['big'], hand0: ['swu-IC27-055'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  s.active = 0
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u00')!.damage, 0)
+  assert.ok(!unit(s, 'u10'))
+})
+test("Frozen in Carbonite: the unit it goes on is exhausted and can't ready, the regroup phase's included", () => {
+  let s = table({ units1: ['big'], hand0: ['swu-IC27-150'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0', attachTo: 'u10' }))
+  assert.ok(unit(s, 'u10')!.exhausted)
+  new Game(s).ready('u10')
+  assert.ok(unit(s, 'u10')!.exhausted)
+})
+test('Frozen in Carbonite: the AI puts it on an enemy unit', () => {
+  let s = table({ units0: ['big'], units1: ['big'], hand0: ['swu-IC27-150'] })
+  s = byAI(act(s, 0, chooseAction(s, 0)!))
+  assert.ok(!unit(s, 'u00')!.upgrades.length)
+})
+test('Maz Kanata, It Calls to You: an Experience token as her player resources a card (Resupply Carrier)', () => {
+  let s = table({ units0: ['swu-IC27-089'], hand0: ['swu-IC27-092'] })
+  const resources = s.players[0].resources.length
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(s.players[0].resources.length, resources + 1)
+  assert.equal(tokensOn(s, 'u00', 'Experience'), 1)
+})
+test('Moff Gideon, Cold Calling: 2 less once a friendly unit was defeated this phase', () => {
+  const s = table({ units0: ['cheap'], hand0: ['swu-IC27-022'] })
+  assert.equal(new Game(s).price(0, 'h0'), 5)
+  new Game(s, 1).defeat('u00')
+  assert.equal(new Game(s).price(0, 'h0'), 3)
+})
+test('I Am Your Father: the AI says "no" for a dear unit 7 damage defeats (3 cards drawn), takes it on a cheap one', () => {
+  let s = table({ units1: ['big'], hand0: ['swu-IC27-185'] })
+  const deck = s.players[0].deck.length
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(s, 'u10'))
+  assert.equal(s.players[0].deck.length, deck - 3)
+  s = table({ units1: ['small'], hand0: ['swu-IC27-185'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(s, 'u10'))
+})
+test('Shoot First: +1/+0 and its combat damage first, so a defender it defeats deals none', () => {
+  let s = table({ units0: ['cheap'], units1: ['cheap'], hand0: ['swu-IC27-175'] })
+  s = act(s, 0, { type: 'play', card: 'h0' })
+  while (s.prompt) s = s.prompt.text.startsWith('Choose what') ? answer(s, 'u10') : act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  assert.ok(!unit(s, 'u10'))
+  assert.equal(unit(s, 'u00')!.damage, 0)
+})
+test('Concord Dawn Interceptors: +2/+0 while defending only', () => {
+  let s = table({ units0: ['swu-ASH-109'], units1: ['swu-IC27-036'] })
+  assert.equal(powerOf(s, unit(s, 'u10')!), 1)
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u00')!.damage, 3)
+})
+test('Asajj Ventress, Bald and Beautiful: the attacker survived, a resource readied', () => {
+  let s = table({ leader0: 'swu-IC27-007', units0: ['big'] })
+  for (const r of s.players[0].resources.slice(0, 3)) r.exhausted = true
+  s = act(s, 0, { type: 'ability', source: 'leader', index: 0 })
+  while (s.prompt) s = s.prompt.text.startsWith('Choose what') ? answer(s, 'base1') : act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  assert.equal(ready(s, 0), 8)
+  assert.equal(s.players[1].base.damage, 5)
+})
+test('Lethal Crackdown: the unit defeated, its power dealt to its own base', () => {
+  let s = table({ units1: ['big', 'cheap'], hand0: ['swu-IC27-030'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(s, 'u10'), 'the dearest')
+  assert.equal(s.players[0].base.damage, 5)
+})
+test("Dogfight: an exhausted unit attacks, but not a base", () => {
+  let s = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-IC27-094'] })
+  unit(s, 'u00')!.exhausted = true
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(s, 'u10'))
+  assert.equal(s.players[1].base.damage, 0)
+})
+test("A deck's arts go into the game, both players seeing them", () => {
+  const state = createGame({
+    seed: 3,
+    defs,
+    decks: [
+      { name: 'One', leader: 'leader', base: 'plain', deck: Array(20).fill('big'), arts: { big: 'IC27-046' } },
+      { name: 'Two', leader: 'leader', base: 'plain', deck: Array(20).fill('big') },
+    ],
+  })
+  assert.deepEqual(state.arts, [{ big: 'IC27-046' }, {}])
+  assert.deepEqual(viewFor(state, 1).arts, [{ big: 'IC27-046' }, {}])
 })

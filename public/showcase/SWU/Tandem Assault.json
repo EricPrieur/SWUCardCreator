@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-095",
+  "frameId": "event-command",
+  "name": "Tandem Assault",
+  "trait": "Tactic",
+  "text": "Attack with a space unit. If you do, attack with a ground unit, and that ground unit gets [+2/+0] for this attack.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "095",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-124"
+  ]
+}

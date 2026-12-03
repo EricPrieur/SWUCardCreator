@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-051",
+  "frameId": "unit-vigilance-space",
+  "name": "Munificent Frigate",
+  "trait": "Separatist, Vehicle, Capital Ship",
+  "text": "",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "051",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-069"
+  ]
+}

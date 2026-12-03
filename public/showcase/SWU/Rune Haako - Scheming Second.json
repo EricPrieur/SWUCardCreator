@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-016",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Rune Haako",
+  "subtitle": "Scheming Second",
+  "trait": "Separatist, Official",
+  "text": "[When Played:] If a friendly unit was defeated this phase, you may give a unit -1/-1 for this phase.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "IC27",
+  "number": "016",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TWI-031"
+  ]
+}

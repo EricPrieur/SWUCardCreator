@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-054",
+  "frameId": "event-vigilance",
+  "name": "Moment of Peace",
+  "trait": "Innate",
+  "text": "Give a Shield token to a unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "054",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-073"
+  ]
+}

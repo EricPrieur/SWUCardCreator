@@ -56,7 +56,13 @@ function checkDeck(list, defs) {
   const printings = Array.isArray(list.printings)
     ? list.deck.map((_, i) => (['prescient', 'foil', 'prescient-foil'].includes(list.printings[i]) ? list.printings[i] : null))
     : undefined
-  return { leader: list.leader, base: list.base, deck: list.deck.map(String), ...(printings?.some(Boolean) && { printings }) }
+  // The art the deck shows each of its cards with (SWU): "SET-NUMBER" by card id, its own cards only
+  const own = new Set([list.leader, list.base, ...list.deck].map((id) => String(id).replace(/#back$/, '')))
+  const arts =
+    list.arts && typeof list.arts === 'object' && !Array.isArray(list.arts)
+      ? Object.fromEntries(Object.entries(list.arts).filter(([id, key]) => own.has(id) && typeof key === 'string' && /^[A-Z0-9]{1,8}-[A-Z0-9]{1,6}$/.test(key)))
+      : {}
+  return { leader: list.leader, base: list.base, deck: list.deck.map(String), ...(printings?.some(Boolean) && { printings }), ...(Object.keys(arts).length && { arts }) }
 }
 
 const deckName = (body) => String(body?.deckName ?? '').slice(0, 80) || 'Deck'

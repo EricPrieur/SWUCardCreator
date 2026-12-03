@@ -109,8 +109,9 @@ export function markup(text = '') {
       .replace(/\{i\}\s*\([\s\S]*?\)\s*\{\/i\}/g, '')
       .replace(/\{\/?i\}/g, '')
       // "It gets {powerplus:2}/{hpplus:0}": +2/+0, boxed
-      .replace(/\{powerplus:(\d+)\}\/\{hpplus:(\d+)\}/g, '[+$1/+$2]')
-      .replace(/\{powerminus:(\d+)\}\/\{hpminus:(\d+)\}/g, '[-$1/-$2]')
+      // swudb writes {hp:0} for {hpplus:0} at times (Shoot First)
+      .replace(/\{powerplus:(\d+)\}\/\{hp(?:plus)?:(\d+)\}/g, '[+$1/+$2]')
+      .replace(/\{powerminus:(\d+)\}\/\{hp(?:minus)?:(\d+)\}/g, '[-$1/-$2]')
       .replace(/<br\s*\/?>/g, '\n')
       .replace(/\{\/b\}\s*\{b\}/g, '')
       // Bold first (held as …), so the tag rule below doesn't take {b} for a keyword
@@ -265,7 +266,9 @@ function feature(deck: FeaturedEntry) {
 
 async function add(set: string, number: string) {
   const { id, entry } = await card(set, number)
-  showcase.cards = [...showcase.cards.filter((c) => c.id !== id), entry]
+  // Its arts (tools/swu-arts.ts) stay as they were
+  const was = showcase.cards.find((c) => c.id === id) as { arts?: unknown } | undefined
+  showcase.cards = [...showcase.cards.filter((c) => c.id !== id), { ...(was?.arts !== undefined && { arts: was.arts }), ...entry }]
   return id
 }
 

@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-121",
+  "frameId": "unit-aggression-heroism",
+  "name": "Kanan Jarrus",
+  "subtitle": "Sometimes I Hate Being Right",
+  "trait": "Force, Jedi, Rebel, Spectre",
+  "text": "",
+  "unique": true,
+  "cost": 6,
+  "power": 8,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "121",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

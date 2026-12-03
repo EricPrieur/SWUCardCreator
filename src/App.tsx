@@ -1,7 +1,7 @@
 import { SupporterMark, SupportPage } from './Support'
 import { UpdateBanner } from './UpdateBanner'
 import { isSupporter } from '../server/tiers.ts'
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import artFiles from 'virtual:art-list'
 import { asset } from './asset'
@@ -26,7 +26,7 @@ import {
   unpublishCard,
   type Published,
 } from './accountCards'
-import { api, API_URL, openAdminPanel, setSession, useAccount, useServerOnline, type Session, type User } from './api'
+import { api, API_URL, openAdminPanel, setSession, useAccount, useServerOnline, useSession, type Session, type User } from './api'
 import {
   defaultLook,
   loadCards,
@@ -523,8 +523,10 @@ const PREVIEW_WIDTH = 345
 const PREVIEW_GAP = 20
 
 // width: the preview's, wider for a leader or base on its side
-function HoverPreview(props: { enabled: boolean; preview: ReactNode; children: ReactNode; width?: number }) {
-  const { enabled, preview, children, width = PREVIEW_WIDTH } = props
+// inline: wraps an inline control (a dot), as a span
+function HoverPreview(props: { enabled: boolean; preview: ReactNode; children: ReactNode; width?: number; inline?: boolean }) {
+  const { enabled, preview, children, width = PREVIEW_WIDTH, inline } = props
+  const Wrap = inline ? 'span' : 'div'
   const [at, setAt] = useState<{ left: number; top: number } | null>(null)
   const box = useRef<HTMLDivElement>(null)
   const place = (x: number, y: number) => {
@@ -536,7 +538,7 @@ function HoverPreview(props: { enabled: boolean; preview: ReactNode; children: R
     return { left: Math.max(PREVIEW_GAP / 2, left), top }
   }
   return (
-    <div
+    <Wrap
       onPointerMove={(event) => enabled && event.pointerType === 'mouse' && setAt(place(event.clientX, event.clientY))}
       onPointerLeave={() => setAt(null)}
       onPointerDown={() => setAt(null)}
@@ -550,7 +552,7 @@ function HoverPreview(props: { enabled: boolean; preview: ReactNode; children: R
           </div>,
           document.body,
         )}
-    </div>
+    </Wrap>
   )
 }
 
@@ -1026,6 +1028,13 @@ type Facts = {
   // A real set's full name and release date (SWU Showcase cards), for the Set dropdowns
   setName?: string
   released?: string
+  // The other sets a real card was printed in (SWU's reprints and promos): the Set filter finds
+  // it in those too
+  alsoSets?: { set: string; setName?: string; released?: string }[]
+  // How many arts a real card has (SWU): offers the Default art choice
+  arts?: number
+  // The kinds of art it has (artKind): the Art filter finds it by them
+  artKinds?: string[]
   // The card's number in its set, as typed (001/100); empty when it has none
   number: string
   // Where a unit fights; a leader's is its unit side's. None for the other cards.
@@ -1177,6 +1186,19 @@ function useCardFilters<T>(
   const [costs, setCosts] = useRemembered<number[]>(`${name}.costs`, [])
   // Set codes ticked; NO_SET stands for the cards with none
   const [sets, setSets] = useRemembered<string[]>(`${name}.sets`, [])
+  // One set picked: the cards show their art from that set (SWU's arts; the user, 2026-12-03)
+  const onlySet = sets.length === 1 && sets[0] !== NO_SET ? sets[0] : null
+  useEffect(() => {
+    setArtSet(onlySet)
+    return () => setArtSet(null)
+  }, [onlySet])
+  // Kinds of art ticked (SWU): only the cards with one; one ticked, the cards show that art
+  const [artKinds, setArtKinds] = useRemembered<string[]>(`${name}.artKinds`, [])
+  const onlyKind = artKinds.length === 1 ? artKinds[0] : null
+  useEffect(() => {
+    setArtKind(onlyKind)
+    return () => setArtKind(null)
+  }, [onlyKind])
   // Makers ticked, in the Community's cards
   const [creators, setCreators] = useRemembered<string[]>(`${name}.creators`, [])
   const [picked, setPicked] = useRemembered<Aspect[]>(`${name}.aspects`, [])
@@ -1216,7 +1238,7 @@ function useCardFilters<T>(
     .map((cost) => ({ value: cost, label: String(cost) }))
   // Each set some card is in, compared without regard to capitals, then the cards in none
   const setOptions = [
-    ...setChoices(listed.map(({ facts }) => facts)),
+    ...setChoices(listed.flatMap(({ facts }) => [facts, ...(facts.alsoSets ?? [])])),
     ...(listed.some(({ facts }) => !facts.set) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
   const creatorOptions = [...new Set(listed.flatMap(({ facts }) => (facts.creator ? [facts.creator] : [])))]
@@ -1229,6 +1251,7 @@ function useCardFilters<T>(
     ...(listed.some(({ facts }) => !facts.rarity) ? [{ value: NO_RARITY, label: 'No rarity' }] : []),
   ]
   const hasRarity = listed.some(({ facts }) => facts.rarity)
+  const artKindOptions = ART_KINDS.filter((kind) => listed.some(({ facts }) => facts.artKinds?.includes(kind))).map((kind) => ({ value: kind, label: kind }))
 
   const search = query.trim().toLowerCase()
   // Within Type, Trait and Cost any ticked box will do; every picked aspect must be on the card
@@ -1239,9 +1262,10 @@ function useCardFilters<T>(
       (types.length === 0 || types.includes(facts.type)) &&
       (traits.length === 0 || traits.some((trait) => facts.traits.includes(trait))) &&
       (costs.length === 0 || (facts.cost !== undefined && costs.includes(facts.cost))) &&
-      (sets.length === 0 || sets.includes(facts.set ? facts.set.toUpperCase() : NO_SET)) &&
+      (sets.length === 0 || sets.includes(facts.set ? facts.set.toUpperCase() : NO_SET) || !!facts.alsoSets?.some((other) => sets.includes(other.set.toUpperCase()))) &&
       (creators.length === 0 || creatorOptions.length === 0 || (facts.creator !== undefined && creators.includes(facts.creator))) &&
       (arenas.length === 0 || (facts.arena !== undefined && arenas.includes(facts.arena))) &&
+      (artKinds.length === 0 || artKindOptions.length === 0 || !!facts.artKinds?.some((kind) => artKinds.includes(kind))) &&
       (rarityPicks.length === 0 || rarityPicks.includes(facts.rarity || NO_RARITY)) &&
       (!neutral || facts.aspects.length === 0) &&
       (!onlyNoImage || !noImage || noImage(item)) &&
@@ -1284,7 +1308,7 @@ function useCardFilters<T>(
     search !== '' ||
     neutral ||
     (onlyNoImage && !!noImage) ||
-    types.length + traits.length + costs.length + sets.length + arenas.length + rarityPicks.length + picked.length > 0 ||
+    types.length + traits.length + costs.length + sets.length + artKinds.length + arenas.length + rarityPicks.length + picked.length > 0 ||
     (creators.length > 0 && creatorOptions.length > 0)
 
   const bar = (
@@ -1305,6 +1329,7 @@ function useCardFilters<T>(
           <CheckDropdown label="Rarity" options={rarityOptions} selected={rarityPicks} onChange={setRarityPicks} />
         )}
         <CheckDropdown label="Set" options={setOptions} selected={sets} onChange={setSets} />
+        {artKindOptions.length > 0 && <CheckDropdown label="Art" options={artKindOptions} selected={artKinds} onChange={setArtKinds} />}
         {creatorOptions.length > 0 && <CheckDropdown label="Creator" options={creatorOptions} selected={creators} onChange={setCreators} />}
         {arenaOptions.length > 0 && <CheckDropdown label="Arena" options={arenaOptions} selected={arenas} onChange={setArenas} />}
       </div>
@@ -1374,6 +1399,7 @@ function useCardFilters<T>(
           </button>
         ))}
       </div>
+      {listed.some(({ facts }) => (facts.arts ?? 0) > 1) && <DefaultArt />}
       <div className="filter-group">
         <span className="filter-label">
           {shownCount === itemCount ? `${itemCount} cards` : `${shownCount} of ${itemCount} cards`}
@@ -1388,6 +1414,7 @@ function useCardFilters<T>(
               setTraits([])
               setCosts([])
               setSets([])
+              setArtKinds([])
               setCreators([])
               setArenas([])
               setRarityPicks([])
@@ -1455,6 +1482,9 @@ type ShowcaseCard = {
   number?: string
   arena?: Arena
   rarity?: string
+  // Each art of a real card (SWU: its printings in each set, normal, Hyperspace, Showcase and
+  // promos), the newest first, from tools/swu-arts.ts
+  arts?: CardArt[]
 }
 type ShowcaseList = { title: string; cards: ShowcaseCard[] }
 
@@ -2082,6 +2112,10 @@ function showcaseFacts(card: ShowcaseCard): Facts {
     set: card.set ?? '',
     ...(card.setName && { setName: card.setName }),
     ...(card.released && { released: card.released }),
+    ...(card.arts && { arts: card.arts.length, artKinds: [...new Set(card.arts.map(artKind))] }),
+    ...(card.arts?.some((art) => art.set !== card.set) && {
+      alsoSets: [...new Map(card.arts.filter((art) => art.set !== card.set).map((art) => [art.set, { set: art.set, setName: art.setName, released: art.released }])).values()],
+    }),
     number: card.number ?? '',
     arena: card.arena,
     rarity: card.rarity ?? '',
@@ -2092,6 +2126,223 @@ function showcaseFacts(card: ShowcaseCard): Facts {
 // printings (normal, Hyperspace and the others; the user, 2026-12-03)
 const NO_PRINTINGS = new Set(['/showcase/SWU'])
 
+// --- A real card's arts (SWU) ---
+// The art shown for each card: the newest of the Default art's version (Hyperspace, or Normal),
+// unless a set is picked in the Set filter
+// (that set's), or another is picked with the card's dots (the user, 2026-12-03). A pick is kept
+// in this browser for the card, and for the card with that one set picked apart from without.
+type CardArt = { set: string; number: string; variant: string; setName: string; released?: string; image: string; back?: string }
+// variant: the version shown by default, Hyperspace unless changed (the user, 2026-12-03)
+// deck: the deck open in the Deck Builder, whose picks are its own, kept with it
+type ArtState = {
+  picks: Record<string, string>
+  set: string | null
+  // One kind ticked in the Art filter: the cards show an art of that kind
+  kind: string | null
+  variant: string
+  deck: { arts: Record<string, string>; variant?: string; pick: (cardId: string, key: string) => void; setVariant: (variant: string) => void; clear: () => void } | null
+}
+const ART_KEY = 'swu.arts'
+const ART_VARIANT_KEY = 'swu.artVariant'
+const ART_VARIANTS = ['Hyperspace', 'Normal']
+let artState: ArtState = (() => {
+  const variant = (() => {
+    try {
+      return localStorage.getItem(ART_VARIANT_KEY) ?? 'Hyperspace'
+    } catch {
+      return 'Hyperspace'
+    }
+  })()
+  try {
+    return { picks: JSON.parse(localStorage.getItem(ART_KEY) ?? '{}'), set: null, kind: null, variant, deck: null }
+  } catch {
+    return { picks: {}, set: null, kind: null, variant, deck: null }
+  }
+})()
+const artListeners = new Set<() => void>()
+const artChanged = (next: ArtState) => {
+  artState = next
+  artListeners.forEach((listener) => listener())
+}
+const subscribeArts = (listener: () => void) => {
+  artListeners.add(listener)
+  return () => artListeners.delete(listener)
+}
+const useArts = () => useSyncExternalStore(subscribeArts, () => artState)
+function setArtVariant(variant: string) {
+  // A deck open: its own default, saved with it
+  if (artState.deck) return artState.deck.setVariant(variant)
+  try {
+    localStorage.setItem(ART_VARIANT_KEY, variant)
+  } catch {
+    // Not kept, then
+  }
+  artChanged({ ...artState, variant })
+}
+// Beside Size: the version each card shows unless another is picked with its dots
+function DefaultArt() {
+  const state = useArts()
+  const variant = state.deck?.variant ?? state.variant
+  return (
+    <div className="filter-group">
+      {ART_VARIANTS.map((value) => (
+        <button
+          className="chip"
+          type="button"
+          key={value}
+          title={
+            state.deck
+              ? `This deck's cards show their newest ${value} art, unless another is picked with their dots (saved with the deck, an opponent sees it too). Double click: every card of this deck back to its ${value} art, the arts picked for it cleared (kept only once the deck is saved).`
+              : `Show each card's newest ${value} art, unless another is picked with its dots. Double click: every card here back to its ${value} art, the arts picked with the dots cleared${state.set ? ` (those picked with ${state.set} chosen in Set)` : ''}; saved decks keep theirs.`
+          }
+          aria-pressed={variant === value}
+          onClick={() => setArtVariant(value)}
+          onDoubleClick={() => clearArtPicks()}
+        >
+          {value}
+        </button>
+      ))}
+    </div>
+  )
+}
+function setArtKind(kind: string | null) {
+  if (artState.kind !== kind) artChanged({ ...artState, kind })
+}
+// The kinds of art the Art filter offers (the user, 2026-12-03): the main sets' four, then the
+// promos by where they were given, from the set code swudb files them under
+const ART_KINDS = ['Normal', 'Hyperspace', 'Showcase', 'Prestige', 'Organized Play', 'Judge', 'Yearly Promo', 'Gift Box', 'Convention']
+function artKind(art: { set: string; variant: string }) {
+  if (art.variant !== 'Promo' && art.variant !== 'Special') return art.variant
+  if (/^J\d/.test(art.set)) return 'Judge'
+  if (/^G\d/.test(art.set)) return 'Gift Box'
+  if (/^C\d/.test(art.set)) return 'Convention'
+  if (/^P\d/.test(art.set) || art.set === 'IC27') return 'Yearly Promo'
+  // A set's Organized Play, Weekly Play, Store Showdowns, event promos
+  return 'Organized Play'
+}
+function setArtSet(set: string | null) {
+  if (artState.set !== set) artChanged({ ...artState, set })
+}
+const artKey = (art: CardArt) => `${art.set}-${art.number}`
+// The card a pick is kept for: a two-sided base's second side is the card's
+const artCardId = (card: { id?: string; image: string }) => (card.id ?? card.image).replace(BACK_SIDE, '')
+const pickKey = (cardId: string, state: ArtState) => (state.set ? `${cardId}|${state.set}` : cardId)
+function setDeckArts(deck: ArtState['deck']) {
+  artChanged({ ...artState, deck })
+}
+// Double clicking a Default art: the arts picked one by one cleared, the open deck's (a change to
+// save) or, with none open, this view's (those of the set chosen in Set, if one is) (the user,
+// 2026-12-03)
+function clearArtPicks() {
+  if (artState.deck) return artState.deck.clear()
+  const picks = Object.fromEntries(Object.entries(artState.picks).filter(([key]) => (artState.set ? !key.endsWith(`|${artState.set}`) : key.includes('|'))))
+  try {
+    localStorage.setItem(ART_KEY, JSON.stringify(picks))
+  } catch {
+    // Not kept, then
+  }
+  artChanged({ ...artState, picks })
+}
+function pickArt(cardId: string, art: CardArt) {
+  if (artState.deck) return artState.deck.pick(cardId, artKey(art))
+  const picks = { ...artState.picks, [pickKey(cardId, artState)]: artKey(art) }
+  try {
+    localStorage.setItem(ART_KEY, JSON.stringify(picks))
+  } catch {
+    // Not kept, then
+  }
+  artChanged({ ...artState, picks })
+}
+function chosenArt(arts: CardArt[] | undefined, cardId: string, state: ArtState) {
+  if (!arts?.length) return undefined
+  const forDeck = state.deck?.arts[cardId] && arts.find((art) => artKey(art) === state.deck!.arts[cardId])
+  if (forDeck) return forDeck
+  const picked = !state.deck && arts.find((art) => artKey(art) === state.picks[pickKey(cardId, state)])
+  if (picked) return picked
+  // The default version's newest art, else the newest normal one
+  const variant = state.deck?.variant ?? state.variant
+  const preferred = (list: CardArt[]) => list.find((art) => art.variant === variant) ?? list.find((art) => art.variant === 'Normal') ?? list[0]
+  const ofKind = state.kind ? arts.filter((art) => artKind(art) === state.kind) : []
+  if (state.set) {
+    const inSet = arts.filter((art) => art.set.toUpperCase() === state.set)
+    const both = inSet.filter((art) => ofKind.includes(art))
+    if (both.length) return both[0]
+    if (inSet.length && !ofKind.length) return preferred(inSet)
+  }
+  if (ofKind.length) return ofKind[0]
+  return preferred(arts)
+}
+// The image of a card's side, its art's when it has arts
+function artSrc(folder: string, card: { id?: string; image: string; back?: string; arts?: CardArt[] }, back: boolean, state = artState) {
+  const art = chosenArt(card.arts, artCardId(card), state)
+  const file = art && (back ? art.back : art.image)
+  if (file) return asset(`${folder}/${file.split('/').map(fileUrl).join('/')}`)
+  return asset(`${folder}/${fileUrl(back && card.back ? card.back : card.image)}.jpg`)
+}
+function ArtImage(props: { folder: string; card: { id?: string; image: string; back?: string; arts?: CardArt[] }; back?: boolean; alt: string; eager?: boolean }) {
+  const state = useArts()
+  return <img className="showcase-image" src={artSrc(props.folder, props.card, !!props.back, state)} alt={props.alt} loading={props.eager ? undefined : 'lazy'} />
+}
+// The order of a card's dots (the user, 2026-12-03): its sets, the newest first, each Normal,
+// Hyperspace, Showcase, then Prestige; then its special versions (promos, organized play, judges), the
+// newest first
+const ART_ORDER = ['Normal', 'Hyperspace', 'Showcase', 'Prestige', 'Promo', 'Special']
+const isSpecialArt = (art: CardArt) => art.variant === 'Promo' || art.variant === 'Special'
+const orderedArts = (arts: CardArt[]) =>
+  [...arts].sort(
+    (a, b) =>
+      Number(isSpecialArt(a)) - Number(isSpecialArt(b)) ||
+      (b.released ?? '').localeCompare(a.released ?? '') ||
+      a.set.localeCompare(b.set) ||
+      ART_ORDER.indexOf(a.variant) - ART_ORDER.indexOf(b.variant),
+  )
+// A dot for each of a card's arts, those of a set together, in that order: filled for the
+// normal one, a ring for Hyperspace, a diamond for Showcase, a triangle for Prestige, a star for a
+// promo. Click to show it.
+const artLabel = (art: CardArt) => `${art.setName} (${art.set} ${art.number}): ${art.variant}`
+// Hovering a dot shows its art large, as hovering a card does (the user, 2026-12-03)
+function ArtDots(props: { card: { id?: string; image: string; type?: string; arts?: CardArt[] }; folder?: string }) {
+  const state = useArts()
+  const arts = props.card.arts
+  const folder = props.folder ?? '/showcase/SWU'
+  const fileOf = (file: string) => asset(`${folder}/${file.split('/').map(fileUrl).join('/')}`)
+  // A leader's (or a two-sided base's) both sides, as its card's own preview shows them
+  const dotPreview = (art: CardArt) => {
+    const front = <img className="showcase-image" src={fileOf(art.image)} alt={`${art.setName}: ${art.variant}`} />
+    const shown = art.back ? bothSides(front, <img className="showcase-image" src={fileOf(art.back)} alt="" />, props.card.type === 'Base') : { preview: front }
+    // Which art it is, under it (the user, 2026-12-03: a promo's name especially)
+    return { ...shown, preview: <>{shown.preview}<div className="art-caption">{artLabel(art)}</div></> }
+  }
+  if (!arts || arts.length < 2) return null
+  const id = artCardId(props.card)
+  const current = chosenArt(arts, id, state)
+  const groups: CardArt[][] = []
+  for (const art of orderedArts(arts)) {
+    const group = groups.find((g) => g[0].set === art.set)
+    if (group) group.push(art)
+    else groups.push([art])
+  }
+  return (
+    <div className="art-dots" aria-label="Arts">
+      {groups.map((group) => (
+        <span className="art-set" key={group[0].set}>
+          {group.map((art) => (
+            <HoverPreview key={artKey(art)} enabled inline {...dotPreview(art)}>
+              <button
+                type="button"
+                className={`art-dot art-${art.variant.toLowerCase()}`}
+                aria-pressed={art === current}
+                aria-label={artLabel(art)}
+                onClick={() => pickArt(id, art)}
+              />
+            </HoverPreview>
+          ))}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 // One card of a Showcase: its image, and Flip for a leader's other side. code: shown with a
 // print run's code in place of the artist, drawn from its .json, as a Sealed event prints it.
 function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: boolean; code?: string }) {
@@ -2099,8 +2350,8 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
   const [back, setBack] = useState(false)
   const [prescient, setPrescient] = useState(false)
   const [foil, setFoil] = useState(false)
-  const file = back && card.back ? card.back : card.image
-  const src = asset(`${folder}/${fileUrl(file)}.jpg`)
+  const arts = useArts()
+  const src = artSrc(folder, card, back && !!card.back, arts)
   if (code && !back) {
     const drawn = <ShowcaseDrawn folder={folder} image={card.image} fallback={src} code={code} />
     return (
@@ -2125,7 +2376,7 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
     prescient ? (
       <ShowcaseDrawn folder={folder} image={card.image} fallback={asset(`${folder}/${fileUrl(name)}.jpg`)} prescient back={second} />
     ) : (
-      <img className="showcase-image" src={asset(`${folder}/${fileUrl(name)}.jpg`)} alt="" />
+      <img className="showcase-image" src={card.arts ? artSrc(folder, card, second, arts) : asset(`${folder}/${fileUrl(name)}.jpg`)} alt="" />
     )
   const foiled = (face: ReactNode) => (foil ? <div className="foil">{face}</div> : face)
   const sides = card.back
@@ -2178,6 +2429,7 @@ function ShowcaseItem(props: { folder: string; card: ShowcaseCard; preview: bool
           </button>
         </div>
       )}
+      <ArtDots card={card} />
       {card.back && (
         <div className="showroom-actions">
           <button className="button" type="button" onClick={() => setBack(!back)}>
@@ -3807,6 +4059,8 @@ type DeckCard = {
   pooled?: DeckEntry
   // The Community Deck Builder: a public card the Simulator doesn't play yet (not supported)
   notInPlay?: boolean
+  // A real card's arts, for its dots (SWU)
+  artCard?: { id?: string; image: string; type?: string; arts?: CardArt[] }
   // The same card drawn lighter, for the deck image; its Prescient face too when asked
   forImage?: (prescient?: boolean) => Promise<DeckCard>
 }
@@ -3883,7 +4137,16 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
   if (card.type === 'Base' && card.back && card.backAspects) {
     const sides = [
       { ...card, back: undefined, backAspects: undefined },
-      { ...card, id: (card.id ?? card.image) + BACK_SIDE, image: card.back, aspects: card.backAspects, back: undefined, backAspects: undefined },
+      {
+        ...card,
+        id: (card.id ?? card.image) + BACK_SIDE,
+        image: card.back,
+        aspects: card.backAspects,
+        back: undefined,
+        backAspects: undefined,
+        // Its arts' other sides
+        arts: card.arts?.flatMap((art) => (art.back ? [{ ...art, image: art.back, back: undefined }] : [])),
+      },
     ]
     return sides.map((side, index) => {
       const [deckCard] = deckCardOfShowcase(folder, side)
@@ -3908,11 +4171,16 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
     number: card.number,
     max: maxCopies(card.text ?? ''),
     facts: showcaseFacts(card),
-    face: <img className="showcase-image" src={src} alt={label} loading="lazy" />,
+    face: card.arts ? <ArtImage folder={folder} card={card} alt={label} /> : <img className="showcase-image" src={src} alt={label} loading="lazy" />,
     backFace:
       card.type === 'Leader' && card.back ? (
-        <img className="showcase-image" src={asset(`${folder}/${fileUrl(card.back)}.jpg`)} alt={card.backName ?? label} loading="lazy" />
+        card.arts ? (
+          <ArtImage folder={folder} card={card} back alt={card.backName ?? label} />
+        ) : (
+          <img className="showcase-image" src={asset(`${folder}/${fileUrl(card.back)}.jpg`)} alt={card.backName ?? label} loading="lazy" />
+        )
       ) : undefined,
+    ...(card.arts && { artCard: card }),
     prescientFace: canBePrescient(card.type) ? <ShowcasePrescient folder={folder} image={card.image} fallback={src} /> : undefined,
     prescientBackFace:
       card.type === 'Leader' && card.back ? (
@@ -3924,8 +4192,10 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
     {
       ...deckCard,
       forImage: async (prescient) => {
+        // The art shown now
+        const shownSrc = card.arts ? artSrc(folder, card, false) : src
         const image = new Image()
-        image.src = src
+        image.src = shownSrc
         await image.decode().catch(() => undefined)
         // The Prescient version drawn from the card's .json, its art loaded first
         const full = prescient && canBePrescient(card.type) ? await loadShowcaseCard(folder, card.image) : null
@@ -3937,7 +4207,7 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
         }
         return {
           ...deckCard,
-          face: <img className="showcase-image" src={src} alt={label} />,
+          face: <img className="showcase-image" src={shownSrc} alt={label} />,
           prescientFace: full ? <CardFace card={prescientOf(full)} /> : undefined,
         }
       },
@@ -4253,6 +4523,7 @@ function DeckPoolCard(props: {
           {count > 0 && <span className="deck-badge">{count}</span>}
         </button>
       </HoverPreview>
+      {card.artCard && <ArtDots card={card.artCard} />}
       {!choice && toggles && (toggles.prescient || toggles.foil) && (
         <div className="deck-printings">
           {toggles.prescient && (
@@ -4892,6 +5163,8 @@ const featuredCopy = (deck: Deck): FeaturedDeck => ({
   ...(deck.sideboard.length > 0 && { sideboard: deck.sideboard.map(({ id, count }) => ({ id, count })) }),
   ...(deck.tags?.length && { tags: deck.tags }),
   ...(deck.sidePlans?.length && { sidePlans: deck.sidePlans }),
+  ...(deck.arts && Object.keys(deck.arts).length && { arts: deck.arts }),
+  ...(deck.artVariant && { artVariant: deck.artVariant }),
 })
 // A deck still as its Featured version is: compared field by field, whatever order they come in
 // (the account's saved decks come back with each sideboard plan's fields sorted)
@@ -4903,6 +5176,7 @@ const isFeaturedAs = (deck: Deck, featured: FeaturedDeck) =>
     ...(featured.sideboard?.length ? { sideboard: featured.sideboard.map(({ id, count }) => ({ id, count })) } : { sideboard: undefined }),
     ...(!featured.tags?.length && { tags: undefined }),
     ...(!featured.sidePlans?.length && { sidePlans: undefined }),
+    ...(!(featured.arts && Object.keys(featured.arts).length) && { arts: undefined }),
   })
 type FeaturedDeck = {
   id: string
@@ -4914,6 +5188,9 @@ type FeaturedDeck = {
   sideboard?: { id: string; count: number }[]
   tags?: string[]
   sidePlans?: SidePlan[]
+  // Its arts (SWU): those picked, and its Default art
+  arts?: Record<string, string>
+  artVariant?: string
 }
 // pool SWU: the SWU tab's own Featured Decks (public/showcase/SWU/featured-decks.json, not in git)
 // onList: the Featured Decks as written, each time they are read (the Deck menu's " · Featured" marks)
@@ -5059,6 +5336,8 @@ function DeckBuilder(props: {
   const sourceName = sealed ? 'pool' : source
   // Signed in, the decks are the account's; otherwise this browser's
   const account = useAccount()
+  // Signed in, but the server not heard from yet: the account's decks are still to come
+  const signingIn = !!useSession() && !account
   const scope = deckScope(storageKey)
   const [decks, setDecks] = useState<Deck[]>(() => (account ? [] : loadDecks(storageKey)))
   const [deckState, setDeckState] = useState<'loading' | 'ready' | 'failed'>(account ? 'loading' : 'ready')
@@ -5093,10 +5372,15 @@ function DeckBuilder(props: {
   // The Featured Decks, for the mark on the decks still as they are there
   const [featuredList, setFeaturedList] = useState<FeaturedDeck[]>([])
   // Featured decks not yet in the list: added once the decks are known
+  // Not while signing in: added to this browser's decks then and marked seen, a new deck never
+  // reached the account's (Beige Ashe, the user, 2026-12-03). The account and this browser each
+  // keep the ones they have seen; an account's first list is this browser's, but for the decks
+  // only this browser's list got
   useEffect(() => {
-    if (!props.featured || deckState !== 'ready') return
+    if (!props.featured || deckState !== 'ready' || signingIn) return
     let live = true
-    const seenKey = `${storageKey ?? DECKS_KEY}.featured-seen`
+    const browserKey = `${storageKey ?? DECKS_KEY}.featured-seen`
+    const seenKey = account ? `${browserKey}.${account.user.id}` : browserKey
     fetch(asset(props.featured), { cache: 'no-cache' })
       .then((response) => (response.ok ? response.json() : []))
       .then((list: FeaturedDeck[]) => {
@@ -5104,21 +5388,37 @@ function DeckBuilder(props: {
         setFeaturedList(list)
         let seen: string[] = []
         try {
-          seen = JSON.parse(localStorage.getItem(seenKey) ?? '[]')
+          const own = localStorage.getItem(seenKey)
+          if (own !== null) seen = JSON.parse(own)
+          else if (account) {
+            const local = loadDecks(storageKey)
+            const strayed = (id: string) => local.some((d) => d.id === id) && !decks.some((d) => d.id === id)
+            seen = (JSON.parse(localStorage.getItem(browserKey) ?? '[]') as string[]).filter((id) => !strayed(id))
+          }
         } catch {}
         const added: Deck[] = list
           .filter((d) => d.id && !seen.includes(d.id) && !decks.some((saved) => saved.id === d.id))
-          .map((d) => ({ id: d.id, name: d.name, sets: [], leader: d.leader, base: d.base, cards: d.cards, sideboard: d.sideboard ?? [], tags: d.tags, sidePlans: d.sidePlans }))
+          .map((d) => ({ id: d.id, name: d.name, sets: [], leader: d.leader, base: d.base, cards: d.cards, sideboard: d.sideboard ?? [], tags: d.tags, sidePlans: d.sidePlans, arts: d.arts, artVariant: d.artVariant }))
         try {
           localStorage.setItem(seenKey, JSON.stringify([...new Set([...seen, ...list.map((d) => d.id)])]))
         } catch {}
-        if (added.length) saveDecks([...decks, ...added])
+        // On top, the newest first (the user, 2026-12-03)
+        // A copy still as its Featured version but for the arts the Featured one gained since (all
+        // made Hyperspace, the user, 2026-12-03): given them
+        const caughtUp = decks.map((saved) => {
+          const there = list.find((d) => d.id === saved.id)
+          if (!there || (!there.artVariant && !there.arts) || (saved.artVariant === there.artVariant && JSON.stringify(saved.arts ?? {}) === JSON.stringify(there.arts ?? {}))) return saved
+          const updated = { ...saved, artVariant: there.artVariant, arts: there.arts }
+          return isFeaturedAs(updated, there) && isFeaturedAs({ ...saved, artVariant: undefined, arts: undefined }, { ...there, artVariant: undefined, arts: undefined }) ? updated : saved
+        })
+        const changed = caughtUp.some((d, i) => d !== decks[i])
+        if (added.length || changed) saveDecks([...added.reverse(), ...caughtUp])
       })
       .catch(() => {})
     return () => {
       live = false
     }
-  }, [props.featured, deckState])
+  }, [props.featured, deckState, signingIn, account?.user.id])
   const [currentId, setCurrentId] = useRemembered(`${prefix}.current`, '')
   // On each time the Deck Builder opens: cards a deck can't play at their cost are left out
   const [onAspect, setOnAspect] = useState(true)
@@ -5200,7 +5500,30 @@ function DeckBuilder(props: {
   // A deck opened with cards in it shows only its cards ("In deck" on); a new, empty one all the
   // cards to build it from (the user, 2026-12-03). Only as a deck is opened: ticking it after stays
   const deckHasCards = deck.cards.length + deck.sideboard.length > 0
+  const latestDeck = useRef<{ deck: Deck; changeDeck: (next: Deck) => void } | null>(null)
   useEffect(() => setInDeckOnly(deckHasCards), [deck.id])
+  // The arts its cards are shown with, picked with their dots: kept with the deck
+  const artsKey = JSON.stringify(deck.arts ?? {})
+  useEffect(() => {
+    setDeckArts({
+      arts: deck.arts ?? {},
+      variant: deck.artVariant,
+      pick: (cardId, key) => {
+        const { deck: open, changeDeck: change } = latestDeck.current!
+        change({ ...open, arts: { ...open.arts, [cardId]: key } })
+      },
+      setVariant: (variant) => {
+        const { deck: open, changeDeck: change } = latestDeck.current!
+        change({ ...open, artVariant: variant })
+      },
+      clear: () => {
+        const { deck: open, changeDeck: change } = latestDeck.current!
+        const { arts: _, ...rest } = open
+        change(rest)
+      },
+    })
+  }, [deck.id, artsKey, deck.artVariant])
+  useEffect(() => () => setDeckArts(null), [])
 
   const saveDecks = (next: Deck[]) => {
     if (account) {
@@ -5230,6 +5553,8 @@ function DeckBuilder(props: {
     // The new deck opened for want of any, kept now that it has something
     if (!saved) setCurrentId(next.id)
   }
+  // For an art picked with a card's dots: the deck open now, and how to change it
+  latestDeck.current = { deck, changeDeck }
   // Every deck with changes, saved at once when leaving the page asks to
   const saveDrafts = (ids: string[]) => {
     if (account && deckState !== 'ready') {

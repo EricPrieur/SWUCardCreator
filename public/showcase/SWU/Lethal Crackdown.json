@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-030",
+  "frameId": "event-vigilance-villainy",
+  "name": "Lethal Crackdown",
+  "trait": "Tactic",
+  "text": "Defeat a non-leader unit. Deal damage to your base equal to that unit's power.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "IC27",
+  "number": "030",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TWI-041"
+  ]
+}

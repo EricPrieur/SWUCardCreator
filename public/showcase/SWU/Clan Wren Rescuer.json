@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-033",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Clan Wren Rescuer",
+  "trait": "Mandalorian, Trooper",
+  "text": "[When Played:] Give an Experience token to a unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 2,
+  "setCode": "IC27",
+  "number": "033",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SHD-040"
+  ]
+}

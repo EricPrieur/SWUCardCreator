@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-133",
+  "frameId": "upgrade-aggression",
+  "name": "Infiltrator's Skill",
+  "trait": "Learned",
+  "text": "Attached unit gains [Saboteur].",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "133",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-166"
+  ]
+}

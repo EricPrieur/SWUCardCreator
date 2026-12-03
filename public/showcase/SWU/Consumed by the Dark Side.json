@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-184",
+  "frameId": "event-villainy",
+  "name": "Consumed by the Dark Side",
+  "trait": "Force",
+  "text": "Give 2 Experience tokens to a unit, then deal 2 damage to it.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "IC27",
+  "number": "184",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-239"
+  ]
+}

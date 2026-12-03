@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-091",
+  "frameId": "unit-command",
+  "name": "Defenders of the Forest",
+  "trait": "Ewok",
+  "text": "[Ambush]\n[Overwhelm]",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "091",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "ASH-129"
+  ]
+}

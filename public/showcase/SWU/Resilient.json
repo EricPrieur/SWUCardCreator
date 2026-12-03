@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-052",
+  "frameId": "upgrade-vigilance",
+  "name": "Resilient",
+  "trait": "Innate",
+  "text": "",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "052",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-069",
+    "SHD-070"
+  ]
+}

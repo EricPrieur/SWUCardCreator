@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-096",
+  "frameId": "event-command",
+  "name": "Moment of Glory",
+  "trait": "Tactic",
+  "text": "Give a unit [+4/+4] for this phase.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "IC27",
+  "number": "096",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SHD-130"
+  ]
+}

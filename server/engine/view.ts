@@ -60,6 +60,8 @@ export type PlayerView = {
   defs: Record<string, CardDef & { script: ReturnType<typeof scriptStatus> }>
   // How the cards seen in this view look, those not plain, by card id
   printings: Record<string, Printing>
+  // The art each player's deck shows its cards with (SWU): seen by both
+  arts?: [Record<string, string>, Record<string, string>]
 }
 
 // watching: the game as a spectator sees it, from your seat but as neither player: no hand or
@@ -155,5 +157,6 @@ export function viewFor(state: GameState, you: PlayerId, watching = false): Play
     ),
     defs: Object.fromEntries([...named].map((id) => [id, { ...state.defs[id], script: scriptStatus(state.defs[id]) }])),
     printings: Object.fromEntries(Object.entries(state.printings ?? {}).filter(([id]) => seen.has(id))),
+    ...(state.arts && { arts: state.arts }),
   }
 }

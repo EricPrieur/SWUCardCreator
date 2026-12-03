@@ -112,7 +112,8 @@
           "swu-SEC-163": 1
         }
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "swudb-AjbssNCt",
@@ -234,7 +235,8 @@
           "swu-SEC-078": 3
         }
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "swudb-ffrxjspp",
@@ -318,7 +320,8 @@
         "id": "swu-IC27-163",
         "count": 2
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "hub-39226",
@@ -418,7 +421,8 @@
         "id": "swu-ASH-183",
         "count": 1
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "swudb-ColfjkRgfL",
@@ -506,7 +510,8 @@
         "id": "swu-JTL-151",
         "count": 3
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "melee-7f8bf77a",
@@ -590,7 +595,8 @@
         "id": "swu-LOF-128",
         "count": 2
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "melee-8b370119",
@@ -677,7 +683,8 @@
     ],
     "tags": [
       "Space"
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "melee-cfffb7b2",
@@ -764,7 +771,8 @@
     ],
     "tags": [
       "Space"
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "forge-cmx0d9hbr1hrd01pica3uojhf",
@@ -868,7 +876,8 @@
         "id": "swu-SEC-163",
         "count": 1
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "melee-cd665813",
@@ -982,7 +991,8 @@
         "id": "swu-JTL-143",
         "count": 1
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "hub-39567",
@@ -1096,7 +1106,8 @@
         "id": "swu-ASH-053",
         "count": 2
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "hub-39570",
@@ -1214,7 +1225,8 @@
         "id": "swu-IC27-165",
         "count": 2
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "forge-cmx5wds9y118c01o30e6zhj90",
@@ -1332,7 +1344,8 @@
         "id": "swu-SEC-204",
         "count": 2
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   },
   {
     "id": "swudb-tpxRhMaKy",
@@ -1420,6 +1433,7 @@
         "id": "swu-IC27-136",
         "count": 3
       }
-    ]
+    ],
+    "artVariant": "Hyperspace"
   }
 ]

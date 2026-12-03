@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-190",
+  "frameId": "unit-heroism",
+  "name": "Dilapidated Ski Speeder",
+  "trait": "Resistance, Vehicle, Speeder",
+  "text": "[When Played:] Deal 3 damage to this unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "190",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-248"
+  ]
+}

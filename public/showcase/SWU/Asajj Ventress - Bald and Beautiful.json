@@ -1,0 +1,27 @@
+{
+  "id": "swu-IC27-007",
+  "frameId": "leader-cunning-villainy",
+  "name": "Asajj Ventress",
+  "subtitle": "Bald and Beautiful",
+  "trait": "Force, Separatist, Sith",
+  "text": "[Action [Arrow]:] Attack with a unit. After completing this attack, if the attacker survived, you may ready a resource.",
+  "backText": "[Saboteur]\n[On Attack:] You may ready a resource.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "007",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

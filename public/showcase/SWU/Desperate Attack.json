@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-134",
+  "frameId": "event-aggression",
+  "name": "Desperate Attack",
+  "trait": "Tactic",
+  "text": "Attack with a damaged unit. It gets [+3/+0] for this attack.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "134",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SHD-179"
+  ]
+}

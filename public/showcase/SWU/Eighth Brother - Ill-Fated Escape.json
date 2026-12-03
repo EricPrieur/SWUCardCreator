@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-099",
+  "frameId": "unit-aggression-villainy",
+  "name": "Eighth Brother",
+  "subtitle": "Ill-Fated Escape",
+  "trait": "Force, Imperial, Inquisitor",
+  "text": "[When Defeated:] You may ready an [{Imperial}] unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "IC27",
+  "number": "099",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

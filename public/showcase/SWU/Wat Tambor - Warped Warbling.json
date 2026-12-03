@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-143",
+  "frameId": "unit-cunning-villainy",
+  "name": "Wat Tambor",
+  "subtitle": "Warped Warbling",
+  "trait": "Separatist, Official",
+  "text": "[Sentinel]\n[When Played:] You may attack with a unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 2,
+  "setCode": "IC27",
+  "number": "143",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

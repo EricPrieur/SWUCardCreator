@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-193",
+  "frameId": "event-heroism",
+  "name": "Coordinated Front",
+  "trait": "Plan",
+  "text": "You may give a ground unit [+2/+2] for this phase.\nYou may give a space unit [+2/+2] for this phase.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "IC27",
+  "number": "193",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "JTL-253"
+  ]
+}

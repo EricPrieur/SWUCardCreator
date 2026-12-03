@@ -5952,7 +5952,746 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Icons 2027 Commons and Uncommons (the user, 2026-12-03: all of the set supported) ---
+  {
+    card: 'swu-IC27-002',
+    name: "Rey",
+    subtitle: "In Balance",
+    text: "[Action [[1], Arrow]:] Give an Experience token to a damaged unit.",
+    backText: "[On Attack:] You may give an Experience token to a damaged unit.",
+    front: {
+      actions: [
+        {
+          label: 'give an Experience token to a damaged unit',
+          resources: 1,
+          exhaust: true,
+          can: (g) => all(g, (u) => u.damage > 0).length > 0,
+          run: (g, self) => {
+            const mine = friendly(g, self, (u) => u.damage > 0).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+            const pick = g.chooseOne(self.controller, 'Rey: give an Experience token to a damaged unit', all(g, (u) => u.damage > 0), { ai: mine[0] ?? 'help', source: self.def.id })
+            if (pick) g.giveToken(pick, 'Experience')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const mine = friendly(g, self, (u) => u.damage > 0).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Rey: you may give an Experience token to a damaged unit', all(g, (u) => u.damage > 0), { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-005',
+    name: "Darth Maul",
+    subtitle: "Mechanism of Menace",
+    text: "[Action [[1], Arrow]:] Deal 1 damage to a unit.",
+    backText: "[On Attack:] You may deal 1 damage to a unit.",
+    front: {
+      actions: [
+        {
+          label: 'deal 1 damage to a unit',
+          resources: 1,
+          exhaust: true,
+          can: (g) => all(g).length > 0,
+          run: (g, self) => {
+            const pick = g.chooseOne(self.controller, 'Darth Maul: deal 1 damage to a unit', all(g), { ai: bestHit(g, self, enemy(g, self), 1) ?? 'harm', source: self.def.id })
+            if (pick) g.damage(pick, 1, self)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const pick = g.chooseOne(self.controller, 'Darth Maul: you may deal 1 damage to a unit', all(g), { optional: true, ai: bestHit(g, self, enemy(g, self), 1) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-007',
+    name: "Asajj Ventress",
+    subtitle: "Bald and Beautiful",
+    text: "[Action [Arrow]:] Attack with a unit. After completing this attack, if the attacker survived, you may ready a resource.",
+    backText: "[Saboteur]\n[On Attack:] You may ready a resource.",
+    front: {
+      actions: [
+        {
+          label: 'attack with a unit, then ready a resource',
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => g.canAttack(u.id)).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = friendly(g, self, (u) => g.canAttack(u.id))
+            const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+            const pick = g.chooseOne(p, 'Asajj Ventress: attack with a unit', ids, { ai: strongest, source: self.def.id })
+            if (!pick || !g.attackWith(pick) || !g.unit(pick)) return
+            if (g.player(p).resources.some((r) => r.exhausted) && g.may(p, 'Asajj Ventress: the attacker survived. Ready a resource?', { yes: 'Ready a resource', source: self.def.id })) g.readyResource(p)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        if (g.player(p).resources.some((r) => r.exhausted) && g.may(p, 'Asajj Ventress: you may ready a resource', { yes: 'Ready a resource', source: self.def.id })) g.readyResource(p)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-016',
+    name: "Rune Haako",
+    subtitle: "Scheming Second",
+    text: "[When Played:] If a friendly unit was defeated this phase, you may give a unit -1/-1 for this phase.",
+    front: {
+      whenPlayed: (g, self) => {
+        if (!g.fellThisPhase(self.controller, () => true)) return
+        const pick = g.chooseOne(self.controller, 'Rune Haako: you may give a unit -1/-1 for this phase', all(g), { optional: true, ai: bestHit(g, self, enemy(g, self), 1) ?? 'harm', source: self.def.id })
+        if (pick) g.buff(pick, -1, -1, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-022',
+    name: "Moff Gideon",
+    subtitle: "Cold Calling",
+    text: "If a friendly unit was defeated this phase, this unit costs [2] less to play.",
+    front: {
+      costsLessSelf: (g, p) => (g.fellThisPhase(p, () => true) ? 2 : 0),
+    },
+  },
+  {
+    card: 'swu-IC27-027',
+    name: "AT-AT Suppressor",
+    text: "[When Played:] Exhaust all ground units.",
+    front: {
+      whenPlayed: (g) => {
+        for (const id of all(g, (u) => u.arena === 'ground')) g.exhaust(id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-030',
+    name: "Lethal Crackdown",
+    text: "Defeat a non-leader unit. Deal damage to your base equal to that unit's power.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const ids = all(g, (u) => !g.isLeader(u))
+        // The AI defeats the enemy's dearest unit, the weakest of those on a tie (less damage back)
+        const target = enemy(g, self, (u) => !g.isLeader(u)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!) || g.power(g.unit(a)!) - g.power(g.unit(b)!))[0]
+        const pick = g.chooseOne(p, 'Lethal Crackdown: defeat a non-leader unit (its power is dealt to your base)', ids, { ai: target ?? 'harm', source: self.def.id })
+        const unit = pick ? g.unit(pick) : undefined
+        if (!unit) return
+        const power = g.power(unit)
+        g.defeat(unit.id, self)
+        g.damage(baseOf(p), power)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-033',
+    name: "Clan Wren Rescuer",
+    text: "[When Played:] Give an Experience token to a unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const pick = g.chooseOne(self.controller, 'Clan Wren Rescuer: give an Experience token to a unit', all(g), { ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-034',
+    name: "Obi-Wan's Interceptor",
+    subtitle: "Nothing Too Fancy",
+    text: "Other friendly [{Republic}] units get +0/+1.",
+    front: {
+      gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller && g.hasTrait(unit, 'Republic') ? { hp: 1 } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-036',
+    name: "Concord Dawn Interceptors",
+    text: "[Sentinel]\nThis unit gets [+2/+0] while defending.",
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && g.state.attack?.target === self.id ? { power: 2 } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-040',
+    name: "Rose Tico",
+    subtitle: "In the Fight",
+    text: "[Shielded]\n[On Attack:] You may give a Shield token to another [{Resistance}] unit.",
+    front: {
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && g.hasTrait(u, 'Resistance'))
+        const mine = friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Resistance') && g.tokens(u.id, 'Shield') === 0)
+        const pick = g.chooseOne(self.controller, 'Rose Tico: you may give a Shield token to another Resistance unit', ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-046',
+    name: "Vigilant Defense",
+    text: "Give a friendly unit +0/+3 and [Sentinel] for this phase.\nHeal 3 damage from a friendly unit or base.\nDefeat an enemy unit with 3 or less remaining HP.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const guard = g.chooseOne(p, 'Vigilant Defense: give a friendly unit +0/+3 and Sentinel for this phase', friendly(g, self), { ai: 'help', source: self.def.id })
+        if (guard) {
+          g.buff(guard, 0, 3, 'phase')
+          g.grant(guard, { sentinel: true }, 'phase')
+        }
+        const hurt = friendly(g, self, (u) => u.damage > 0).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)
+        const heal = g.chooseOne(p, 'Vigilant Defense: heal 3 damage from a friendly unit or base', [...friendly(g, self), baseOf(p)], {
+          ai: hurt.length && g.unit(hurt[0])!.damage >= Math.min(3, g.player(p).base.damage) ? hurt[0] : baseOf(p),
+          source: self.def.id,
+        })
+        if (heal) g.heal(heal, 3, self)
+        const weak = enemy(g, self, (u) => g.hp(u) - u.damage <= 3)
+        const dearest = [...weak].sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const kill = g.chooseOne(p, 'Vigilant Defense: defeat an enemy unit with 3 or less remaining HP', weak, { ai: dearest, source: self.def.id })
+        if (kill) g.defeat(kill, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-049',
+    name: "Dexter Jettster",
+    subtitle: "OBI-WANNNN!!!",
+    text: "[On Attack:] You may pay [1]. If you do, look at the top 3 cards of your deck. Put any number of them on the bottom of your deck and the rest on top in any order.",
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        if (!g.player(p).deck.length || !g.canPay(p, 1)) return
+        if (!g.may(p, 'Dexter Jettster: you may pay 1 to look at the top 3 cards of your deck', { yes: 'Pay 1', source: self.def.id })) return
+        if (!g.pay(p, 1)) return
+        const top = g.top(p, 3)
+        // The AI puts on the bottom what it can't pay for soon
+        const far = top.filter((c) => g.def(c).cost > g.player(p).resources.length + 2).map((c) => c.id)
+        const bottom = g.choose(p, 'Dexter Jettster: put any number of them on the bottom of your deck', top.map((c) => c.id), {
+          min: 0,
+          max: top.length,
+          ai: far.length ? `ids:${far.join(',')}` : 'none',
+          seen: top.map((c) => c.id),
+          source: self.def.id,
+        })
+        for (const id of bottom) g.toBottom(p, id)
+        // The rest on top, in the order picked: the first picked ends on top
+        let rest = top.map((c) => c.id).filter((id) => !bottom.includes(id))
+        const order: string[] = []
+        while (rest.length > 1) {
+          const next = g.chooseOne(p, 'Dexter Jettster: the next card from the top of your deck', rest, { ai: 'best', source: self.def.id }) ?? rest[0]
+          order.push(next)
+          rest = rest.filter((id) => id !== next)
+        }
+        order.push(...rest)
+        for (const id of [...order].reverse()) g.toTop(p, id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-050',
+    name: "Rotunda Senate Guards",
+    text: "While this unit is undamaged, it gains [Sentinel].",
+    front: {
+      gives: (_g, self, unit) => (unit.id === self.id && unit.damage === 0 ? { keywords: { sentinel: true } } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-053',
+    name: "Disciples' Devotion",
+    text: "While attached unit is exhausted, it gains [Sentinel].",
+    front: {
+      gives: (_g, self, unit) => (unit.id === self.attachedTo && unit.exhausted ? { keywords: { sentinel: true } } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-054',
+    name: "Moment of Peace",
+    text: "Give a Shield token to a unit.",
+    front: {
+      play: (g, self) => {
+        const pick = g.chooseOne(self.controller, 'Moment of Peace: give a Shield token to a unit', all(g), { ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-055',
+    name: "Betrayed Trust",
+    text: "Choose an enemy unit. For this phase, that unit can't deal combat damage.",
+    front: {
+      play: (g, self) => {
+        const strongest = enemy(g, self).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, "Betrayed Trust: choose an enemy unit; it can't deal combat damage this phase", enemy(g, self), { ai: strongest, source: self.def.id })
+        if (pick) g.muteCombat(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-069',
+    name: "Apology Accepted",
+    text: "Defeat a friendly unit. You may give 2 Experience tokens to a unit.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        // The AI gives up its least: a token first, then the cheapest, weakest unit
+        const least = friendly(g, self, (u) => !g.isLeader(u)).sort(
+          (a, b) => Number(!g.def(g.unit(b)!).token) - Number(!g.def(g.unit(a)!).token) || g.cost(g.unit(a)!) - g.cost(g.unit(b)!) || g.power(g.unit(a)!) - g.power(g.unit(b)!),
+        )[0]
+        const gone = g.chooseOne(p, 'Apology Accepted: defeat a friendly unit', friendly(g, self), { ai: least ?? 'harm', source: self.def.id })
+        if (gone) g.defeat(gone, self)
+        const pick = g.chooseOne(p, 'Apology Accepted: you may give 2 Experience tokens to a unit', all(g), { optional: true, ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience', 2)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-072',
+    name: "Lor San Tekka",
+    subtitle: "Secret Keeper",
+    text: "[When Defeated:] You may give an Experience token to a [{Unique}] unit.",
+    front: {
+      whenDefeated: (g, self) => {
+        const ids = all(g, (u) => !!g.def(u).unique)
+        const mine = friendly(g, self, (u) => !!g.def(u).unique)
+        const pick = g.chooseOne(self.controller, 'Lor San Tekka: you may give an Experience token to a unique unit', ids, { optional: true, ai: mine.length ? 'help' : 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-085',
+    name: "Inspiring Mentor",
+    text: "Attach to a non-[{Vehicle}] unit.\nAttached unit gains: \"[On Attack/When Defeated:] Give an Experience token to another friendly unit.\"",
+    front: {
+      attachedOnAttack: (g, self) => mentor(g, self),
+      attachedWhenDefeated: (g, self) => mentor(g, self),
+    },
+  },
+  {
+    card: 'swu-IC27-088',
+    name: "Senator's Aide",
+    text: "While you have the initiative, this unit gets [+2/+0].",
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && g.state.initiative === self.controller ? { power: 2 } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-089',
+    name: "Maz Kanata",
+    subtitle: "It Calls to You",
+    text: "[Hidden]\n[When you resource a card:] Give an Experience token to this unit.",
+    front: {
+      whenYouResource: (g, self) => g.giveToken(self.id, 'Experience'),
+    },
+  },
+  {
+    card: 'swu-IC27-090',
+    name: "Homestead Militia",
+    text: "While you control 6 or more resources, this unit gains [Sentinel].",
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && g.player(self.controller).resources.length >= 6 ? { keywords: { sentinel: true } } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-092',
+    name: "Resupply Carrier",
+    text: "[When Played:] You may resource the top card of your deck.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (g.player(p).deck.length && g.may(p, 'Resupply Carrier: you may resource the top card of your deck', { yes: 'Resource it', source: self.def.id })) g.resourceFromDeck(p)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-094',
+    name: "Dogfight",
+    text: "Attack with a unit, even if it's exhausted. That unit can't attack bases for this attack.",
+    front: {
+      play: (g, self) => {
+        const ids = friendly(g, self, (u) => g.canAttack(u.id, { exhausted: true, noBases: true }))
+        const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, "Dogfight: attack with a unit, even if it's exhausted (not a base)", ids, { ai: strongest, source: self.def.id })
+        if (pick) g.attackWith(pick, { exhausted: true, noBases: true })
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-095',
+    name: "Tandem Assault",
+    text: "Attack with a space unit. If you do, attack with a ground unit, and that ground unit gets [+2/+0] for this attack.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const strongest = (ids: string[]) => [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const ships = friendly(g, self, (u) => u.arena === 'space' && g.canAttack(u.id))
+        const ship = g.chooseOne(p, 'Tandem Assault: attack with a space unit', ships, { ai: strongest(ships), source: self.def.id })
+        if (!ship || !g.attackWith(ship)) return
+        const troops = friendly(g, self, (u) => u.arena === 'ground' && g.canAttack(u.id))
+        const troop = g.chooseOne(p, 'Tandem Assault: attack with a ground unit (+2/+0)', troops, { ai: strongest(troops), source: self.def.id })
+        if (troop) g.attackWith(troop, { power: 2 })
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-096',
+    name: "Moment of Glory",
+    text: "Give a unit [+4/+4] for this phase.",
+    front: {
+      play: (g, self) => {
+        const pick = g.chooseOne(self.controller, 'Moment of Glory: give a unit +4/+4 for this phase', all(g), { ai: 'help', source: self.def.id })
+        if (pick) g.buff(pick, 4, 4, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-099',
+    name: "Eighth Brother",
+    subtitle: "Ill-Fated Escape",
+    text: "[When Defeated:] You may ready an [{Imperial}] unit.",
+    front: {
+      whenDefeated: (g, self) => {
+        const ids = all(g, (u) => g.hasTrait(u, 'Imperial'))
+        const tired = friendly(g, self, (u) => u.exhausted && g.hasTrait(u, 'Imperial')).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Eighth Brother: you may ready an Imperial unit', ids, { optional: true, ai: tired[0] ?? 'none', source: self.def.id })
+        if (pick) g.ready(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-100',
+    name: "Special Forces TIE Fighter",
+    text: "[When Played:] If an opponent controls more space units than you, ready this unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        if (enemy(g, self, (u) => u.arena === 'space').length > friendly(g, self, (u) => u.arena === 'space').length) g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-108',
+    name: "Savage Opress",
+    subtitle: "Monster",
+    text: "[When Played:] If you control fewer units than an opponent, ready this unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        if (friendly(g, self).length < enemy(g, self).length) g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-111',
+    name: "Battle Fury",
+    text: "Attached unit gains: \"[On Attack:] Discard a card from your hand.\"",
+    front: {
+      attachedOnAttack: (g, self) => {
+        g.discardChosen(self.controller, 1, 'Battle Fury: discard a card from your hand', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-118',
+    name: "Jedi Knight",
+    text: "[When Played:] If you have the initiative, deal 2 damage to an enemy ground unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.state.initiative !== self.controller) return
+        const ids = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, 'Jedi Knight: deal 2 damage to an enemy ground unit', ids, { ai: bestHit(g, self, ids, 2) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-132',
+    name: "Insurgent Saboteurs",
+    text: "[Saboteur]\n[On Attack:] You may defeat an upgrade.",
+    front: {
+      onAttack: (g, self) => {
+        const ups = g.upgrades().filter((u) => u.unit)
+        // The AI defeats an enemy's upgrade, a card before a token
+        const theirs = ups.filter((u) => u.controller !== self.controller).sort((a, b) => Number(!!g.def(a).token) - Number(!!g.def(b).token))
+        const pick = g.chooseOne(self.controller, 'Insurgent Saboteurs: you may defeat an upgrade', ups.map((u) => u.id), { optional: true, ai: theirs[0]?.id ?? 'none', source: self.def.id })
+        if (pick) g.defeatUpgrade(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-134',
+    name: "Desperate Attack",
+    text: "Attack with a damaged unit. It gets [+3/+0] for this attack.",
+    front: {
+      play: (g, self) => {
+        const ids = friendly(g, self, (u) => u.damage > 0 && g.canAttack(u.id))
+        const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Desperate Attack: attack with a damaged unit (+3/+0)', ids, { ai: strongest, source: self.def.id })
+        if (pick) g.attackWith(pick, { power: 3 })
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-137',
+    name: "Kintan Intimidator",
+    text: "[On Attack:] Exhaust the defending unit.",
+    front: {
+      onAttack: (g, self) => {
+        const target = self.attack?.target
+        if (target && target !== 'base' && g.unit(target)) g.exhaust(target)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-139',
+    name: "Bib Fortuna",
+    subtitle: "Jabba's Majordomo",
+    text: "[Shielded]\n[Action [Arrow]:] Play an event from your hand. It costs [1] less.",
+    front: {
+      actions: [
+        {
+          label: 'play an event from your hand for 1 less',
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).hand.some((c) => g.def(c).type === 'event' && g.canPlay(self.controller, c.id, { discount: 1 })),
+          run: (g, self) => {
+            const p = self.controller
+            const ids = g.player(p).hand.filter((c) => g.def(c).type === 'event' && g.canPlay(p, c.id, { discount: 1 })).map((c) => c.id)
+            const pick = g.chooseOne(p, 'Bib Fortuna: play an event from your hand (it costs 1 less)', ids, { ai: 'best', source: self.def.id })
+            if (pick) g.playCard(p, pick, { discount: 1 })
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-IC27-140',
+    name: "Separatist Commando",
+    text: "While you control another [{Separatist}] unit, this unit gains [Raid 2].",
+    front: {
+      gives: (g, self, unit) =>
+        unit.id === self.id && friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Separatist')).length > 0 ? { keywords: { raid: 2 } } : undefined,
+    },
+  },
+  {
+    card: 'swu-IC27-143',
+    name: "Wat Tambor",
+    subtitle: "Warped Warbling",
+    text: "[Sentinel]\n[When Played:] You may attack with a unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = friendly(g, self, (u) => g.canAttack(u.id))
+        const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Wat Tambor: you may attack with a unit', ids, { optional: true, ai: strongest ?? 'none', source: self.def.id })
+        if (pick) g.attackWith(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-150',
+    name: "Frozen in Carbonite",
+    text: "Attach to a non-leader unit.\nAttached unit can't ready.\n[When Played:] Exhaust attached unit.",
+    front: {
+      attachedCantReady: true,
+      whenPlayed: (g, self) => {
+        if (self.attachedTo) g.exhaust(self.attachedTo)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-154',
+    name: "Grogu",
+    subtitle: "Irresistible",
+    text: "[Action [Arrow]:] Exhaust an enemy unit.",
+    front: {
+      actions: [
+        {
+          label: 'exhaust an enemy unit',
+          exhaust: true,
+          can: (g, self) => enemy(g, self, (u) => !u.exhausted).length > 0,
+          run: (g, self) => {
+            const ids = enemy(g, self, (u) => !u.exhausted)
+            const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+            const pick = g.chooseOne(self.controller, 'Grogu: exhaust an enemy unit', enemy(g, self), { ai: strongest ?? 'harm', source: self.def.id })
+            if (pick) g.exhaust(pick)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-IC27-156',
+    name: "J-Type Nubian Starship",
+    text: "[When Played:] Draw a card.\n[When Defeated:] Discard a card from your hand.",
+    front: {
+      whenPlayed: (g, self) => g.draw(self.controller, 1),
+      whenDefeated: (g, self) => {
+        g.discardChosen(self.controller, 1, 'J-Type Nubian Starship: discard a card from your hand', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-162',
+    name: "Chewbacca",
+    subtitle: "Cool Backpack",
+    text: "[Sentinel]\nWhile this unit is damaged, he gets +4/+0.",
+    front: {
+      gives: (_g, self, unit) => (unit.id === self.id && unit.damage > 0 ? { power: 4 } : undefined),
+    },
+  },
+  {
+    card: 'swu-IC27-174',
+    name: "Preparation",
+    text: "[When Played:] Exhaust attached unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        if (self.attachedTo) g.exhaust(self.attachedTo)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-175',
+    name: "Shoot First",
+    text: "Attack with a unit. It gets [+1/+0] for this attack and deals its combat damage before the defending unit.",
+    front: {
+      play: (g, self) => {
+        const ids = friendly(g, self, (u) => g.canAttack(u.id))
+        const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Shoot First: attack with a unit (+1/+0, its combat damage first)', ids, { ai: strongest, source: self.def.id })
+        if (pick) g.attackWith(pick, { power: 1, firstStrike: true })
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-177',
+    name: "Force Illusion",
+    text: "Exhaust an enemy unit. A friendly unit gains [Sentinel] for this phase.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const ready = enemy(g, self, (u) => !u.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const foe = g.chooseOne(p, 'Force Illusion: exhaust an enemy unit', enemy(g, self), { ai: ready[0] ?? 'harm', source: self.def.id })
+        if (foe) g.exhaust(foe)
+        const guard = g.chooseOne(p, 'Force Illusion: a friendly unit gains Sentinel for this phase', friendly(g, self), { ai: 'help', source: self.def.id })
+        if (guard) g.grant(guard, { sentinel: true }, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-184',
+    name: "Consumed by the Dark Side",
+    text: "Give 2 Experience tokens to a unit, then deal 2 damage to it.",
+    front: {
+      play: (g, self) => {
+        // The AI: a friendly unit with a Shield token (it takes no damage), else its strongest that survives
+        const mine = friendly(g, self, (u) => g.hp(u) - u.damage > 0).sort(
+          (a, b) => g.tokens(b, 'Shield') - g.tokens(a, 'Shield') || g.power(g.unit(b)!) - g.power(g.unit(a)!),
+        )
+        const pick = g.chooseOne(self.controller, 'Consumed by the Dark Side: give 2 Experience tokens to a unit, then deal 2 damage to it', all(g), { ai: mine[0] ?? 'harm', source: self.def.id })
+        if (!pick) return
+        g.giveToken(pick, 'Experience', 2)
+        g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-185',
+    name: "I Am Your Father",
+    text: "Deal 7 damage to an enemy unit unless its controller says \"no.\" If they do, draw 3 cards.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        const dearest = enemy(g, self).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const pick = g.chooseOne(p, 'I Am Your Father: choose an enemy unit to deal 7 damage to', enemy(g, self), { ai: dearest ?? 'harm', source: self.def.id })
+        const unit = pick ? g.unit(pick) : undefined
+        if (!unit) return
+        // The AI says "no" to save a unit 7 damage would defeat that is worth more than 3 cards to
+        // them: a leader, or one that cost 5 or more
+        const lost = g.hp(unit) - unit.damage <= 7 && g.tokens(unit.id, 'Shield') === 0
+        const no = g.may(foe, `I Am Your Father: say "no"? ${g.name(unit.id)} takes no damage, but ${g.player(p).name} draws 3 cards`, {
+          yes: 'Say "no" (they draw 3)',
+          no: 'Take 7 damage',
+          ai: lost && (g.cost(unit) >= 5 || g.isLeader(unit)),
+          // Played out, 3 cards in the other hand barely count: the rule of thumb decides
+          firm: true,
+          source: self.def.id,
+        })
+        if (no) g.draw(p, 3)
+        else g.damage(unit.id, 7, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-190',
+    name: "Dilapidated Ski Speeder",
+    text: "[When Played:] Deal 3 damage to this unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        g.damage(self.id, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-191',
+    name: "Medical Frigate",
+    text: "[On Attack:] You may heal 2 damage from another unit.",
+    front: {
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && u.damage > 0)
+        const hurt = friendly(g, self, (u) => u.id !== self.id && u.damage > 0).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)
+        const pick = g.chooseOne(self.controller, 'Medical Frigate: you may heal 2 damage from another unit', ids, { optional: true, ai: hurt[0] ?? 'none', source: self.def.id })
+        if (pick) g.heal(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-193',
+    name: "Coordinated Front",
+    text: "You may give a ground unit [+2/+2] for this phase.\nYou may give a space unit [+2/+2] for this phase.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        for (const arena of ['ground', 'space'] as const) {
+          const ids = all(g, (u) => u.arena === arena)
+          const pick = g.chooseOne(p, `Coordinated Front: you may give a ${arena} unit +2/+2 for this phase`, ids, {
+            optional: true,
+            ai: friendly(g, self, (u) => u.arena === arena).length ? 'help' : 'none',
+            source: self.def.id,
+          })
+          if (pick) g.buff(pick, 2, 2, 'phase')
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-194',
+    name: "You're My Only Hope",
+    text: "Look at the top card of your deck. You may play it. It costs [5] less. If your base has 5 or less remaining HP, you may play it for free instead.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const [card] = g.top(p, 1)
+        if (!card) return
+        const base = g.player(p).base
+        const free = g.def(base).hp - base.damage <= 5
+        g.log(`${g.player(p).name} looks at the top card of their deck`, p)
+        const options = free ? { free: true } : { discount: 5 }
+        g.mayPlay(p, card.id, `You're My Only Hope: play ${g.def(card).name}${free ? ' for free' : ' for 5 less'}?`, { ...options, source: self.def.id })
+      },
+    },
+  },
 ]
+
+// Inspiring Mentor's "[On Attack/When Defeated:] Give an Experience token to another friendly unit.": the
+// unit's friends, not the unit it is on (gone, as it is defeated)
+function mentor(g: Game, self: Self) {
+  const ids = friendly(g, self, (u) => u.id !== self.attachedTo)
+  const pick = g.chooseOne(self.controller, 'Inspiring Mentor: give an Experience token to another friendly unit', ids, { ai: 'help', source: self.def.id })
+  if (pick) g.giveToken(pick, 'Experience')
+}
 
 // Icons 2027 helpers
 

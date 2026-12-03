@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-118",
+  "frameId": "unit-aggression-heroism",
+  "name": "Jedi Knight",
+  "trait": "Force, Jedi",
+  "text": "[When Played:] If you have the initiative, deal 2 damage to an enemy ground unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "118",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "LOF-145"
+  ]
+}

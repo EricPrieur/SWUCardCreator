@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-050",
+  "frameId": "unit-vigilance",
+  "name": "Rotunda Senate Guards",
+  "trait": "Republic, Trooper",
+  "text": "While this unit is undamaged, it gains [Sentinel].",
+  "unique": false,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "IC27",
+  "number": "050",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SEC-063"
+  ]
+}

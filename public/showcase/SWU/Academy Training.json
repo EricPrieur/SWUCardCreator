@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-093",
+  "frameId": "upgrade-command",
+  "name": "Academy Training",
+  "trait": "Learned",
+  "text": "",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "IC27",
+  "number": "093",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-120"
+  ]
+}

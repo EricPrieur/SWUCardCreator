@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-175",
+  "frameId": "event-cunning",
+  "name": "Shoot First",
+  "trait": "Trick",
+  "text": "Attack with a unit. It gets [+1/+0] for this attack and deals its combat damage before the defending unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "IC27",
+  "number": "175",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-217"
+  ]
+}

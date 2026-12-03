@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-192",
+  "frameId": "unit-heroism-space",
+  "name": "Eta-2 Light Interceptor",
+  "trait": "Republic, Vehicle, Fighter",
+  "text": "[Restore 2]",
+  "unique": false,
+  "cost": 5,
+  "power": 3,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "192",
+  "rarity": "C",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TWI-244"
+  ]
+}

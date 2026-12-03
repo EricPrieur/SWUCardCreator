@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-108",
+  "frameId": "unit-aggression-villainy",
+  "name": "Savage Opress",
+  "subtitle": "Monster",
+  "trait": "Force, Night, Underworld",
+  "text": "[When Played:] If you control fewer units than an opponent, ready this unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 7,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "108",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "TWI-137"
+  ]
+}

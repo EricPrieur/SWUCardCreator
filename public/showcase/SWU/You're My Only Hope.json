@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-194",
+  "frameId": "event-heroism",
+  "name": "You're My Only Hope",
+  "trait": "Gambit",
+  "text": "Look at the top card of your deck. You may play it. It costs [5] less. If your base has 5 or less remaining HP, you may play it for free instead.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "IC27",
+  "number": "194",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-246"
+  ]
+}

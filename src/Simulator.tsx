@@ -80,6 +80,8 @@ type SetCards = {
   setOf?: Record<string, string>
   // A community card's set's card back, an image id, when its maker gave the set one
   backOf?: Record<string, string>
+  // SWU: each card's arts, "SET-NUMBER" to its sides' images, the default one first
+  arts?: Record<string, { key: string; variant: string; image: string; back?: string }[]>
 }
 // A card's Prescient image: a community card's, kept on the server; DUNE's, drawn from its card
 const hasPrescient = (set: SetCards, id: string) => !!(set.prescient?.[id] || set.cards[id])
@@ -92,7 +94,16 @@ export async function loadSet(folder = SET): Promise<SetCards> {
   // Asked again of the server each time, so a new export shows at once
   const response = await fetch(asset(`/showcase/${folder}/showcase.json`), { cache: 'no-cache' })
   if (!response.ok) throw new Error(`The ${folder} set isn't exported`)
-  const entries: { image: string; back?: string }[] = (await response.json()).cards
+  const entries: { image: string; back?: string; arts?: { set: string; number: string; variant: string; image: string; back?: string }[] }[] = (await response.json()).cards
+  // The Default art the Deck Builder shows (Hyperspace, or Normal), for the cards a deck didn't pick
+  const variant = (() => {
+    try {
+      return localStorage.getItem('swu.artVariant') ?? 'Hyperspace'
+    } catch {
+      return 'Hyperspace'
+    }
+  })()
+  const artPath = (file: string) => asset(`/showcase/${folder}/${file.split('/').map(encodeURIComponent).join('/')}`)
   const cards = await Promise.all(
     entries.map(async (entry) => {
       const saved = await fetch(asset(`/showcase/${folder}/${entry.image}.json`), { cache: 'no-cache' })
@@ -106,6 +117,12 @@ export async function loadSet(folder = SET): Promise<SetCards> {
     if (!d) continue
     set.defs.push(d)
     set.images[d.id] = { image: path(entry.image)!, back: path(entry.back) }
+    if (entry.arts?.length) {
+      const arts = entry.arts.map((art) => ({ key: `${art.set}-${art.number}`, variant: art.variant, image: artPath(art.image), back: art.back && artPath(art.back) }))
+      const shown = arts.find((art) => art.variant === variant) ?? arts.find((art) => art.variant === 'Normal') ?? arts[0]
+      ;(set.arts ??= {})[d.id] = [shown, ...arts.filter((art) => art !== shown)]
+      set.images[d.id] = { image: shown.image, back: shown.back ?? path(entry.back) }
+    }
     const inSet = (art?: { src?: string }) => (art?.src ? { zoom: 1, x: 0, y: 0, ...art, src: asset(`/showcase/${SET}/${art.src}`) } : undefined)
     const saved = card as unknown as Card
     set.cards[d.id] = { ...saved, art: inSet(saved.art), prescient: saved.prescient && { ...saved.prescient, art: inSet(saved.prescient.art) } }
@@ -114,6 +131,12 @@ export async function loadSet(folder = SET): Promise<SetCards> {
     if (second && entry.back) {
       set.defs.push(second)
       set.images[second.id] = { image: path(entry.back)! }
+      // Its arts' other sides
+      const backs = set.arts?.[d.id]?.flatMap((art) => (art.back ? [{ ...art, image: art.back, back: undefined }] : []))
+      if (backs?.length) {
+        set.arts![second.id] = backs
+        set.images[second.id] = { image: backs[0].image }
+      }
     }
   }
   return set
@@ -262,11 +285,24 @@ function deckList(deck: Deck, set: SetCards) {
     const kinds = (['prescient', 'foil', 'prescient-foil'] as const).flatMap((kind) => Array(entry.versions?.[kind] ?? 0).fill(kind) as Printing[])
     return [...kinds, ...Array(Math.max(0, entry.count - kinds.length)).fill(null)].slice(0, entry.count) as (Printing | null)[]
   })
+  // The art of each card it plays (SWU): the one picked, else its Default art's (none: the
+  // viewer's), so an opponent sees what its player does
+  const own = [...new Set([deck.leader, deck.base, ...entries.map((entry) => entry.id)].flatMap((id) => (id ? [id.replace(BACK_SIDE, '')] : [])))]
+  const arts = Object.fromEntries(
+    own.flatMap((id) => {
+      const picked = deck.arts?.[id]
+      const choices = set.arts?.[id]
+      const fallback = deck.artVariant && choices ? (choices.find((a) => a.variant === deck.artVariant) ?? choices.find((a) => a.variant === 'Normal')) : undefined
+      const key = picked && choices?.some((a) => a.key === picked) ? picked : fallback?.key
+      return key ? [[id, key]] : []
+    }),
+  )
   return {
     leader: deck.leader as string,
     base: deck.base as string,
     deck: entries.flatMap((entry) => Array(entry.count).fill(entry.id) as string[]),
     ...(printings.some(Boolean) && { printings }),
+    ...(Object.keys(arts).length && { arts }),
   }
 }
 
@@ -430,9 +466,19 @@ function DeckMenu(props: {
   )
 }
 
+// A card's images as a deck shows it: the art it picked for it (SWU), else the set's
+function deckImages(set: SetCards, deck: Deck, id: string) {
+  const key = deck.arts?.[id.replace(BACK_SIDE, '')]
+  const choices = set.arts?.[id]
+  const art =
+    (key ? choices?.find((a) => a.key === key) : undefined) ??
+    (deck.artVariant ? (choices?.find((a) => a.variant === deck.artVariant) ?? choices?.find((a) => a.variant === 'Normal')) : undefined)
+  return art ? { image: art.image, back: art.back ?? set.images[id]?.back } : set.images[id]
+}
+
 // A deck's leader, both its sides, beside the open deck menu
 function LeaderPreview(props: { deck: SavedDeck; set: SetCards; side: 'me' | 'opp' }) {
-  const images = props.deck.leader ? props.set.images[props.deck.leader] : undefined
+  const images = props.deck.leader ? deckImages(props.set, props.deck, props.deck.leader) : undefined
   if (!images) return null
   // The deck's cards, each once with its copies
   const counts = new Map<string, number>()
@@ -510,7 +556,7 @@ function DeckPicker(props: {
         <>
           <div className="sim-seat-cards">
             {[chosen.leader as string, chosen.base as string].map((id) => (
-              <img key={id} src={img(set.images[id].image)} alt="" />
+              <img key={id} src={img(deckImages(set, chosen, id).image)} alt="" />
             ))}
           </div>
           <p>{deckList(chosen, set).deck.length} cards</p>
@@ -1774,7 +1820,10 @@ function Table(props: {
   }
   const leave = () => setHover(null)
   const imageOf = (id: string, unitSide = false) => {
-    const images = set.images[id]
+    // The art a deck picked for it (SWU): the viewer's own deck's first, then the other's
+    const key = view.arts?.[view.you]?.[id.replace(BACK_SIDE, '')] ?? view.arts?.[view.you === 0 ? 1 : 0]?.[id.replace(BACK_SIDE, '')]
+    const art = key ? set.arts?.[id]?.find((a) => a.key === key) : undefined
+    const images = art ? { image: art.image, back: art.back ?? set.images[id]?.back } : set.images[id]
     return unitSide ? (images?.back ?? images?.image) : images?.image
   }
   // One copy of a card as it looks: Prescient in full art (once drawn), a foil with its sheen

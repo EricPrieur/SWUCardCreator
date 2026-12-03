@@ -1,0 +1,28 @@
+{
+  "id": "swu-IC27-027",
+  "frameId": "unit-vigilance-villainy",
+  "name": "AT-AT Suppressor",
+  "trait": "Imperial, Vehicle, Walker",
+  "text": "[When Played:] Exhaust all ground units.",
+  "unique": false,
+  "cost": 8,
+  "power": 8,
+  "hp": 8,
+  "setCode": "IC27",
+  "number": "027",
+  "rarity": "U",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-039"
+  ]
+}

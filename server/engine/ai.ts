@@ -589,6 +589,8 @@ const UPGRADE_AT_RISK = 1.5
 // An upgrade that makes its unit stronger (Slip-Tip's +1/+0), put on an enemy unit to get its When
 // Played: the enemy keeps the bonus, and what the upgrade gives on attack
 const BUFF_ON_ENEMY = 3
+const CANT_READY = /Attached unit can't ready\./
+const FREEZE_OWN = 10
 // An event that makes a token for each friendly unit of a kind (A Web of Spies: a Spy token for
 // each friendly non-token Spy) waits for at least 2 of them, unless its hand holds nothing else
 const TOKENS_PER_KIND = /^Create an? (\w+) token for each friendly (non-token )?\[\{(\w+)\}\] unit/
@@ -1398,6 +1400,8 @@ function baseTiming(state: GameState, p: PlayerId, move: Action, actions: Action
   }
   if (DISCARDS_EVENT.test(d.text ?? '')) worth += jamWorth(state, p)
   const foeUnits = state.players[p === 0 ? 1 : 0].units
+  // An upgrade that keeps its unit from readying (Frozen in Carbonite) goes on an enemy unit
+  if (d.type === 'upgrade' && move.attachTo && CANT_READY.test(d.text ?? '') && !foeUnits.some((u) => u.id === move.attachTo)) worth -= FREEZE_OWN
   if (d.type === 'upgrade' && move.attachTo && ((d.power ?? 0) > 0 || (d.hp ?? 0) > 0) && foeUnits.some((u) => u.id === move.attachTo))
     worth -= BUFF_ON_ENEMY + (d.power ?? 0) + (d.hp ?? 0)
   // Condemn: -6/-0 on the unit as it attacks (its player discloses), so on the enemy unit that
