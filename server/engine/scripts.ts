@@ -14,6 +14,8 @@ export type Self = {
   id: string
   controller: PlayerId
   def: CardDef
+  // Defeated at the same time as the unit whose defeat it triggers on, already out of play (7.6.4)
+  leaving?: boolean
   other?: string
   attack?: { attacker: string; target: string | 'base' }
   // Played from the resources using Smuggle, or Plot

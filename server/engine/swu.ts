@@ -760,8 +760,8 @@ export const swuScripts: (CardScript & { card: string })[] = [
         for (const id of enemy(g, self)) g.buff(id, -3, -3, 'phase')
         g.log('Bo-Katan Kryze: each enemy unit gets -3/-3 for this phase', self.controller)
       },
+      // Triggered while in play, or defeated at the same time (7.6.4): it resolves all the same
       whenEnemyDefeated: (g, self) => {
-        if (!g.unit(self.id)) return
         const pick = g.chooseOne(self.controller, 'Bo-Katan Kryze: give an Experience token to a friendly unit', friendly(g, self), { ai: 'help', source: self.def.id })
         if (pick) g.giveToken(pick, 'Experience')
       },
@@ -4863,7 +4863,7 @@ export const swuScripts: (CardScript & { card: string })[] = [
     front: {
       triggersIf: {
         whenEnemyDefeated: (g, self) => {
-          if (!g.unit(self.id) || g.used(self) || !self.otherDef) return false
+          if ((!g.unit(self.id) && !self.leaving) || g.used(self) || !self.otherDef) return false
           const others = enemy(g, self, (u) => u.id !== self.other).map((id) => g.cost(g.unit(id)!))
           return self.otherDef.cost >= Math.max(0, ...others)
         },
@@ -4881,7 +4881,7 @@ export const swuScripts: (CardScript & { card: string })[] = [
     subtitle: 'Exclamation: Die, Meatbag!',
     text: "[When an enemy unit is defeated:] Deal 1 damage to its controller's base.",
     front: {
-      triggersIf: { whenEnemyDefeated: (g, self) => !!g.unit(self.id) },
+      triggersIf: { whenEnemyDefeated: (g, self) => !!g.unit(self.id) || !!self.leaving },
       whenEnemyDefeated: (g, self) => g.damage(baseOf(g.other(self.controller)), 1, self),
     },
   },

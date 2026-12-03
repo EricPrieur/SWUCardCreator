@@ -266,6 +266,7 @@ const defs: CardDef[] = [
   card('cunone', { cost: 1, power: 1, hp: 3, aspects: [] }),
   card('three', { cost: 3, power: 2, hp: 3 }),
   card('redbase', { type: 'base', hp: 30, aspects: ['Aggression'] }),
+  card('trader', { cost: 4, power: 3, hp: 3 }),
   card('fourplus', { cost: 4, power: 6, hp: 6 }),
   card('ambush7', { cost: 7, power: 7, hp: 5, keywords: { ambush: true } }),
   card('ploy2', { type: 'event', cost: 9, aspects: ['Cunning', 'Cunning'] }),
@@ -2018,6 +2019,17 @@ test("Darth Sidious: an Overwhelm attack's damage to a unit and to the base is o
   assert.equal(state.players[1].base.damage, 2, 'Obi-Wan has 5 HP: 2 over, and no ping on the base')
   assert.ok(!unit(state, 'u11'), 'the 1/1 takes it')
   defs.pop()
+})
+test('Dengar traded with the dearest enemy unit, both defeated at once, still makes his Credit token (7.6.4); HK-47 too, its 1 to the base', () => {
+  let state = table({ units0: ['swu-LAW-053'], units1: ['trader'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(state.players[0].units.length, 0, 'Dengar defeated')
+  assert.equal(state.players[1].units.length, 0, 'the enemy too')
+  assert.equal(state.players[0].credits?.length ?? 0, 1)
+  let hk = table({ units0: ['swu-LOF-130'], units1: ['cheap'] })
+  hk = byAI(act(hk, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(hk.players[0].units.length + hk.players[1].units.length, 0)
+  assert.equal(hk.players[1].base.damage, 1)
 })
 test("HK-47 deals 1 to the defeated unit's controller's base; Dengar makes a Credit for the dearest enemy, once a round", () => {
   let state = table({ units0: ['big', 'swu-LOF-130', 'swu-LAW-053'], units1: ['commandUnit', 'small'] })

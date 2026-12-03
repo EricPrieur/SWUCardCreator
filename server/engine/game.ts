@@ -720,8 +720,18 @@ const hookNames: Record<Hook, string> = {
 }
 
 // An event on a player's side, which the abilities there that wait for it resolve after
+// The units defeated at the same time as the one being defeated, already gone from play: their
+// abilities that trigger on other units' defeat still trigger (7.6.4: Dengar traded with Obi-Wan
+// Kenobi still makes his Credit token, a user's game, 2026-12-03)
+let leaving: { p: PlayerId; unit: UnitState }[] = []
+const DEFEAT_HOOKS: Hook[] = ['whenFriendlyDefeated', 'whenEnemyDefeated']
 function trigger(state: GameState, p: PlayerId, hook: Hook, extra: Partial<Self> = {}, except?: string) {
-  for (const { self, abilities } of holders(state, p)) {
+  const gone = DEFEAT_HOOKS.includes(hook)
+    ? leaving
+        .filter((l) => l.p === p && l.unit.id !== extra.other && !findUnit(state, l.unit.id))
+        .map((l) => ({ self: { id: l.unit.id, controller: p, def: def(state, l.unit), leaving: true }, abilities: unitScript(state, l.unit) }))
+    : []
+  for (const { self, abilities } of [...holders(state, p), ...gone]) {
     if (self.id === except && !triggersOnOwnPlay(hook, self.def)) continue
     const triggered = { ...self, ...extra }
     if (abilities.triggersIf?.[hook]?.(new Game(state, p), triggered) === false) continue
@@ -777,12 +787,18 @@ function checkDefeats(state: GameState) {
   // +1/+1, the smoke test found 2026-11-24: a Sardaukar Recruit checked before him stayed alive)
   for (let again = true; again; ) {
     again = false
-    for (const p of [0, 1] as const)
-      for (const unit of [...state.players[p].units])
-        if (state.players[p].units.includes(unit) && unit.damage >= hpOf(state, unit)) {
+    // Those at 0 HP now are defeated together (7.6.4), one after another here
+    const batch = ([0, 1] as const).flatMap((p) => state.players[p].units.filter((u) => u.damage >= hpOf(state, u)).map((unit) => ({ p, unit })))
+    leaving = batch
+    try {
+      for (const { p, unit } of batch)
+        if (state.players[p].units.includes(unit)) {
           defeatUnit(state, unit)
           again = true
         }
+    } finally {
+      leaving = []
+    }
   }
   // 5.6: the game ends the moment a base is defeated; both at once is a draw
   const lost = ([0, 1] as const).filter((p) => state.players[p].base.damage >= def(state, state.players[p].base).hp)
