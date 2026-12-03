@@ -1035,6 +1035,9 @@ type Facts = {
   arts?: number
   // The kinds of art it has (artKind): the Art filter finds it by them
   artKinds?: string[]
+  // Its number in each set it was printed in (its Normal printing's): one set chosen in Set, the
+  // Set number sort goes by that set's numbers, as swudb lists a set
+  numbers?: Record<string, string>
   // The card's number in its set, as typed (001/100); empty when it has none
   number: string
   // Where a unit fights; a leader's is its unit side's. None for the other cards.
@@ -1192,13 +1195,13 @@ function useCardFilters<T>(
     setArtSet(onlySet)
     return () => setArtSet(null)
   }, [onlySet])
-  // Kinds of art ticked (SWU): only the cards with one; one ticked, the cards show that art
+  // Kinds of art ticked (SWU): only the cards with one, each showing its first art of those kinds
   const [artKinds, setArtKinds] = useRemembered<string[]>(`${name}.artKinds`, [])
-  const onlyKind = artKinds.length === 1 ? artKinds[0] : null
+  const kindsKey = artKinds.join('|')
   useEffect(() => {
-    setArtKind(onlyKind)
-    return () => setArtKind(null)
-  }, [onlyKind])
+    setArtKinds_(artKinds)
+    return () => setArtKinds_([])
+  }, [kindsKey])
   // Makers ticked, in the Community's cards
   const [creators, setCreators] = useRemembered<string[]>(`${name}.creators`, [])
   const [picked, setPicked] = useRemembered<Aspect[]>(`${name}.aspects`, [])
@@ -1281,10 +1284,11 @@ function useCardFilters<T>(
     type: (a, b) => typeOrder.indexOf(a.facts.type) - typeOrder.indexOf(b.facts.type),
     // Set by set, the latest set first (the user, 2026-12-03), then by number as a number would
     // count (9 before 10); cards without one come after
-    number: (a, b) =>
-      Number(!a.facts.number) - Number(!b.facts.number) ||
-      bySetDate(setDatesOf, a.facts.set, b.facts.set) ||
-      a.facts.number.localeCompare(b.facts.number, undefined, { numeric: true }),
+    number: (a, b) => {
+      // One set chosen: each card by its number in that set (a reprint's too)
+      const [x, y] = onlySet ? [a.facts.numbers?.[onlySet] ?? a.facts.number, b.facts.numbers?.[onlySet] ?? b.facts.number] : [a.facts.number, b.facts.number]
+      return Number(!x) - Number(!y) || (onlySet ? 0 : bySetDate(setDatesOf, a.facts.set, b.facts.set)) || x.localeCompare(y, undefined, { numeric: true })
+    },
     // Maker by maker, each one's cards in the first sort's order (the Community's newest first)
     creator: (a, b) => (a.facts.creator ?? '').localeCompare(b.facts.creator ?? '', undefined, { sensitivity: 'base' }),
   }
@@ -2112,7 +2116,13 @@ function showcaseFacts(card: ShowcaseCard): Facts {
     set: card.set ?? '',
     ...(card.setName && { setName: card.setName }),
     ...(card.released && { released: card.released }),
-    ...(card.arts && { arts: card.arts.length, artKinds: [...new Set(card.arts.map(artKind))] }),
+    ...(card.arts && {
+      arts: card.arts.length,
+      artKinds: [...new Set(card.arts.map(artKind))],
+      numbers: Object.fromEntries(
+        [...card.arts].sort((a, b) => Number(b.variant === 'Normal') - Number(a.variant === 'Normal')).reverse().map((art) => [art.set.toUpperCase(), art.number]),
+      ),
+    }),
     ...(card.arts?.some((art) => art.set !== card.set) && {
       alsoSets: [...new Map(card.arts.filter((art) => art.set !== card.set).map((art) => [art.set, { set: art.set, setName: art.setName, released: art.released }])).values()],
     }),
@@ -2137,8 +2147,8 @@ type CardArt = { set: string; number: string; variant: string; setName: string; 
 type ArtState = {
   picks: Record<string, string>
   set: string | null
-  // One kind ticked in the Art filter: the cards show an art of that kind
-  kind: string | null
+  // The kinds ticked in the Art filter: the cards show an art of one of them
+  kinds: string[]
   variant: string
   deck: { arts: Record<string, string>; variant?: string; pick: (cardId: string, key: string) => void; setVariant: (variant: string) => void; clear: () => void } | null
 }
@@ -2154,9 +2164,9 @@ let artState: ArtState = (() => {
     }
   })()
   try {
-    return { picks: JSON.parse(localStorage.getItem(ART_KEY) ?? '{}'), set: null, kind: null, variant, deck: null }
+    return { picks: JSON.parse(localStorage.getItem(ART_KEY) ?? '{}'), set: null, kinds: [], variant, deck: null }
   } catch {
-    return { picks: {}, set: null, kind: null, variant, deck: null }
+    return { picks: {}, set: null, kinds: [], variant, deck: null }
   }
 })()
 const artListeners = new Set<() => void>()
@@ -2205,8 +2215,8 @@ function DefaultArt() {
     </div>
   )
 }
-function setArtKind(kind: string | null) {
-  if (artState.kind !== kind) artChanged({ ...artState, kind })
+function setArtKinds_(kinds: string[]) {
+  if (artState.kinds.join('|') !== kinds.join('|')) artChanged({ ...artState, kinds })
 }
 // The kinds of art the Art filter offers (the user, 2026-12-03): the main sets' four, then the
 // promos by where they were given, from the set code swudb files them under
@@ -2262,7 +2272,8 @@ function chosenArt(arts: CardArt[] | undefined, cardId: string, state: ArtState)
   // The default version's newest art, else the newest normal one
   const variant = state.deck?.variant ?? state.variant
   const preferred = (list: CardArt[]) => list.find((art) => art.variant === variant) ?? list.find((art) => art.variant === 'Normal') ?? list[0]
-  const ofKind = state.kind ? arts.filter((art) => artKind(art) === state.kind) : []
+  // In the dots' order: with Showcase and Prestige ticked, a leader's Showcase
+  const ofKind = state.kinds.length ? orderedArts(arts).filter((art) => state.kinds.includes(artKind(art))) : []
   if (state.set) {
     const inSet = arts.filter((art) => art.set.toUpperCase() === state.set)
     const both = inSet.filter((art) => ofKind.includes(art))

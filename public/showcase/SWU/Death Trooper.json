@@ -1,0 +1,30 @@
+{
+  "id": "swu-IC27-017",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Death Trooper",
+  "trait": "Imperial, Trooper",
+  "text": "[When Played:] Deal 2 damage to a friendly ground unit and 2 damage to an enemy ground unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "IC27",
+  "number": "017",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-033",
+    "SHD-030",
+    "SEC-030"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "swu-IC27-105",
+  "frameId": "unit-aggression-villainy",
+  "name": "General Veers",
+  "subtitle": "Leading the Assault",
+  "trait": "Imperial, Official",
+  "text": "[When Played:] If you control a [Vigilance] unit, deal 2 damage to an enemy base and heal 2 damage from your base.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "105",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IBH-068",
+    "IBH-088"
+  ]
+}

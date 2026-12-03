@@ -1,0 +1,27 @@
+{
+  "id": "swu-IC27-008",
+  "frameId": "leader-cunning-heroism",
+  "name": "Princess Leia",
+  "subtitle": "On a Diplomatic Mission",
+  "trait": "Rebel, Official",
+  "text": "[Action [[1], Arrow]:] Draw a card, then put a card from your hand on the top or bottom of your deck.",
+  "backText": "[On Attack:] Draw a card, then put a card from your hand on the top or bottom of your deck.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "008",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

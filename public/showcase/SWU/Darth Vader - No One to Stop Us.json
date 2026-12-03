@@ -1,0 +1,27 @@
+{
+  "id": "swu-IC27-001",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Darth Vader",
+  "subtitle": "No One to Stop Us",
+  "trait": "Force, Imperial, Sith",
+  "text": "[Action [[1], Arrow, defeat a friendly unit]:] Draw a card and heal 2 damage from your base.",
+  "backText": "[On Attack:] You may defeat another friendly unit. If you do, draw a card and heal 2 damage from your base.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "001",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03"
+}

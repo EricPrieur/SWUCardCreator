@@ -5471,6 +5471,61 @@
       ]
     },
     {
+      "id": "swu-IC27-001",
+      "image": "Darth Vader - No One to Stop Us",
+      "back": "Darth Vader - No One to Stop Us (unit)",
+      "name": "Darth Vader",
+      "subtitle": "No One to Stop Us",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith"
+      ],
+      "text": "action 1, arrow, defeat a friendly unit: draw a card and heal 2 damage from your base.",
+      "set": "IC27",
+      "number": "001",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "001",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-001.webp",
+          "back": "art/IC27-001 back.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "195",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Darth Vader - No One to Stop Us.jpg",
+          "back": "Darth Vader - No One to Stop Us (unit).jpg"
+        },
+        {
+          "set": "IC27",
+          "number": "559",
+          "variant": "Showcase",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-559.webp",
+          "back": "art/IC27-559 back.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-002",
       "image": "Rey - In Balance",
       "back": "Rey - In Balance (unit)",
@@ -5799,6 +5854,203 @@
       ]
     },
     {
+      "id": "swu-IC27-008",
+      "image": "Princess Leia - On a Diplomatic Mission",
+      "back": "Princess Leia - On a Diplomatic Mission (unit)",
+      "name": "Princess Leia",
+      "subtitle": "On a Diplomatic Mission",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "action 1, arrow: draw a card, then put a card from your hand on the top or bottom of your deck.",
+      "set": "IC27",
+      "number": "008",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "008",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-008.webp",
+          "back": "art/IC27-008 back.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "202",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Princess Leia - On a Diplomatic Mission.jpg",
+          "back": "Princess Leia - On a Diplomatic Mission (unit).jpg"
+        },
+        {
+          "set": "IC27",
+          "number": "566",
+          "variant": "Showcase",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-566.webp",
+          "back": "art/IC27-566 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-009",
+      "image": "City in the Clouds",
+      "name": "City in the Clouds",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Cloud City"
+      ],
+      "text": "",
+      "set": "IC27",
+      "number": "009",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "009",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-009.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "019",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-019.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "281",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "City in the Clouds.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-010",
+      "image": "Echo Base",
+      "name": "Echo Base",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Hoth"
+      ],
+      "text": "",
+      "set": "IC27",
+      "number": "010",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "010",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-010.webp"
+        },
+        {
+          "set": "GGTS",
+          "number": "2",
+          "variant": "Hyperspace",
+          "setName": "Gamegenic Twin Suns Exclusives",
+          "released": "2025-03-15",
+          "image": "art/GGTS-2.webp"
+        },
+        {
+          "set": "SOR",
+          "number": "024",
+          "variant": "Normal",
+          "setName": "Spark of Rebellion",
+          "released": "2024-03-08",
+          "image": "art/SOR-024.webp"
+        },
+        {
+          "set": "SOR",
+          "number": "290",
+          "variant": "Hyperspace",
+          "setName": "Spark of Rebellion",
+          "released": "2024-03-08",
+          "image": "Echo Base.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-011",
+      "image": "KCM Mining Facility",
+      "name": "KCM Mining Facility",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Mustafar"
+      ],
+      "text": "",
+      "set": "IC27",
+      "number": "011",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "011",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-011.webp"
+        },
+        {
+          "set": "TWI",
+          "number": "026",
+          "variant": "Normal",
+          "setName": "Twilight of the Republic",
+          "released": "2024-11-05",
+          "image": "art/TWI-026.webp"
+        },
+        {
+          "set": "TWI",
+          "number": "301",
+          "variant": "Hyperspace",
+          "setName": "Twilight of the Republic",
+          "released": "2024-11-05",
+          "image": "KCM Mining Facility.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-013",
       "image": "Nute Gunray - Ring Ring, Space Calling",
       "name": "Nute Gunray",
@@ -5940,6 +6192,87 @@
       ]
     },
     {
+      "id": "swu-IC27-017",
+      "image": "Death Trooper",
+      "name": "Death Trooper",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "when played: deal 2 damage to a friendly ground unit and 2 damage to an enemy ground unit.",
+      "set": "IC27",
+      "number": "017",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "017",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-017.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "030",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-030.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "294",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-294.webp"
+        },
+        {
+          "set": "SHD",
+          "number": "030",
+          "variant": "Normal",
+          "setName": "Shadows of the Galaxy",
+          "released": "2024-07-12",
+          "image": "art/SHD-030.webp"
+        },
+        {
+          "set": "SOR",
+          "number": "033",
+          "variant": "Normal",
+          "setName": "Spark of Rebellion",
+          "released": "2024-03-08",
+          "image": "art/SOR-033.webp"
+        },
+        {
+          "set": "SOR",
+          "number": "299",
+          "variant": "Hyperspace",
+          "setName": "Spark of Rebellion",
+          "released": "2024-03-08",
+          "image": "Death Trooper.jpg"
+        },
+        {
+          "set": "SOROP",
+          "number": "14",
+          "variant": "Promo",
+          "setName": "Spark of Rebellion Organized Play",
+          "released": "2024-03-08",
+          "image": "art/SOROP-14.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-018",
       "image": "Magistrate's Scout",
       "name": "Magistrate's Scout",
@@ -6036,6 +6369,64 @@
           "setName": "Icons 2027 Edition",
           "released": "2026-11-20",
           "image": "Soulless One - Soulless Fun.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-020",
+      "image": "Admiral Piett - In Command Now",
+      "name": "Admiral Piett",
+      "subtitle": "In Command Now",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "on attack: if you control a aggression unit, draw a card.",
+      "set": "IC27",
+      "number": "020",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "020",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-020.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "209",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Admiral Piett - In Command Now.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "060",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-060.webp"
+        },
+        {
+          "set": "IBH",
+          "number": "065",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-065.webp"
         }
       ]
     },
@@ -6224,6 +6615,57 @@
       ]
     },
     {
+      "id": "swu-IC27-025",
+      "image": "Blizzard One - Veers at the Helm",
+      "name": "Blizzard One",
+      "subtitle": "Veers at the Helm",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "when played: you may defeat a non-leader ground unit with 3 or less remaining hp.",
+      "set": "IC27",
+      "number": "025",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "025",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-025.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "214",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Blizzard One - Veers at the Helm.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "099",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-099.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-026",
       "image": "Darth Sidious - Move Against the Jedi",
       "name": "Darth Sidious",
@@ -6321,6 +6763,57 @@
           "setName": "Spark of Rebellion",
           "released": "2024-03-08",
           "image": "AT-AT Suppressor.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-028",
+      "image": "Avenger - Hunting the Rebels",
+      "name": "Avenger",
+      "subtitle": "Hunting the Rebels",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played: deal 1 damage to each other unit.",
+      "set": "IC27",
+      "number": "028",
+      "arena": "Space",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "028",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-028.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "217",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Avenger - Hunting the Rebels.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "072",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-072.webp"
         }
       ]
     },
@@ -8523,6 +9016,65 @@
       ]
     },
     {
+      "id": "swu-IC27-080",
+      "image": "Bright Hope - Narrow Escape",
+      "name": "Bright Hope",
+      "subtitle": "Narrow Escape",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "sentinel",
+      "set": "IC27",
+      "number": "080",
+      "arena": "Space",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "080",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-080.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "269",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Bright Hope - Narrow Escape.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "014",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-014.webp"
+        },
+        {
+          "set": "IBH",
+          "number": "026",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-026.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-081",
       "image": "Mace Windu - Dropping By",
       "name": "Mace Windu",
@@ -8562,6 +9114,56 @@
           "setName": "Icons 2027 Edition",
           "released": "2026-11-20",
           "image": "Mace Windu - Dropping By.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-082",
+      "image": "Luke Skywalker - Do You Read Me",
+      "name": "Luke Skywalker",
+      "subtitle": "Do You Read Me?",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Rebel"
+      ],
+      "text": "restore 2\nwhen played: you may deal 3 damage to a ground unit.",
+      "set": "IC27",
+      "number": "082",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "082",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-082.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "271",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Luke Skywalker - Do You Read Me.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "020",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-020.webp"
         }
       ]
     },
@@ -9667,6 +10269,64 @@
           "setName": "Icons 2027 Edition",
           "released": "2026-11-20",
           "image": "The Inquisitor's TIE - Would Rather Win.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-105",
+      "image": "General Veers - Leading the Assault",
+      "name": "General Veers",
+      "subtitle": "Leading the Assault",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "when played: if you control a vigilance unit, deal 2 damage to an enemy base and heal 2 damage from your base.",
+      "set": "IC27",
+      "number": "105",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "105",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-105.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "294",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "General Veers - Leading the Assault.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "068",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-068.webp"
+        },
+        {
+          "set": "IBH",
+          "number": "088",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-088.webp"
         }
       ]
     },
@@ -12104,6 +12764,63 @@
       ]
     },
     {
+      "id": "swu-IC27-161",
+      "image": "Han Solo - Scruffy-Looking Nerf Herder",
+      "name": "Han Solo",
+      "subtitle": "Scruffy-Looking Nerf Herder",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "raid 2\non attack: the defending unit gets -2/-0 for this attack.",
+      "set": "IC27",
+      "number": "161",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "161",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-161.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "350",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Han Solo - Scruffy-Looking Nerf Herder.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "010",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-010.webp"
+        },
+        {
+          "set": "IBH",
+          "number": "042",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-042.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-162",
       "image": "Chewbacca - Cool Backpack",
       "name": "Chewbacca",
@@ -12191,6 +12908,57 @@
           "setName": "Icons 2027 Edition",
           "released": "2026-11-20",
           "image": "Bo-Katan Kryze - Right Place, Right Time.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-164",
+      "image": "Millennium Falcon - Bucket of Bolts",
+      "name": "Millennium Falcon",
+      "subtitle": "Bucket of Bolts",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: if your base has more damage on it than an enemy base, ready this unit.",
+      "set": "IC27",
+      "number": "164",
+      "arena": "Space",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "164",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-164.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "353",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Millennium Falcon - Bucket of Bolts.jpg"
+        },
+        {
+          "set": "IBH",
+          "number": "031",
+          "variant": "Normal",
+          "setName": "Intro Battle: Hoth",
+          "released": "2025-10-03",
+          "image": "art/IBH-031.webp"
         }
       ]
     },
@@ -12959,6 +13727,62 @@
       ]
     },
     {
+      "id": "swu-IC27-182",
+      "image": "HK-87 Assassin Droid",
+      "name": "HK-87 Assassin Droid",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Droid"
+      ],
+      "text": "when defeated: deal 2 damage to each ground unit.",
+      "set": "IC27",
+      "number": "182",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "182",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-182.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "235",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-235.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "499",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "HK-87 Assassin Droid.jpg"
+        },
+        {
+          "set": "LOFP",
+          "number": "19",
+          "variant": "Promo",
+          "setName": "Legends of the Force Organized Play",
+          "released": "2025-07-11",
+          "image": "art/LOFP-19.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-IC27-183",
       "image": "AT-ST",
       "name": "AT-ST",
@@ -13170,6 +13994,55 @@
           "setName": "2026 Promos",
           "released": "2026-01-01",
           "image": "art/P26-273.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-IC27-188",
+      "image": "C-3PO - Protocol Droid",
+      "name": "C-3PO",
+      "subtitle": "Protocol Droid",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Droid"
+      ],
+      "text": "when played/on attack: choose a number, then look at the top card of your deck. if its cost is the chosen number, you may reveal and draw it.",
+      "set": "IC27",
+      "number": "188",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "188",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-188.webp"
+        },
+        {
+          "set": "SOR",
+          "number": "238",
+          "variant": "Normal",
+          "setName": "Spark of Rebellion",
+          "released": "2024-03-08",
+          "image": "art/SOR-238.webp"
+        },
+        {
+          "set": "SOROP",
+          "number": "09",
+          "variant": "Hyperspace",
+          "setName": "Spark of Rebellion Organized Play",
+          "released": "2024-03-08",
+          "image": "C-3PO - Protocol Droid.jpg"
         }
       ]
     },

@@ -103,6 +103,9 @@ export function markup(text = '') {
     // The leader's deploy line ({p-epic-action-yellow}): its cost, which the engine knows
     if (kind.startsWith('-epic-action')) continue
     let line = body
+      // {strong} and {em}, as {b} and {i} (C-3PO, Protocol Droid in Icons 2027)
+      .replace(/\{(\/?)strong\}/g, '{$1b}')
+      .replace(/\{(\/?)em\}/g, '{$1i}')
       // "shares a TRAIT with this unit"
       .replace(/\{b\}\{i\}TRAIT\{\/i\}\{\/b\}/g, 'trait')
       // Reminder text, in brackets, goes; other italics stay

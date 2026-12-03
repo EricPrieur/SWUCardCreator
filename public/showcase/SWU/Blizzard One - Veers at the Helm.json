@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-025",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Blizzard One",
+  "subtitle": "Veers at the Helm",
+  "trait": "Imperial, Vehicle, Walker",
+  "text": "[When Played:] You may defeat a non-leader ground unit with 3 or less remaining HP.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "IC27",
+  "number": "025",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IBH-099"
+  ]
+}

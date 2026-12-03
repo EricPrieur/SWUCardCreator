@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-028",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Avenger",
+  "subtitle": "Hunting the Rebels",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[When Played:] Deal 1 damage to each other unit.",
+  "unique": true,
+  "cost": 8,
+  "power": 8,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "028",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IBH-072"
+  ]
+}

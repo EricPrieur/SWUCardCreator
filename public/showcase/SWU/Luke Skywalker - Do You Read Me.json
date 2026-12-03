@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-082",
+  "frameId": "unit-command-heroism",
+  "name": "Luke Skywalker",
+  "subtitle": "Do You Read Me?",
+  "trait": "Force, Rebel",
+  "text": "[Restore 2]\n[When Played:] You may deal 3 damage to a ground unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "082",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IBH-020"
+  ]
+}

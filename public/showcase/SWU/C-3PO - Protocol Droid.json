@@ -1,0 +1,29 @@
+{
+  "id": "swu-IC27-188",
+  "frameId": "unit-heroism",
+  "name": "C-3PO",
+  "subtitle": "Protocol Droid",
+  "trait": "Rebel, Droid",
+  "text": "[When Played/On Attack:] Choose a number, then look at the top card of your deck. If its cost is the chosen number, you may reveal and draw it.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "IC27",
+  "number": "188",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-238"
+  ]
+}

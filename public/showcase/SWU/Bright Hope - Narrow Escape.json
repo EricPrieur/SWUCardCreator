@@ -1,0 +1,30 @@
+{
+  "id": "swu-IC27-080",
+  "frameId": "unit-command-heroism-space",
+  "name": "Bright Hope",
+  "subtitle": "Narrow Escape",
+  "trait": "Rebel, Vehicle, Transport",
+  "text": "[Sentinel]",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "IC27",
+  "number": "080",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "IBH-014",
+    "IBH-026"
+  ]
+}

@@ -323,6 +323,9 @@ const defs: CardDef[] = [
   swu('swu-IC27-030', { type: 'event', cost: 4, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
   swu('swu-IC27-092', { cost: 6, power: 4, hp: 5, arena: 'space', unique: false, traits: ['Imperial', 'Vehicle', 'Capital Ship'], aspects: [] }),
   swu('swu-IC27-094', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
+  swu('swu-IC27-017', { cost: 3, power: 3, hp: 3, unique: false, traits: ['Imperial', 'Trooper'], aspects: ['Vigilance', 'Villainy'] }),
+  swu('swu-IC27-028', { cost: 8, power: 8, hp: 6, arena: 'space', traits: ['Imperial', 'Vehicle'], aspects: [] }),
+  swu('swu-IC27-161', { cost: 6, power: 4, hp: 6, traits: ['Rebel'], aspects: ['Cunning', 'Heroism'], keywords: { raid: 2 } }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -2753,4 +2756,22 @@ test("A deck's arts go into the game, both players seeing them", () => {
   })
   assert.deepEqual(state.arts, [{ big: 'IC27-046' }, {}])
   assert.deepEqual(viewFor(state, 1).arts, [{ big: 'IC27-046' }, {}])
+})
+test('Death Trooper: 2 damage to a friendly ground unit and 2 to an enemy one', () => {
+  let s = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-IC27-017'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(s, 'u00')!.damage, 2, 'the friendly unit with the most HP left')
+  assert.ok(!unit(s, 'u10'), 'the enemy unit defeated')
+})
+test('Avenger: 1 damage to each other unit, not itself', () => {
+  let s = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-IC27-028'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(s, 'u00')!.damage, 1)
+  assert.equal(unit(s, 'u10')!.damage, 1)
+  assert.equal(played(s, 'Avenger').damage, 0)
+})
+test('Han Solo, Scruffy-Looking Nerf Herder: the defender gets -2/-0', () => {
+  let s = table({ units0: ['swu-IC27-161'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u00')!.damage, 3, 'struck back for 5 - 2')
 })

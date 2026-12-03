@@ -6683,6 +6683,185 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Icons 2027: the leaders and reprints not imported before (2026-12-03) ---
+  {
+    card: 'swu-IC27-001',
+    name: 'Darth Vader',
+    subtitle: 'No One to Stop Us',
+    text: '[Action [[1], Arrow, defeat a friendly unit]:] Draw a card and heal 2 damage from your base.',
+    backText: '[On Attack:] You may defeat another friendly unit. If you do, draw a card and heal 2 damage from your base.',
+    front: {
+      actions: [
+        {
+          label: 'defeat a friendly unit: draw a card, heal 2 damage from your base',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => !g.isLeader(u)).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const pick = g.chooseOne(p, 'Darth Vader: defeat a friendly unit', friendly(g, self, (u) => !g.isLeader(u)), { ai: cheapest(g, friendly(g, self, (u) => !g.isLeader(u))), source: self.def.id })
+            if (!pick) return
+            g.defeat(pick, self)
+            g.draw(p, 1)
+            g.heal(baseOf(p), 2, self)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const others = friendly(g, self, (u) => u.id !== self.id && !g.isLeader(u))
+        if (!others.length) return
+        // The AI gives up a token or a unit costing 2 or less, damaged or not doing much
+        const fodder = others.filter((id) => g.cost(g.unit(id)!) <= 2)
+        const pick = g.chooseOne(p, 'Darth Vader: you may defeat another friendly unit to draw a card and heal 2 damage from your base', others, { optional: true, ai: cheapest(g, fodder) ?? 'skip', source: self.def.id })
+        if (!pick) return
+        g.defeat(pick, self)
+        g.draw(p, 1)
+        g.heal(baseOf(p), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-008',
+    name: 'Princess Leia',
+    subtitle: 'On a Diplomatic Mission',
+    text: '[Action [[1], Arrow]:] Draw a card, then put a card from your hand on the top or bottom of your deck.',
+    backText: '[On Attack:] Draw a card, then put a card from your hand on the top or bottom of your deck.',
+    front: {
+      actions: [{ label: 'draw a card, put a card from your hand on the top or bottom of your deck', resources: 1, exhaust: true, run: (g, self) => leiaDiplomacy(g, self) }],
+    },
+    back: { onAttack: (g, self) => leiaDiplomacy(g, self) },
+  },
+  {
+    card: 'swu-IC27-017',
+    name: 'Death Trooper',
+    text: '[When Played:] Deal 2 damage to a friendly ground unit and 2 damage to an enemy ground unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const mine = friendly(g, self, (u) => u.arena === 'ground')
+        // The AI takes the 2 on the unit it minds least: one with Grit or the most HP left, else itself
+        const own = g.chooseOne(p, 'Death Trooper: deal 2 damage to a friendly ground unit', mine, {
+          ai: [...mine].sort((a, b) => left(g, b) - left(g, a)).find((id) => left(g, id) > 2) ?? self.id,
+          source: self.def.id,
+        })
+        if (own) g.damage(own, 2, self)
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const hit = g.chooseOne(p, 'Death Trooper: deal 2 damage to an enemy ground unit', foes, { ai: bestHit(g, self, foes, 2) ?? 'harm', source: self.def.id })
+        if (hit) g.damage(hit, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-020',
+    name: 'Admiral Piett',
+    subtitle: 'In Command Now',
+    text: '[On Attack:] If you control a [Aggression] unit, draw a card.',
+    front: {
+      onAttack: (g, self) => {
+        if (friendly(g, self, (u) => g.def(u).aspects.includes('Aggression')).length) g.draw(self.controller, 1)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-025',
+    name: 'Blizzard One',
+    subtitle: 'Veers at the Helm',
+    text: '[When Played:] You may defeat a non-leader ground unit with 3 or less remaining HP.',
+    front: {
+      whenPlayed: (g, self) => {
+        const weak = all(g, (u) => u.arena === 'ground' && !g.isLeader(u) && g.hp(u) - u.damage <= 3)
+        if (!weak.length) return
+        const foes = enemy(g, self, (u) => u.arena === 'ground' && !g.isLeader(u) && g.hp(u) - u.damage <= 3)
+        const dearest = [...foes].sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Blizzard One: you may defeat a non-leader ground unit with 3 or less remaining HP', weak, { optional: true, ai: dearest ?? 'skip', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-028',
+    name: 'Avenger',
+    subtitle: 'Hunting the Rebels',
+    text: '[When Played:] Deal 1 damage to each other unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of all(g, (u) => u.id !== self.id)) if (g.unit(id)) g.damage(id, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-082',
+    name: 'Luke Skywalker',
+    subtitle: 'Do You Read Me?',
+    text: '[Restore 2]\n[When Played:] You may deal 3 damage to a ground unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, 'Luke Skywalker: you may deal 3 damage to a ground unit', all(g, (u) => u.arena === 'ground'), { optional: true, ai: bestHit(g, self, foes, 3) ?? mostThreat(g, foes) ?? 'skip', source: self.def.id })
+        if (pick) g.damage(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-105',
+    name: 'General Veers',
+    subtitle: 'Leading the Assault',
+    text: '[When Played:] If you control a [Vigilance] unit, deal 2 damage to an enemy base and heal 2 damage from your base.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!friendly(g, self, (u) => g.def(u).aspects.includes('Vigilance')).length) return
+        g.damage(baseOf(g.other(p)), 2, self)
+        g.heal(baseOf(p), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-161',
+    name: 'Han Solo',
+    subtitle: 'Scruffy-Looking Nerf Herder',
+    text: '[Raid 2]\n[On Attack:] The defending unit gets -2/-0 for this attack.',
+    front: {
+      onAttack: (g, self) => {
+        const target = self.attack?.target
+        if (!target || target === 'base' || !g.unit(target)) return
+        g.log(`${g.name(target)} gets -2/-0 for this attack`, self.controller)
+        g.buff(target, -2, 0, 'attack')
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-164',
+    name: 'Millennium Falcon',
+    subtitle: 'Bucket of Bolts',
+    text: '[When Played:] If your base has more damage on it than an enemy base, ready this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (g.player(p).base.damage > g.player(g.other(p)).base.damage) g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-182',
+    name: 'HK-87 Assassin Droid',
+    text: '[When Defeated:] Deal 2 damage to each ground unit.',
+    front: {
+      whenDefeated: (g, self) => {
+        for (const id of all(g, (u) => u.arena === 'ground')) if (g.unit(id)) g.damage(id, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-IC27-188',
+    name: 'C-3PO',
+    subtitle: 'Protocol Droid',
+    text: '[When Played/On Attack:] Choose a number, then look at the top card of your deck. If its cost is the chosen number, you may reveal and draw it.',
+    front: { whenPlayed: (g, self) => protocolGuess(g, self), onAttack: (g, self) => protocolGuess(g, self) },
+  },
 ]
 
 // Inspiring Mentor's "[On Attack/When Defeated:] Give an Experience token to another friendly unit.": the
@@ -6789,6 +6968,46 @@ function feedsOnDamage(g: Game, self: Self, amount: number) {
 
 const JOD_EDGE = 4
 const GARINDAN_KILLER = 2.5
+// The cheapest of these units, a token first: the one given up
+function cheapest(g: Game, ids: string[]) {
+  return [...ids].sort((a, b) => g.cost(g.unit(a)!) - g.cost(g.unit(b)!) || left(g, a) - left(g, b))[0]
+}
+
+// Princess Leia, On a Diplomatic Mission: a card drawn, then one from the hand on the top or the
+// bottom of the deck. The AI puts the dearest card it can't pay for by next round, or else the card
+// it wants least, at the bottom
+function leiaDiplomacy(g: Game, self: Self) {
+  const p = self.controller
+  g.draw(p, 1)
+  const hand = g.player(p).hand
+  if (!hand.length) return
+  const reach = g.player(p).resources.length + 1
+  const late = [...hand].filter((c) => g.def(c).cost > reach).sort((a, b) => g.def(b).cost - g.def(a).cost)[0]
+  const pick = g.chooseOne(p, `${self.def.name}: put a card from your hand on the top or bottom of your deck`, hand.map((c) => c.id), { ai: late?.id ?? 'discard', source: self.def.id })
+  if (!pick) return
+  const where = g.option(p, `${self.def.name}: put it on the top or the bottom of your deck?`, ['Top', 'Bottom'], { ai: 1, source: self.def.id })
+  g.putBack(p, pick, where === 0 ? 'top' : 'bottom')
+}
+
+// C-3PO, Protocol Droid: a number chosen, the top card drawn if it costs that. The AI names the
+// cost most of the cards left in its deck have (it knows its decklist, not the order)
+function protocolGuess(g: Game, self: Self) {
+  const p = self.controller
+  const deck = g.player(p).deck
+  const top = deck[0]
+  if (!top) return
+  const counts = new Map<number, number>()
+  for (const c of deck) counts.set(g.def(c).cost, (counts.get(g.def(c).cost) ?? 0) + 1)
+  const likely = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 2
+  const numbers = Array.from({ length: 11 }, (_, i) => i)
+  const named = g.option(p, `${self.def.name}: choose a number`, numbers.map(String), { ai: likely, source: self.def.id })
+  g.log(`${g.player(p).name} names ${named}`, p)
+  if (g.def(top).cost !== named) return
+  if (!g.may(p, `${self.def.name}: the top card of your deck is ${g.def(top).name}, which costs ${named}. Reveal and draw it?`, { yes: 'Draw it', no: 'Leave it', ai: true, source: self.def.id })) return
+  g.reveal(p, [top.id], self)
+  g.drawCard(p, top.id)
+}
+
 const left = (g: Game, id: string) => g.hp(g.unit(id)!) - g.unit(id)!.damage
 
 // Garindan: a card named, then a card of that name discarded from the opponent's hand. The AI

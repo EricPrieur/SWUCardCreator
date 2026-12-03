@@ -1,0 +1,26 @@
+{
+  "id": "swu-IC27-010",
+  "frameId": "base-command-text",
+  "name": "Echo Base",
+  "trait": "Hoth",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "IC27",
+  "number": "010",
+  "rarity": "S",
+  "setName": "Icons 2027 Edition",
+  "setKind": "reprint",
+  "block": "B",
+  "released": "2026-11-20",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-03",
+  "printings": [
+    "SOR-024"
+  ]
+}
