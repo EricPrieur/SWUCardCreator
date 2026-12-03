@@ -266,6 +266,7 @@ const defs: CardDef[] = [
   card('cunone', { cost: 1, power: 1, hp: 3, aspects: [] }),
   card('three', { cost: 3, power: 2, hp: 3 }),
   card('redbase', { type: 'base', hp: 30, aspects: ['Aggression'] }),
+  card('fourplus', { cost: 4, power: 6, hp: 6 }),
   card('ambush7', { cost: 7, power: 7, hp: 5, keywords: { ambush: true } }),
   card('ploy2', { type: 'event', cost: 9, aspects: ['Cunning', 'Cunning'] }),
   card('hanlike', { cost: 9, power: 1, hp: 1, aspects: ['Cunning', 'Heroism'] }),
@@ -2488,6 +2489,18 @@ test('Lando Calrissian (Full Sabacc): on the flip turn, deploys before a smaller
     state = byAI(act(state, 0, move))
   }
   assert.ok(played(state, 'Ritual Dragon'), 'the 8-cost played on the flip')
+})
+test('Lando Calrissian (Full Sabacc): deployed this round, a smaller card that leaves the 8-cost out of reach waits for it', () => {
+  const state = table({ leader0: 'swu-LAW-018', units1: ['big', 'cheap'], hand0: ['fourplus', 'swu-HMW-234'] })
+  const pl = state.players[0]
+  pl.resources = pl.resources.slice(0, 7)
+  for (const r of pl.resources.slice(0, 2)) r.exhausted = true
+  pl.credits = [{ id: 'c1', def: 'credit' }, { id: 'c2', def: 'credit' }, { id: 'c3', def: 'credit' }]
+  pl.leader.deployed = true
+  pl.leader.epicUsed = true
+  pl.units.push({ id: 'lando', def: 'swu-LAW-018', owner: 0, arena: 'ground', damage: 0, exhausted: true, upgrades: [], leader: true, entered: state.phaseCount } as UnitState)
+  const move = chooseAction(state, 0)
+  assert.ok(move?.type === 'play' && pl.hand.find((c) => c.id === move.card)?.def === 'swu-HMW-234', 'the 8-cost, not the 4-cost first')
 })
 test('Lando Calrissian (Full Sabacc): no Credit token on the flip turn, his ability first, then the deploy', () => {
   const state = table({ leader0: 'swu-LAW-018', units1: ['big'], hand0: ['swu-HMW-234'], deck0: Array(20).fill('cunningfill') })

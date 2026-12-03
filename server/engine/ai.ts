@@ -843,9 +843,10 @@ const BADLY_LEFT = 8
 function deploysWithCredit(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
   if (OFF.has('landocredit')) return 0
   const player = state.players[p]
-  if (player.leader.deployed || player.leader.epicUsed) return 0
   const leader = state.defs[player.leader.def]
   if (!MULTIPLIES_CREDIT.test(leader.backText ?? '')) return 0
+  if (player.leader.deployed) return flipPlayed(state, p, move)
+  if (player.leader.epicUsed) return 0
   if (inDanger(state, p)) return 0
   // The opponent's credit hate in play (Arvel Skeen, Lieutenant Gorn): no Credit token held into
   // another turn, but on the flip turn itself he still deploys first and spends them at once (the
@@ -859,6 +860,10 @@ function deploysWithCredit(state: GameState, p: PlayerId, move: Action, actions:
   const flipPay = (pl: PlayerState) => pay(pl) + ((pl.credits?.length ?? 0) > 0 || (!pl.leader.exhausted && pay(pl) > 0) ? 2 : 0)
   const bigs = (pl: PlayerState) => pl.hand.filter((c) => state.defs[c.def].cost >= BIG_SWING).map((c) => playCost(state, p, state.defs[c.def]))
   const flipBig = (pl: PlayerState) => bigs(pl).some((cost) => cost <= flipPay(pl))
+  // The dearest big card the flip pays for: one dearer lost (Bo-Katan Kryze's 9 for Liberty's 8,
+  // a resource spent first) is a loss too (the user, 2026-12-03: "drops like Bo-Katan have a lot
+  // of board impact and when they come 3 turns early they can win the game by themselves")
+  const bestBig = (pl: PlayerState) => Math.max(0, ...bigs(pl).filter((cost) => cost <= flipPay(pl)))
   const canDeploy = actions.some((a) => a.type === 'deploy' && !a.attachTo)
   // No Credit token yet: the leader side's ability first (its Credit, then the deploy's +2), the
   // deploy after it. Deployed with none, he gained nothing (Lando7 at 8 resources, no Credit,
@@ -884,12 +889,34 @@ function deploysWithCredit(state: GameState, p: PlayerId, move: Action, actions:
   // card most of the time when they flip"; Lando Yellow paid for Cunning Ploy, Depa Billaba or
   // Watch This first in 183 of the 185 flips it couldn't pay for the big card after)
   const leaderAbility = move.type === 'ability' && move.source === 'leader'
-  if (canDeploy && !leaderAbility && flipBig(player) && !flipBig(after.players[p])) return -FLIP_FOR_BIG
+  if (canDeploy && !leaderAbility && flipBig(player) && (OFF.has('flipbest') ? !flipBig(after.players[p]) : bestBig(after.players[p]) < bestBig(player))) return -FLIP_FOR_BIG
   return spendsLast ? -LAST_CREDIT : 0
 }
 // As much as a big play is worth: Depa Billaba's Ambush kill (6) went first at 6 (Lando Yellow vs
 // Mace Blue, 2026-12-01)
 const FLIP_FOR_BIG = 12
+// Deployed this round, the flip's big card comes next: another card that leaves the dearest big
+// card it can pay for out of reach waits (Lando7 paid for New Tactics, then had 3 left for Liberty;
+// Bo-Katan Kryze was in hand on 46% of its flips without a 7+ card played). Attacks go on first.
+// Off: AI_OFF=flipbest
+function flipPlayed(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('flipbest') || move.type !== 'play') return 0
+  const player = state.players[p]
+  const lando = player.units.find((u) => u.leader)
+  if (!lando || lando.entered !== state.phaseCount) return 0
+  const card = player.hand.find((c) => c.id === move.card)
+  if (!card || state.defs[card.def].cost >= BIG_SWING) return 0
+  const pay = (pl: PlayerState) => pl.resources.filter((r) => !r.exhausted).length + (pl.credits?.length ?? 0)
+  const best = (pl: PlayerState) => Math.max(0, ...pl.hand.filter((c) => state.defs[c.def].cost >= BIG_SWING).map((c) => playCost(state, p, state.defs[c.def])).filter((cost) => cost <= pay(pl)))
+  if (!best(player)) return 0
+  let after: GameState
+  try {
+    after = applyAction(state, p, move)
+  } catch {
+    return 0
+  }
+  return best(after.players[p]) < best(player) ? -FLIP_FOR_BIG : 0
+}
 // No Disintegrations' target, left at 1 HP, is as good as dead by the next round or so: any
 // damage finishes it (the user, 2026-11-30: early plays are fine, "assume that the target is
 // killed the next round or so"), so the play counts part of its worth now. Its target as the card
