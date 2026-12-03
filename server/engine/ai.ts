@@ -147,7 +147,7 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
   // A leader deployed with a card in the resources that Plot plays to attack (Cinta Kaz with Luke
   // Skywalker) deploys after its other units' attacks: they hit first, then the leader with
   // Cinta's attack (the user, 2026-11-24)
-  const plotAttack = !player.leader.deployed && player.resources.some((r) => state.defs[r.card.def].keywords.plot && /attack with a unit/i.test(state.defs[r.card.def].text ?? ''))
+  const plotAttack = toDeploy(player) && player.resources.some((r) => state.defs[r.card.def].keywords.plot && /attack with a unit/i.test(state.defs[r.card.def].text ?? ''))
   // A deck led by a beatdown leader (Luke Skywalker) races: all its units go for the base, a
   // trade only when it is clearly better (the user, 2026-11-24)
   const leaderDef = state.defs[player.leader.def]
@@ -161,8 +161,16 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
   const fragile = (leaderDef.unit?.hp ?? 99) <= FRAGILE_LEADER
   const plotsWaiting = player.resources.some((r) => state.defs[r.card.def].keywords.plot)
   const leaderAbility = actions.some((a) => a.type === 'ability' && a.source === 'leader')
+  // Or while the opponent can still pay for a card that answers it as it comes (an Ambush unit, a
+  // sweep, a damage card, with its board's attacks), as likely as not in their hand: it deploys
+  // the same round all the same, but after its other plays, so they spend first (live games,
+  // 2026-12-02: Lando's Qui-Gon Jinn, Ambush 7, paid with Credits, defeated Mace Windu as he
+  // deployed in 4 games of 16, Bo-Katan Kryze's -3/-3 in 4 more; the user: "the deploy needs to
+  // happen on the turn it can, but it could be later in the round, after playing units").
+  // Off: AI_OFF=deploysafe
+  const answered = canDeployNow(actions) && !OFF.has('deploysafe') && deployAnswered(state, p)
   const deployWaits = (move: Action) =>
-    move.type === 'deploy' && ((plotAttack && othersAttack) || leaderAbility || ((fragile || plotsWaiting) && othersAttack))
+    move.type === 'deploy' && ((plotAttack && othersAttack) || leaderAbility || ((fragile || plotsWaiting) && othersAttack) || answered)
   const holds = (move: Action) => move.type === 'attack' && move.target === 'base' && holdsForDeploy(state, p, move.attacker)
   // The enemy base within two rounds of the attacks it can make now: the damage is banked first,
   // a unit that waits may be removed before it hits (No Glory took the Hammerhead; the user, at
@@ -617,6 +625,22 @@ function fuel(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
 
 const RESOURCES_ITSELF = /^Resource this card\.$/m
 const RAMP_SOON = 8
+// Its leader's deploy still ahead: not deployed, and its Epic Action not used (a leader defeated
+// after deploying comes back to its side, but doesn't deploy again, 3.4.4)
+const toDeploy = (player: GameState['players'][0]) => !player.leader.deployed && !player.leader.epicUsed
+function rampBrings(state: GameState, p: PlayerId, played: string) {
+  const player = state.players[p]
+  const have = player.resources.length
+  if (OFF.has('rampsoon')) return have < deckPlan(state, p).target
+  // The leader's deploy still ahead: always sooner, by a round and up to now (the Epic Action
+  // counts resources in play, the exhausted one it adds too: Mace Windu on 5 deploys at once;
+  // the user: "you get the leader right now if you ramp", an 8-cost leader ramped to early)
+  if (toDeploy(player) && have < (state.defs[player.leader.def].cost ?? 0)) return true
+  // Else next round's resources without it: what it reaches then needs no ramp
+  const next = have + 1
+  if (next >= deckPlan(state, p).target) return false
+  return player.hand.some((c) => c.id !== played && playCost(state, p, state.defs[c.def]) > next)
+}
 // A unit whose On Attack may ready a resource (R2-D2, The First Protagonist) attacks once its
 // resources are spent, while there is a card or an ability to spend them on first
 const READIES_RESOURCE = /\[On Attack:\][^]*Ready a resource/
@@ -708,7 +732,7 @@ const DEPLOY_NEAR = 2
 function creditCurve(state: GameState, p: PlayerId, move: Action) {
   if (OFF.has('creditcurve') || move.type !== 'play' || move.attachTo) return 0
   const player = state.players[p]
-  if (!player.credits?.length || player.leader.deployed) return 0
+  if (!player.credits?.length || !toDeploy(player)) return 0
   const leader = state.defs[player.leader.def]
   if (!MULTIPLIES_CREDIT.test(leader.backText ?? '')) return 0
   if (player.resources.length + DEPLOY_NEAR >= (leader.cost ?? 0)) return 0
@@ -1367,7 +1391,14 @@ function baseTiming(state: GameState, p: PlayerId, move: Action, actions: Action
   // A card that becomes a resource as it is played (Overgrowth): that resource is there every
   // round after, which looking one round ahead doesn't see. Played as soon as it can be, while
   // the deck's plan still wants resources (Mace: 5 to 6, the leader deployed a round sooner).
-  if (RESOURCES_ITSELF.test(d.text ?? '') && state.players[p].resources.length < deckPlan(state, p).target) worth += RAMP_SOON
+  // Only while it brings something a round sooner (a live game, 2026-12-02: Overgrowth on 8
+  // resources with Mace Windu defeated and no unit in play, Red Five then resourced, K-2SO's 9
+  // there next round anyway). Next round's regroup resource comes anyway (the user: "when you
+  // are on 8, and your ramp target is 9, you don't need to ramp"), so only what is still out of
+  // reach then: the plan's target or a card in hand; the leader's deploy still to come counts
+  // until it is reached, as it comes at once. Off:
+  // AI_OFF=rampsoon (the old rule: below the plan's target)
+  if (RESOURCES_ITSELF.test(d.text ?? '') && rampBrings(state, p, card.id)) worth += RAMP_SOON
   const perKind = d.type === 'event' ? (d.text ?? '').match(TOKENS_PER_KIND) : null
   if (perKind) {
     const count = state.players[p].units.filter((u) => (!perKind[2] || !state.defs[u.def].token) && state.defs[u.def].traits?.includes(perKind[3])).length
@@ -1565,7 +1596,7 @@ function rampWorth(state: GameState, p: PlayerId) {
   const toLeader = Math.min(have, plan.leader) - early
   const past = Math.max(0, have - plan.leader)
   const dearest = Math.max(0, ...player.hand.map((c) => playCost(state, p, state.defs[c.def])))
-  const later = player.leader.deployed ? Math.min(past, Math.max(0, dearest - plan.leader)) * RAMP_LATE : Math.min(past, Math.max(0, plan.target - plan.leader)) * RAMP
+  const later = !toDeploy(player) ? Math.min(past, Math.max(0, dearest - plan.leader)) * RAMP_LATE : Math.min(past, Math.max(0, plan.target - plan.leader)) * RAMP
   return early * RAMP_EARLY + toLeader * (pressed[p] ? RAMP : RAMP_LEADER) + later
 }
 // Under pressure: the opponent's units outpower its own by this much, or its base is down to
@@ -1691,7 +1722,7 @@ function plotWanted(state: GameState, p: PlayerId, card: CardDef) {
   if (!card.keywords.plot) return false
   if (card.type === 'unit' && PLOT_DEFEATS_ITSELF.test(card.text ?? '')) return false
   const leader = state.players[p].leader
-  return !leader.deployed || PLOT_FROM_RESOURCES.test(state.defs[leader.def].backText ?? '')
+  return (!leader.deployed && !leader.epicUsed) || PLOT_FROM_RESOURCES.test(state.defs[leader.def].backText ?? '')
 }
 
 const SETS_OFF_DEFEATED = /You may use a "\[When Defeated\] " ability on another friendly unit|^Defeat a friendly non-leader unit/
@@ -2460,6 +2491,54 @@ function pingAmount(state: GameState, p: PlayerId) {
 // user, 2026-11-26: "his leader should also try to draw 2-3 cards by not dying. Let Talzin deal
 // with Wicket": he twice deployed on round 3 and fell that round or the next)
 const LEADER_THROWN = 4
+// A card that answers a unit the moment it comes, by how much: an Ambush unit's power, a sweep's
+// -N/-N on each enemy unit, a unit given -N/-N, damage dealt to a unit
+const SWEEPS = /each enemy (?:ground |space )?unit (?:gets|-)\s*-?(\d+)\/-(\d+)|give each enemy (?:ground |space )?unit -(\d+)\/-(\d+)/i
+const SHRINKS = /give an? (?:enemy |non-leader )*unit -(\d+)\/-(\d+)/i
+const DAMAGES = /deal (\d+) damage to an? (?:enemy |ground |non-leader )*unit/i
+function answerPower(d: CardDef) {
+  if (d.type === 'unit' && d.keywords.ambush) return d.power
+  const text = d.text ?? ''
+  const sweep = SWEEPS.exec(text)
+  if (sweep) return Number(sweep[2] ?? sweep[4])
+  const shrink = SHRINKS.exec(text)
+  if (shrink && d.type === 'event') return Number(shrink[2])
+  const damage = DAMAGES.exec(text)
+  if (damage && d.type === 'event') return Number(damage[1])
+  return 0
+}
+// How likely the opponent holds a card it can pay for now that defeats a unit of this much health
+// with its board's attacks: from its decklist (deck and hand together, as Ima-Gun Di's check, no
+// peek at the hand), the chance one of those copies is among the cards in its hand
+export function answerOdds(state: GameState, p: PlayerId, hp: number, boardReach: number) {
+  const foeId: PlayerId = p === 0 ? 1 : 0
+  const foe = state.players[foeId]
+  const money = foe.resources.filter((r) => !r.exhausted).length + (foe.credits?.length ?? 0)
+  const unseen = [...foe.deck, ...foe.hand]
+  const hand = foe.hand.length
+  if (!hand || !unseen.length) return 0
+  const killers = unseen.filter((c) => {
+    const d = state.defs[c.def]
+    if (!d || playCost(state, foeId, d) > money) return false
+    const power = answerPower(d)
+    return power > 0 && power + boardReach >= hp
+  }).length
+  if (!killers) return 0
+  // None among the hand's cards, drawn from the unseen ones: C(N-k, h) / C(N, h)
+  let none = 1
+  for (let i = 0; i < hand; i++) none *= Math.max(0, unseen.length - killers - i) / (unseen.length - i)
+  return 1 - none
+}
+export const ANSWER_WAIT = 0.3
+const canDeployNow = (actions: Action[]) => actions.some((a) => a.type === 'deploy' && !a.attachTo)
+function deployAnswered(state: GameState, p: PlayerId) {
+  const foe = state.players[p === 0 ? 1 : 0]
+  if (foe.passedForPhase) return false
+  const u = state.defs[state.players[p].leader.def].unit
+  if (!u) return false
+  const reach = foe.units.filter((x) => !x.exhausted).map((x) => powerOf(state, x)).sort((a, b) => b - a).slice(0, 2).reduce((a, b) => a + b, 0)
+  return answerOdds(state, p, u.hp, reach) >= ANSWER_WAIT
+}
 function leaderSafety(state: GameState, p: PlayerId, move: Action) {
   if ((move.type !== 'deploy' || move.attachTo) && (move.type !== 'attack' || move.target === 'base')) return 0
   if (lethalNow(state, p)) return 0
@@ -2476,7 +2555,8 @@ function leaderSafety(state: GameState, p: PlayerId, move: Action) {
   // fell at once)
   if (move.type === 'deploy') {
     const u = state.defs[player.leader.def].unit
-    if (!u || u.hp > reach()) return 0
+    if (!u) return 0
+    if (u.hp > reach()) return 0
     return -(LEADER_THROWN + 3 + 0.7 * u.power + 0.5 * u.hp)
   }
   const unit = player.units.find((u) => u.id === move.attacker)

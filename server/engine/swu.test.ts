@@ -266,6 +266,7 @@ const defs: CardDef[] = [
   card('cunone', { cost: 1, power: 1, hp: 3, aspects: [] }),
   card('three', { cost: 3, power: 2, hp: 3 }),
   card('redbase', { type: 'base', hp: 30, aspects: ['Aggression'] }),
+  card('ambush7', { cost: 7, power: 7, hp: 5, keywords: { ambush: true } }),
   card('ploy2', { type: 'event', cost: 9, aspects: ['Cunning', 'Cunning'] }),
   card('hanlike', { cost: 9, power: 1, hp: 1, aspects: ['Cunning', 'Heroism'] }),
   card('red5like', { cost: 9, power: 1, hp: 1, aspects: ['Aggression', 'Heroism'] }),
@@ -354,6 +355,19 @@ test('a regroup without a resource is logged and shown to the opponent, cleared 
   assert.ok(state.log.some((l) => l.player === 1 && /doesn't resource a card$/.test(l.text)))
   state = act(state, 0, { type: 'resource', cards: ['h0'] })
   assert.equal(viewFor(state, 0).players[0].skippedResource, false)
+})
+
+test('the leader deploys after its other plays while the opponent can still pay for an answer (an Ambush 7 against a 4/7), first without one', () => {
+  const at = (answer: boolean) => {
+    const state = table({ leader0: 'swu-IC27-004', hand0: ['big'] })
+    state.players[0].resources = state.players[0].resources.slice(0, 6)
+    const foe = state.players[1]
+    foe.deck = Array.from({ length: 10 }, (_, i) => ({ id: `fd${i}`, def: answer && i < 3 ? 'ambush7' : 'cheap' }))
+    foe.hand = Array.from({ length: 4 }, (_, i) => ({ id: `fh${i}`, def: answer && i < 3 ? 'ambush7' : 'cheap' }))
+    return state
+  }
+  assert.equal(chooseAction(at(true), 0)?.type, 'play', 'the unit first, the opponent spends before the deploy')
+  assert.equal(chooseAction(at(false), 0)?.type, 'deploy')
 })
 
 test('every scripted SWU card is scripted for its text', () => {
@@ -817,6 +831,25 @@ test('Huyang may give an upgraded unit -4/-0', () => {
   assert.equal(powerOf(state, unit(state, 'u10')!), 2, '5 + 1 - 4')
 })
 
+test('Overgrowth: not played for its ramp alone once the leader has deployed and died; a unit instead', () => {
+  const at = (epicUsed: boolean) => {
+    const state = table({ units1: ['big', 'big'], hand0: ['swu-HMW-151', 'cheap', 'big'] })
+    state.players[0].resources = state.players[0].resources.slice(0, 5)
+    state.players[0].leader.epicUsed = epicUsed
+    return state
+  }
+  const pick = (s: GameState) => { const a = chooseAction(s, 0); return a?.type === 'play' ? s.players[0].hand.find((c) => c.id === a.card)?.def : a?.type }
+  assert.notEqual(pick(at(true)), 'swu-HMW-151', 'its leader defeated: nothing comes sooner')
+  // On 5 with an 8-cost card in hand: 6 next round anyway, the ramp brings the 8 a round sooner
+  const far = at(true)
+  far.players[0].hand[2] = { id: 'h2', def: 'swu-HMW-234' }
+  far.players[1].units = []
+  assert.equal(pick(far), 'swu-HMW-151')
+  // One short of its leader's deploy (6 on 5): the ramp deploys it now, a round sooner
+  const deploy = table({ leader0: 'swu-IC27-004', hand0: ['swu-HMW-151', 'big'] })
+  deploy.players[0].resources = deploy.players[0].resources.slice(0, 5)
+  assert.equal(pick(deploy), 'swu-HMW-151')
+})
 test('Overgrowth: with a Kashyyyk base, a friendly unit deals its power to an enemy unit; then resourced', () => {
   let state = table({ base0: 'kashyyyk', units0: ['big'], units1: ['cheap', 'small'], hand0: ['swu-HMW-151'] })
   const resources = state.players[0].resources.length
