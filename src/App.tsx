@@ -1,3 +1,4 @@
+import { SETS as SWU_SETS } from '../server/tools/swu-sets.ts'
 import { SupporterMark, SupportPage } from './Support'
 import { UpdateBanner } from './UpdateBanner'
 import { isSupporter } from '../server/tiers.ts'
@@ -1240,10 +1241,22 @@ function useCardFilters<T>(
     .sort((a, b) => a - b)
     .map((cost) => ({ value: cost, label: String(cost) }))
   // Each set some card is in, compared without regard to capitals, then the cards in none
+  // Core sets in Set, the others in Promos (the user, 2026-12-03): SWU's main sets and Icons 2027
+  // are core; its organized play, yearly, judge and other promos, tokens and intro decks are not.
+  // A set only met as another printing's (P25, J26) is a promo; a card's own set it doesn't know
+  // (DUNE's, the Community's) is core.
+  const ownSets = new Set(listed.map(({ facts }) => facts.set.toUpperCase()))
+  const isPromoSet = (code: string) => {
+    const known = SWU_SETS[code]
+    return known ? known.kind !== 'main' && known.kind !== 'reprint' : !ownSets.has(code)
+  }
+  const allSetOptions = setChoices(listed.flatMap(({ facts }) => [facts, ...(facts.alsoSets ?? [])]))
   const setOptions = [
-    ...setChoices(listed.flatMap(({ facts }) => [facts, ...(facts.alsoSets ?? [])])),
+    ...allSetOptions.filter((o) => !isPromoSet(o.value)),
     ...(listed.some(({ facts }) => !facts.set) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
+  const promoOptions = allSetOptions.filter((o) => isPromoSet(o.value))
+  const promoValues = new Set(promoOptions.map((o) => o.value))
   const creatorOptions = [...new Set(listed.flatMap(({ facts }) => (facts.creator ? [facts.creator] : [])))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
     .map((creator) => ({ value: creator, label: creator }))
@@ -1332,7 +1345,10 @@ function useCardFilters<T>(
         {hasRarity && (
           <CheckDropdown label="Rarity" options={rarityOptions} selected={rarityPicks} onChange={setRarityPicks} />
         )}
-        <CheckDropdown label="Set" options={setOptions} selected={sets} onChange={setSets} />
+        <CheckDropdown label="Set" options={setOptions} selected={sets.filter((v) => !promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => promoValues.has(v)), ...next])} />
+        {promoOptions.length > 0 && (
+          <CheckDropdown label="Promos" options={promoOptions} selected={sets.filter((v) => promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => !promoValues.has(v)), ...next])} />
+        )}
         {artKindOptions.length > 0 && <CheckDropdown label="Art" options={artKindOptions} selected={artKinds} onChange={setArtKinds} />}
         {creatorOptions.length > 0 && <CheckDropdown label="Creator" options={creatorOptions} selected={creators} onChange={setCreators} />}
         {arenaOptions.length > 0 && <CheckDropdown label="Arena" options={arenaOptions} selected={arenas} onChange={setArenas} />}
@@ -3273,7 +3289,8 @@ function Showcase(props: { folder: string; promos?: Card[] }) {
     `showcase.${props.folder}`,
     (list?.cards ?? []).map((card) => ({ item: card, facts: showcaseFacts(card) })),
     'Showcase order',
-    undefined,
+    // SWU's cards by set number, the latest set first, as swudb lists them (the user, 2026-12-03)
+    props.folder === 'SWU' ? 'number' : undefined,
     undefined,
     // No print files, Sealed event or print run for real SWU cards (the user, 2026-12-03)
     list && props.folder !== 'SWU' && (
@@ -5661,7 +5678,8 @@ function DeckBuilder(props: {
       )
       .map((card) => ({ item: card, facts: card.facts })),
     'Order saved',
-    'cost',
+    // SWU's cards by set number, the latest set first (the user, 2026-12-03)
+    prefix === 'showcase.SWU.decks' ? 'number' : 'cost',
     undefined,
     playableChoice || undefined,
   )

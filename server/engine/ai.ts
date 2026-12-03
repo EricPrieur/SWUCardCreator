@@ -232,6 +232,16 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
     return win.move
   }
   const ending = actions.find((a) => a.type === 'initiative') ?? { type: 'pass' }
+  // The first action next round, for a unit the opponent would finish before it acts (firstStrike):
+  // claimed when that is worth more than its best move now
+  const strike = claim && state.phase === 'action' && !OFF.has('firststrike') ? firstStrike(state, p) : 0
+  const claimsFirst = (weighed: { gain: number }[]) => {
+    if (strike <= 0 || !claim) return false
+    const best = Math.max(MIN_GAIN, ...weighed.map((w) => w.gain))
+    if (strike <= best) return false
+    why?.push({ action: claim, gain: Math.round(strike * 100) / 100 })
+    return true
+  }
   // Rather than end its turn with resources enough for a card ready and no card in hand it can
   // play, it digs for one with a Spice token it keeps, unless a card it can play this round or
   // the next will spend that token (a Sardaukar unit's additional cost)
@@ -274,14 +284,13 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
       const t = promising.find((x) => x.move === w.action)!
       w.rank = afterReply(t.after!, p, (s) => Math.max(evaluate(s, p), followUp(s, p, needed))) + Math.max(0, t.best - t.single) + t.extra + bias(w.action)
     }
+    if (claimsFirst(weighed)) return claim!
     return pick(weighed, done, why)
   }
   const now = evaluate(state, p)
-  return pick(
-    tried.map((t) => ({ action: t.move, gain: t.best + t.extra - now > MIN_GAIN ? Math.max(MIN_GAIN + 0.01, t.best + t.extra - now + bias(t.move)) : t.best + t.extra - now })),
-    done,
-    why,
-  )
+  const glance = tried.map((t) => ({ action: t.move, gain: t.best + t.extra - now > MIN_GAIN ? Math.max(MIN_GAIN + 0.01, t.best + t.extra - now + bias(t.move)) : t.best + t.extra - now }))
+  if (claimsFirst(glance)) return claim!
+  return pick(glance, done, why)
 }
 
 // The flip-turn plan (ON flipdeep): each first move worth a look (the most promising at a
@@ -2480,6 +2489,31 @@ function inDanger(state: GameState, p: PlayerId) {
 function blocked(state: GameState, p: PlayerId, unit: UnitState) {
   const foe = state.players[p === 0 ? 1 : 0]
   return foe.units.some((u) => u.arena === unit.arena && keywordsOf(state, u).sentinel)
+}
+
+// Taking the initiative to act first next round (Philippe's game, 2026-12-03: Bo-Katan Kryze,
+// exhausted on 1 HP after No Disintegrations, Darth Sidious tapped out; Obi-Wan Kenobi hit the
+// base for 3, Sidious claimed, then finished her with his leader's ping as round 7 began). A unit
+// of its own, exhausted, with FIRST_STRIKE_HP or less left, that the opponent can't plainly finish
+// this round (no ready unit that can attack it, no leader ping ready: his was exhausted; what
+// their hand holds it doesn't see, and they hold it for next round all the same) dies to their
+// first action next round, as likely as FIRST_STRIKE_RISK; acting first, it attacks before then:
+// worth its power to the base, at those odds. Off: AI_OFF=firststrike
+const FIRST_STRIKE_HP = 2
+const FIRST_STRIKE_RISK = 0.7
+function firstStrike(state: GameState, p: PlayerId) {
+  const foeId = p === 0 ? 1 : 0
+  const foe = state.players[foeId]
+  if (pingAmount(state, p) > 0) return 0
+  const shielded = (u: UnitState) => u.upgrades.some((x) => state.defs[x.def].token && state.defs[x.def].name === 'Shield')
+  let worth = 0
+  for (const unit of state.players[p].units) {
+    if (!unit.exhausted || shielded(unit) || state.doomed.includes(unit.id) || hpOf(state, unit) - unit.damage > FIRST_STRIKE_HP) continue
+    // An enemy unit ready to attack it this round finishes it all the same
+    if (foe.units.some((u) => !u.exhausted && u.arena === unit.arena && powerOf(state, u) > 0)) continue
+    worth = Math.max(worth, powerOf(state, unit))
+  }
+  return worth * FIRST_STRIKE_RISK
 }
 
 // The enemy leader's ping, ready to use (Mother Talzin: -1/-1 for the Force, her leader side's
