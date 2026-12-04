@@ -2037,25 +2037,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-194",
-      "image": "Snub Fighter Squadron",
-      "name": "Snub Fighter Squadron",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Villainy"
-      ],
-      "cost": 4,
-      "traits": [
-        "Underworld",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "ambush\nwhen played: deal 1 damage to a space unit.",
-      "set": "ASH",
-      "number": "194",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -2074,9 +2055,28 @@
           "image": "Snub Fighter Squadron.jpg"
         }
       ],
+      "id": "swu-ASH-194",
+      "image": "Snub Fighter Squadron",
+      "name": "Snub Fighter Squadron",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "ambush\nwhen played: deal 1 damage to a space unit.",
+      "set": "ASH",
+      "number": "194",
+      "arena": "Space",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-203",
@@ -2320,24 +2320,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-222",
-      "image": "Unsanctioned Patrol",
-      "name": "Unsanctioned Patrol",
-      "type": "Unit",
-      "aspects": [
-        "Cunning"
-      ],
-      "cost": 4,
-      "traits": [
-        "Resistance",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "support\nsaboteur",
-      "set": "ASH",
-      "number": "222",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -2356,9 +2338,27 @@
           "image": "Unsanctioned Patrol.jpg"
         }
       ],
+      "id": "swu-ASH-222",
+      "image": "Unsanctioned Patrol",
+      "name": "Unsanctioned Patrol",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Resistance",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "support\nsaboteur",
+      "set": "ASH",
+      "number": "222",
+      "arena": "Space",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-224",
@@ -4817,26 +4817,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-203",
-      "image": "Victor Squadron - In Attack Formation",
-      "name": "Victor Squadron",
-      "subtitle": "In Attack Formation",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Villainy"
-      ],
-      "cost": 6,
-      "traits": [
-        "Imperial",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "this unit enters play ready.",
-      "set": "HMW",
-      "number": "203",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4863,30 +4843,31 @@
           "image": "art/P26-250.webp"
         }
       ],
-      "setName": "Homeworlds",
-      "released": "2026-10-09",
-      "block": "B"
-    },
-    {
-      "id": "swu-HMW-204",
-      "image": "Nightbrother - Maul's Gauntlet",
-      "name": "Nightbrother",
-      "subtitle": "Maul's Gauntlet",
+      "id": "swu-HMW-203",
+      "image": "Victor Squadron - In Attack Formation",
+      "name": "Victor Squadron",
+      "subtitle": "In Attack Formation",
       "type": "Unit",
       "aspects": [
         "Cunning",
         "Villainy"
       ],
-      "cost": 7,
+      "cost": 6,
       "traits": [
+        "Imperial",
         "Vehicle",
-        "Transport"
+        "Fighter"
       ],
-      "text": "when played: you may play a unit from your discard pile. it costs 3 less and enters play ready. at the start of the next regroup phase, defeat it.",
+      "text": "this unit enters play ready.",
       "set": "HMW",
-      "number": "204",
+      "number": "203",
       "arena": "Space",
-      "premier": true,
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -4905,9 +4886,28 @@
           "image": "Nightbrother - Maul's Gauntlet.jpg"
         }
       ],
+      "id": "swu-HMW-204",
+      "image": "Nightbrother - Maul's Gauntlet",
+      "name": "Nightbrother",
+      "subtitle": "Maul's Gauntlet",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may play a unit from your discard pile. it costs 3 less and enters play ready. at the start of the next regroup phase, defeat it.",
+      "set": "HMW",
+      "number": "204",
+      "arena": "Space",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-208",
@@ -5580,27 +5580,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-003",
-      "image": "Kylo Ren - Supreme Leader",
-      "back": "Kylo Ren - Supreme Leader (unit)",
-      "name": "Kylo Ren",
-      "subtitle": "Supreme Leader",
-      "type": "Leader",
-      "aspects": [
-        "Command",
-        "Villainy"
-      ],
-      "cost": 5,
-      "traits": [
-        "Force",
-        "First Order",
-        "Official"
-      ],
-      "text": "action arrow, discard a card from your hand: give an experience token to a unit.",
-      "set": "IC27",
-      "number": "003",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -5630,9 +5609,30 @@
           "back": "art/IC27-561 back.webp"
         }
       ],
+      "id": "swu-IC27-003",
+      "image": "Kylo Ren - Supreme Leader",
+      "back": "Kylo Ren - Supreme Leader (unit)",
+      "name": "Kylo Ren",
+      "subtitle": "Supreme Leader",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "First Order",
+        "Official"
+      ],
+      "text": "action arrow, discard a card from your hand: give an experience token to a unit.",
+      "set": "IC27",
+      "number": "003",
+      "arena": "Ground",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-004",
@@ -8318,6 +8318,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "063",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-063.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "252",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Kylo's TIE Silencer - Follow My Lead.jpg"
+        }
+      ],
       "id": "swu-IC27-063",
       "image": "Kylo's TIE Silencer - Follow My Lead",
       "name": "Kylo's TIE Silencer",
@@ -8337,28 +8355,10 @@
       "set": "IC27",
       "number": "063",
       "arena": "Space",
-      "premier": true,
-      "arts": [
-        {
-          "set": "IC27",
-          "number": "063",
-          "variant": "Normal",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "art/IC27-063.webp"
-        },
-        {
-          "set": "IC27",
-          "number": "252",
-          "variant": "Hyperspace",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "Kylo's TIE Silencer - Follow My Lead.jpg"
-        }
-      ],
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-065",
@@ -13093,22 +13093,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-168",
-      "image": "Cunning Ploy",
-      "name": "Cunning Ploy",
-      "type": "Event",
-      "aspects": [
-        "Cunning",
-        "Cunning"
-      ],
-      "cost": 4,
-      "traits": [
-        "Trick"
-      ],
-      "text": "look at an opponent's hand. you may discard a card from it. if you do, that player draws a card.\nexhaust an enemy unit.\nyou may attack with a unit. it gets +3/+0 for this attack.",
-      "set": "IC27",
-      "number": "168",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -13127,9 +13111,25 @@
           "image": "Cunning Ploy.jpg"
         }
       ],
+      "id": "swu-IC27-168",
+      "image": "Cunning Ploy",
+      "name": "Cunning Ploy",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Trick"
+      ],
+      "text": "look at an opponent's hand. you may discard a card from it. if you do, that player draws a card.\nexhaust an enemy unit.\nyou may attack with a unit. it gets +3/+0 for this attack.",
+      "set": "IC27",
+      "number": "168",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-170",
@@ -15146,26 +15146,6 @@
       "block": "A"
     },
     {
-      "id": "swu-JTL-085",
-      "image": "Victor Leader - Leading from the Front",
-      "name": "Victor Leader",
-      "subtitle": "Leading from the Front",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Villainy"
-      ],
-      "cost": 3,
-      "traits": [
-        "Imperial",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "each other friendly space unit gets +1/+1.",
-      "set": "JTL",
-      "number": "085",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "JTL",
@@ -15208,9 +15188,29 @@
           "image": "art/P25-164.webp"
         }
       ],
+      "id": "swu-JTL-085",
+      "image": "Victor Leader - Leading from the Front",
+      "name": "Victor Leader",
+      "subtitle": "Leading from the Front",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "each other friendly space unit gets +1/+1.",
+      "set": "JTL",
+      "number": "085",
+      "arena": "Space",
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-088",
@@ -16349,6 +16349,55 @@
       "block": "A"
     },
     {
+      "id": "swu-JTL-182",
+      "image": "Rampart - Enjoy the Exit",
+      "name": "Rampart",
+      "subtitle": "Enjoy the Exit",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "this unit doesn't ready during the regroup phase unless its power is 4 or more.",
+      "set": "JTL",
+      "number": "182",
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-JTL-183",
+      "image": "Zygerrian Starhopper",
+      "name": "Zygerrian Starhopper",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when defeated: deal 2 indirect damage to a player.",
+      "set": "JTL",
+      "number": "183",
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
+    },
+    {
       "id": "swu-JTL-201",
       "image": "Ahsoka Tano - Chasing Whispers",
       "name": "Ahsoka Tano",
@@ -16528,9 +16577,9 @@
       "block": "A"
     },
     {
-      "id": "swu-JTL-221",
-      "image": "Stolen AT-Hauler",
-      "name": "Stolen AT-Hauler",
+      "id": "swu-JTL-217",
+      "image": "Death Space Skirmisher",
+      "name": "Death Space Skirmisher",
       "type": "Unit",
       "aspects": [
         "Cunning"
@@ -16539,13 +16588,18 @@
       "traits": [
         "Underworld",
         "Vehicle",
-        "Transport"
+        "Fighter"
       ],
-      "text": "when defeated: choose an opponent. for this phase, they may play this unit from its owner's discard pile for free.",
+      "text": "when played: if you control another space unit, you may exhaust a unit.",
       "set": "JTL",
-      "number": "221",
+      "number": "217",
       "arena": "Space",
-      "premier": true,
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "JTL",
@@ -16564,9 +16618,27 @@
           "image": "Stolen AT-Hauler.jpg"
         }
       ],
+      "id": "swu-JTL-221",
+      "image": "Stolen AT-Hauler",
+      "name": "Stolen AT-Hauler",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when defeated: choose an opponent. for this phase, they may play this unit from its owner's discard pile for free.",
+      "set": "JTL",
+      "number": "221",
+      "arena": "Space",
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-235",
@@ -16605,6 +16677,29 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A"
+    },
+    {
+      "id": "swu-JTL-237",
+      "image": "TIE Bomber",
+      "name": "TIE Bomber",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: deal 3 indirect damage to the defending player.",
+      "set": "JTL",
+      "number": "237",
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-249",
@@ -16873,6 +16968,25 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-028",
+      "image": "Canto Bight",
+      "name": "Canto Bight",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Cantonica"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "028",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-039",
@@ -18361,25 +18475,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-211",
-      "image": "Black Sun Patroller",
-      "name": "Black Sun Patroller",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Villainy"
-      ],
-      "cost": 2,
-      "traits": [
-        "Underworld",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "shielded",
-      "set": "LAW",
-      "number": "211",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -18398,9 +18493,28 @@
           "image": "Black Sun Patroller.jpg"
         }
       ],
+      "id": "swu-LAW-211",
+      "image": "Black Sun Patroller",
+      "name": "Black Sun Patroller",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "shielded",
+      "set": "LAW",
+      "number": "211",
+      "arena": "Space",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-217",
@@ -19468,22 +19582,6 @@
       "block": "A"
     },
     {
-      "id": "swu-LOF-091",
-      "image": "Craving Power",
-      "name": "Craving Power",
-      "type": "Upgrade",
-      "aspects": [
-        "Command",
-        "Villainy"
-      ],
-      "cost": 5,
-      "traits": [
-        "Innate"
-      ],
-      "text": "attach to a friendly unit.\nwhen played: deal damage to an enemy unit equal to attached unit's power.",
-      "set": "LOF",
-      "number": "091",
-      "premier": true,
       "arts": [
         {
           "set": "LOF",
@@ -19502,9 +19600,25 @@
           "image": "Craving Power.jpg"
         }
       ],
+      "id": "swu-LOF-091",
+      "image": "Craving Power",
+      "name": "Craving Power",
+      "type": "Upgrade",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Innate"
+      ],
+      "text": "attach to a friendly unit.\nwhen played: deal damage to an enemy unit equal to attached unit's power.",
+      "set": "LOF",
+      "number": "091",
       "setName": "Legends of the Force",
       "released": "2025-07-11",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-093",
@@ -21393,25 +21507,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-082",
-      "image": "Chancellor Palpatine - I Am The Senate",
-      "name": "Chancellor Palpatine",
-      "subtitle": "I Am The Senate",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Villainy"
-      ],
-      "cost": 3,
-      "traits": [
-        "Republic",
-        "Official"
-      ],
-      "text": "when played: if you control a leader unit, create 2 spy tokens and give those tokens sentinel for this phase.\nplot",
-      "set": "SEC",
-      "number": "082",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -21446,9 +21541,28 @@
           "image": "art/P26-63.webp"
         }
       ],
+      "id": "swu-SEC-082",
+      "image": "Chancellor Palpatine - I Am The Senate",
+      "name": "Chancellor Palpatine",
+      "subtitle": "I Am The Senate",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Republic",
+        "Official"
+      ],
+      "text": "when played: if you control a leader unit, create 2 spy tokens and give those tokens sentinel for this phase.\nplot",
+      "set": "SEC",
+      "number": "082",
+      "arena": "Ground",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-094",
@@ -21770,26 +21884,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-111",
-      "image": "Jar Jar Binks - Mesa Propose…",
-      "name": "Jar Jar Binks",
-      "subtitle": "Mesa Propose…",
-      "type": "Unit",
-      "aspects": [
-        "Command"
-      ],
-      "cost": 2,
-      "traits": [
-        "Naboo",
-        "Republic",
-        "Gungan",
-        "Official"
-      ],
-      "text": "when played: you may give another friendly unit +2/+2 for this phase.\nplot",
-      "set": "SEC",
-      "number": "111",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -21824,26 +21918,31 @@
           "image": "art/SECP-8.webp"
         }
       ],
-      "setName": "Secrets of Power",
-      "released": "2025-11-07",
-      "block": "A"
-    },
-    {
-      "id": "swu-SEC-123",
-      "image": "Unveiled Might",
-      "name": "Unveiled Might",
-      "type": "Upgrade",
+      "id": "swu-SEC-111",
+      "image": "Jar Jar Binks - Mesa Propose…",
+      "name": "Jar Jar Binks",
+      "subtitle": "Mesa Propose…",
+      "type": "Unit",
       "aspects": [
         "Command"
       ],
-      "cost": 4,
+      "cost": 2,
       "traits": [
-        "Innate"
+        "Naboo",
+        "Republic",
+        "Gungan",
+        "Official"
       ],
-      "text": "plot",
+      "text": "when played: you may give another friendly unit +2/+2 for this phase.\nplot",
       "set": "SEC",
-      "number": "123",
-      "premier": true,
+      "number": "111",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "SEC",
@@ -21862,9 +21961,24 @@
           "image": "Unveiled Might.jpg"
         }
       ],
+      "id": "swu-SEC-123",
+      "image": "Unveiled Might",
+      "name": "Unveiled Might",
+      "type": "Upgrade",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Innate"
+      ],
+      "text": "plot",
+      "set": "SEC",
+      "number": "123",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-146",
@@ -22726,6 +22840,29 @@
       "block": "A"
     },
     {
+      "id": "swu-SEC-215",
+      "image": "Emissary's Sheathipede",
+      "name": "Emissary's Sheathipede",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when defeated: each opponent may ready a resource.",
+      "set": "SEC",
+      "number": "215",
+      "arena": "Space",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
       "id": "swu-SEC-233",
       "image": "Beguile",
       "name": "Beguile",
@@ -23561,20 +23698,6 @@
       "block": "B"
     },
     {
-      "id": "swu-TSEC-T01",
-      "image": "Spy",
-      "name": "Spy",
-      "type": "Token",
-      "aspects": [],
-      "cost": 0,
-      "traits": [
-        "Official"
-      ],
-      "text": "raid 2",
-      "set": "TSEC",
-      "number": "T01",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "TSEC",
@@ -23601,9 +23724,23 @@
           "image": "art/P26-126.webp"
         }
       ],
+      "id": "swu-TSEC-T01",
+      "image": "Spy",
+      "name": "Spy",
+      "type": "Token",
+      "aspects": [],
+      "cost": 0,
+      "traits": [
+        "Official"
+      ],
+      "text": "raid 2",
+      "set": "TSEC",
+      "number": "T01",
+      "arena": "Ground",
       "setName": "Secrets of Power Tokens",
       "released": "2025-11-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-TWI-153",
@@ -23660,21 +23797,6 @@
       "released": "2024-11-05"
     },
     {
-      "id": "swu-TWI-224",
-      "image": "Breaking In",
-      "name": "Breaking In",
-      "type": "Event",
-      "aspects": [
-        "Cunning"
-      ],
-      "cost": 2,
-      "traits": [
-        "Tactic"
-      ],
-      "text": "attack with a unit. it gets +2/+0 and gains saboteur for this attack.",
-      "set": "TWI",
-      "number": "224",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -23709,8 +23831,23 @@
           "image": "Breaking In.jpg"
         }
       ],
+      "id": "swu-TWI-224",
+      "image": "Breaking In",
+      "name": "Breaking In",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "attack with a unit. it gets +2/+0 and gains saboteur for this attack.",
+      "set": "TWI",
+      "number": "224",
       "setName": "Twilight of the Republic",
-      "released": "2024-11-05"
+      "released": "2024-11-05",
+      "premier": true
     }
   ]
 }

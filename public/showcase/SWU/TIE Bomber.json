@@ -1,0 +1,25 @@
+{
+  "id": "swu-JTL-237",
+  "frameId": "unit-villainy-space",
+  "name": "TIE Bomber",
+  "trait": "Imperial, Vehicle, Fighter",
+  "text": "[On Attack:] Deal 3 indirect damage to the defending player.",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 4,
+  "setCode": "JTL",
+  "number": "237",
+  "rarity": "C",
+  "setName": "Jump to Lightspeed",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-04"
+}

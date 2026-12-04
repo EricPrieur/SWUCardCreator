@@ -82,6 +82,8 @@ export type Abilities = {
   repeatsWhenDefeated?: (g: Game, self: Self, used: Self, did: boolean) => boolean
   // "Each opponent can't ready more than 1 ground unit and 1 space unit during the regroup phase."
   limitsRegroupReady?: boolean
+  // "This unit doesn't ready during the regroup phase unless its power is 4 or more." (Rampart)
+  regroupReadyPower?: number
   whenDeployed?: Ability
   // A card's own, in its owner's hand or deck: "[When you draw this card during the action
   // phase:]" (Rey); "[When this event is discarded from your hand or deck:]" (That's a Rock)

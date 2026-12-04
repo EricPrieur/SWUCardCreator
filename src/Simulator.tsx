@@ -233,7 +233,9 @@ async function loadFeaturedDecks(pool: SimPool): Promise<SavedDeck[]> {
   // The SWU tab's: its own list, the swudb decks imported and those featured from its Deck Builder
   const file = pool === 'SWU' ? '/showcase/SWU/featured-decks.json' : '/sim/featured-decks.json'
   const response = await fetch(asset(file), { cache: 'no-cache' }).catch(() => undefined)
-  const decks: FeaturedDeck[] = response?.ok ? await response.json().catch(() => []) : []
+  const listed: FeaturedDeck[] = response?.ok ? await response.json().catch(() => []) : []
+  // Newest first, in every simulator: a deck is added at the end of its list (the user, 2026-12-04)
+  const decks = [...listed].reverse()
   const dune = decks.map((deck) => ({ ...deck, id: `featured-${deck.id}`, sets: pool === 'SWU' ? [] : [SET], sideboard: [], from: FEATURED }))
   if (pool !== 'community') return dune
   // The Community Simulator's: those their makers featured, kept on the server
@@ -632,6 +634,9 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   const playing = useMemo(() => (set ? keepToSets(set, decks, setsOff) : null), [set, decks, setsOff])
   // Others may watch your games against the AI: they are in the Online Game tab's In Progress
   const [spectators, setSpectators] = useFlag(SPECTATORS_KEY, true)
+  // Hot Seat: you play both decks, no AI (the user, 2026-12-04); the board stays put, the first
+  // deck at the bottom, both hands face up, whoever the game waits on playing
+  const [hotSeat, setHotSeat] = useFlag(HOT_SEAT_KEY, false)
   const [game, setGame] = useState<GameState | null>(null)
   // Each game its own table, which starts with nothing drawn yet
   const [gameNumber, setGameNumber] = useState(0)
@@ -705,13 +710,13 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
     setGameNumber((n) => n + 1)
     const seed = Date.now()
     const named = lists.map((list, i) => ({
-      // Named after their leaders, the AI's marked when both play the same one
-      name: i === AI && names[1] === names[0] ? `${names[1]} (AI)` : names[i],
+      // Named after their leaders, the AI's marked when both play the same one (Hot Seat: the second)
+      name: i === AI && names[1] === names[0] ? `${names[1]} (${hotSeat ? '2' : 'AI'})` : names[i],
       ...list,
     })) as GameRecord['decks']
     if (game) log.current?.left(game)
     else abandon()
-    record.current = startRecord(seed, named, [{ kind: 'human' }, { kind: 'ai', version: AI_VERSION }])
+    record.current = startRecord(seed, named, [{ kind: 'human' }, hotSeat ? { kind: 'human' } : { kind: 'ai', version: AI_VERSION }])
     const game_: KeptGame = { record: record.current, deckNames: deckNames as [string, string], server: null }
     kept.current = game_
     log.current = gameLog(
@@ -733,19 +738,54 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   }
   // The game kept as it is now, or no longer once it is over
   const keepAt = (state: GameState) => keepGame(state.phase === 'over' ? null : kept.current, pool)
-  const act = (state: GameState, p: PlayerId, action: Action, why?: Weighed[]) => {
-    if (p === YOU) history.current.push({ state, steps: record.current!.actions.length })
+  const act = (state: GameState, p: PlayerId, action: Action, why?: Weighed[], shadow?: Action) => {
+    const person = p === YOU || isHotSeat(record.current)
+    if (person) history.current.push({ state, steps: record.current!.actions.length })
     const next = recordAction(record.current!, state, p, action, why)
+    // Shadowed: what the AI would have done in the person's spot, kept with their move (worked out
+    // after the move is shown, unless Hot Seat's suggestion already had it)
+    if (person) {
+      const step = record.current!.actions[record.current!.actions.length - 1]
+      if (shadow) step.shadow = shadow
+      else
+        setTimeout(() => {
+          try {
+            const ai = chooseAction(state, p)
+            if (ai) step.shadow = ai
+          } catch {
+            // Not shadowed, then
+          }
+        }, 0)
+    }
     log.current?.moved(next)
     keepAt(next)
     combatSounds(state, next, (sound, delay, cut) => setTimeout(() => play(sound, 0.6, cut), delay))
     setGame(next)
   }
+  // A move flagged with a comment: kept in the record, saved at once (the user, 2026-12-04)
+  const flag = (state: GameState, p: PlayerId, comment: string, suggested?: { action: Action; text: string }) => {
+    const played = record.current
+    if (!played) return
+    played.flags = [
+      ...(played.flags ?? []),
+      {
+        step: played.actions.length,
+        round: state.round,
+        p,
+        comment,
+        ...(suggested && { suggested: suggested.action, suggestedText: suggested.text }),
+        at: new Date().toISOString(),
+      },
+    ]
+    log.current?.flagged(state)
+    keepAt(state)
+  }
   const undo = () => {
     let last = history.current.pop()
     // Back to the move itself, not to a question it asked you (which unit to keep, of two copies
     // of a unique one): the answers go, and the move with them
-    while (last?.state.prompt?.player === YOU && history.current.length) last = history.current.pop()
+    const both = isHotSeat(record.current)
+    while (last?.state.prompt && (both || last.state.prompt.player === YOU) && history.current.length) last = history.current.pop()
     const played = record.current
     if (!last || !played) return
     // The record as if those moves were never made, the times taken back counted
@@ -766,8 +806,9 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   const rebuild = (waited: KeptGame) => {
     const before: { state: GameState; steps: number }[] = []
     try {
+      const both = isHotSeat(waited.record)
       const state = replay(waited.record, set!.defs, undefined, (s, step, i) => {
-        if (step.p === YOU) before.push({ state: s, steps: i })
+        if (step.p === YOU || both) before.push({ state: s, steps: i })
       })
       return { state, before }
     } catch {
@@ -816,7 +857,9 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
             string | null,
           ]}
           prescient={prescient}
-          onAct={(p, action, why) => act(game, p, action, why)}
+          hotSeat={isHotSeat(record.current)}
+          onAct={(p, action, why, shadow) => act(game, p, action, why, shadow)}
+          onFlag={(p, comment, suggested) => flag(game, p, comment, suggested)}
           onUndo={history.current.length ? undo : undefined}
           onNew={leave}
           onAgain={start}
@@ -851,7 +894,7 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
           {waiting && (
             <div className="sim-resume">
               <p>
-                You have a game in progress: {waiting.record.decks[YOU].name} against {waiting.record.decks[AI].name}.
+                You have a {isHotSeat(waiting.record) ? 'Hot Seat ' : ''}game in progress: {waiting.record.decks[YOU].name} against {waiting.record.decks[AI].name}.
               </p>
               <button type="button" className="sim-button go" onClick={resume}>
                 Resume game
@@ -863,9 +906,13 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
           )}
           {setNames.length > 1 && <SetChoice names={setNames} off={setsOff} onToggle={toggleSet} />}
           <div className="sim-pickers">
-            <DeckPicker title="Your Deck" side="me" value={choices[0]} decks={playing!.decks} set={playing!.set} onChange={(c) => choose(0, c)} />
-            <DeckPicker title="AI Deck" side="opp" value={choices[1]} decks={playing!.decks} set={playing!.set} onChange={(c) => choose(1, c)} />
+            <DeckPicker title={hotSeat ? 'Player 1 Deck' : 'Your Deck'} side="me" value={choices[0]} decks={playing!.decks} set={playing!.set} onChange={(c) => choose(0, c)} />
+            <DeckPicker title={hotSeat ? 'Player 2 Deck' : 'AI Deck'} side="opp" value={choices[1]} decks={playing!.decks} set={playing!.set} onChange={(c) => choose(1, c)} />
           </div>
+          <label className="sim-toggle" title="You play both decks, one after the other: no AI. The first deck stays at the bottom, both hands face up.">
+            <input type="checkbox" checked={hotSeat} onChange={(event) => setHotSeat(event.target.checked)} />
+            Hot Seat (you play both decks)
+          </label>
           <label className="sim-toggle" title="Others may watch this game: it is listed in the Online Game tab's In Progress">
             <input type="checkbox" checked={spectators} onChange={(event) => setSpectators(event.target.checked)} />
             Spectators
@@ -1069,6 +1116,13 @@ function OnlineGame(props: { seat: OnlineSeat; set: SetCards; drawCard?: (card: 
 
 // A yes or no remembered in this browser
 const SPECTATORS_KEY = 'dune-unlimited.simulator.spectators'
+const HOT_SEAT_KEY = 'dune-unlimited.simulator.hot-seat'
+// Playing with the keyboard, its white frame shown: on unless turned off, for this browser
+const KEYBOARD_KEY = 'dune-unlimited.simulator.keyboard'
+// Hot Seat: the AI's move suggested, framed gold, Space playing it (for this browser)
+const SUGGEST_KEY = 'dune-unlimited.simulator.suggest'
+// A game with no AI in it: Hot Seat, one person playing both decks
+const isHotSeat = (record: GameRecord | null | undefined) => !!record && record.players.every((p) => p.kind === 'human')
 function useFlag(key: string, first: boolean) {
   const [value, setValue] = useState(() => {
     try {
@@ -1526,7 +1580,12 @@ function Table(props: {
   deckBacks?: [string | null, string | null]
   // The Prescient copies' images, by card
   prescient: Record<string, string>
-  onAct: (p: PlayerId, action: Action, why?: Weighed[]) => void
+  // Hot Seat: one person plays both decks, no AI
+  hotSeat?: boolean
+  // A move flagged with a comment (games in the browser): the seat waited on, and the AI's suggestion
+  onFlag?: (p: PlayerId, comment: string, suggested?: { action: Action; text: string }) => void
+  // shadow: what the AI would have done there, when already worked out (Hot Seat's suggestion)
+  onAct: (p: PlayerId, action: Action, why?: Weighed[], shadow?: Action) => void
   // Taking back your last move, when there is one
   onUndo?: () => void
   onNew: () => void
@@ -1534,15 +1593,21 @@ function Table(props: {
   onAgain?: () => void
 }) {
   const { set, game, online } = props
-  // Your seat, at the bottom; watching, the first player's
-  const ME: PlayerId = online?.seat ?? YOU
+  const hotSeat = !!props.hotSeat && !!game && !online
+  // Hot Seat: the seat the game waits on (a question's, else the first waited for) plays as you
+  const waitedOn = useMemo(() => (hotSeat && game ? (game.prompt?.player ?? viewFor(game, 0).waitingFor[0] ?? YOU) : YOU), [game, hotSeat])
+  // Your seat, the one that acts; watching, the first player's
+  const ME: PlayerId = online?.seat ?? waitedOn
   const THEM: PlayerId = ME === 0 ? 1 : 0
+  // Who sits at the bottom of the board: you; in Hot Seat always the first deck, the board fixed
+  const BOTTOM: PlayerId = hotSeat ? 0 : ME
+  const TOP: PlayerId = BOTTOM === 0 ? 1 : 0
   // Each side's card back: online, as the server says; against the AI, yours (a Supporter's)
   const account = useAccount()
   const myBack = isSupporter(account?.user) ? (account?.user.cardBack ?? null) : null
   const deckBacks = props.deckBacks ?? [null, null]
   const backs: [string | null, string | null] = online?.backs ?? [0, 1].map((p) => (p === YOU ? (myBack ?? deckBacks[p]) : deckBacks[p])) as [string | null, string | null]
-  const backOf = (who: 'me' | 'opp') => backs[who === 'me' ? ME : THEM]
+  const backOf = (p: PlayerId) => backs[p]
   const watching = !!online?.watching
   const [mode, setMode] = useState<Mode>(null)
   const [picked, setPicked] = useState<string[]>([])
@@ -1557,7 +1622,8 @@ function Table(props: {
   const say = (text: string) => {
     if (online) return online.say(text)
     setChat((now) => [...now, { who: 'me', text }])
-    const reply = replyTo(text)
+    // No AI to answer in Hot Seat
+    const reply = hotSeat ? '' : replyTo(text)
     if (reply) window.setTimeout(() => setChat((now) => [...now, { who: 'opp', text: reply }]), 800 + Math.random() * 1200)
   }
   const [sound, setSound] = useState(soundOn)
@@ -1598,6 +1664,30 @@ function Table(props: {
   const [number, setNumber] = useState<{ key: string; id: string } | null>(null)
   // A long list of options (Garindan: name a card): the name typed, with its suggestions
   const [typed, setTyped] = useState<{ key: string; text: string }>({ key: '', text: '' })
+  // An amount being divided (indirect damage): a pick for each point placed, the question's key
+  const [divided, setDivided] = useState<{ key: string; picks: string[] }>({ key: '', picks: [] })
+  // The keyboard (the user, 2026-12-04): Space does what is framed, the arrows move the frame.
+  // row and at: where it is; moved: an arrow put it there, else it goes where the game leads
+  const [keys, setKeys] = useState<{ key: string; row: string; at: number; moved?: boolean }>({ key: '', row: '', at: 0 })
+  const onKey = useRef<(event: KeyboardEvent) => void>(() => {})
+  const [keyboard, setKeyboard] = useFlag(KEYBOARD_KEY, true)
+  const [suggest, setSuggest] = useFlag(SUGGEST_KEY, true)
+  // The AI's move for the seat waited on (Hot Seat), worked out for this game state
+  const [suggestion, setSuggestion] = useState<{ for: GameState; action: Action; why: Weighed[] } | null>(null)
+  // A move being flagged: the comment typed
+  const [flagText, setFlagText] = useState<string | null>(null)
+  // "Flagged": a moment's confirmation
+  const [flagNotice, setFlagNotice] = useState(false)
+  useEffect(() => {
+    if (!flagNotice) return
+    const timer = setTimeout(() => setFlagNotice(false), 2500)
+    return () => clearTimeout(timer)
+  }, [flagNotice])
+  useEffect(() => {
+    const listen = (event: KeyboardEvent) => onKey.current(event)
+    window.addEventListener('keydown', listen)
+    return () => window.removeEventListener('keydown', listen)
+  }, [])
   const [choiceAt, setChoiceAt] = useState({ x: 0, y: 0 })
   const [choiceHidden, setChoiceHidden] = useState<string | null>(null)
   // Where each unit sits in its half of an arena, by id: it keeps its place as others come and
@@ -1646,7 +1736,14 @@ function Table(props: {
     return () => document.removeEventListener('click', click, true)
   }, [])
 
-  const view = useMemo(() => online?.view ?? viewFor(game!, ME), [game, online?.view])
+  const view = useMemo(() => {
+    if (online) return online.view
+    const seen = viewFor(game!, ME)
+    if (!hotSeat) return seen
+    // Hot Seat: both hands face up, each side as its own player sees it
+    const other = viewFor(game!, THEM)
+    return { ...seen, players: (ME === 0 ? [seen.players[0], other.players[1]] : [other.players[0], seen.players[1]]) as typeof seen.players }
+  }, [game, online?.view, ME])
   // Each card by its id: the set's, and the game's (its tokens too)
   const setDefs = useMemo(() => Object.fromEntries(set.defs.map((d) => [d.id, d])), [set])
   // The names of the cards in this game, to find in the log: each name's card, one in a
@@ -1665,6 +1762,10 @@ function Table(props: {
   }, [game?.defs, game?.players, online ? view.defs : null, setDefs])
   const me = view.players[ME]
   const opp = view.players[THEM]
+  // The sides as they sit on the board
+  const bottom = view.players[BOTTOM]
+  const topSide = view.players[TOP]
+  const seatOf = (side: SideView) => (side === view.players[0] ? 0 : 1) as PlayerId
 
   // The opponent's regroup without a resource (the user, 2026-12-02): decided before yours, a
   // warning stays under your regroup question; decided after yours (you had the initiative), a
@@ -1673,7 +1774,7 @@ function Table(props: {
   const seenSkips = useRef(oppSkips)
   const [skipNotice, setSkipNotice] = useState('')
   useEffect(() => {
-    const fresh = oppSkips > seenSkips.current && view.phase !== 'regroup'
+    const fresh = oppSkips > seenSkips.current && view.phase !== 'regroup' && !hotSeat
     seenSkips.current = oppSkips
     if (!fresh) return
     setSkipNotice(`${opp.name} didn't resource a card this round: ${opp.resources.length} resources to your ${me.resources.length}`)
@@ -1690,10 +1791,46 @@ function Table(props: {
   })
   const defOf = (id: string) => game?.defs[id] ?? view.defs[id] ?? setDefs[id]
   const mine = !watching && view.waitingFor.includes(ME)
+  // Hot Seat: the frames of whatever asks the player waited on, in their colour (the user,
+  // 2026-12-04): blue for the first player at the bottom, red for the second at the top
+  const turn = hotSeat && mine ? (ME === BOTTOM ? ' turn-me' : ' turn-opp') : ''
   // A question an ability asks you: what you may pick, on the board or among cards shown apart
   const asked = view.prompt && 'options' in view.prompt && view.prompt.player === ME ? view.prompt : null
   const boardIds = new Set([...me.units, ...opp.units].map((u) => u.id).concat('base0', 'base1'))
-  const askedOn = (id: string) => !!asked && asked.kind === 'pick' && asked.options.some((o) => o.id === id)
+  // Indirect damage divided: a click on a unit or base places a point on it, shown in red until
+  // Done deals it all; a right click on that number takes one back (the user, 2026-12-04)
+  const dividing = asked?.kind === 'divide' ? asked : null
+  const divideKey = dividing ? `${dividing.source ?? ''}|${dividing.text}|${dividing.options.map((o) => o.id).join(',')}` : ''
+  const placed = dividing && divided.key === divideKey ? divided.picks : []
+  const placedOn = (id: string) => placed.filter((x) => x === id).length
+  const roomOn = (id: string) => {
+    const option = dividing?.options.find((o) => o.id === id)
+    return option ? (option.most ?? Infinity) - placedOn(id) : 0
+  }
+  const placeOn = (id: string) => {
+    if (!dividing || placed.length >= dividing.min || roomOn(id) <= 0) return
+    setDivided({ key: divideKey, picks: [...placed, id] })
+  }
+  const takeOff = (id: string) => {
+    const at = placed.lastIndexOf(id)
+    if (at >= 0) setDivided({ key: divideKey, picks: placed.filter((_, i) => i !== at) })
+  }
+  // The points placed on a card, a red number; right-clicked, one is taken back
+  const pendingDamage = (id: string) =>
+    placedOn(id) > 0 && (
+      <span
+        className="sim-damage pending"
+        title="Indirect damage placed: right-click to take one back"
+        onContextMenu={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          takeOff(id)
+        }}
+      >
+        +{placedOn(id)}
+      </span>
+    )
+  const askedOn = (id: string) => !!asked && ((asked.kind === 'pick' && asked.options.some((o) => o.id === id)) || (asked.kind === 'divide' && placed.length < asked.min && roomOn(id) > 0))
   // Cards in your hand are picked there, red for a discard
   const handIds = new Set(me.hand?.map((c) => c.id))
   // A deck searched shows every card looked at, those you may take framed green
@@ -1723,7 +1860,7 @@ function Table(props: {
       const card = game.players[p].hand.find((c) => c.id === action.card)
       if (card) setLast((now) => (p === 0 ? [card.def, now[1]] : [now[0], card.def]))
     }
-    props.onAct(p, action, why)
+    props.onAct(p, action, why, suggestion && suggestion.for === game && p === ME ? suggestion.action : undefined)
     // What you had picked stays while the AI acts, as in the setup resources chosen at once
     if (p === ME) {
       setMode(null)
@@ -1763,7 +1900,7 @@ function Table(props: {
     let delay = 0
     for (const p of seats) {
       const side = view.players[p]
-      const who = p === ME ? 'me' : 'opp'
+      const who = p === BOTTOM ? 'me' : 'opp'
       const deck = document.querySelector(`.sim-strip.${who} .sim-pile.deck`)
       const slots = [...document.querySelectorAll<HTMLElement>(`.sim-strip.${who} [data-arriving]`)]
       const pending = side.drawn - landedNow.current[p]
@@ -1799,7 +1936,7 @@ function Table(props: {
 
   // The AI takes its turn after a moment
   useEffect(() => {
-    if (!game || online || game.phase === 'over' || !view.waitingFor.includes(THEM)) return
+    if (!game || online || hotSeat || game.phase === 'over' || !view.waitingFor.includes(THEM)) return
     const timer = setTimeout(() => {
       const why: Weighed[] = []
       const action = chooseAction(game!, THEM, why)
@@ -1808,6 +1945,17 @@ function Table(props: {
     }, AI_DELAY)
     return () => clearTimeout(timer)
   }, [game])
+
+  // Hot Seat: the AI works out the move it would make for the seat waited on
+  useEffect(() => {
+    if (!game || !hotSeat || !suggest || !keyboard || game.phase === 'over' || !view.waitingFor.includes(ME) || suggestion?.for === game) return
+    const timer = setTimeout(() => {
+      const why: Weighed[] = []
+      const action = chooseAction(game, ME, why)
+      if (action) setSuggestion({ for: game, action, why: why.slice(0, 3) })
+    }, 60)
+    return () => clearTimeout(timer)
+  }, [game, hotSeat, suggest, keyboard])
 
   const look = (image: string | undefined, landscape = false, foil = false) => (event: React.MouseEvent) =>
     image && setHover({ image, landscape, right: event.clientX < window.innerWidth / 2, foil })
@@ -1856,7 +2004,7 @@ function Table(props: {
 
   let prompt = ''
   let regroupWarning = ''
-  let buttons: { label: string; kind?: string; onClick?: () => void; disabled?: boolean }[] = []
+  let buttons: { label: string; kind?: string; onClick?: () => void; disabled?: boolean; kb?: boolean; ai?: boolean }[] = []
   let numbers: { value: string; options: { id: string; label: string }[]; onChange: (id: string) => void } | null = null
   let typeIn: { text: string; options: string[]; onChange: (text: string) => void; onEnter: () => void } | null = null
   const askedKey = asked ? `${asked.source ?? ''}|${asked.text}|${asked.options.map((o) => o.id).join(',')}` : ''
@@ -1877,6 +2025,12 @@ function Table(props: {
   }
   if (view.prompt && !asked) {
     prompt = `${opp.name} is choosing…`
+  } else if (dividing) {
+    prompt = askText(dividing)
+    buttons = [
+      ...(placed.length ? [{ label: 'Reset', onClick: () => setDivided({ key: divideKey, picks: [] }) }] : []),
+      { label: 'Done', kind: 'go', disabled: placed.length !== dividing.min, onClick: () => answer(placed) },
+    ]
   } else if (asked?.kind === 'option' && asked.options.length > 2 && asked.options.every((o) => /^\d/.test(o.label ?? o.id))) {
     // How many: a list of the numbers, and Confirm
     prompt = askText(asked)
@@ -1914,7 +2068,7 @@ function Table(props: {
     ]
   } else switch (view.phase) {
     case 'first':
-      prompt = mine ? 'You decide who goes first' : `${opp.name} decides who goes first…`
+      prompt = mine ? (hotSeat ? 'Decide who goes first' : 'You decide who goes first') : `${opp.name} decides who goes first…`
       buttons = [
         { label: 'Go second', disabled: !mine, onClick: () => act(ME, { type: 'first', goFirst: false }) },
         { label: 'Go first', kind: 'go', disabled: !mine, onClick: () => act(ME, { type: 'first', goFirst: true }) },
@@ -1969,7 +2123,7 @@ function Table(props: {
       } else if (mode?.kind === 'deploy') {
         prompt = `Choose a Vehicle for ${defOf(me.leader.def).name} to pilot`
       } else {
-        prompt = 'Your turn: play a card, attack or pass'
+        prompt = hotSeat ? 'Play a card, attack or pass' : 'Your turn: play a card, attack or pass'
       }
       buttons = mode
         ? [{ label: 'Cancel', onClick: () => setMode(null) }]
@@ -1986,6 +2140,7 @@ function Table(props: {
   }
   // A question the action may be taken back from
   if (asked?.cancel) buttons = [{ label: 'Cancel', onClick: () => act(ME, { type: 'cancel' }) }, ...buttons]
+
   const typeInBox = typeIn && (
     <>
       <input
@@ -2090,6 +2245,7 @@ function Table(props: {
     playCard(id)
   }
   const clickUnit = (id: string) => {
+    if (dividing) return placeOn(id)
     if (asked) {
       if (askedOn(id)) pickAnswer(id)
     } else if (mode && isTarget(id)) {
@@ -2109,9 +2265,244 @@ function Table(props: {
     }
   }
   const clickBase = (id: string) => {
+    if (dividing) return placeOn(id)
     if (asked) return askedOn(id) && pickAnswer(id)
     if (id === 'base' && mode?.kind === 'attack' && isTarget('base')) act(ME, { type: 'attack', attacker: mode.attacker, target: 'base' })
     else if (mode?.kind === 'attach' && isTarget(id)) act(ME, attachAction(mode, id))
+  }
+
+  // The AI's suggestion (Hot Seat): framed gold, named under the question, Space plays it. Gone
+  // once an arrow is pressed, or cards are being picked by hand
+  const idName = (id: string): string => {
+    if (id === 'base') return `${opp.name}'s base`
+    const base = /^base(\d)$/.exec(id)
+    if (base) return defOf(view.players[Number(base[1])].base.def)?.name ?? id
+    if (id === 'leader') return defOf(me.leader.def).name
+    for (const side of view.players) {
+      const unit = side.units.find((u) => u.id === id)
+      if (unit) return defOf(unit.def).name
+      const card = [...(side.hand ?? []), ...side.discard, ...side.resources.flatMap((r) => (r.card ? [r.card] : [])), ...side.spice].find((c) => c.id === id)
+      if (card) return defOf(card.def).name
+    }
+    return asked?.options.find((o) => o.id === id)?.label ?? id
+  }
+  const describe = (a: Action): string => {
+    switch (a.type) {
+      case 'play':
+        return `play ${idName(a.card)}${a.attachTo ? ` on ${idName(a.attachTo)}` : ''}`
+      case 'attack':
+        return `${idName(a.attacker)} attacks ${idName(a.target)}`
+      case 'ability':
+        return `${idName(a.source)}: ${view.abilities.find((x) => x.source === a.source && x.index === a.index)?.label ?? 'its Action'}`
+      case 'deploy':
+        return `deploy ${defOf(me.leader.def).name}${a.attachTo ? ` as a pilot on ${idName(a.attachTo)}` : ''}`
+      case 'pass':
+        return 'pass'
+      case 'initiative':
+        return 'claim the initiative'
+      case 'resource':
+        return a.cards.length ? `resource ${a.cards.map(idName).join(' and ')}` : "don't resource"
+      case 'mulligan':
+        return a.take ? 'mulligan' : 'keep this hand'
+      case 'first':
+        return a.goFirst ? 'go first' : 'go second'
+      case 'answer': {
+        if (!a.picks.length) return 'none'
+        if (asked?.kind === 'divide') {
+          const counts = new Map<string, number>()
+          for (const id of a.picks) counts.set(id, (counts.get(id) ?? 0) + 1)
+          return [...counts].map(([id, n]) => `${n} on ${idName(id)}`).join(', ')
+        }
+        return a.picks.map(idName).join(', ')
+      }
+      default:
+        return a.type
+    }
+  }
+  const aiPick =
+    hotSeat && suggest && keyboard && mine && !watching && suggestion?.for === game && !mode && !menu && !pileOpen && !picked.length && !placed.length && flagText === null
+      ? suggestion
+      : null
+  // What it touches: the cards framed gold
+  const aiIds = new Set<string>()
+  if (aiPick) {
+    const a = aiPick.action
+    if (a.type === 'play') [a.card, a.attachTo].forEach((id) => id && aiIds.add(id))
+    if (a.type === 'attack') [a.attacker, a.target === 'base' ? `base${THEM}` : a.target].forEach((id) => aiIds.add(id))
+    if (a.type === 'ability') aiIds.add(me.spice.some((t) => t.id === a.source) ? 'spice' : a.source)
+    if (a.type === 'deploy') ['leader', a.attachTo].forEach((id) => id && aiIds.add(id))
+    if (a.type === 'resource') a.cards.forEach((id) => aiIds.add(id))
+    if (a.type === 'answer') a.picks.forEach((id) => aiIds.add(id))
+  }
+  // And the button it would press
+  const aiButton = (b: { label: string; kind?: string }) => {
+    const a = aiPick?.action
+    if (!a) return false
+    if (a.type === 'pass') return b.kind === 'pass'
+    if (a.type === 'initiative') return b.kind === 'claim'
+    if (a.type === 'mulligan') return b.label === (a.take ? 'Mulligan' : 'Keep')
+    if (a.type === 'first') return b.label === (a.goFirst ? 'Go first' : 'Go second')
+    if (a.type === 'resource' && !a.cards.length) return b.label === 'Skip'
+    if (a.type === 'answer' && asked?.kind === 'option') return a.picks.some((id) => (asked.options.find((o) => o.id === id)?.label ?? id) === b.label)
+    if (a.type === 'answer' && !a.picks.length) return ['Skip', 'None', 'OK'].includes(b.label)
+    return false
+  }
+  buttons.forEach((b) => {
+    if (aiButton(b)) b.ai = true
+  })
+  const aiText = aiPick ? describe(aiPick.action) : ''
+  const aiLine = aiPick && (
+    <em className="sim-ai-line" title="The AI's move for this player. Space plays it; an arrow key dismisses it">
+      AI: {aiText} <kbd>Space</kbd>
+    </em>
+  )
+
+  // The keyboard: what you can do, in rows as they lie on the screen, the board above the hand,
+  // the buttons below. ← and → go along a row, ↑ and ↓ from one row to the next, Space does what
+  // is framed. Left of your units and of your hand: your leader's and base's actions, if any.
+  type KeyItem = { id: string; run: () => void }
+  type KeyRow = { name: string; items: KeyItem[]; start?: number }
+  const keyRows: KeyRow[] = []
+  const buttonRow = (): KeyRow => ({
+    name: 'buttons',
+    items: buttons.flatMap((b, i) => (b.onClick && !b.disabled ? [{ id: `button:${i}`, run: b.onClick }] : [])),
+  })
+  // Your leader, base and Spice tokens, when they have something to use now
+  const sideItems = (): KeyItem[] => {
+    const items: KeyItem[] = []
+    const leader = leaderOptions()
+    if (leader.length) items.push({ id: 'leader', run: () => offer(me.leader.def, leader, true) })
+    const baseKey = `base${ME}`
+    const baseUses = [...abilitiesOf(baseKey), ...(me.base.upgrades ?? []).flatMap((f) => abilitiesOf(f.id))]
+    if (baseUses.length) items.push({ id: baseKey, run: () => offer(baseKey, baseUses, true) })
+    const spiceUse = me.spice.flatMap((t) => abilitiesOf(t.id))[0]
+    if (spiceUse) items.push({ id: 'spice', run: spiceUse.run })
+    return items
+  }
+  // A unit or base on the board, clicked
+  const boardItem = (id: string, attackBase?: boolean): KeyItem =>
+    /^base\d$/.test(id) ? { id, run: () => clickBase(attackBase ? 'base' : id) } : { id, run: () => clickUnit(id) }
+  const boardOrder = [...me.units, ...opp.units].sort((a, b) => (a.arena === b.arena ? 0 : a.arena === 'space' ? -1 : 1)).map((u) => u.id)
+  const handOrder = (me.hand ?? []).map((c) => c.id)
+  let keyDefault: { row: string; at: number } | null = null
+  const playing = mine && !watching && view.phase === 'action' && !asked && !pickCount && !mode && !menu
+  if (!keyboard || !mine || watching || pileOpen || flagText !== null) {
+    // Nothing of yours to do, or the keyboard turned off
+  } else if (menu) {
+    keyRows.push({ name: 'menu', items: [{ id: 'menu:cancel', run: () => setMenu(null) }, ...menu.options.map((o, i) => ({ id: `menu:${i}`, run: o.run }))] })
+    keyDefault = { row: 'menu', at: 1 }
+  } else if (mode) {
+    // What the attack, upgrade or pilot goes to: the targets, the enemy base last
+    const targets = boardOrder.filter((id) => isTarget(id)).map((id) => boardItem(id))
+    if (mode.kind === 'attack' && isTarget('base')) targets.push(boardItem(`base${THEM}`, true))
+    if (mode.kind === 'attach' && isTarget(`base${ME}`)) targets.push(boardItem(`base${ME}`))
+    keyRows.push({ name: 'board', items: targets }, { ...buttonRow() })
+    keyDefault = targets.length ? { row: 'board', at: 0 } : { row: 'buttons', at: 0 }
+  } else if (asked || pickCount) {
+    const enough = pickCount
+      ? picked.length === pickCount
+      : dividing
+        ? placed.length === dividing.min
+        : asked?.kind === 'pick' && asked.max > 1
+          ? picked.length >= asked.max
+          : false
+    const onBoard = asked && (asked.kind === 'pick' || asked.kind === 'divide') ? [...boardOrder, `base${ME}`, `base${THEM}`].filter((id) => askedOn(id) || (dividing && roomOn(id) > 0)) : []
+    const inHand = pickCount ? handOrder : asked?.kind === 'pick' ? handOrder.filter((id) => askedOn(id) || asked.play?.card === id) : []
+    if (onBoard.length) keyRows.push({ name: 'board', items: onBoard.map((id) => boardItem(id)) })
+    if (inHand.length) keyRows.push({ name: 'hand', items: inHand.map((id) => ({ id, run: () => clickHand(id) })) })
+    keyRows.push(buttonRow())
+    const go = buttons.map((b, i) => (b.kind === 'go' && !b.disabled && b.onClick ? i : -1)).filter((i) => i >= 0).pop()
+    const goAt = go === undefined ? -1 : buttonRow().items.findIndex((item) => item.id === `button:${go}`)
+    keyDefault =
+      enough || (!onBoard.length && !inHand.length)
+        ? goAt >= 0
+          ? { row: 'buttons', at: goAt }
+          : null
+        : { row: inHand.length && !onBoard.length ? 'hand' : 'board', at: -1 }
+  } else if (playing) {
+    const side = sideItems()
+    const units = me.units.filter((u) => unitOptions(u.id).length).sort((a, b) => (a.arena === b.arena ? 0 : a.arena === 'space' ? -1 : 1))
+    const cards = handOrder.filter((id) => view.actions.some((x) => x.type === 'play' && x.card === id))
+    keyRows.push(
+      { name: 'board', items: [...side, ...units.map((u) => boardItem(u.id))], start: side.length },
+      { name: 'hand', items: [...side, ...cards.map((id) => ({ id, run: () => clickHand(id) }))], start: side.length },
+      buttonRow(),
+    )
+    // Nothing to play nor attack with: Claim Initiative framed (Pass once it's taken), so Space
+    // ends the turn's choice; otherwise nothing until an arrow is pressed
+    if (!cards.length && !units.length) {
+      const claim = buttons.findIndex((b) => b.kind === 'claim' && !b.disabled)
+      const pass = buttons.findIndex((b) => b.kind === 'pass' && !b.disabled)
+      const at = buttonRow().items.findIndex((item) => item.id === `button:${claim >= 0 ? claim : pass}`)
+      if (at >= 0) keyDefault = { row: 'buttons', at }
+    }
+  } else {
+    keyRows.push(buttonRow())
+    const go = buttons.map((b, i) => (b.kind === 'go' && !b.disabled && b.onClick ? i : -1)).filter((i) => i >= 0).pop()
+    const at = go === undefined ? -1 : buttonRow().items.findIndex((item) => item.id === `button:${go}`)
+    if (at >= 0) keyDefault = { row: 'buttons', at }
+  }
+  const rows = keyRows.filter((r) => r.items.length)
+  // Each action taken starts it over
+  const keyContext = `${ME}|${view.phase}|${view.round}|${view.log.length}|${askedKey}|${divideKey}|${pickCount}|${mode ? JSON.stringify(mode) : ''}|${menu?.card ?? ''}`
+  const keyState = keys.key === keyContext ? keys : { key: keyContext, row: '', at: 0 }
+  const startOf = (row: KeyRow) => row.start ?? 0
+  // Where the frame is: where the arrows put it; else where the game leads, the place last framed
+  // in that row kept (the next card to pick for resources)
+  const framedAt = (): { row: KeyRow; at: number } | null => {
+    if (keyState.moved) {
+      const row = rows.find((r) => r.name === keyState.row)
+      if (row) return { row, at: Math.min(keyState.at, row.items.length - 1) }
+    }
+    if (!keyDefault) return null
+    const row = rows.find((r) => r.name === keyDefault!.row)
+    if (!row) return null
+    const at = keyDefault.at >= 0 ? keyDefault.at : keyState.row === row.name ? keyState.at : startOf(row)
+    return { row, at: Math.min(at, row.items.length - 1) }
+  }
+  // The AI's suggestion stands in for the frame until an arrow is pressed
+  const framed = aiPick && !keyState.moved ? null : framedAt()
+  const keyFocus = framed?.row.items[framed.at]?.id
+  buttons.forEach((b, i) => {
+    if (keyFocus === `button:${i}`) b.kb = true
+  })
+  onKey.current = (event) => {
+    const target = event.target as HTMLElement | null
+    if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return
+    const arrow = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[event.key]
+    if (arrow) {
+      if (!rows.length) return
+      event.preventDefault()
+      const [down, right] = arrow
+      if (!framed) {
+        // Nothing framed yet (or the AI's suggestion): the hand's first card, else the first row's
+        const row = rows.find((r) => r.name === 'hand') ?? rows[0]
+        return setKeys({ key: keyContext, row: row.name, at: startOf(row), moved: true })
+      }
+      const r = rows.indexOf(framed.row)
+      if (down) {
+        const next = rows[Math.max(0, Math.min(rows.length - 1, r + down))]
+        // Up or down, the same place in the next row as far as it goes, past its leader and base
+        const at = next === framed.row ? framed.at : Math.min(Math.max(startOf(next), framed.at - startOf(framed.row) + startOf(next)), next.items.length - 1)
+        return setKeys({ key: keyContext, row: next.name, at, moved: true })
+      }
+      const n = framed.row.items.length
+      setKeys({ key: keyContext, row: framed.row.name, at: (framed.at + right + n) % n, moved: true })
+    } else if (event.key === ' ' || event.code === 'Space') {
+      if (aiPick && !framed) {
+        event.preventDefault()
+        ;(document.activeElement as HTMLElement | null)?.blur?.()
+        return act(ME, aiPick.action, aiPick.why)
+      }
+      const item = framed?.row.items[framed.at]
+      if (!item) return
+      event.preventDefault()
+      // A button the mouse clicked last keeps the focus, and Space would press it too
+      ;(document.activeElement as HTMLElement | null)?.blur?.()
+      // Picking a card leaves the frame where it is, unless enough are picked
+      setKeys({ key: keyContext, row: framed!.row.name, at: framed!.at })
+      item.run()
+    }
   }
 
   const unitView = (side: SideView, arena: Arena) => (u: SideView['units'][number]) => {
@@ -2133,6 +2524,8 @@ function Table(props: {
       mode?.kind === 'attack' && !ours && arena === attacker?.arena && !target && 'blocked',
       attacker?.id === u.id && 'attacker',
       ready && 'can-act',
+      keyFocus === u.id && 'kb',
+      aiIds.has(u.id) && 'ai-pick',
       u.hidden && 'hidden',
       // A blue aura while it has a Shield token, stronger with two or more
       shields > 0 && 'shielded',
@@ -2228,6 +2621,7 @@ function Table(props: {
             </span>
           </span>
           {!!u.damage && <span className="sim-damage">{u.damage}</span>}
+          {pendingDamage(u.id)}
         </button>
         {/* Its upgrades, banners tucked under the card's bottom edge as it lies, ready or
             exhausted, each hoverable for the full card. Experience, Weakness and Advantage tokens
@@ -2253,17 +2647,20 @@ function Table(props: {
 
   // One player's row of discard, deck, resources and hand; the opponent's is the same, mirrored
   const strip = (side: SideView, who: 'me' | 'opp') => {
-    const arriving = coming[who === 'me' ? ME : THEM]
+    const seat = seatOf(side)
+    // What you can do with it is the acting side's (in Hot Seat it may sit at the top)
+    const yours = side === me
+    const arriving = coming[seat]
     const top = side.discard[side.discard.length - 1]
     const ready = side.resources.filter((r) => !r.exhausted).length
     // A card in your discard pile you can play now (Crysknife, The Sleeper Has Awakened)
-    const playable = who === 'me' && !mode && !asked && !pickCount && side.discard.some((c) => playsOf(c.id).length > 0)
+    const playable = yours && !mode && !asked && !pickCount && side.discard.some((c) => playsOf(c.id).length > 0)
     return (
-      <div className={`sim-strip ${who}`}>
+      <div className={`sim-strip ${who}${hotSeat && yours && mine ? ` acting${turn}` : ''}`}>
         <div
           className={['sim-pile', top && 'open', playable && 'playable', top && foil(top.id) && 'sim-foil'].filter(Boolean).join(' ')}
           title={playable ? 'Discard pile: a card in it can be played' : top ? 'Discard pile: click to see it' : 'Discard pile'}
-          onClick={top ? () => setPileOpen(who === 'me' ? 'discard-me' : 'discard-opp') : undefined}
+          onClick={top ? () => setPileOpen(yours ? 'discard-me' : 'discard-opp') : undefined}
         >
           {top ? (
             <img src={img(faceOf(top) ?? '')} alt={defOf(top.def).name} onMouseEnter={lookAt(top)} onMouseLeave={leave} />
@@ -2282,20 +2679,20 @@ function Table(props: {
               onMouseLeave={leave}
             />
           ) : side.deckCount ? (
-            <Back src={backOf(who)} />
+            <Back src={backOf(seat)} />
           ) : (
             <div className="sim-empty">Deck</div>
           )}
           <span className="sim-count">{side.deckCount}</span>
         </div>
         <div
-          className={`sim-resources${who === 'me' ? ' open' : ''}`}
-          title={`${ready} of ${side.resources.length} resources ready${who === 'me' ? ': click to see them' : ''}`}
-          onClick={who === 'me' ? () => setPileOpen('resources') : undefined}
+          className={`sim-resources${yours ? ' open' : ''}`}
+          title={`${ready} of ${side.resources.length} resources ready${yours ? ': click to see them' : ''}`}
+          onClick={yours ? () => setPileOpen('resources') : undefined}
         >
           <div className="sim-resource-cards">
             {side.resources.map((r, i) => {
-              const smuggle = !!r.card && who === 'me' && !mode && !asked && !pickCount && playsOf(r.card.id).length > 0
+              const smuggle = !!r.card && yours && !mode && !asked && !pickCount && playsOf(r.card.id).length > 0
               return (
                 <div
                   key={i}
@@ -2303,7 +2700,7 @@ function Table(props: {
                   onMouseEnter={r.card ? lookAt(r.card) : undefined}
                   onMouseLeave={leave}
                 >
-                  <Back src={backOf(who)} />
+                  <Back src={backOf(seat)} />
                 </div>
               )
             })}
@@ -2316,21 +2713,21 @@ function Table(props: {
         {!!side.credits && (
           <button
             type="button"
-            className={`sim-credits${who === 'me' && creditsSet ? ' first' : ''}`}
-            disabled={who !== 'me'}
+            className={`sim-credits${yours && creditsSet ? ' first' : ''}`}
+            disabled={!yours}
             title={
               `${side.credits} Credit token${side.credits > 1 ? 's' : ''}: each pays 1` +
-              (who === 'me'
+              (yours
                 ? creditsSet
                   ? `. ${Math.min(creditsSet, side.credits)} set aside: your next card or ability pays with ${Math.min(creditsSet, side.credits) > 1 ? 'them' : 'it'} first, keeping your resources ready. Click for one more${creditsSet >= side.credits ? ' (all set aside: click to set none)' : ''}.`
                   : '. Click here before playing your next card to pay it with a Credit token (click again for more). Otherwise they pay only what your resources can\'t.'
                 : '')
             }
-            onClick={who === 'me' ? () => setCreditsSet((n) => (n >= (side.credits ?? 0) ? 0 : n + 1)) : undefined}
+            onClick={yours ? () => setCreditsSet((n) => (n >= (side.credits ?? 0) ? 0 : n + 1)) : undefined}
           >
             <span className="sim-credit-coin">$</span>
             <b>{side.credits}</b>
-            {who === 'me' && <small>{creditsSet ? `use ${Math.min(creditsSet, side.credits)}` : 'auto'}</small>}
+            {yours && <small>{creditsSet ? `use ${Math.min(creditsSet, side.credits)}` : 'auto'}</small>}
           </button>
         )}
         <div className="sim-hand">
@@ -2343,19 +2740,21 @@ function Table(props: {
                   data-image={faceOf(c)}
                   className={[
                     'sim-hand-card',
-                    !pickCount && !mode && !asked && playsOf(c.id).length && 'playable',
+                    yours && !pickCount && !mode && !asked && playsOf(c.id).length && 'playable',
                     askedOn(c.id) && (harmful ? 'asked harm' : 'asked'),
                     asked?.play?.card === c.id && 'asked',
                     picked.includes(c.id) && 'picked',
+                    yours && keyFocus === c.id && 'kb',
+                    yours && aiIds.has(c.id) && 'ai-pick',
                     mode?.kind === 'attach' && mode.card === c.id && 'picked',
-                    pickCount && 'pickable',
+                    yours && pickCount && 'pickable',
                     foil(c.id) && 'sim-foil',
                   ]
                     .filter(Boolean)
                     .join(' ')}
                   onMouseEnter={lookAt(c)}
                   onMouseLeave={leave}
-                  onClick={() => clickHand(c.id)}
+                  onClick={yours ? () => clickHand(c.id) : undefined}
                 >
                   <img src={img(faceOf(c) ?? '')} alt={defOf(c.def).name} />
                   {priceBadge(c.id, defOf(c.def).cost)}
@@ -2363,7 +2762,7 @@ function Table(props: {
               ))
             : Array.from({ length: side.handCount }, (_, i) => (
                 <div key={i} className="sim-hand-back" data-arriving={i >= side.handCount - arriving || undefined}>
-                  <Back src={backOf(who)} />
+                  <Back src={backOf(seat)} />
                 </div>
               ))}
           {!side.hand && <span className="sim-count hand">{side.handCount}</span>}
@@ -2379,7 +2778,7 @@ function Table(props: {
             {numberList}
             {typeInBox}
             {buttons.map((b, i) => (
-              <button key={i} type="button" className={`sim-button ${b.kind ?? ''}`} disabled={b.disabled} onClick={b.onClick}>
+              <button key={i} type="button" className={`sim-button ${b.kind ?? ''}${b.kb ? ' kb' : ''}${b.ai ? ' ai-pick' : ''}`} disabled={b.disabled} onClick={b.onClick}>
                 {b.label}
               </button>
             ))}
@@ -2392,7 +2791,7 @@ function Table(props: {
   const leaderCard = (side: SideView) => {
     const image = imageOf(side.leader.def)
     const options = side === me ? leaderOptions() : []
-    const classes = ['sim-landscape', 'leader', side.leader.deployed && 'deployed', side.leader.exhausted && 'exhausted', options.length && 'can-act']
+    const classes = ['sim-landscape', 'leader', side.leader.deployed && 'deployed', side.leader.exhausted && 'exhausted', options.length && 'can-act', side === me && keyFocus === 'leader' && 'kb', side === me && aiIds.has('leader') && 'ai-pick']
     return (
       <button
         type="button"
@@ -2450,7 +2849,7 @@ function Table(props: {
         )}
         <button
           type="button"
-          className={`sim-landscape base${target ? ' target' : ''}${asked && picked.includes(id) ? ' chosen' : ''}${!target && baseUses.length ? ' can-act' : ''}`}
+          className={`sim-landscape base${keyFocus === id ? ' kb' : ''}${aiIds.has(id) ? ' ai-pick' : ''}${target ? ' target' : ''}${asked && picked.includes(id) ? ' chosen' : ''}${!target && baseUses.length ? ' can-act' : ''}`}
           title={`${hp - side.base.damage} of ${hp} HP left`}
           onMouseEnter={look(image, true)}
           onMouseLeave={leave}
@@ -2459,6 +2858,7 @@ function Table(props: {
           <img src={img(image ?? '')} alt={defOf(side.base.def).name} />
           <span className="sim-base-hp">{hp - side.base.damage}</span>
           {!!side.base.damage && <span className="sim-damage big">{side.base.damage}</span>}
+          {pendingDamage(id)}
         </button>
         {/* The Force token (SWU), on the base's other side: the Force is with them */}
         {side.force && (
@@ -2469,7 +2869,7 @@ function Table(props: {
         {/* The Spice tokens, a pile beside the base: up to 5 shown, the count on the top one */}
         {!!spice && (
           <div
-            className={`sim-spice-pile${spiceAsked ? ' harm' : spiceUse ? ' can-act' : ''}`}
+            className={`sim-spice-pile${spiceAsked ? ' harm' : spiceUse ? ' can-act' : ''}${side === me && keyFocus === 'spice' ? ' kb' : ''}${side === me && aiIds.has('spice') ? ' ai-pick' : ''}`}
             // In full: a url() in a custom property is read from the stylesheet's folder, which the
             // site's relative paths (./showcase/…) would miss
             style={{ '--spice-art': `url("${new URL(set.spiceArt ?? img(spiceImage ?? ''), document.baseURI).href}")` } as React.CSSProperties}
@@ -2534,8 +2934,8 @@ function Table(props: {
       }}
     >
       <span className="sim-arena-name">{kind}</span>
-      {half(opp, kind, 'opp')}
-      {half(me, kind, 'me')}
+      {half(topSide, kind, 'opp')}
+      {half(bottom, kind, 'me')}
     </section>
   )
 
@@ -2577,7 +2977,7 @@ function Table(props: {
   // The AI's deck analysis, made as the game starts: its cards by cost, and the resources it aims
   // for (its leader's cost, or its dearest card's)
   // (made once: the same game's turns share it)
-  const plan = game && !online ? deckPlan(game, THEM) : null
+  const plan = game && !online && !hotSeat ? deckPlan(game, THEM) : null
   const tallest = Math.max(1, ...(plan?.curve ?? []))
   const deckAnalysis = plan && (
     <section
@@ -2611,7 +3011,7 @@ function Table(props: {
     const rest = named ? text.slice(name.length) : text
     return (
       <>
-        {named && <b className={player === ME ? 'me' : 'opp'}>{name}</b>}
+        {named && <b className={player === BOTTOM ? 'me' : 'opp'}>{name}</b>}
         {rest.split(cardNames.pattern).map((part, i) => {
           const card = i % 2 ? cardNames.byName.get(part) : undefined
           if (!card) return part
@@ -2731,12 +3131,14 @@ function Table(props: {
       })()
     : null
 
+  // Hot Seat: the player asked, named before the question, in their side's colour
+  const whose = hotSeat && mine && <b className={`sim-whose ${ME === BOTTOM ? 'me' : 'opp'}`}>{me.name}: </b>
   const result =
     view.winner === null
       ? ''
       : view.winner === 'draw'
         ? 'Draw'
-        : watching
+        : watching || hotSeat
           ? `${view.players[view.winner].name} wins`
           : view.winner === ME
             ? 'Victory'
@@ -2784,19 +3186,26 @@ function Table(props: {
         )}
       </aside>
 
-      <div className="sim-board">
-        {strip(opp, 'opp')}
+      <div className={`sim-board${hotSeat ? ' hot-seat' : ''}${turn}`}>
+        {strip(topSide, 'opp')}
         <div className="sim-play">
           {arena('space')}
           <div className="sim-centre">
-            {leaderCard(opp)}
-            {baseCard(opp)}
-            <div className="sim-prompt">
+            {leaderCard(topSide)}
+            {baseCard(topSide)}
+            <div className={`sim-prompt${turn}`}>
               {prompt && !setup && (
                 <span>
+                  {whose}
                   {windowed ? 'Choose…' : promptText}
+                  {!windowed && aiLine}
                   {regroupWarning && <em className="sim-warn">⚠ {regroupWarning}</em>}
                 </span>
+              )}
+              {flagNotice && (
+                <strong className="sim-notice" role="status">
+                  ⚑ Flagged, saved with the game
+                </strong>
               )}
               {skipNotice && (
                 <strong className="sim-notice" role="status">
@@ -2804,17 +3213,21 @@ function Table(props: {
                 </strong>
               )}
             </div>
-            {baseCard(me)}
-            {leaderCard(me)}
+            {baseCard(bottom)}
+            {leaderCard(bottom)}
           </div>
           {arena('ground')}
           {setup && (
-            <div className="sim-setup">
-              <p>{prompt}</p>
+            <div className={`sim-setup${turn}`}>
+              <p>
+                {whose}
+                {prompt}
+              </p>
+              {aiLine}
               {mine && (
                 <div className="sim-setup-buttons">
                   {buttons.map((b) => (
-                    <button key={b.label} type="button" className={`sim-button ${b.kind ?? ''}`} onClick={b.onClick}>
+                    <button key={b.label} type="button" className={`sim-button ${b.kind ?? ''}${b.kb ? ' kb' : ''}${b.ai ? ' ai-pick' : ''}`} onClick={b.onClick}>
                       {b.label}
                     </button>
                   ))}
@@ -2823,19 +3236,19 @@ function Table(props: {
             </div>
           )}
           <div className="sim-last">
-            {lastCard(lastPlayed[THEM], opp.name)}
-            {revealedCards(opp, opp.name)}
-            <div className={`sim-initiative-track ${view.initiative === ME ? 'me' : 'opp'}`}>
+            {lastCard(lastPlayed[TOP], topSide.name)}
+            {revealedCards(topSide, topSide.name)}
+            <div className={`sim-initiative-track ${view.initiative === BOTTOM ? 'me' : 'opp'}`}>
               {/* No one holds it until the first player is chosen */}
               <span hidden={view.phase === 'first'} className={`sim-initiative${view.initiativeTaken ? ' taken' : ''}`} title={view.initiativeTaken ? 'Claimed this round' : undefined}>
                 Initiative
               </span>
             </div>
-            {revealedCards(me, 'you')}
-            {lastCard(lastPlayed[ME], 'you')}
+            {revealedCards(bottom, hotSeat ? bottom.name : 'you')}
+            {lastCard(lastPlayed[BOTTOM], hotSeat ? bottom.name : 'you')}
           </div>
         </div>
-        {strip(me, 'me')}
+        {strip(bottom, 'me')}
       </div>
 
       <aside className={`sim-log${panel === 'log' ? ' open' : ''}`}>
@@ -2859,6 +3272,33 @@ function Table(props: {
           >
             <SoundIcon on={sound} />
           </button>
+          <button
+            type="button"
+            className="sim-sound sim-keyboard"
+            title={keyboard ? 'Keyboard play on: the white frame shows what Space does, the arrows move it. Click to turn it off' : 'Keyboard play off. Click to turn it on: Space and the arrow keys, with a white frame'}
+            aria-label={keyboard ? 'Turn keyboard play off' : 'Turn keyboard play on'}
+            aria-pressed={!keyboard}
+            onClick={() => setKeyboard(!keyboard)}
+          >
+            ⌨
+          </button>
+          {hotSeat && (
+            <button
+              type="button"
+              className="sim-sound sim-suggest"
+              title={suggest ? "AI suggestions on: the AI's move for each player framed gold, Space plays it. Click to turn them off" : 'AI suggestions off. Click to turn them on'}
+              aria-label={suggest ? 'Turn AI suggestions off' : 'Turn AI suggestions on'}
+              aria-pressed={!suggest}
+              onClick={() => setSuggest(!suggest)}
+            >
+              AI
+            </button>
+          )}
+          {props.onFlag && !online && (
+            <button type="button" className="sim-flag-move" title="Flag this moment with a comment, for the AI's review" onClick={() => setFlagText('')}>
+              ⚑ Flag
+            </button>
+          )}
           {!watching && (
             <button type="button" disabled={view.phase === 'over'} onClick={() => setAsking('concede')}>
               Concede
@@ -2911,7 +3351,7 @@ function Table(props: {
       {menu && !asked && (
         // Moved like the other choices, and where they were last left
         <div
-          className="sim-choice movable"
+          className={`sim-choice movable${turn}`}
           style={{ transform: `translate(calc(-50% + ${choiceAt.x}px), calc(-50% + ${choiceAt.y}px))` }}
           onMouseDown={drag}
         >
@@ -2926,11 +3366,11 @@ function Table(props: {
             />
           </div>
           <div className="sim-choice-buttons">
-            <button type="button" className="sim-button" onClick={() => setMenu(null)}>
+            <button type="button" className={`sim-button${keyFocus === 'menu:cancel' ? ' kb' : ''}`} onClick={() => setMenu(null)}>
               Cancel
             </button>
-            {menu.options.map((o) => (
-              <button key={o.label} type="button" className="sim-button go" onClick={o.run}>
+            {menu.options.map((o, i) => (
+              <button key={o.label} type="button" className={`sim-button go${keyFocus === `menu:${i}` ? ' kb' : ''}`} onClick={o.run}>
                 {o.label}
               </button>
             ))}
@@ -2949,12 +3389,21 @@ function Table(props: {
       )}
       {windowed && asked && choiceHidden !== askedKey && (
         <div
-          className="sim-choice movable"
+          className={`sim-choice movable${turn}`}
           style={{ transform: `translate(calc(-50% + ${choiceAt.x}px), calc(-50% + ${choiceAt.y}px))` }}
           onMouseDown={drag}
         >
-          <p>{prompt}</p>
+          <p>
+            {whose}
+            {prompt}
+          </p>
+          {aiLine}
           {discloseMeter}
+          {dividing && (
+            <div className={`sim-divide-left${placed.length === dividing.min ? ' done' : ''}`}>
+              {placed.length === dividing.min ? 'All placed: Done deals it' : `${dividing.min - placed.length} damage left to place`}
+            </div>
+          )}
           <div className="sim-choice-cards">
             {asked.card && (
               <img src={img(imageOf(asked.card) ?? '')} alt={defOf(asked.card).name} onMouseEnter={look(imageOf(asked.card))} onMouseLeave={leave} />
@@ -2982,6 +3431,7 @@ function Table(props: {
               )
             })}
           </div>
+          {dividing && <p className="sim-choice-hint">Click a unit or base for each point; right-click a red number to take one back.</p>}
           {!apart && asked.kind === 'pick' && (
             <p className="sim-choice-hint">
               {asked.max > 1 ? 'Click highlighted cards' : 'Click a highlighted card'}
@@ -2995,7 +3445,7 @@ function Table(props: {
             {numberList}
             {typeInBox}
             {buttons.map((b, i) => (
-              <button key={i} type="button" className={`sim-button ${b.kind ?? ''}`} disabled={b.disabled} onClick={b.onClick}>
+              <button key={i} type="button" className={`sim-button ${b.kind ?? ''}${b.kb ? ' kb' : ''}${b.ai ? ' ai-pick' : ''}`} disabled={b.disabled} onClick={b.onClick}>
                 {b.label}
               </button>
             ))}
@@ -3009,6 +3459,41 @@ function Table(props: {
           <img src={img(hover.image)} alt="" />
           {hover.unit && <img src={img(hover.unit)} alt="" />}
         </div>
+      )}
+      {flagText !== null && (
+        <Modal title="Flag this move" onClose={() => setFlagText(null)}>
+          <p className="account-note">
+            Round {view.round}, {me.name} to {view.phase === 'action' && !view.prompt ? 'act' : 'answer'}.
+            {suggestion && suggestion.for === game && hotSeat ? ` The AI suggests: ${describe(suggestion.action)}.` : ''}
+            {view.log.length ? ` Last: ${view.log[view.log.length - 1].text}.` : ''}
+          </p>
+          <textarea
+            className="sim-flag-text"
+            autoFocus
+            rows={4}
+            placeholder="What's wrong or interesting here?"
+            value={flagText}
+            onChange={(event) => setFlagText(event.target.value)}
+          />
+          <div className="leave-buttons">
+            <button className="button" type="button" onClick={() => setFlagText(null)}>
+              Cancel
+            </button>
+            <button
+              className="button button-primary"
+              type="button"
+              disabled={!flagText.trim()}
+              onClick={() => {
+                const suggested = suggestion && suggestion.for === game && hotSeat ? { action: suggestion.action, text: describe(suggestion.action) } : undefined
+                props.onFlag?.(ME, flagText.trim(), suggested)
+                setFlagText(null)
+                setFlagNotice(true)
+              }}
+            >
+              Flag it
+            </button>
+          </div>
+        </Modal>
       )}
       {asking && (
         <Modal title={asking === 'concede' ? 'Concede the game?' : 'Leave the game?'} onClose={() => setAsking(null)}>

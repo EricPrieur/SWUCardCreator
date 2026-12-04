@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, type Session } from './api'
 import { describe } from '../server/engine/describe.ts'
-import { replay, type GameRecord, type Step } from '../server/engine/record.ts'
+import { replay, sameMove, type GameRecord, type Step } from '../server/engine/record.ts'
 
 // The Admin panel's tabs about the Simulator's games, as on The Chrome Grid: what is being
 // played (Stats), each game (Games), the leaders and decks played (Decks) and each card (Cards)
@@ -245,11 +245,14 @@ export function GamesTab(props: { session: Session; filter: GameFilter }) {
 
 // A game's moves, each with what it did, round by round; rebuilt from the record with the cards
 // as they are today (a card changed since may make the rest of the game go differently)
-type Move = { step: Step; text: string; why: { text: string; gain: number }[]; log: string[]; who: string; round: number; phase: string }
+// shadow: a person's move the AI would have made otherwise, what it would have done
+type Move = { step: Step; text: string; why: { text: string; gain: number }[]; log: string[]; who: string; round: number; phase: string; shadow?: string }
 
 function GameView(props: { session: Session; id: number; onBack: () => void }) {
   const { data, error } = useAdmin<{ game: GameRow & { record: GameRecord } }>(props.session, `/api/admin/games/${props.id}`)
   const [moves, setMoves] = useState<{ list: Move[]; broke?: string } | null>(null)
+  // Only the person's moves the AI would have made otherwise (and the flags)
+  const [differs, setDiffers] = useState(false)
   const game = data?.game
   useEffect(() => {
     if (!game) return
@@ -273,6 +276,7 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
             who: state.players[step.p].name,
             round: state.round,
             phase: state.phase,
+            ...(step.shadow && !sameMove(step.shadow, step.action) && { shadow: describe(state, step.p, step.shadow) }),
           })
         })
         const last = list.at(-1)
@@ -332,6 +336,23 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
               </section>
             ))}
           </div>
+          {/* The moments the player flagged with a comment (the Simulator's Flag button) */}
+          {!!game.record.flags?.length && (
+            <section className="admin-flags">
+              <h3>Flagged ({game.record.flags.length})</h3>
+              <ul>
+                {game.record.flags.map((flag, i) => (
+                  <li key={i}>
+                    <strong>
+                      Round {flag.round}, before move {flag.step + 1}
+                    </strong>{' '}
+                    ({game.sides[flag.p]?.deck ?? `player ${flag.p + 1}`}): {flag.comment}
+                    {flag.suggestedText && <span className="dim"> · AI suggested: {flag.suggestedText}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {!moves ? (
             <p className="account-note">Replaying…</p>
           ) : (
@@ -341,17 +362,38 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
                   The replay stopped at move {moves.list.length}: {moves.broke}. A card may have changed since this game.
                 </p>
               )}
+              {(() => {
+                const shadowed = moves.list.filter((m) => m.step.shadow)
+                if (!shadowed.length) return null
+                const agreed = shadowed.filter((m) => !m.shadow).length
+                return (
+                  <p className="account-note">
+                    Shadowed: the AI would have made the same move {agreed} of {shadowed.length} times ({Math.round((100 * agreed) / shadowed.length)}%).{' '}
+                    <label>
+                      <input type="checkbox" checked={differs} onChange={(event) => setDiffers(event.target.checked)} /> Only where it differs
+                    </label>
+                  </p>
+                )
+              })()}
               <ol className="admin-moves">
                 {moves.list.map((move, i) => {
                   const newRound = i === 0 || moves.list[i - 1].round !== move.round || moves.list[i - 1].phase !== move.phase
+                  const flagged = (game.record.flags ?? []).filter((flag) => flag.step === i)
                   return [
-                    newRound && (
+                    ...flagged.map((flag, j) => (
+                      <li key={`flag${i}-${j}`} className="admin-flag">
+                        ⚑ {flag.comment}
+                        {flag.suggestedText && <span className="dim"> (AI suggested: {flag.suggestedText})</span>}
+                      </li>
+                    )),
+                    newRound && !differs && (
                       <li key={`round${i}`} className="admin-round">
                         Round {move.round}, {move.phase} phase
                       </li>
                     ),
-                    <li key={i} value={i + 1}>
+                    (!differs || move.shadow) && <li key={i} value={i + 1}>
                       <div>
+                        {differs && <span className="dim">Round {move.round}: </span>}
                         <strong>{move.who}</strong>: {move.text}
                         {move.why.length > 1 && (
                           <span className="dim" title="The moves the AI weighed, best first, and what each was worth to it">
@@ -360,7 +402,8 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
                           </span>
                         )}
                       </div>
-                      {move.log.map((line, j) => (
+                      {move.shadow && <div className="admin-shadow">AI would have: {move.shadow}</div>}
+                      {!differs && move.log.map((line, j) => (
                         <div key={j} className="admin-log">
                           {line}
                         </div>

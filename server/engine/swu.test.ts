@@ -170,6 +170,8 @@ const defs: CardDef[] = [
   swu('swu-IC27-003', { type: 'leader', cost: 5, aspects: ['Command', 'Villainy'], traits: ['Force', 'First Order', 'Official'], unit: { power: 5, hp: 3, arena: 'ground', keywords: {} } }),
   swu('swu-LAW-022', { type: 'base', hp: 27, aspects: ['Command'], traits: ['Aldhani'], unique: false }),
   card('vigilant', { cost: 3, power: 3, hp: 3, aspects: ['Vigilance'] }),
+  card('heroic', { cost: 3, power: 3, hp: 3, aspects: ['Heroism'] }),
+  swu('swu-SEC-082', { cost: 3, power: 2, hp: 2, traits: ['Republic', 'Official'], aspects: ['Command', 'Villainy'], unique: true, keywords: { plot: true } }),
   swu('swu-IC27-063', { cost: 4, power: 4, hp: 4, arena: 'space', traits: ['First Order', 'Vehicle', 'Fighter'] }),
   swu('swu-HMW-108', { cost: 4, power: 5, hp: 5, traits: ['Imperial', 'Trooper'] }),
   card('rebelGiver', { cost: 3, power: 2, hp: 5, traits: ['Rebel'] }),
@@ -326,6 +328,10 @@ const defs: CardDef[] = [
   swu('swu-IC27-017', { cost: 3, power: 3, hp: 3, unique: false, traits: ['Imperial', 'Trooper'], aspects: ['Vigilance', 'Villainy'] }),
   swu('swu-IC27-028', { cost: 8, power: 8, hp: 6, arena: 'space', traits: ['Imperial', 'Vehicle'], aspects: [] }),
   swu('swu-IC27-161', { cost: 6, power: 4, hp: 6, traits: ['Rebel'], aspects: ['Cunning', 'Heroism'], keywords: { raid: 2 } }),
+  swu('swu-LAW-028', { type: 'base', hp: 27, aspects: [], traits: [], unique: false }),
+  swu('swu-JTL-217', { cost: 3, power: 3, hp: 3, arena: 'space', unique: false, traits: ['Imperial', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-SEC-215', { cost: 2, power: 2, hp: 4, arena: 'space', unique: false, traits: ['Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-JTL-182', { cost: 2, power: 3, hp: 3, arena: 'space', traits: ['Vehicle', 'Transport'], aspects: [] }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -1935,13 +1941,13 @@ test('Indirect damage: the player hit divides it, Shield tokens ignored and kept
   state.players[1].units[0].upgrades.push({ id: 'sh1', def: 'shield', owner: 1 })
   state = act(state, 0, { type: 'play', card: 'h0' })
   state = act(state, 0, { type: 'answer', picks: ['0'] })
-  // Player 1 divides: 1 to the unit through its Shield token, 7 to the base
-  const answers: [string, string[]][] = [['u10', []], ['base1', ['6']]]
-  for (const [pick] of answers) {
-    assert.equal(state.prompt?.player, 1)
-    state = act(state, 1, { type: 'answer', picks: [pick] })
-    if (state.prompt?.text.startsWith('How much')) state = act(state, 1, { type: 'answer', picks: [pick === 'u10' ? '0' : '6'] })
-  }
+  // Player 1 divides, in one answer a pick for each point: 1 to the unit through its Shield
+  // token, 7 to the base
+  assert.equal(state.prompt?.player, 1)
+  assert.equal(state.prompt?.kind, 'divide')
+  // No more on the unit than its HP left
+  assert.throws(() => act(state, 1, { type: 'answer', picks: Array(8).fill('u10') }))
+  state = act(state, 1, { type: 'answer', picks: ['u10', ...Array(7).fill('base1')] })
   assert.equal(state.players[1].base.damage, 7)
   assert.equal(unit(state, 'u10')!.damage, 1)
   assert.equal(tokensOn(state, 'u10', 'Shield'), 1, 'the Shield token is kept')
@@ -2774,4 +2780,64 @@ test('Han Solo, Scruffy-Looking Nerf Herder: the defender gets -2/-0', () => {
   let s = table({ units0: ['swu-IC27-161'], units1: ['big'] })
   s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
   assert.equal(unit(s, 'u00')!.damage, 3, 'struck back for 5 - 2')
+})
+test('Canto Bight: once a game, a card played ignoring 1 aspect penalty', () => {
+  let state = table({ base0: 'swu-LAW-028', hand0: ['vigilant'] })
+  const epic = legalActions(state, 0).find((a) => a.type === 'ability' && a.source === 'base0')
+  assert.ok(epic)
+  state = act(state, 0, epic!)
+  if (state.prompt) state = answer(state, 'h0')
+  assert.equal(ready(state, 0), 7, 'paid 3, not 5')
+})
+test('Canto Bight ignores only a Vigilance, Command, Aggression or Cunning penalty, not Heroism', () => {
+  const state = table({ leader0: 'swu-IC27-003', base0: 'swu-LAW-028', hand0: ['heroic'] })
+  assert.equal(legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'base0'), false)
+})
+test("Rampart doesn't ready at the regroup under 4 power; the other units do", () => {
+  let state = table({ units0: ['swu-JTL-182', 'big'], hand0: [] })
+  for (const u of state.players[0].units) u.exhausted = true
+  state.phase = 'regroup'
+  for (const pl of state.players) pl.regroupDone = false
+  state.initiative = state.active = 1
+  state = act(state, 1, { type: 'resource', cards: [] })
+  state = act(state, 0, { type: 'resource', cards: [] })
+  assert.equal(unit(state, 'u00')!.exhausted, true, 'Rampart, 3 power, stays exhausted')
+  assert.equal(unit(state, 'u01')!.exhausted, false)
+})
+test("Emissary's Sheathipede: defeated, its opponent readies a resource", () => {
+  let state = table({ units0: ['big'], units1: ['swu-SEC-215'] })
+  state.players[0].units[0].arena = 'space'
+  state.players[1].resources.forEach((r) => (r.exhausted = true))
+  state = resolve(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(state, 'u10'), 'defeated')
+  assert.equal(state.players[0].resources.filter((r) => !r.exhausted).length, state.players[0].resources.length)
+  assert.equal(state.players[1].resources.filter((r) => !r.exhausted).length, 0, 'its own controller readies nothing')
+})
+test('Death Space Skirmisher exhausts a unit only with another friendly space unit', () => {
+  const play = (units0: string[]) => {
+    let state = table({ units0, units1: ['big'], hand0: ['swu-JTL-217'] })
+    state = resolve(act(state, 0, { type: 'play', card: 'h0' }))
+    return unit(state, 'u10')!.exhausted
+  }
+  assert.equal(play(['swu-JTL-149']), true, 'the enemy unit exhausted')
+  assert.equal(play(['big']), false, 'no other space unit: nothing')
+})
+test('Kylo Ren gives Rampart (3 power, readies at 4) its Experience token rather than claim the initiative', () => {
+  let state = table({ leader0: 'swu-IC27-003', units0: ['swu-JTL-182'], hand0: ['vigilant', 'vigilant'] })
+  state.players[0].units[0].exhausted = true
+  // Nothing else to do: its resources spent
+  for (const r of state.players[0].resources) r.exhausted = true
+  const move = chooseAction(state, 0)
+  assert.equal(move?.type === 'ability' && move.source, 'leader', `it ${JSON.stringify(move)}`)
+  state = act(state, 0, move!)
+  while (state.prompt?.player === 0) state = act(state, 0, chooseAction(state, 0)!)
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1, 'the Experience token on Rampart')
+})
+test("Chancellor Palpatine waits for a leader unit (his Spy tokens): round 2, Kylo Ren plays Stolen AT-Hauler", () => {
+  const state = table({ leader0: 'swu-IC27-003', hand0: ['swu-SEC-082', 'swu-JTL-221'] })
+  state.players[0].resources = state.players[0].resources.slice(0, 3)
+  state.players[1].resources = state.players[1].resources.slice(0, 3)
+  state.round = 2
+  const move = chooseAction(state, 0)
+  assert.equal(move?.type === 'play' && state.defs[state.players[0].hand.find((c) => c.id === move.card)!.def].name, 'Stolen AT-Hauler', `it ${JSON.stringify(move)}`)
 })

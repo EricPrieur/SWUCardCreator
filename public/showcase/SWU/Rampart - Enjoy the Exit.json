@@ -1,0 +1,26 @@
+{
+  "id": "swu-JTL-182",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Rampart",
+  "subtitle": "Enjoy the Exit",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "This unit doesn't ready during the regroup phase unless its power is 4 or more.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 3,
+  "setCode": "JTL",
+  "number": "182",
+  "rarity": "R",
+  "setName": "Jump to Lightspeed",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-04"
+}

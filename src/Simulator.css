@@ -1190,20 +1190,24 @@
   flex: 1;
   min-height: 6vh;
 }
+/* The question, big like the mulligan's (the user, 2026-12-04), above the Hot Seat frame's
+   line across the centre */
 .sim-prompt span {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 6;
+  z-index: 18;
   transform: translate(-50%, -50%);
   width: max-content;
-  max-width: calc(var(--lw) * 1.6);
-  padding: 0.6vh 1.2vh;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(74, 50, 28, 0.94), rgba(44, 29, 16, 0.94));
-  border: 1px solid rgba(224, 138, 44, 0.75);
-  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
-  font-size: 1.05rem;
+  max-width: calc(var(--lw) * 2.4);
+  padding: 1.4vh 2.6vh;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(66, 44, 24, 0.96), rgba(34, 22, 12, 0.96));
+  border: 2px solid rgba(224, 138, 44, 0.8);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.6);
+  font-size: clamp(1.15rem, 2.6vh, 1.7rem);
+  font-weight: 700;
+  line-height: 1.3;
   text-align: center;
 }
 
@@ -1213,6 +1217,7 @@
   margin-top: 0.4vh;
   font-style: normal;
   font-size: 0.9rem;
+  font-weight: 400;
   color: #ffb347;
 }
 /* A notice that passes: shown a few seconds above the question, then fades */
@@ -1220,7 +1225,7 @@
   position: absolute;
   left: 50%;
   top: 0;
-  z-index: 7;
+  z-index: 19;
   transform: translate(-50%, -110%);
   width: max-content;
   max-width: calc(var(--lw) * 1.6);
@@ -2382,4 +2387,212 @@
 }
 .sim-disclose img.met {
   box-shadow: 0 0 0 2px #6dd66b, 0 0 1vh rgba(109, 214, 107, 0.8);
+}
+
+/* Hot Seat: one person plays both decks. The top hand is face up, at the top strip's size; the
+   side the game waits on glows, the other dims a little */
+.sim-board.hot-seat .sim-strip.opp .sim-hand {
+  --hh: var(--sh);
+  --hw: var(--sw);
+}
+.sim-board.hot-seat .sim-strip:not(.acting) .sim-hand {
+  opacity: 0.75;
+}
+/* The player waited on, in their colour: blue at the bottom, red at the top. Their strip, the
+   prompt, the setup box and the windows asking them something take it */
+.turn-me {
+  --turn: var(--me);
+  --turn-glow: rgba(111, 179, 255, 0.3);
+}
+.turn-opp {
+  --turn: var(--opp);
+  --turn-glow: rgba(255, 107, 91, 0.3);
+}
+.sim-prompt.turn-me span,
+.sim-prompt.turn-opp span,
+.sim-setup.turn-me,
+.sim-setup.turn-opp,
+.sim-choice.turn-me,
+.sim-choice.turn-opp {
+  border-color: var(--turn);
+  box-shadow: 0 0 1.2rem var(--turn-glow), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
+}
+.sim-whose.me {
+  color: var(--me);
+}
+.sim-whose.opp {
+  color: var(--opp);
+}
+
+/* The player waited on: their whole half framed, from their strip up to the centre line (the
+   user, 2026-12-04). Two pieces meeting at the strip's edge: the strip's sides and outer edge,
+   then the play area's half, open where they meet */
+.sim-board.hot-seat.turn-me .sim-strip.me {
+  box-shadow: inset 3px 0 0 var(--turn), inset -3px 0 0 var(--turn), inset 0 -3px 0 var(--turn);
+}
+.sim-board.hot-seat.turn-opp .sim-strip.opp {
+  box-shadow: inset 3px 0 0 var(--turn), inset -3px 0 0 var(--turn), inset 0 3px 0 var(--turn);
+}
+.sim-board.hot-seat.turn-me .sim-play::after,
+.sim-board.hot-seat.turn-opp .sim-play::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  border: 3px solid var(--turn);
+  pointer-events: none;
+}
+.sim-board.hot-seat.turn-me .sim-play::after {
+  top: 50%;
+  bottom: 0;
+  border-bottom: none;
+}
+.sim-board.hot-seat.turn-opp .sim-play::after {
+  top: 0;
+  bottom: 50%;
+  border-top: none;
+}
+/* Pass, Claim Initiative and Undo sit at the bottom: framed red while the top player uses them */
+.sim-board.hot-seat .sim-actions {
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.sim-board.hot-seat.turn-opp .sim-actions {
+  border-color: var(--turn);
+  box-shadow: 0 0 0.8rem var(--turn-glow);
+}
+
+/* Indirect damage placed, not yet dealt: a red number below the card's damage, right-clicked to
+   take one back */
+.sim-damage.pending {
+  top: 78%;
+  background: rgba(198, 40, 40, 0.85);
+  border-style: dashed;
+  pointer-events: auto;
+  cursor: context-menu;
+  animation: sim-pending 1s ease-in-out infinite alternate;
+}
+@keyframes sim-pending {
+  to {
+    box-shadow: 0 0 0.8rem rgba(255, 80, 80, 0.9);
+  }
+}
+.sim-divide-left {
+  margin: 0 0 0.6rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(198, 40, 40, 0.25);
+  border: 1px solid #e53935;
+  color: #ff8a80;
+  font-weight: 700;
+  text-align: center;
+}
+.sim-divide-left.done {
+  background: rgba(67, 160, 71, 0.2);
+  border-color: #43a047;
+  color: #a5d6a7;
+}
+
+/* The top hand (Hot Seat): a card hovered or picked moves down, toward the board, not up off
+   the screen (the user, 2026-12-04) */
+.sim-strip.opp .sim-hand-card:hover img,
+.sim-strip.opp .sim-hand-card:hover .sim-price {
+  transform: translateY(1.5vh);
+}
+.sim-strip.opp .sim-hand-card.picked img,
+.sim-strip.opp .sim-hand-card.picked .sim-price,
+.sim-strip.opp .sim-hand-card.asked.picked img {
+  transform: translateY(2.5vh);
+}
+
+/* The keyboard's frame: what Space does now, a card to pick or the default button (the user,
+   2026-12-04) */
+.sim-hand-card.kb img {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 1rem rgba(255, 255, 255, 0.8);
+}
+.sim-button.kb {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 1rem rgba(255, 255, 255, 0.7);
+}
+.sim-button.kb::after {
+  content: 'Space';
+  margin-left: 0.5em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.7em;
+  opacity: 0.8;
+  vertical-align: middle;
+}
+.sim-unit.kb,
+.sim-landscape.kb,
+.sim-spice-pile.kb {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 1.2rem rgba(255, 255, 255, 0.8);
+  border-radius: 0.8vh;
+}
+/* The keyboard toggle beside the sound one: struck through and dim while off */
+.sim-tools .sim-keyboard {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.sim-tools .sim-keyboard[aria-pressed='true'] {
+  text-decoration: line-through;
+}
+
+/* Hot Seat: the AI's suggested move, framed gold; its name under the question, Space playing it */
+.sim-hand-card.ai-pick img,
+.sim-unit.ai-pick,
+.sim-landscape.ai-pick,
+.sim-spice-pile.ai-pick,
+.sim-button.ai-pick {
+  outline: 3px solid #ffd54f;
+  outline-offset: 3px;
+  box-shadow: 0 0 1.2rem rgba(255, 213, 79, 0.85);
+}
+.sim-unit.ai-pick,
+.sim-landscape.ai-pick {
+  border-radius: 0.8vh;
+}
+.sim-ai-line {
+  display: block;
+  margin-top: 0.5vh;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #ffd54f;
+}
+.sim-ai-line kbd,
+.sim-button.kb::after {
+  font-family: inherit;
+}
+.sim-ai-line kbd {
+  margin-left: 0.3em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.8em;
+}
+.sim-tools .sim-suggest {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #ffd54f;
+}
+.sim-tools .sim-suggest[aria-pressed='true'] {
+  color: var(--sand-dim);
+  text-decoration: line-through;
+}
+.sim-flag-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.5rem;
+  font: inherit;
+  resize: vertical;
 }

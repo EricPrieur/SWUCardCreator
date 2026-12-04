@@ -1435,5 +1435,90 @@
       }
     ],
     "artVariant": "Hyperspace"
+  },
+  {
+    "id": "swudb-kLHWfbLMPsxlz",
+    "name": "Veiled ICONS SPACE KYLO",
+    "leader": "swu-IC27-003",
+    "base": "swu-LAW-028",
+    "cards": [
+      {
+        "id": "swu-HMW-203",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-168",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-182",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-082",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-194",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-111",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-123",
+        "count": 2
+      },
+      {
+        "id": "swu-TWI-224",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-222",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-204",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-221",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-183",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-211",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-215",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-063",
+        "count": 3
+      },
+      {
+        "id": "swu-JTL-237",
+        "count": 3
+      },
+      {
+        "id": "swu-LOF-091",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-085",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-217",
+        "count": 3
+      }
+    ],
+    "artVariant": "Hyperspace"
   }
 ]

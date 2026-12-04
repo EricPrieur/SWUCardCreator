@@ -160,6 +160,15 @@ function answerFor(s: GameState, way: Way): Action {
   }
   const { options, min, max } = s.prompt!
   const rng = way.ai ? seeded(7) : way.rng
+  // An amount divided: each point on an option chosen at random, none past what it may take
+  if (s.prompt!.kind === 'divide') {
+    const picks: string[] = []
+    for (let i = 0; i < min; i++) {
+      const open = options.filter((o) => o.most === undefined || picks.filter((x) => x === o.id).length < o.most)
+      picks.push(open[Math.floor(rng() * open.length)].id)
+    }
+    return { type: 'answer', picks }
+  }
   const ids = options.map((o) => o.id).sort(() => rng() - 0.5)
   const size = min + Math.floor(rng() * (Math.min(max, ids.length) - min + 1))
   return { type: 'answer', picks: ids.slice(0, size) }

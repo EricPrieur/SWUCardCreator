@@ -3436,6 +3436,26 @@ input.picker-button::placeholder {
   margin-bottom: 0.3rem;
 }
 
+.admin-shadow {
+  padding-left: 1rem;
+  color: #ffd54f;
+}
+.admin-moves .admin-flag {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid #ffd54f;
+  background: rgba(255, 213, 79, 0.1);
+}
+.admin-flags {
+  margin: 0.8rem 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(255, 213, 79, 0.5);
+  border-radius: 8px;
+}
+.admin-flags h3 {
+  margin: 0 0 0.4rem;
+}
 .admin-moves .admin-round {
   margin: 0.75rem 0 0.25rem -3rem;
   list-style: none;

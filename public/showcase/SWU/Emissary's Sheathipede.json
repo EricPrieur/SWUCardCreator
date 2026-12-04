@@ -1,0 +1,25 @@
+{
+  "id": "swu-SEC-215",
+  "frameId": "unit-cunning-space",
+  "name": "Emissary's Sheathipede",
+  "trait": "Separatist, Vehicle, Transport",
+  "text": "[When Defeated:] Each opponent may ready a resource.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "SEC",
+  "number": "215",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-04"
+}

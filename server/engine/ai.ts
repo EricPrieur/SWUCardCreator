@@ -1,4 +1,4 @@
-import { applyAction, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, traitsOf, waitingFor } from './game.ts'
+import { applyAction, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, regroupShortfall, traitsOf, waitingFor } from './game.ts'
 import type { Action, CardDef, GameState, PlayerId, PlayerState, Prompt, UnitState } from './types.ts'
 
 // The opponent to play against. Before the action phase it follows a few rules of thumb. In it,
@@ -215,7 +215,7 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
       single,
       best: Math.max(single, deep ? combo(state, p, move) : -Infinity, after ? awakened(after, p) : -Infinity) + leaderPlays(state, p, move, after) + searchPlays(state, p, move) - uniqueSpent(state, p, move),
       // Kept apart, so a reason to wait (a negative) isn't lost below
-      extra: timing(state, p, move, actions) + saved + readyTokenOnDeath(state, p, move, after),
+      extra: timing(state, p, move, actions) + saved + readyTokenOnDeath(state, p, move, after) + unstuck(state, p, after),
     }
   }
   const tried = moves.map((move) => look(move, false))
@@ -683,8 +683,23 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     discloseFirst(state, p, move) +
     creditCurve(state, p, move) +
     searchesDiscount(state, p, move) +
-    fortAction(state, p, move)
+    fortAction(state, p, move) -
+    withoutLeaderUnit(state, p, move)
   )
+}
+
+// A card whose When Played needs a friendly leader unit (Chancellor Palpatine: 2 Spy tokens with
+// Sentinel "if you control a leader unit") played without one is its body alone: it waits for
+// the deploy, with Plot in the resources (the user, 2026-12-04: Kylo Ren played Palpatine on turn
+// 2 rather than Stolen AT-Hauler; "its only really good with the spies"). Off: AI_OFF=leaderunit
+const NEEDS_LEADER_UNIT = /\[When Played:\][^\n]*[Ii]f you control a leader unit/
+const WITHOUT_LEADER_UNIT = 3
+function withoutLeaderUnit(state: GameState, p: PlayerId, move: Action) {
+  if (OFF.has('leaderunit') || move.type !== 'play') return 0
+  const player = state.players[p]
+  const card = player.hand.find((c) => c.id === move.card)
+  if (!card || !NEEDS_LEADER_UNIT.test(state.defs[card.def].text ?? '')) return 0
+  return player.units.some((u) => isLeaderUnit(state, u)) ? 0 : WITHOUT_LEADER_UNIT
 }
 
 // A Fortification that gives its base a repeatable Action (Heavy Ion Cannon: a card discarded for
@@ -2240,6 +2255,21 @@ function readyTokenOnDeath(state: GameState, p: PlayerId, move: Action, after: G
   const unit = state.players[p].units.find((u) => u.id === move.attacker)
   if (!unit || after.players[p].units.some((u) => u.id === unit.id)) return 0
   return /\[When Defeated:\][^\n]*token and ready it/i.test(state.defs[unit.def].text ?? '') ? -READY_TOKEN_EXPOSED : 0
+}
+// A move that lets a friendly unit ready at the regroup that otherwise wouldn't (an Experience
+// token on Rampart, 3 power of the 4 it needs): it would sit exhausted every round, a card spent
+// for nothing. Worth the unit's cost and more (the user, 2026-12-04: Kylo Ren claimed the
+// initiative after playing Rampart rather than give it an Experience token: "very very bad")
+const UNSTUCK = 3
+function unstuck(state: GameState, p: PlayerId, after: GameState | undefined) {
+  if (!after) return 0
+  let worth = 0
+  for (const unit of state.players[p].units) {
+    if (!regroupShortfall(state, unit)) continue
+    const then = after.players[p].units.find((u) => u.id === unit.id)
+    if (then && !regroupShortfall(after, then)) worth += UNSTUCK + state.defs[unit.def].cost
+  }
+  return worth
 }
 // By an attack, or by a card or an ability (removal, an Ambush): each ready enemy unit gone after it
 function readyKill(state: GameState, p: PlayerId, move: Action, after: GameState | undefined) {

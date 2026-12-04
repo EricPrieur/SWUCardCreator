@@ -48,6 +48,10 @@ export function gameLog(
         send(state)
       }
     },
+    // A move flagged: saved at once, the flag with it
+    flagged(state: GameState) {
+      send(state)
+    },
     // Moves taken back: a game over may go on again, its end saved anew
     undone() {
       done = false

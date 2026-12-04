@@ -6,7 +6,8 @@
 //   node tools/gauntlet.ts [games=50] [seed=1]
 //
 // JOBS: how many matchups run at once (4; 3 until 2026-11-27). RESUME=1: keep the pairings already played in full. DECKS: only these Featured Decks, comma separated
-// (any part of each name). VARIANT and FEATURED are passed on to matchup.ts.
+// (any part of each name). VERSUS: one deck against the others only. VARIANT and FEATURED are
+// passed on to matchup.ts.
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -22,8 +23,14 @@ const tools = fileURLToPath(new URL('.', import.meta.url))
 const records = fileURLToPath(new URL('../records/', import.meta.url))
 
 type Result = { a: string; b: string; winsA: number; winsB: number; other: number; rounds: number; records: string }
+// VERSUS: one deck (any part of its name) against each of the others only, its summary kept apart
+// (gauntlet-<deck>.json), the full gauntlet's left as it was
+const versus = process.env.VERSUS?.trim().toLowerCase()
+const focus = versus ? decks.find((name) => name.toLowerCase().includes(versus)) : undefined
+if (versus && !focus) throw new Error(`VERSUS: no Featured Deck named like ${versus}`)
 const pairs: [string, string][] = []
-for (let i = 0; i < decks.length; i++) for (let j = i + 1; j < decks.length; j++) pairs.push([decks[i], decks[j]])
+for (let i = 0; i < decks.length; i++)
+  for (let j = i + 1; j < decks.length; j++) if (!focus || decks[i] === focus || decks[j] === focus) pairs.push([decks[i], decks[j]])
 
 // A pairing already played in full (a run that was stopped): its results, read from its records
 function done([a, b]: [string, string], name: string): Result | undefined {
@@ -84,15 +91,19 @@ const wins = (x: string, y: string) => {
 }
 console.log(`\n${games} games each pairing. Each row's wins against each column:\n`)
 console.log(['', ...decks.map(short)].map((s) => s.padStart(9)).join(''))
-for (const x of decks) console.log([short(x), ...decks.map((y) => (x === y ? '-' : String(wins(x, y))))].map((s) => s.padStart(9)).join(''))
+// With VERSUS, only the pairings with its deck were played: the others show blank
+const met = (x: string, y: string) => !focus || x === focus || y === focus
+for (const x of decks) console.log([short(x), ...decks.map((y) => (x === y ? '-' : met(x, y) ? String(wins(x, y)) : ''))].map((s) => s.padStart(9)).join(''))
 const totals = decks
   .map((name) => {
-    const won = decks.filter((y) => y !== name).reduce((sum, y) => sum + wins(name, y), 0)
-    const played = (decks.length - 1) * games
+    const met_ = decks.filter((y) => y !== name && met(name, y))
+    const won = met_.reduce((sum, y) => sum + wins(name, y), 0)
+    const played = met_.length * games
     return { name, won, played, rate: won / played }
   })
   .sort((x, y) => y.rate - x.rate)
 console.log('\nWin rate against the field:')
 for (const t of totals) console.log(`  ${t.name.padEnd(22)} ${String(Math.round(100 * t.rate)).padStart(3)}%  (${t.won}/${t.played})`)
-writeFileSync(`${records}gauntlet.json`, JSON.stringify({ games, seed: Number(seedArg), when: new Date().toISOString(), decks, results, totals }, null, 1))
-console.log(`\nResults: ${records}gauntlet.json`)
+const summary = `${records}gauntlet${focus ? `-${slug(focus)}` : ''}.json`
+writeFileSync(summary, JSON.stringify({ games, seed: Number(seedArg), when: new Date().toISOString(), decks, results, totals }, null, 1))
+console.log(`\nResults: ${summary}`)

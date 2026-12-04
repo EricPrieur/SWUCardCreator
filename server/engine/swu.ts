@@ -279,8 +279,11 @@ function kyloDiscard(g: Game, p: PlayerId, source: string) {
 }
 
 // Aldhani Garrison: the cards in hand with an aspect penalty that it lets be played
+// The cards a splash base (Aldhani Garrison, Canto Bight) can play: those with a penalty of the
+// 4 colours to ignore, Heroism and Villainy not (the user, 2026-12-04)
+const COLOURS: Aspect[] = ['Vigilance', 'Command', 'Aggression', 'Cunning']
 function garrisonCards(g: Game, p: PlayerId) {
-  return g.player(p).hand.filter((c) => g.penalty(p, c.id) > 0 && g.canPlay(p, c.id, { discount: 2 })).map((c) => c.id)
+  return g.player(p).hand.filter((c) => g.penalty(p, c.id, COLOURS) > 0 && g.canPlay(p, c.id, { discount: 2 })).map((c) => c.id)
 }
 // The splash it was built for: Latts Razzi first, Nothing Left to Fear next (the user, 2026-11-25)
 const garrisonWorth = (g: Game, id: string) => {
@@ -618,7 +621,89 @@ function checkThisOutWant(g: Game, p: PlayerId) {
     return d.cost <= reach ? 2 + d.cost + answers(d.text ?? '') : 1
   }
 }
+// "[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression],
+// or [Cunning] aspect penalties." (Aldhani Garrison, Canto Bight)
+const ignoreOnePenalty = (name: string): CardScript['front'] => ({
+  actions: [
+    {
+      label: 'Epic Action: play a card, ignoring 1 aspect penalty',
+      can: (g, self) => !g.usedOnce(self) && garrisonCards(g, self.controller).length > 0,
+      run: (g, self) => {
+        const p = self.controller
+        const ids = garrisonCards(g, p)
+        const wanted = [...ids].sort((a, b) => garrisonWorth(g, b) - garrisonWorth(g, a))[0]
+        const pick = g.chooseOne(p, `${name}: play a card, ignoring 1 aspect penalty`, ids, { ai: wanted, firm: true, source: self.def.id })
+        if (!pick) return
+        g.useOnce(self)
+        g.playCard(p, pick, { discount: 2 })
+      },
+    },
+  ],
+})
+
 export const swuScripts: (CardScript & { card: string })[] = [
+  {
+    card: 'swu-LAW-028',
+    name: 'Canto Bight',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Canto Bight'),
+  },
+  {
+    card: 'swu-JTL-237',
+    name: 'TIE Bomber',
+    text: '[On Attack:] Deal 3 indirect damage to the defending player.',
+    front: {
+      onAttack: (g, self) => g.indirect(g.other(self.controller), 3, self),
+    },
+  },
+  {
+    card: 'swu-JTL-183',
+    name: 'Zygerrian Starhopper',
+    text: '[When Defeated:] Deal 2 indirect damage to a player.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const who = g.option(p, 'Zygerrian Starhopper: deal 2 indirect damage to a player', [g.player(g.other(p)).name, g.player(p).name], { ai: 0, source: self.def.id })
+        g.indirect(who === 0 ? g.other(p) : p, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-JTL-217',
+    name: 'Death Space Skirmisher',
+    text: '[When Played:] If you control another space unit, you may exhaust a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (!friendly(g, self, (u) => u.arena === 'space' && u.id !== self.id).length) return
+        // The AI: the enemy ready unit with the most power, so it can't attack this phase
+        const ready = enemy(g, self, (u) => !u.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Death Space Skirmisher: you may exhaust a unit', all(g), { optional: true, ai: ready[0] ?? null, source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-215',
+    name: "Emissary's Sheathipede",
+    text: '[When Defeated:] Each opponent may ready a resource.',
+    front: {
+      whenDefeated: (g, self) => {
+        // Never worse for them: it is readied
+        const foe = g.other(self.controller)
+        const r = g.player(foe).resources.find((x) => x.exhausted)
+        if (!r) return
+        r.exhausted = false
+        g.log(`${g.player(foe).name} readies a resource`, foe)
+      },
+    },
+  },
+  {
+    card: 'swu-JTL-182',
+    name: 'Rampart',
+    subtitle: 'Enjoy the Exit',
+    text: "This unit doesn't ready during the regroup phase unless its power is 4 or more.",
+    front: { regroupReadyPower: 4 },
+  },
   // --- Veiled Icons Mace (swudb.com/deck/bzfAdNnzUAHd) ---
   {
     card: 'swu-IC27-004',
@@ -3063,9 +3148,12 @@ export const swuScripts: (CardScript & { card: string })[] = [
             // With Reforge in hand: the unit it will reforge, one with an Experience token that can
             // still attack, its power up for the upgrade it finds (Craving Power: 5 damage)
             const reforge = g.player(p).hand.some((c) => g.def(c).name === 'Reforge')
+            // Else a unit 1 power short of readying at the regroup (Rampart, 3 power): one Experience
+            // token readies it every round (the user, 2026-12-04: "it has to give it an xp")
+            const stuck = friendly(g, self, (u) => g.regroupShortfall(u) === 1)[0]
             const holder = reforge
               ? friendly(g, self, (u) => g.tokens(u.id, 'Experience') > 0 && g.canAttack(u.id)).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
-              : undefined
+              : stuck
             const pick = g.chooseOne(p, 'Kylo Ren: give an Experience token to a unit', all(g), { ai: holder ?? 'help', ...(holder && { firm: true }), source: self.def.id })
             if (pick) g.giveToken(pick, 'Experience')
           },
@@ -3087,23 +3175,7 @@ export const swuScripts: (CardScript & { card: string })[] = [
     card: 'swu-LAW-022',
     name: 'Aldhani Garrison',
     text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
-    front: {
-      actions: [
-        {
-          label: 'Epic Action: play a card, ignoring 1 aspect penalty',
-          can: (g, self) => !g.usedOnce(self) && garrisonCards(g, self.controller).length > 0,
-          run: (g, self) => {
-            const p = self.controller
-            const ids = garrisonCards(g, p)
-            const wanted = [...ids].sort((a, b) => garrisonWorth(g, b) - garrisonWorth(g, a))[0]
-            const pick = g.chooseOne(p, 'Aldhani Garrison: play a card, ignoring 1 aspect penalty', ids, { ai: wanted, firm: true, source: self.def.id })
-            if (!pick) return
-            g.useOnce(self)
-            g.playCard(p, pick, { discount: 2 })
-          },
-        },
-      ],
-    },
+    front: ignoreOnePenalty('Aldhani Garrison'),
   },
   {
     card: 'swu-HMW-108',

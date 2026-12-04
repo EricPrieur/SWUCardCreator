@@ -146,9 +146,11 @@ export type Prompt = {
   // The card in the player's hand a "play it now?" question plays, and what it costs then:
   // clicking that card answers yes
   play?: { card: string; cost: number }
-  kind: 'pick' | 'option'
+  // divide: an amount shared out among the options (indirect damage), each pick one point of it,
+  // an option picked as many times as it takes points (min = max = the amount), up to its `most`
+  kind: 'pick' | 'option' | 'divide'
   // def: the card, for one shown only in the question (in a hand, on top of a deck)
-  options: { id: string; label?: string; def?: string }[]
+  options: { id: string; label?: string; def?: string; most?: number }[]
   // Every card looked at, in order, when only some may be picked (a deck searched): shown
   // with the question, those among the options to pick
   seen?: { id: string; def: string }[]

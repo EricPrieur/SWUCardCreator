@@ -1,0 +1,25 @@
+{
+  "id": "swu-JTL-217",
+  "frameId": "unit-cunning-space",
+  "name": "Death Space Skirmisher",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[When Played:] If you control another space unit, you may exhaust a unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "JTL",
+  "number": "217",
+  "rarity": "C",
+  "setName": "Jump to Lightspeed",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-04"
+}

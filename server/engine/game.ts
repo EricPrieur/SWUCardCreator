@@ -184,7 +184,9 @@ export function waitingFor(state: GameState): PlayerId[] {
 // --- Card values in play ---
 
 // 8.1: 2 more for each aspect icon the leader and base don't provide
-export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef) {
+// only: counting the penalties of these aspects alone (a splash base ignores a Vigilance,
+// Command, Aggression or Cunning one, never Heroism nor Villainy)
+export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef, only?: Aspect[]) {
   const player = state.players[p]
   // A unit whose upgrade has it provide its aspect icons while paying costs (The Darksaber)
   const lent = player.units.filter((u) => u.upgrades.some((x) => /this unit provides its aspect icons/i.test(def(state, x).text ?? ''))).flatMap((u) => def(state, u).aspects)
@@ -193,7 +195,7 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef) {
   if (player.discard.some((c) => scriptOf(state, c).waivesPenalty?.(card))) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
   const count = (list: Aspect[], aspect: Aspect) => list.filter((a) => a === aspect).length
-  const missing = [...new Set(card.aspects)].reduce(
+  const missing = [...new Set(card.aspects)].filter((aspect) => !only || only.includes(aspect)).reduce(
     (sum, aspect) => sum + Math.max(0, count(card.aspects, aspect) - count(provided, aspect)),
     0,
   )
@@ -631,6 +633,11 @@ function usedWhenDefeated(state: GameState, p: PlayerId, ability: Ability, self:
 // The abilities a card has where it is: a unit's, a leader's unit side's once deployed, a
 // leader side's
 // owner: for a card in no zone, whose it is (an event as it resolves, out of the hand)
+// The power a unit still lacks to ready at the regroup (Rampart: 4 or more), 0 when it readies
+export function regroupShortfall(state: GameState, unit: UnitState) {
+  const needs = scriptOf(state, unit).regroupReadyPower
+  return needs === undefined ? 0 : Math.max(0, needs - powerOf(state, unit))
+}
 function scriptOf(state: GameState, inst: { def: string; id?: string }, side: 'front' | 'back' | 'pilot' = 'front', owner?: PlayerId): Abilities {
   if (inst.id && blanked(state, inst as Inst, owner)) return {}
   return abilitiesOf(def(state, inst), side)
@@ -1051,6 +1058,9 @@ export function legalActions(state: GameState, p: PlayerId): Action[] {
   if (state.phase === 'over' || !waitingFor(state).includes(p)) return []
   if (state.prompt) {
     const { options, min, max } = state.prompt
+    // An amount divided: too many ways to list, the AI's own division stands for them
+    if (state.prompt.kind === 'divide')
+      return state.prompt.ai?.startsWith('ids:') ? [{ type: 'answer', picks: state.prompt.ai.slice(4).split(',') }] : []
     const ids = options.map((o) => o.id)
     const sizes = Array.from({ length: max - min + 1 }, (_, i) => min + i)
     if (max > 1 && ids.length > 10) return []
@@ -1168,6 +1178,15 @@ export const sameAction = (a: Action, b: Action) => keyed(a) === keyed(b)
 
 function checkAnswer(prompt: Prompt, picks: string[]) {
   const ids = new Set(prompt.options.map((o) => o.id))
+  if (prompt.kind === 'divide') {
+    // Every point placed, none past what its option may take
+    const ok =
+      picks.length === prompt.min &&
+      prompt.options.every((o) => o.most === undefined || picks.filter((pick) => pick === o.id).length <= o.most) &&
+      picks.every((pick) => ids.has(pick))
+    if (!ok) throw new IllegalAction('That answer is not one of the choices')
+    return
+  }
   const ok =
     picks.length >= prompt.min &&
     picks.length <= prompt.max &&
@@ -1349,7 +1368,16 @@ function regroupResource(state: GameState, p: PlayerId, cards: string[]) {
   if (!state.players.every((pl) => pl.regroupDone)) return
   for (const [i, pl] of state.players.entries()) {
     const limited = holders(state, other(i as PlayerId)).find(({ abilities }) => abilities.limitsRegroupReady)
-    for (const unit of limited ? readiedUnder(state, pl, limited.self.def.name) : pl.units) if (!cantReady(state, unit)) unit.exhausted = false
+    for (const unit of limited ? readiedUnder(state, pl, limited.self.def.name) : pl.units) {
+      if (cantReady(state, unit)) continue
+      // Its own "doesn't ready during the regroup phase unless its power is N or more" (Rampart)
+      const needs = scriptOf(state, unit).regroupReadyPower
+      if (needs !== undefined && powerOf(state, unit) < needs) {
+        if (unit.exhausted) log(state, `${nameOf(state, unit)} doesn't ready: its power is under ${needs}`)
+        continue
+      }
+      unit.exhausted = false
+    }
     for (const resource of pl.resources) resource.exhausted = false
     pl.leader.exhausted = false
   }
@@ -2257,6 +2285,10 @@ export class Game {
   controller(unit: UnitState) {
     return controllerOf(this.state, unit)
   }
+  // The power it lacks to ready at the regroup (Rampart), 0 when it readies
+  regroupShortfall(unit: UnitState) {
+    return regroupShortfall(this.state, unit)
+  }
   power(unit: UnitState) {
     return powerOf(this.state, unit)
   }
@@ -2430,7 +2462,36 @@ export class Game {
     }
     const plan = indirectPlan(this.state, assigner, target, amount)
     this.log(`${from.def.name}: ${amount} indirect damage to ${this.state.players[target].name}, divided by ${this.state.players[assigner].name}`, dealer)
+    // Asked once, all of it divided in one answer: each pick one point (the user, 2026-12-04:
+    // click a unit for each point, Done deals it all)
+    const ids0 = [base, ...this.state.players[target].units.map((u) => u.id).filter((id) => room(id) > 0)]
+    const aiPicks = Object.entries(plan).flatMap(([id, n]) => Array.from({ length: n }, () => id))
+    const picks = ask({
+      player: assigner,
+      text: `${from.def.name}: divide ${amount} indirect damage among ${assigner === target ? 'your' : `${this.state.players[target].name}'s`} units and base`,
+      source: from.def.id,
+      kind: 'divide',
+      options: ids0.map((id) => ({ id, label: this.name(id), def: this.cardInfo(id)?.def, ...(id !== base && { most: room(id) }) })),
+      min: amount,
+      max: amount,
+      ai: `ids:${aiPicks.join(',')}`,
+      firm: true,
+    })
     let left = amount
+    if (picks.length === amount) {
+      for (const id of picks) dealt[id] = (dealt[id] ?? 0) + 1
+      left = 0
+    } else if (picks.length) {
+      // A game recorded before (2026-12-04): one target, then how much of it, a point at a time.
+      // Its first answer was that target
+      const pick = picks[0]
+      const most = Math.min(left, room(pick))
+      const want = Math.max(1, Math.min(most, plan[pick] ?? most))
+      const n = most > 1 ? this.option(assigner, `How much of it to ${this.name(pick)}?`, Array.from({ length: most }, (_, i) => String(i + 1)), { ai: want - 1, firm: true, source: from.def.id }) + 1 : 1
+      dealt[pick] = n
+      if (plan[pick]) plan[pick] = Math.max(0, plan[pick] - n)
+      left -= n
+    }
     while (left > 0) {
       const ids = [base, ...this.state.players[target].units.map((u) => u.id).filter((id) => room(id) > 0)]
       const next = ids.find((id) => (plan[id] ?? 0) > 0) ?? base
@@ -3028,9 +3089,9 @@ export class Game {
     return undefined
   }
   // A card's aspect penalty for its player (Aldhani Garrison ignores one)
-  penalty(p: PlayerId, cardId: string) {
+  penalty(p: PlayerId, cardId: string, only?: Aspect[]) {
     const card = this.cardInfo(cardId)
-    return card ? aspectPenalty(this.state, p, this.def(card)) : 0
+    return card ? aspectPenalty(this.state, p, this.def(card), only) : 0
   }
   readyResources(p: PlayerId) {
     return readyResources(this.state.players[p])

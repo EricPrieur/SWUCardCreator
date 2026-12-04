@@ -338,7 +338,7 @@ router.get('/community/featured', async (req, res) => {
       `SELECT f.user_id, f.id, f.deck, u.username
        FROM ${SCHEMA}.featured_decks f JOIN ${SCHEMA}.users u ON u.id = f.user_id
        WHERE u.can_publish
-       ORDER BY u.username, f.updated_at`,
+       ORDER BY f.updated_at DESC`, // newest first, as the other Featured Decks (the user, 2026-12-04)
     )
     res.json({ decks: rows.map((row) => ({ ...row.deck, id: row.id, userId: row.user_id, owner: row.username })) })
   } catch (err) {

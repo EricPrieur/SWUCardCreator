@@ -21,11 +21,24 @@ export type GameRecord = {
   note?: string
   // Who decided who goes first, when not the coin flip (a best-of-3 match's later games)
   chooser?: PlayerId
+  // Moves flagged by the player with a comment, for the AI's review (the user, 2026-12-04)
+  flags?: Flag[]
 }
+// A position flagged: at which step (before actions[step]), the round, the seat waited on, the
+// comment, and what the AI suggested there (Hot Seat), as an action and in words
+export type Flag = { step: number; round: number; p: PlayerId; comment: string; suggested?: Action; suggestedText?: string; at: string }
 // A person playing online is named by their account
 export type Seat = { kind: 'human'; name?: string } | { kind: 'ai'; version?: string }
-// A card played names its card too, which its id in the game alone doesn't
-export type Step = { p: PlayerId; action: Action; why?: Weighed[]; card?: string }
+// A card played names its card too, which its id in the game alone doesn't.
+// shadow: a person's move, what the AI would have done in that spot (the user, 2026-12-04)
+export type Step = { p: PlayerId; action: Action; why?: Weighed[]; card?: string; shadow?: Action }
+
+// The same move, the Credit tokens it was told to use first aside (the player's choice, not a move)
+export function sameMove(a: Action, b: Action) {
+  const bare = (x: Action) => (x.type === 'play' || x.type === 'ability' ? { ...x, creditsFirst: undefined } : x)
+  return JSON.stringify(sortKeys(bare(a))) === JSON.stringify(sortKeys(bare(b)))
+}
+const sortKeys = (x: object) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).sort(([a], [b]) => a.localeCompare(b)))
 
 export function startRecord(seed: number, decks: [DeckList, DeckList], players: [Seat, Seat], note?: string, chooser?: PlayerId): GameRecord {
   return { version: 1, seed, decks, players, actions: [], at: new Date().toISOString(), ...(note && { note }), ...(chooser !== undefined && { chooser }) }
