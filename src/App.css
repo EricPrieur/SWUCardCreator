@@ -874,7 +874,8 @@ input.picker-button::placeholder {
 }
 
 .pilot-box .action-cost .aspect-icon {
-  margin: 0 0.03em;
+  margin-left: 0.03em;
+  margin-right: 0.03em;
 }
 
 .editor-subhead {
@@ -1824,12 +1825,14 @@ input.picker-button::placeholder {
 }
 
 /* An aspect's icon in a line of text, a little taller than a capital */
+/* The whole hexagon, its points and shadow too: taller than the glyph's 1.05em of old, so
+   the negative margins keep it from opening the line */
 .aspect-icon {
   display: inline-block;
   width: auto;
-  height: 1.05em;
-  margin: 0 0.05em;
-  vertical-align: -0.2em;
+  height: 1.3em;
+  margin: -0.12em 0.05em;
+  vertical-align: -0.33em;
 }
 
 /* An Action's cost, printed in its square brackets */
@@ -2700,6 +2703,7 @@ input.picker-button::placeholder {
 .deck-aspects img {
   width: 1.5rem;
   height: 1.5rem;
+  object-fit: contain;
 }
 
 .deck-totals,

@@ -728,31 +728,43 @@ def extract_unique_icon():
     print("wrote", path, "from a", out.shape[1], "x", out.shape[0], "px star")
 
 
-# Aspect icons sit in two slots under the cost hexagon. (card, slot, how far the
-# card is shifted from the 718 px wide cards the slot boxes were measured on)
+# Aspect icons, as printed in game text and the site's own lists: the whole hexagon, its point
+# on top and its shadow's point below. On a card of two aspects the second icon covers the
+# first's lower point (the user, 2026-12-04: the icons were cut flat top and bottom), so each
+# comes from a card of that one aspect, where it sits alone under the cost.
 ASPECT_SOURCES = {
-    "command": ("unit-command-heroism/Battlefield Marine.png", 0, (0, 0)),
-    "heroism": ("unit-command-heroism/Battlefield Marine.png", 1, (0, 0)),
-    "villainy": ("event-villainy/Iamfourfather.png", 0, (0, 0)),
-    "vigilance": ("numbers/The Invasion of Christophsis.png", 0, (2, 2)),
-    "aggression": ("numbers/Neebray Manta.png", 0, (2, 2)),
-    "cunning": ("numbers/Greater Sarlacc.png", 1, (2, 2)),
+    "aggression": "aggression/Benthic Two Tubes.png",
+    "cunning": "cunning/Jawa Scavenger.png",
+    "vigilance": "vigilance/Distant Patroller.png",
+    "command": "singles/Vanguard Infantry.png",
+    "heroism": "singles/C-3PO.png",
+    "villainy": "singles/Admiral Motti.png",
 }
+# The hexagon on those 718 px cards: its sides, its top point and how far its upper corners sit
+# below it, its shadow's lower point and how far above it the lower corners are
+ASPECT_HEXAGON = dict(left=36.5, right=108.5, top=112, top_drop=8, bottom=194, bottom_rise=10)
+# The two icon slots on a unit frame: how far apart they are, and where frames keep them clear
 ASPECT_SLOTS = [(36, 118, 109, 184), (36, 187, 109, 262)]
 
 
 def extract_aspects():
-    # The icons' outline comes from a frame that has both slots filled
-    frame = np.array(Image.open(OUT / "unit" / "command-heroism.png"))[..., 3] > 127
-    for aspect, (source, slot, (dx, dy)) in ASPECT_SOURCES.items():
-        im = np.array(Image.open(SRC / source).convert("RGB"))
-        im = np.roll(im, (-dy, -dx), (0, 1))
-        x0, y0, x1, y1 = ASPECT_SLOTS[slot]
-        out = np.dstack([im[y0:y1, x0:x1], frame[y0:y1, x0:x1] * 255]).astype(np.uint8)
+    h = ASPECT_HEXAGON
+    x0, y0, x1, y1 = int(h["left"]), h["top"], int(np.ceil(h["right"])) + 1, h["bottom"] + 1
+    mid = (h["left"] + h["right"]) / 2
+    points = [(mid, h["top"]), (h["right"], h["top"] + h["top_drop"]), (h["right"], h["bottom"] - h["bottom_rise"]),
+              (mid, h["bottom"]), (h["left"], h["bottom"] - h["bottom_rise"]), (h["left"], h["top"] + h["top_drop"])]
+    # Drawn 8 times bigger and shrunk, for a smooth edge
+    k = 8
+    mask = Image.new("L", ((x1 - x0) * k, (y1 - y0) * k), 0)
+    ImageDraw.Draw(mask).polygon([((x - x0) * k, (y - y0) * k) for x, y in points], fill=255)
+    mask = mask.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    for aspect, source in ASPECT_SOURCES.items():
+        im = Image.open(SRC / source).convert("RGB").crop((x0, y0, x1, y1))
+        im.putalpha(mask)
         path = ROOT / "public" / "icons" / "aspect" / (aspect + ".png")
         path.parent.mkdir(parents=True, exist_ok=True)
-        Image.fromarray(out, "RGBA").save(path)
-    print("wrote aspects", sorted(ASPECT_SOURCES))
+        im.save(path)
+    print("wrote aspects", sorted(ASPECT_SOURCES), "%d x %d px" % (x1 - x0, y1 - y0))
 
 
 # The + and - printed before an upgrade's power and HP numbers: (card, box)
@@ -1582,6 +1594,125 @@ def extract_derived_leaders():
             x0, y0, x1, y1 = LEADER_SIDES[suffix.replace("-space", "")]["panels"][0]
             print("wrote leader", key, "paper #%02x%02x%02x" % tuple(int(v) for v in np.median(out[y0:y1, x0:x1].reshape(-1, 3), 0)))
 
+# Leaders of Heroism or Villainy alone: one card each, LOF's Hyperspace printings (the user,
+# 2026-12-04), 716 px scans lined up on ours as the unaligned leaders are. The outline is the
+# allegiance's, less the second icon: where it was, each pixel is frame or art as it looks most
+# like the frame or the art just around that spot on the same card (Revan's art is orange on
+# mauve and black, Anakin's blue on cream).
+ALIGNED_ONLY_LEADERS = {"heroism": "Anakin Skywalker (LOF)", "villainy": "Darth Revan (LOF)"}
+STRAIGHT_FROM = 158  # the row the subtitle's bar has ended by, on both sides
+
+
+def extract_aligned_only_leaders():
+    from scipy.ndimage import binary_closing, binary_dilation, binary_fill_holes, binary_opening, label
+    from scipy.spatial import cKDTree
+
+    # The second icon's hexagon on the Leader side, as the derived leaders find it
+    def load(path):
+        return np.array(Image.open(OUT / (path + ".png")).convert("RGBA")).astype(np.float32)
+    ix0, iy0, ix1, iy1 = LEADER_ICON
+    differ = np.abs(load("leader/vigilance-command") - load("leader/vigilance-aggression"))[..., :3].max(-1) > 60
+    parts, _ = label(differ[iy0:iy1, ix0:ix1])
+    sizes = np.bincount(parts.ravel())
+    sizes[0] = 0
+    hexagon = binary_fill_holes(parts == sizes.argmax())
+
+    space = []
+    for suffix, side in LEADER_SIDES.items():
+        outlines, cards = leader_outlines(side)
+        ref = cards["cunning-heroism"][0, ..., :3]
+        for key, name in ALIGNED_ONLY_LEADERS.items():
+            rgb = load_upgrade(name + side["card"], ref, "leaders", LEADER_PROBES[suffix])
+            st = np.dstack([rgb, np.full(rgb.shape[:2], 255, np.float32)])[None]
+            alpha = outlines[key].copy()
+            frame = alpha[:side["cut"]]
+            frame[frame < 1] = 0
+            # Where the second icon and its shadow were
+            dx, dy = LEADER_ICON_SHIFT[suffix]
+            icon = np.zeros(alpha.shape, bool)
+            icon[iy0 + dy:iy1 + dy, ix0 + dx:ix1 + dx] = hexagon
+            icon = binary_dilation(icon, iterations=12)
+            # ... less the first icon above it, which stays
+            first = binary_dilation(np.roll(icon, -LEADER_ICON_STEP, 0), iterations=1)
+            icon &= ~first
+            band = binary_dilation(icon, iterations=30) & ~icon & ~first
+            solid = band & (alpha >= 1)
+            clear = band & (alpha == 0)
+            colours = np.concatenate([rgb[solid], rgb[clear]])
+            # Where each sample is, too: the art changes across the card
+            ys, xs = np.nonzero(solid)
+            ya, xa = np.nonzero(clear)
+            where = np.concatenate([np.c_[ys, xs], np.c_[ya, xa]]).astype(np.float32) * 0.6
+            is_frame = np.r_[np.ones(len(ys)), np.zeros(len(ya))]
+            tree = cKDTree(np.c_[colours, where])
+            qy, qx = np.nonzero(icon)
+            _, near = tree.query(np.c_[rgb[icon], np.c_[qy, qx].astype(np.float32) * 0.6], k=9)
+            vote = is_frame[near].mean(1) > 0.5
+            mask = np.zeros(alpha.shape, bool)
+            mask[qy[vote], qx[vote]] = True
+            # Specks out, holes in
+            mask = binary_closing(binary_opening(mask, iterations=1), iterations=2) & icon
+            alpha[icon] = mask[icon]
+            # Below the subtitle's bar it is only the text box's straight side (or art): each row
+            # as the one just under where the icon was
+            rows = np.nonzero(icon.any(1))[0]
+            under = rows.max() + 1
+            for y in rows[rows >= STRAIGHT_FROM]:
+                alpha[y, icon[y]] = alpha[under, icon[y]]
+            # A piece left there on its own (the old shadow's tip, past where the icon was) goes
+            zone = binary_dilation(icon, iterations=20)[:side["cut"]]
+            pieces, count = label(alpha[:side["cut"]] > 0)
+            inside = np.bincount(pieces[zone], minlength=count + 1)
+            total = np.bincount(pieces.ravel(), minlength=count + 1)
+            alone = np.nonzero((inside == total) & (total > 0))[0]
+            alone = alone[alone > 0]
+            alpha[:side["cut"]][np.isin(pieces, alone)] = 0
+            write_leader(key, suffix, side, st, alpha, space)
+    for suffix in ["", "-unit", "-unit-space"]:
+        plain_villainy(suffix)
+
+
+# Revan is a Legend: his card has the Legends bar (the site lays that over any frame, from
+# templates/legends) and a gold edge to the name panel (the user, 2026-12-04). The plain frame
+# takes the bar of another Villainy leader's same side, its aspect's colour turned to Villainy's
+# own white lavender (as on Admiral Motti), and the name panel's edge white
+LEGEND_FROM = "cunning-villainy"
+VILLAINY_ACCENT = np.array([0.9, 0.88, 1.0])
+LEGEND_TOP = {"": 634, "-unit": 917}
+# On a unit side the emblem rises above the bar, into the text box: (x0, y0, x1), paper from above
+LEGEND_EMBLEM = {"-unit": (296, 901, 422)}
+
+
+def plain_villainy(suffix):
+    path = OUT / "leader" / ("villainy" + suffix + ".png")
+    out = np.array(Image.open(path).convert("RGBA")).astype(np.float32)
+    donor = np.array(Image.open(OUT / "leader" / (LEGEND_FROM + suffix + ".png")).convert("RGBA")).astype(np.float32)
+    side = LEADER_SIDES[suffix.replace("-space", "")]
+    cut, tail = side["cut"], side["tail"]
+    r, g, b = out[..., 0], out[..., 1], out[..., 2]
+    gold = (r > 120) & (r - b > 50) & (g > 80) & (out[..., 3] > 0)
+    # The bar and its emblem (tools/extract_legends.py: the emblem's top on a unit side, the
+    # long bar's on the front), down past the sparkles
+    top = LEGEND_TOP[suffix.replace("-space", "")]
+    bar = donor[top:cut + tail].copy()
+    r, g, b = bar[..., 0], bar[..., 1], bar[..., 2]
+    accent = (np.max(bar[..., :3], -1) - np.min(bar[..., :3], -1)) > 40
+    bar[..., :3][accent] = np.max(bar[..., :3], -1)[accent][:, None] * VILLAINY_ACCENT
+    out[top:cut + tail] = bar
+    emblem = LEGEND_EMBLEM.get(suffix.replace("-space", ""))
+    if emblem:
+        x0, y0, x1 = emblem
+        out[y0:top, x0:x1] = out[2 * y0 - top:y0, x0:x1]
+    # The name panel's gold edge, white: as bright as it was
+    x0, y0, x1, y1 = side["panels"][0]
+    edge = np.zeros(gold.shape, bool)
+    edge[y0 - 6:y1 + 6, x0 - 5:x1 + 6] = True
+    edge &= gold
+    out[..., :3][edge] = np.max(out[..., :3], -1)[edge][:, None] * VILLAINY_ACCENT
+    Image.fromarray(out.clip(0, 255).round().astype(np.uint8), "RGBA").save(path)
+    print("plain villainy" + suffix + ": the Legends bar from", LEGEND_FROM, "rows", top, "-", cut + tail)
+
+
 def extract_cost_icon():
     """Cut the inline "pay 1 less" cost icon out of the Credit token's game text."""
     im = np.array(Image.open(SRC / "token-credit" / "Credit.webp").convert("RGB")).astype(np.float32)
@@ -1850,7 +1981,8 @@ if __name__ == "__main__":
               "fortification": extract_fortifications, "unit/token-text": extract_token_text_units,
               "fortification/derived": extract_derived_fortifications,
               "leader": extract_leaders, "leader/unaligned": extract_unaligned_leaders,
-              "leader/derived": extract_derived_leaders, "icons/exhaust": extract_exhaust_icon,
+              "leader/derived": extract_derived_leaders, "leader/aligned-only": extract_aligned_only_leaders,
+              "icons/exhaust": extract_exhaust_icon,
               "icons/artist": extract_artist_icon, "icons/rarity": extract_rarity_icons,
               "icons/labels": extract_label_masks, "icons/base-hp": extract_base_hp, "icons/foil": extract_foil_stamp, "upgrade/unstreak": unstreak_upgrades,
               "unit/cost-hexagons": mend_cost_hexagons, "unit/vigilance-icons": mend_vigilance_icons}

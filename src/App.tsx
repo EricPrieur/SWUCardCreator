@@ -1241,14 +1241,15 @@ function useCardFilters<T>(
     .sort((a, b) => a - b)
     .map((cost) => ({ value: cost, label: String(cost) }))
   // Each set some card is in, compared without regard to capitals, then the cards in none
-  // Core sets in Set, the others in Promos (the user, 2026-12-03): SWU's main sets and Icons 2027
-  // are core; its organized play, yearly, judge and other promos, tokens and intro decks are not.
+  // Core sets in Set, the others in Promos (the user, 2026-12-03), by swudb's set types
+  // (swu-sets.ts): Core and Preconstructed sets (Icons 2027, Intro Battle: Hoth, Twin Suns) have
+  // cards of their own; Promo and Token sets don't. Premier legality is the blocks', not this.
   // A set only met as another printing's (P25, J26) is a promo; a card's own set it doesn't know
   // (DUNE's, the Community's) is core.
   const ownSets = new Set(listed.map(({ facts }) => facts.set.toUpperCase()))
   const isPromoSet = (code: string) => {
     const known = SWU_SETS[code]
-    return known ? known.kind !== 'main' && known.kind !== 'reprint' : !ownSets.has(code)
+    return known ? known.kind === 'promo' || known.kind === 'token' : !ownSets.has(code)
   }
   const allSetOptions = setChoices(listed.flatMap(({ facts }) => [facts, ...(facts.alsoSets ?? [])]))
   const setOptions = [

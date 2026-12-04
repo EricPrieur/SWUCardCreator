@@ -115,10 +115,20 @@ def extract(kind, key):
     cards = [load(f, size) for f in files]
     ref = next((c for c, f in zip(cards, files) if Image.open(f).size == size), cards[0])
     lined = []
+    # A scan whose Hyperspace printing sits in hyperspace/ beside it: the same art, run to the
+    # card's edges there. Where the two agree is art, whatever the art window says: one scan
+    # alone leaves strips of art past the window's edges (the user, 2026-12-04, LOF's Revan and
+    # Anakin, the only leaders of one aspect)
+    same_art = np.zeros(size[::-1], bool)
     for c, f in zip(cards, files):
         a, (err, dx, dy) = align(ref, c, probes(size))
         lined.append(a)
         print(f"  {f.stem}: shift {dx},{dy} err {err:.1f}")
+        twin = f.parent / "hyperspace" / f.name
+        if twin.exists():
+            t = shifted(load(twin, size), dx, dy)
+            same = np.abs(a[..., :3] - t[..., :3]).max(-1) < AGREE
+            same_art |= ndimage.binary_dilation(ndimage.binary_opening(same, iterations=2), iterations=1)
     st = np.stack(lined)
     frame = np.median(st, 0)
     # The card's own outline (its rounded corners), from the scans' alpha
@@ -143,6 +153,7 @@ def extract(kind, key):
     reached = np.isin(labels, art[art > 0])
     alpha = np.where(clear & ndimage.binary_dilation(reached, iterations=2), 0.0, 255.0)
     alpha[:, :][~clear] = 255
+    alpha[same_art] = 0
     frame[..., 3] = np.minimum(np.maximum(frame[..., 3], 0), alpha)
     # The Hyperspace master on top: its name, trait and text panels, icons and bars are the
     # Standard frame's too, clean; only the border around the art comes from the scans

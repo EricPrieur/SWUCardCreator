@@ -452,6 +452,10 @@ const leaderFrames: Frame[] = (
     // No card has been printed in these two: derived from the four above (extract_frames.py)
     ['command-aggression', ['Command', 'Aggression'], '#d4dad2'],
     ['cunning-vigilance', ['Cunning', 'Vigilance'], '#d6dcda'],
+    // Heroism or Villainy alone: LOF's Anakin Skywalker and Darth Revan (extract_frames.py
+    // leader/aligned-only)
+    ['heroism', ['Heroism'], '#f3f3f3'],
+    ['villainy', ['Villainy'], '#b6a1af'],
   ] as [string, Aspect[], string][]
 ).flatMap(([key, aspects, paper]): Frame[] => {
   const [unit] = unitFrames(key, aspects, paper)

@@ -487,7 +487,7 @@ test('Selective Breeding gives a Weakness token only when attached to a Bene Ges
   assert.deepEqual(play('small'), [])
 })
 
-test('The AI facing defeat next round plays its turn first and takes the initiative once done; the attacker claims it at once when one attack wins next round', () => {
+test('The AI facing defeat next round claims the initiative at once when it has nothing to stop the attack; the attacker claims it at once when one attack wins next round', () => {
   const danger = (units0: string[], hand0: string[]) => {
     const state = table({ units0, units1: ['big'], hand0 })
     state.players[1].hand = []
@@ -499,8 +499,9 @@ test('The AI facing defeat next round plays its turn first and takes the initiat
     state.initiative = 1
     return state
   }
-  // Resources ready and a card to play: not yet, the opponent can't count on attacking first
-  assert.notDeepEqual(chooseAction(danger(['small'], ['frail']), 0), { type: 'initiative' })
+  // In check (the user, 2026-12-04): one attack next round defeats its base and its 2/1 to play
+  // stops nothing, so it claims rather than play on, as the opponent would claim it next
+  assert.deepEqual(chooseAction(danger(['small'], ['frail']), 0), { type: 'initiative' })
   // Nothing left to do: it takes the initiative rather than pass
   const done = danger([], [])
   for (const r of done.players[0].resources) r.exhausted = true

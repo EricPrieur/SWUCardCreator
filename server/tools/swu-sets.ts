@@ -11,28 +11,33 @@
 // then Premier is B + C and the no-block and A cards are Eternal). Tokens, organized play and
 // promo sets go with their set.
 
-export type SetKind = 'main' | 'reprint' | 'tokens' | 'promo' | 'intro'
+// swudb's set types, as its database files them (Core = 1, Token = 2, Promo = 3,
+// Preconstructed = 4; not given by its API, so copied here: the user, 2026-12-03, from Francois,
+// who works on swudb). Core and Preconstructed sets have cards of their own (the Set filter);
+// Token and Promo sets hold other printings of them (the Promos filter).
+export type SetKind = 'core' | 'token' | 'promo' | 'preconstructed'
+export const SWUDB_SET_TYPE: Record<SetKind, number> = { core: 1, token: 2, promo: 3, preconstructed: 4 }
 export type SwuSet = { name: string; kind: SetKind; block?: string }
 
 export const SETS: Record<string, SwuSet> = {
-  SOR: { name: 'Spark of Rebellion', kind: 'main' },
-  SHD: { name: 'Shadows of the Galaxy', kind: 'main' },
-  TWI: { name: 'Twilight of the Republic', kind: 'main' },
-  JTL: { name: 'Jump to Lightspeed', kind: 'main', block: 'A' },
-  LOF: { name: 'Legends of the Force', kind: 'main', block: 'A' },
-  SEC: { name: 'Secrets of Power', kind: 'main', block: 'A' },
-  LAW: { name: 'A Lawless Time', kind: 'main', block: 'B' },
-  ASH: { name: 'Ashes of the Empire', kind: 'main', block: 'B' },
-  HMW: { name: 'Homeworlds', kind: 'main', block: 'B' },
-  IC27: { name: 'Icons 2027 Edition', kind: 'reprint', block: 'B' },
-  TSOR: { name: 'Spark of Rebellion Tokens', kind: 'tokens' },
-  TSHD: { name: 'Shadows of the Galaxy Tokens', kind: 'tokens' },
-  TJTL: { name: 'Jump to Lightspeed Tokens', kind: 'tokens', block: 'A' },
-  TLOF: { name: 'Legends of the Force Tokens', kind: 'tokens', block: 'A' },
-  TSEC: { name: 'Secrets of Power Tokens', kind: 'tokens', block: 'A' },
-  TLAW: { name: 'A Lawless Time Tokens', kind: 'tokens', block: 'B' },
-  TASH: { name: 'Ashes of the Empire Tokens', kind: 'tokens', block: 'B' },
-  THMW: { name: 'Homeworlds Tokens', kind: 'tokens', block: 'B' },
+  SOR: { name: 'Spark of Rebellion', kind: 'core' },
+  SHD: { name: 'Shadows of the Galaxy', kind: 'core' },
+  TWI: { name: 'Twilight of the Republic', kind: 'core' },
+  JTL: { name: 'Jump to Lightspeed', kind: 'core', block: 'A' },
+  LOF: { name: 'Legends of the Force', kind: 'core', block: 'A' },
+  SEC: { name: 'Secrets of Power', kind: 'core', block: 'A' },
+  LAW: { name: 'A Lawless Time', kind: 'core', block: 'B' },
+  ASH: { name: 'Ashes of the Empire', kind: 'core', block: 'B' },
+  HMW: { name: 'Homeworlds', kind: 'core', block: 'B' },
+  IC27: { name: 'Icons 2027 Edition', kind: 'core', block: 'B' },
+  TSOR: { name: 'Spark of Rebellion Tokens', kind: 'token' },
+  TSHD: { name: 'Shadows of the Galaxy Tokens', kind: 'token' },
+  TJTL: { name: 'Jump to Lightspeed Tokens', kind: 'token', block: 'A' },
+  TLOF: { name: 'Legends of the Force Tokens', kind: 'token', block: 'A' },
+  TSEC: { name: 'Secrets of Power Tokens', kind: 'token', block: 'A' },
+  TLAW: { name: 'A Lawless Time Tokens', kind: 'token', block: 'B' },
+  TASH: { name: 'Ashes of the Empire Tokens', kind: 'token', block: 'B' },
+  THMW: { name: 'Homeworlds Tokens', kind: 'token', block: 'B' },
   SOROP: { name: 'Spark of Rebellion Organized Play', kind: 'promo' },
   TWIOP: { name: 'Twilight of the Republic Organized Play', kind: 'promo' },
   JTLP: { name: 'Jump to Lightspeed Organized Play', kind: 'promo', block: 'A' },
@@ -42,7 +47,21 @@ export const SETS: Record<string, SwuSet> = {
   ASHP: { name: 'Ashes of the Empire Organized Play', kind: 'promo', block: 'B' },
   HMWP: { name: 'Homeworlds Weekly Play', kind: 'promo', block: 'B' },
   // Block A (Watch This, confirmed by the user)
-  IBH: { name: 'Intro Battle: Hoth', kind: 'intro', block: 'A' },
+  // Preconstructed (swudb's 4): Intro Battle: Hoth is in block A, Twin Suns in none, so not Premier
+  IBH: { name: 'Intro Battle: Hoth', kind: 'preconstructed', block: 'A' },
+  TS26: { name: '2026 Twin Suns', kind: 'preconstructed' },
+  // Other printings of cards, in no block (a card's legality is its own set's)
+  SHDOP: { name: 'Shadows of the Galaxy Organized Play', kind: 'promo' },
+  TWISH: { name: 'Twilight of the Republic Store Showdowns', kind: 'promo' },
+  EE24: { name: 'Shadows of the Galaxy Event Promos', kind: 'promo' },
+  P25: { name: '2025 Promos', kind: 'promo' },
+  P26: { name: '2026 Promos', kind: 'promo' },
+  J25: { name: '2025 Judge Promos', kind: 'promo' },
+  J26: { name: '2026 Judge Promos', kind: 'promo' },
+  G25: { name: 'Gift Box 2025', kind: 'promo' },
+  G26: { name: 'Gift Box 2026', kind: 'promo' },
+  C26: { name: '2026 Convention Exclusives', kind: 'promo' },
+  GGTS: { name: 'Gamegenic Twin Suns Exclusives', kind: 'promo' },
 }
 
 // The blocks Premier allows: the two latest. When block C starts (February 2027), make this

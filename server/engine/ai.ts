@@ -232,13 +232,17 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
     return win.move
   }
   const ending = actions.find((a) => a.type === 'initiative') ?? { type: 'pass' }
-  // The first action next round, for a unit the opponent would finish before it acts (firstStrike):
-  // claimed when that is worth more than its best move now
-  const strike = claim && state.phase === 'action' && !OFF.has('firststrike') ? firstStrike(state, p) : 0
+  // The first action next round, claimed early: for a unit the opponent would finish before it
+  // acts (firstStrike), and in check, the opponent's board able to finish its base next round
+  // (checkClaim). Claimed when worth more than all it gives up: every move still worth making this
+  // round, not only the best (the user, 2026-12-03: "claiming early is worth it more after you
+  // spend the resources... if you lose 9 resources + the Obi-Wan attack, maybe it's ok to let
+  // Bo-Katan die")
+  const strike = claim && state.phase === 'action' ? (OFF.has('firststrike') ? 0 : firstStrike(state, p)) + (OFF.has('check') ? 0 : checkClaim(state, p)) : 0
   const claimsFirst = (weighed: { gain: number }[]) => {
     if (strike <= 0 || !claim) return false
-    const best = Math.max(MIN_GAIN, ...weighed.map((w) => w.gain))
-    if (strike <= best) return false
+    const given = weighed.filter((w) => w.gain > MIN_GAIN).reduce((sum, w) => sum + w.gain, 0)
+    if (strike <= Math.max(MIN_GAIN, given)) return false
     why?.push({ action: claim, gain: Math.round(strike * 100) / 100 })
     return true
   }
@@ -2514,6 +2518,17 @@ function firstStrike(state: GameState, p: PlayerId) {
     worth = Math.max(worth, powerOf(state, unit))
   }
   return worth * FIRST_STRIKE_RISK
+}
+
+// In check (the user, 2026-12-03: "if you are 5 damage off and they play a unit with 5 attack
+// in space and you don't have the immediate way to kill it, you probably have to claim and hope to
+// draw an answer"): the opponent's units, readied, can finish its base next round (inDanger). The
+// first action next round is its chance to answer before they attack: the evaluation's own worth
+// of it in danger (DANGER against DANGER_FIRST), at the odds it finds an answer, CHECK_ODDS.
+// Off: AI_OFF=check
+const CHECK_ODDS = 0.6
+function checkClaim(state: GameState, p: PlayerId) {
+  return inDanger(state, p) ? (DANGER - DANGER_FIRST) * CHECK_ODDS : 0
 }
 
 // The enemy leader's ping, ready to use (Mother Talzin: -1/-1 for the Force, her leader side's
