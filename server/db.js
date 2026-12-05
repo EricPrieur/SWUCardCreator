@@ -62,6 +62,8 @@ export async function initDB() {
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS card_back CHAR(64)`)
   // The frame a new card starts with: 'hyperspace', 'standard' or 'prescient'; null is Hyperspace
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS frame_style VARCHAR(16)`)
+  // Whether a new leader starts with the deploy cost badge (Legacy of Skywalker's); null: not chosen
+  await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS deploy_badge BOOLEAN`)
   // The Discord account it signs in with, if any, and its name there
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS discord_id VARCHAR(32)`)
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS discord_username VARCHAR(64)`)

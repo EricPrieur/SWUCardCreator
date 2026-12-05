@@ -1761,6 +1761,34 @@ input.picker-button::placeholder {
   margin-left: 0.25em;
 }
 
+/* Legacy of Skywalker's deploy cost badge: gold, the number white with a dark edge */
+.deploy-badge {
+  position: absolute;
+  z-index: 5;
+}
+
+.deploy-badge img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.deploy-badge span {
+  position: absolute;
+  inset: 27% 0 0 0;
+  height: 60%;
+  display: grid;
+  place-items: center;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.05em #5c3d0a;
+  paint-order: stroke fill;
+  text-shadow: 0 0.03em 0.06em rgb(0 0 0 / 0.45);
+}
+
 /* A keyword: bold red capitals with a taller first letter, as printed on the cards */
 .keyword {
   font-weight: 800;

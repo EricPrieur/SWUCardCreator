@@ -143,6 +143,17 @@ function defaultVersion(user?: User | null): StartVersion {
   }
   return 'hyperspace'
 }
+// Whether a new leader starts with the deploy cost badge (Legacy of Skywalker's): the account's
+// choice when signed in and made, else this browser's; the last tick or untick of the option
+const BADGE_KEY = 'creator.deploy-badge'
+function defaultBadge(user?: User | null): boolean {
+  if (typeof user?.deployBadge === 'boolean') return user.deployBadge
+  try {
+    return localStorage.getItem(BADGE_KEY) === 'on'
+  } catch {
+    return false
+  }
+}
 // A new card in that version
 const asVersion = (version: StartVersion): Partial<Draft> =>
   version === 'standard' ? { frameStyle: 'standard' } : version === 'prescient' ? { showPrescient: true } : {}
@@ -195,6 +206,7 @@ function forFrame(card: Draft): Draft {
     delete kept.backLayout
   }
   if (!front.epicBox) delete kept.epic
+  if (!front.epicBox) delete kept.deployBadge
   if (!canBePrescient(front.type)) delete kept.prescient
   if (!front.pilotBox && !back?.pilotBox) {
     delete kept.pilotText
@@ -274,6 +286,7 @@ function CardFace(props: { card: Draft; back?: boolean }) {
       unique={card.unique}
       subtitle={subtitle}
       epic={card.epic}
+      deployBadge={card.deployBadge}
       cost={card.cost}
       power={card.power}
       hp={card.hp}
@@ -7039,6 +7052,27 @@ function CardCreator(props: {
       setDefaultError(err instanceof Error ? err.message : 'Could not save it to your account')
     }
   }
+  // The deploy cost badge: a leader picked starts with it when it was last ticked (the user,
+  // 2026-12-04: "keep that option on once a user select it"), on the account or in this browser
+  const [browserBadge, setBrowserBadge] = useState(() => defaultBadge(null))
+  const badgeOn = typeof account?.user.deployBadge === 'boolean' ? account.user.deployBadge : browserBadge
+  const rememberBadge = async (on: boolean) => {
+    try {
+      localStorage.setItem(BADGE_KEY, on ? 'on' : 'off')
+    } catch {
+      // Kept on the account alone, then
+    }
+    setBrowserBadge(on)
+    if (!account) return
+    try {
+      const data = await api<{ user: User }>('/api/auth/me/deploy-badge', { method: 'PUT', body: { on }, token: account.token })
+      setSession({ ...account, user: data.user })
+    } catch {
+      // This browser keeps it
+    }
+  }
+  // A leader's frame picked for a card that never chose: the badge as last chosen
+  const withBadge = (next: Draft) => (next.deployBadge === undefined && badgeOn && findFrame(next.frameId).epicBox ? { ...next, deployBadge: true } : next)
   const pickStyle = (style?: 'standard') => {
     setPrescientTab(false)
     if (draft.frameStyle !== style) onChange({ ...draft, frameStyle: style })
@@ -7099,16 +7133,16 @@ function CardCreator(props: {
   const pickFrame = (candidate: Frame) => {
     // A base frame picked on a base's second side changes that side's aspect alone
     if (side.mirrors && candidate.type === 'Base') return onChange({ ...draft, backFrameId: candidate.id })
-    if (!candidate.backOf) return onChange({ ...draft, frameId: candidate.id })
+    if (!candidate.backOf) return onChange(withBadge({ ...draft, frameId: candidate.id }))
     setBack(true)
     // Picked for a card that is not a leader yet, it brings its Leader side along
     const frameId = front.backId ? draft.frameId : candidate.backOf
-    onChange({
+    onChange(withBadge({
       ...draft,
       frameId,
       backFrameId: candidate.id === findFrame(frameId).backId ? undefined : candidate.id,
       backArena: undefined,
-    })
+    }))
   }
   // The card line is remembered for the next card as it is typed
   const setLine = (key: keyof CardLine, value: string) => {
@@ -7493,6 +7527,20 @@ function CardCreator(props: {
                 }
               />
               <span>Until you change it, the number of resources follows the cost.</span>
+            </label>
+          )}
+          {frame.epicBox && (
+            <label className="toggle" title="The cost in a big gold badge at the Epic Action box's corner, in place of the small power and HP, as Legacy of Skywalker's leaders print it">
+              <input
+                type="checkbox"
+                checked={!!draft.deployBadge}
+                onChange={(event) => {
+                  // Unticked, kept as false: the card no longer takes the badge by default
+                  onChange({ ...draft, deployBadge: event.target.checked })
+                  rememberBadge(event.target.checked)
+                }}
+              />
+              Deploy cost badge (Legacy of Skywalker)
             </label>
           )}
           <h3 className="editor-subhead">Card line</h3>

@@ -259,6 +259,32 @@ export function GameText(props: { text: string }) {
   )
 }
 
+// Legacy of Skywalker's leaders (2027): the deploy cost in a gold badge the size and shape of an
+// aspect icon over the Epic Action box's bottom right corner, a darker gold fold above it from the
+// box's right edge. The badge is cut from Rey, All The Jedi, its 7 painted out
+// (tools/cut_deploy_badge.py; the user, 2026-12-04: "can we cut the badge out?"), 90 by 122 frame
+// pixels, its left 16 inside the box's right edge, its top 83 above the box's bottom; the number
+// on its face, 57% down
+const BADGE = { w: 90, h: 122, inside: 16, above: 83 }
+function DeployBadge(props: { frame: Frame; box: TextBox; cost?: number }) {
+  const { frame, box, cost } = props
+  const x = box.x + box.w - BADGE.inside
+  const y = box.y + box.h - BADGE.above
+  const style: CSSProperties = {
+    left: `${(x / frame.width) * 100}%`,
+    top: `${(y / frame.height) * 100}%`,
+    width: `${(BADGE.w / frame.width) * 100}%`,
+    height: `${(BADGE.h / frame.height) * 100}%`,
+    fontSize: `${(68 / frame.width) * 100}cqw`,
+  }
+  return (
+    <div className="deploy-badge" style={style} aria-label={cost === undefined ? 'deploy cost' : `deploy cost ${cost}`}>
+      <img src={asset('/templates/leader/deploy-badge.png')} alt="" />
+      {cost !== undefined && <span>{cost}</span>}
+    </div>
+  )
+}
+
 // A Leader side's power and HP, printed small with a slash between them
 function CardStats(props: {
   frame: Frame
@@ -1172,6 +1198,8 @@ export const CardView = memo(function CardView(props: {
   subtitle?: string
   // Leader side only; left out, the usual Epic Action text is printed, with the cost as its number
   epic?: string
+  // Leader side only: the cost in a gold badge at the Epic Action box's corner, no power and HP
+  deployBadge?: boolean
   cost?: number
   power?: number
   hp?: number
@@ -1348,14 +1376,16 @@ export const CardView = memo(function CardView(props: {
         {laid.epicBox && !props.thumb && (
           <CardParagraph
             frame={laid}
-            box={laid.epicBox}
+            // With the deploy cost badge, its lines wrap before the badge's fold, as on the cards
+            box={props.deployBadge ? { ...laid.epicBox, w: laid.epicBox.w - BADGE.inside - 8 } : laid.epicBox}
             className="card-epic"
             text={props.epic ?? epicText(props.cost, frame.deploysAsUpgrade)}
             // The last line stops short of the power and HP printed in the box's corner
-            endRoom={frame.deploysAsUpgrade ? 4.6 : 2.4}
+            endRoom={props.deployBadge ? undefined : frame.deploysAsUpgrade ? 4.6 : 2.4}
           />
         )}
-        {laid.stats && (props.power !== undefined || props.hp !== undefined) && (
+        {laid.epicBox && props.deployBadge && !props.thumb && <DeployBadge frame={laid} box={laid.epicBox} cost={props.cost} />}
+        {!props.deployBadge && laid.stats && (props.power !== undefined || props.hp !== undefined) && (
           <CardStats
             frame={laid}
             spot={laid.stats}
