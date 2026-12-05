@@ -65,6 +65,7 @@ const defs: CardDef[] = [
   swu('swu-SKY-206', { cost: 2, power: 3, hp: 3, traits: jedi }),
   swu('swu-SKY-210', { cost: 3, power: 3, hp: 4, traits: ['Force', 'Jedi', 'New Republic', 'Spectre'] }),
   swu('swu-SKY-212', { cost: 3, power: 1, hp: 3, traits: ['Force', 'Jedi'] }),
+  swu('swu-IC27-042', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Republic'] }),
   swu('swu-SKY-215', { cost: 5, power: 3, hp: 3, traits: ['Force'] }),
   card('vehicle', { cost: 2, power: 2, hp: 2, traits: ['Vehicle'] }),
   swu('swu-SKY-003', { type: 'leader', cost: 6, traits: ['Force', 'First Order', 'Official'], unit: { power: 3, hp: 7, arena: 'ground', keywords: {} } }),
@@ -3510,6 +3511,7 @@ test('Luke Skywalker, Like My Father Before Me: inherit Jedi to defeat a non-lea
   state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
   assert.ok(!unit(state, 'u10'))
   assert.ok(!state.players[0].discard.some((c) => c.id === 'dj'), 'purged')
+  assert.ok(state.players[0].purged?.some((c) => c.id === 'dj'), 'kept with the purged cards')
 })
 test("Anakin Skywalker, I'm Taking Him Now!: 5 to one, or 2 to each", () => {
   let state = table({ hand0: ['swu-SKY-154'], units1: ['big'] })
@@ -3558,4 +3560,36 @@ test('Mon Mothma, Clinging To Hope: exhausted units attack units, not bases', ()
   state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
   assert.equal(state.players[1].units.length, 0)
   assert.equal(state.players[1].base.damage, 0)
+})
+
+test("Rey (SKY), the AI: no card purged when its ability would do nothing; the deploy's best When Played", () => {
+  // Attacking with Huyang (an upgraded unit -4/-0) and Obi-Wan Kenobi (a When Played) in the
+  // discard pile and no upgraded unit: nothing purged
+  let state = table({ leader0: 'swu-SKY-014', units1: ['cheap'] })
+  state.players[0].discard = [{ id: 'hy', def: 'swu-ASH-056' }, { id: 'ob', def: 'swu-IC27-042' }]
+  state = act(state, 0, { type: 'deploy' })
+  for (let i = 0; i < 6 && state.prompt; i++) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.equal(state.players[0].discard.length, 2, 'deployed: nothing worth purging')
+  state.active = 0
+  const rey = state.players[0].units.find((u) => u.leader)!
+  rey.exhausted = false
+  state = act(state, 0, { type: 'attack', attacker: rey.id, target: 'base' })
+  for (let i = 0; i < 6 && state.prompt; i++) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.ok(state.players[0].discard.some((c) => c.id === 'hy'), 'Huyang kept: no upgraded unit')
+  assert.ok(state.players[0].discard.some((c) => c.id === 'ob'), 'Obi-Wan kept')
+  // Deployed with Luke Skywalker (SKY) beside Huyang: his When Played exhausts the enemy unit
+  let deploy = table({ leader0: 'swu-SKY-014', units1: ['big'] })
+  deploy.players[0].discard = [{ id: 'hy', def: 'swu-ASH-056' }, { id: 'lk', def: 'swu-SKY-212' }]
+  deploy = act(deploy, 0, { type: 'deploy' })
+  for (let i = 0; i < 6 && deploy.prompt; i++) deploy = act(deploy, deploy.prompt.player, chooseAction(deploy, deploy.prompt.player)!)
+  assert.ok(!deploy.players[0].discard.some((c) => c.id === 'lk'), 'Luke purged for his When Played')
+  assert.ok(deploy.players[0].discard.some((c) => c.id === 'hy'), 'Huyang kept')
+})
+
+test("Rey (SKY), the AI: her Action discards the Jedi most worth inheriting (Obi-Wan over Huyang and Adi Gallia)", () => {
+  let state = table({ leader0: 'swu-SKY-014', hand0: ['cheap'] })
+  state.players[0].deck = [{ id: 'hy', def: 'swu-ASH-056' }, { id: 'ob', def: 'swu-IC27-042' }, { id: 'ad', def: 'swu-LOF-142' }, { id: 'k3', def: 'big' }]
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  for (let i = 0; i < 6 && state.prompt; i++) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.ok(state.players[0].discard.some((c) => c.id === 'ob'), "Obi-Wan Kenobi: an 8-cost When Played for Rey's deploy")
 })

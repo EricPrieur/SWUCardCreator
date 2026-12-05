@@ -103,7 +103,9 @@ export async function loadSet(folder = SET): Promise<SetCards> {
       return 'Hyperspace'
     }
   })()
-  const artPath = (file: string) => asset(`/showcase/${folder}/${file.split('/').map(encodeURIComponent).join('/')}`)
+  // A comma left as it is: Vite's dev server doesn't decode %2C and answers with the page
+  // (No Glory, Only Results, the user, 2026-12-05), as App's fileUrl does
+  const artPath = (file: string) => asset(`/showcase/${folder}/${file.split('/').map((part) => encodeURIComponent(part).replace(/%2C/gi, ',')).join('/')}`)
   const cards = await Promise.all(
     entries.map(async (entry) => {
       const saved = await fetch(asset(`/showcase/${folder}/${entry.image}.json`), { cache: 'no-cache' })
@@ -1638,7 +1640,7 @@ function Table(props: {
   // A card clicked that can do more than one thing: what it can do, to choose from
   // A pile opened to see each card in it: your resources, face up, to play one using Smuggle,
   // or either discard pile
-  const [pileOpen, setPileOpen] = useState<'resources' | 'discard-me' | 'discard-opp' | null>(null)
+  const [pileOpen, setPileOpen] = useState<'resources' | 'discard-me' | 'discard-opp' | 'purged-me' | 'purged-opp' | null>(null)
   // How your Credit tokens pay: by default only for what your ready resources can't. Each click on
   // their coin sets one aside for your next card or ability, which pays with them first (your
   // resources kept ready); then none are set aside again. Not asked at each play (the user,
@@ -2668,6 +2670,21 @@ function Table(props: {
             <div className="sim-empty">Discard</div>
           )}
           <span className="sim-count">{side.discard.length}</span>
+          {/* Purged cards (SKY's inherit): a small black hole on the discard pile, its own pile
+              (the user, 2026-12-05: "a small black hole ... the size of spice or credit tokens") */}
+          {!!side.purged?.length && (
+            <button
+              type="button"
+              className="sim-purged"
+              title={`${side.purged.length} purged card${side.purged.length > 1 ? 's' : ''}, out of the game: click to see ${side.purged.length > 1 ? 'them' : 'it'}`}
+              onClick={(event) => {
+                event.stopPropagation()
+                setPileOpen(yours ? 'purged-me' : 'purged-opp')
+              }}
+            >
+              <b>{side.purged.length}</b>
+            </button>
+          )}
         </div>
         <div className="sim-pile deck" title="Deck">
           {side.topCard ? (
@@ -3062,6 +3079,11 @@ function Table(props: {
             ),
           ),
         }
+      : pileOpen === 'purged-me' || pileOpen === 'purged-opp'
+        ? {
+            title: pileOpen === 'purged-me' ? 'Your purged cards (out of the game)' : `${opp.name}'s purged cards (out of the game)`,
+            stacks: stack([...((pileOpen === 'purged-me' ? me : opp).purged ?? [])].reverse()),
+          }
       : pileOpen
         ? {
             title: pileOpen === 'discard-me' ? 'Your discard pile' : `${opp.name}'s discard pile`,

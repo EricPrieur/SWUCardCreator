@@ -723,6 +723,50 @@
   font-weight: 700;
   text-align: center;
 }
+/* Purged cards (SKY): a black hole the size of a Credit token on the discard pile's top corner */
+.sim-purged {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.6rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #000 0 34%, rgba(0, 0, 0, 0.9) 40%, transparent 41%),
+    conic-gradient(from 20deg, #ff9d3c, #7a2cff, #1a0b3a, #ff5e1a, #ffd27a, #5a1fd1, #ff9d3c);
+  box-shadow:
+    0 0 0.5rem 0.1rem rgba(140, 70, 255, 0.65),
+    inset 0 0 0.35rem rgba(0, 0, 0, 0.9);
+  color: #e9dcff;
+  font: inherit;
+  cursor: pointer;
+  animation: sim-purged-spin 9s linear infinite;
+}
+.sim-purged b {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-shadow: 0 0 0.2rem #000;
+  animation: sim-purged-spin 9s linear infinite reverse;
+}
+.sim-purged:hover {
+  box-shadow: 0 0 0.8rem 0.25rem rgba(170, 110, 255, 0.85);
+}
+@keyframes sim-purged-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-purged,
+  .sim-purged b {
+    animation: none;
+  }
+}
 .sim-count.hand {
   position: static;
   align-self: center;

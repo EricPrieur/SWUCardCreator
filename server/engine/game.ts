@@ -3061,6 +3061,7 @@ export class Game {
     const card = player.discard.find((c) => c.id === cardId)
     if (!card) return false
     player.discard = player.discard.filter((c) => c !== card)
+    player.purged = [...(player.purged ?? []), card]
     this.log(`${player.name} purges ${nameOf(this.state, card)} from their discard pile`, p)
     return true
   }

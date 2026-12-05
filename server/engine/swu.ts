@@ -6955,8 +6955,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
             // The top 3: a Jedi card discarded (for her inherit), the others to the bottom
             const top = g.top(p, 3)
             const jedi = top.filter((c) => g.def(c).traits.includes('Jedi')).map((c) => c.id)
+            const keep = [...jedi].sort((a, b) => discardWorth(g, p, b) - discardWorth(g, p, a))[0]
             const found = g.chooseOne(p, jedi.length ? 'Rey: discard a Jedi card from the top 3 of your deck' : 'Rey: no Jedi card in the top 3 of your deck', jedi, {
-              ai: 'best',
+              ai: keep ?? 'none',
               source: self.def.id,
               seen: top.map((c) => c.id),
             })
@@ -8189,7 +8190,8 @@ function inherit(g: Game, self: Self, trait: string, text: string, wanted: boole
   const p = self.controller
   const ids = g.player(p).discard.filter((c) => c.id !== self.id && g.def(c).traits.includes(trait)).map((c) => c.id)
   if (!ids.length) return undefined
-  const cheapest = [...ids].sort((a, b) => g.def(g.card(a)!).cost - g.def(g.card(b)!).cost)[0]
+  // The AI: the card least worth keeping in the discard pile, then the cheapest
+  const cheapest = [...ids].sort((a, b) => discardWorth(g, p, a) - discardWorth(g, p, b) || g.def(g.card(a)!).cost - g.def(g.card(b)!).cost)[0]
   const pick = g.chooseOne(p, text, ids, { optional: true, ai: wanted ? (pickFor?.(ids) ?? cheapest) : 'none', source: self.def.id })
   if (!pick) return undefined
   const def = g.def(g.card(pick)!)
@@ -8220,22 +8222,44 @@ function reyUnits(g: Game, self: Self) {
 }
 
 // Rey's unit side: a Jedi card purged, its "When Played" (as she is deployed) or "On Attack"
-// abilities used as hers. The AI takes the dearest card that has such an ability
+// abilities used as hers. The AI's rule of thumb purges nothing: it tries each card (its answers
+// played out and scored, see bestAnswer) and purges one only when that does more on the board
+// than keeping it. Among cards alike, the one least worth keeping in the discard pile (the user,
+// 2026-12-05: Huyang was offered over Obi-Wan Kenobi; Rey's game wants the strong ones kept)
 function reyInherits(g: Game, self: Self, kind: 'whenPlayed' | 'onAttack') {
-  const has = (id: string) => {
-    const d = g.def(g.card(id)!)
-    return d.type === 'unit' && !!abilitiesOf(d, 'front')[kind]
-  }
-  const dearest = (ids: string[]) => ids.filter(has).sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
   const what = kind === 'whenPlayed' ? 'When Played' : 'On Attack'
   const p = self.controller
-  const usable = g.player(p).discard.some((c) => has(c.id) && g.def(c).traits.includes('Jedi'))
-  const def = inherit(g, self, 'Jedi', `Rey: you may inherit Jedi (purge a Jedi card from your discard pile); she uses its "${what}" abilities`, usable, dearest)
+  const def = inherit(g, self, 'Jedi', `Rey: you may inherit Jedi (purge a Jedi card from your discard pile); she uses its "${what}" abilities`, false)
   if (!def) return
   const ability = def.type === 'unit' ? abilitiesOf(def, 'front')[kind] : undefined
   if (!ability) return g.log(`Rey: ${def.name} has no "${what}" ability`, p)
   g.log(`Rey uses ${def.name}'s "${what}" abilities`, p)
   ability(g, { ...self, def })
+}
+
+// What a card in a player's discard pile is worth keeping there (purged, it is gone): to Rey,
+// All The Jedi, its "On Attack" (she inherits one each attack) and, before she deploys, its "When
+// Played"; the only Heroism or Villainy card there with Anakin Skywalker, Champion of Mortis to
+// come; an Anakin Skywalker with Darth Vader, Fueled By Hate; a card that plays from the discard
+const STILL_TO_COME = (g: Game, p: PlayerId, defId: string) =>
+  [...g.player(p).hand, ...g.player(p).deck].some((c) => c.def === defId) || g.player(p).units.some((u) => u.def === defId)
+function discardWorth(g: Game, p: PlayerId, id: string) {
+  const card = g.card(id)
+  if (!card) return 0
+  const d = g.def(card)
+  const front = abilitiesOf(d, 'front')
+  let worth = 0
+  const rey = g.player(p).leader.def === 'swu-SKY-014'
+  if (rey && d.type === 'unit' && d.traits.includes('Jedi')) {
+    if (front.onAttack) worth += d.cost
+    if (front.whenPlayed && !g.player(p).units.some((u) => u.leader)) worth += d.cost
+  }
+  if (STILL_TO_COME(g, p, 'swu-LOF-070'))
+    for (const aspect of ['Heroism', 'Villainy'] as const)
+      if (d.aspects.includes(aspect) && g.player(p).discard.filter((c) => g.def(c).aspects.includes(aspect)).length <= 1) worth += 6
+  if (d.name === 'Anakin Skywalker' && STILL_TO_COME(g, p, 'swu-SKY-149')) worth += 4
+  if (front.discardPlay) worth += 3
+  return worth
 }
 
 // Inspiring Mentor's "[On Attack/When Defeated:] Give an Experience token to another friendly unit.": the

@@ -107,6 +107,8 @@ export type PlayerState = {
   deck: Inst[]
   hand: Inst[]
   discard: Inst[]
+  // Cards purged (SKY's inherit): out of the game, face up, kept to be seen
+  purged?: Inst[]
   resources: { card: Inst; exhausted: boolean }[]
   units: UnitState[]
   // Spice tokens, beside the base

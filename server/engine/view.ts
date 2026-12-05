@@ -19,6 +19,8 @@ export type SideView = {
   // Every card drawn this game
   drawn: number
   discard: Inst[]
+  // Cards purged (SKY's inherit): out of the game, face up
+  purged: Inst[]
   // card is null for the opponent's: resources are facedown
   resources: { card: Inst | null; exhausted: boolean }[]
   // With their power, HP and keywords as they are now, upgrades and all
@@ -80,6 +82,7 @@ export function viewFor(state: GameState, you: PlayerId, watching = false): Play
       handCount: player.hand.length,
       drawn: player.drawn,
       discard: player.discard.map((c) => ({ ...c })),
+      purged: (player.purged ?? []).map((c) => ({ ...c })),
       resources: player.resources.map((r) => ({ card: mine ? { ...r.card } : null, exhausted: r.exhausted })),
       units: player.units.map((u) => ({ ...structuredClone(u), power: powerOf(state, u), hp: hpOf(state, u), keywords: keywordsOf(state, u), hidden: isHidden(state, u) })),
       spice: player.spice.map((t) => ({ ...t })),

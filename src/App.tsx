@@ -4280,7 +4280,7 @@ function deckCardOfShowcase(folder: string, card: ShowcaseCard): DeckCard[] {
 async function loadShowcaseCard(folder: string, image: string): Promise<Card | null> {
   const inFolder = (art?: Art) => art && { ...art, src: asset(`${folder}/${fileUrl(art.src)}`) }
   try {
-    const res = await fetch(asset(`${folder}/${encodeURIComponent(image)}.json`), { cache: 'no-cache' })
+    const res = await fetch(asset(`${folder}/${fileUrl(image)}.json`), { cache: 'no-cache' })
     if (!res.ok) return null
     const found: Card = await res.json()
     const prescient = found.prescient && { ...found.prescient, art: inFolder(found.prescient.art) }
