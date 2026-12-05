@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-053",
+  "frameId": "upgrade-vigilance-villainy",
+  "name": "Kylo Ren's Lightsaber",
+  "subtitle": "Watch Your Fingers",
+  "trait": "Item, Weapon, Lightsaber",
+  "text": "Attach to a non-[{Vehicle}] unit.\n[Attached unit gains:] \"While defending, you may have this unit deal combat damage equal to its remaining HP instead of its power.\"",
+  "unique": true,
+  "cost": 2,
+  "power": 0,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "053",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

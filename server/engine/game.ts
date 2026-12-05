@@ -1500,7 +1500,12 @@ type PlayOptions = { prefer?: string; creditsFirst?: boolean | number; discount?
 const discountsFor = (state: GameState, p: PlayerId, card: CardDef) =>
   // trait ':unit': the next unit, whatever its traits (Emerie Karr)
   // ':card': the next card, whatever it is (The Invisible Hand, Poggle the Lesser)
-  state.discounts.filter((d) => d.player === p && (d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : card.traits.includes(d.trait))))
+  state.discounts.filter(
+    (d) =>
+      d.player === p &&
+      // 'name:X': the next copy of a card (Albrekh)
+      (d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
+  )
 
 // "[Creature] cards you play cost [1] less.": what the cards on a player's side take off, and
 // the card's own, onto the unit it goes on
@@ -1908,7 +1913,9 @@ const sabotage: Ability = (g, self) => {
   for (const shield of unit.upgrades.filter((u) => g.def(u).token && g.def(u).name === 'Shield').map((u) => u.id)) g.defeatUpgrade(shield)
 }
 
-type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability }
+// hpDamage: it deals combat damage equal to its remaining HP instead of its power (Kylo Ren, Force
+// Majeure's Action)
+type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability; hpDamage?: boolean }
 
 // "If a friendly non-leader ground unit would deal combat damage while attacking a base, you may
 // reveal this unit from your hand and pay [5][Cunning][Villainy]. If you do, return the attacker
@@ -2030,7 +2037,18 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     const quiet = calm(still.id) || (!!defender && calm(defender.id))
     // A unit that can't deal combat damage this phase (Betrayed Trust) deals none, but takes it
     const mute = (id: string) => !!state.muted?.some((n) => n.unit === id && n.phase === state.phaseCount)
-    const power = quiet || mute(still.id) ? 0 : powerOf(state, still, true)
+    // Combat damage equal to its remaining HP instead of its power, when a card lets it: taken when
+    // that is more (Kylo Ren, Force Majeure; Kylo Ren's Lightsaber while defending)
+    const byHp = (unit: UnitState, attacking: boolean, power: number) => {
+      const may = attacking
+        ? !!options.hpDamage || holders(state, controllerOf(state, unit)).some(({ abilities }) => abilities.friendliesAttackWithHp)
+        : unit.upgrades.some((u) => upgradeScript(state, u).attachedDefendsWithHp)
+      const left = Math.max(0, hpOf(state, unit) - unit.damage)
+      if (!may || left <= power) return power
+      log(state, `${nameOf(state, unit)} deals combat damage equal to its remaining HP (${left}) instead of its power`, controllerOf(state, unit))
+      return left
+    }
+    const power = quiet || mute(still.id) ? 0 : byHp(still, true, powerOf(state, still, true))
     // Restore (7.5.9): when it attacks, heal that much damage from your base
     if (keywords.restore) heal(state, p, keywords.restore)
     if (!defender) {
@@ -2040,7 +2058,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       if (toBase > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
       if (toBase > 0) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })
     } else {
-      const back = quiet || mute(defender.id) ? 0 : powerOf(state, defender)
+      const back = quiet || mute(defender.id) ? 0 : byHp(defender, false, powerOf(state, defender))
       // The defender's combat damage first (The Stranger): its own after, with the power it has
       // then, if it survives
       // Greedo deals his after the other unit's, attacking or defending (both such: at once)
@@ -2058,14 +2076,14 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
         taken = damageUnit(state, still, back, true)
         dealtDamage(state, other(p), [[still.id, taken]])
         checkDefeats(state)
-        hit = findUnit(state, still.id) && !mute(still.id) ? powerOf(state, still, true) : 0
+        hit = findUnit(state, still.id) && !mute(still.id) ? byHp(still, true, powerOf(state, still, true)) : 0
       }
       const remaining = Math.max(0, hpOf(state, defender) - defender.damage)
       const dealt = damageUnit(state, defender, hit, true)
       // Dealing its combat damage first, a unit that defeats the defender takes none back
       if (keywords.firstStrike || defenderLast) {
         checkDefeats(state)
-        if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast && !mute(defender.id) ? powerOf(state, defender) : back, true)
+        if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast && !mute(defender.id) ? byHp(defender, false, powerOf(state, defender)) : back, true)
       } else if (!second) taken = damageUnit(state, still, back, true)
       if (!second) dealtDamage(state, other(p), [[still.id, taken]])
       // "When this unit deals combat damage to an enemy unit:", each that did

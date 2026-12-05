@@ -75,7 +75,11 @@ async function printing(set: string, number: string): Promise<Printing> {
     writeFileSync(file, await response.text())
     await pause(250)
   }
-  return JSON.parse(readFileSync(file, 'utf8'))
+  const p: Printing = JSON.parse(readFileSync(file, 'utf8'))
+  // A unit with neither power nor HP is an event swudb filed as a unit (Bash, a Tactic, in its
+  // Legacy of Skywalker previews)
+  if (p.cardType === 2 && !p.isToken && p.power == null && p.hitPoints == null) p.cardType = 3
+  return p
 }
 
 // An image saved as JPG (the Showcase page's), through Python's PIL

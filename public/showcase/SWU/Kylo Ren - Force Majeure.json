@@ -1,0 +1,26 @@
+{
+  "id": "swu-SKY-003",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Kylo Ren",
+  "subtitle": "Force Majeure",
+  "trait": "Force, First Order, Official",
+  "text": "[Action [[1], Arrow]:] Attack with a unit. For this attack, it deals combat damage equal to its remaining HP instead of it power.",
+  "backText": "While a friendly unit is attacking, you may have it deal combat damage equal to its remaining HP instead of its power.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 7,
+  "setCode": "SKY",
+  "number": "003",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

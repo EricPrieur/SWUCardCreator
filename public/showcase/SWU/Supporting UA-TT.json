@@ -1,0 +1,24 @@
+{
+  "id": "swu-SKY-049",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Supporting UA-TT",
+  "trait": "First Order, Vehicle, Walker",
+  "text": "[When Played:] Heal up to 5 damage from among friendly units.",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "SKY",
+  "number": "049",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

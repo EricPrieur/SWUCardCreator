@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-250",
+  "frameId": "upgrade-villainy",
+  "name": "Kylo Ren's Helmet",
+  "subtitle": "Reforged",
+  "trait": "Item, Armor",
+  "text": "Attack to a non-[{Vehicle}] unit.\n[Action:] Play this upgrade from your discard pile on the unit named Kylo Ren.",
+  "unique": true,
+  "cost": 1,
+  "power": 0,
+  "hp": 2,
+  "setCode": "SKY",
+  "number": "250",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

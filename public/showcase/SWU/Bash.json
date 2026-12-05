@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-139",
+  "frameId": "event-command",
+  "name": "Bash",
+  "trait": "Tactic",
+  "text": "A friendly unit deals damage equal to its remaining HP to another unit in its arena.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "SKY",
+  "number": "139",
+  "rarity": "C",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

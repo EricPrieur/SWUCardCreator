@@ -1,0 +1,24 @@
+{
+  "id": "swu-SKY-044",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Thrawn's Legionnaire",
+  "trait": "Imperial, Night, Undead, Trooper",
+  "text": "[When Defeated:] You may inherit [{Trooper}]. If you do, return this unit from your discard pile to your hand.",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "SKY",
+  "number": "044",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

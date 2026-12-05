@@ -23043,6 +23043,32 @@
       "released": "2024-07-12"
     },
     {
+      "id": "swu-SKY-003",
+      "image": "Kylo Ren - Force Majeure",
+      "back": "Kylo Ren - Force Majeure (unit)",
+      "name": "Kylo Ren",
+      "subtitle": "Force Majeure",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "First Order",
+        "Official"
+      ],
+      "text": "action 1, arrow: attack with a unit. for this attack, it deals combat damage equal to its remaining hp instead of it power.",
+      "set": "SKY",
+      "number": "003",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
       "id": "swu-SKY-014",
       "image": "Rey - All The Jedi",
       "back": "Rey - All The Jedi (unit)",
@@ -23078,6 +23104,146 @@
           "back": "Rey - All The Jedi (unit).jpg"
         }
       ]
+    },
+    {
+      "id": "swu-SKY-044",
+      "image": "Thrawn's Legionnaire",
+      "name": "Thrawn's Legionnaire",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Night",
+        "Undead",
+        "Trooper"
+      ],
+      "text": "when defeated: you may inherit trooper. if you do, return this unit from your discard pile to your hand.",
+      "set": "SKY",
+      "number": "044",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
+      "id": "swu-SKY-046",
+      "image": "Albrekh - Sith Alchemist",
+      "name": "Albrekh",
+      "subtitle": "Sith Alchemist",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "First Order",
+        "Sith"
+      ],
+      "text": "when played: search the top 8 cards of your deck for an upgrade, reveal it, and draw it. the next copy of that card you play this phase costs 2 less.",
+      "set": "SKY",
+      "number": "046",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
+      "id": "swu-SKY-049",
+      "image": "Supporting UA-TT",
+      "name": "Supporting UA-TT",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "First Order",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "when played: heal up to 5 damage from among friendly units.",
+      "set": "SKY",
+      "number": "049",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
+      "id": "swu-SKY-053",
+      "image": "Kylo Ren's Lightsaber - Watch Your Fingers",
+      "name": "Kylo Ren's Lightsaber",
+      "subtitle": "Watch Your Fingers",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Item",
+        "Weapon",
+        "Lightsaber"
+      ],
+      "text": "attach to a non-vehicle unit.\nattached unit gains: \"while defending, you may have this unit deal combat damage equal to its remaining hp instead of its power.\"",
+      "set": "SKY",
+      "number": "053",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
+      "id": "swu-SKY-058",
+      "image": "Anakin Skywalker - Small Fry",
+      "name": "Anakin Skywalker",
+      "subtitle": "Small Fry",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force"
+      ],
+      "text": "when played: if you control another unique unit, give an experience token to this unit.",
+      "set": "SKY",
+      "number": "058",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
+      "id": "swu-SKY-139",
+      "image": "Bash",
+      "name": "Bash",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "a friendly unit deals damage equal to its remaining hp to another unit in its arena.",
+      "set": "SKY",
+      "number": "139",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
     },
     {
       "id": "swu-SKY-165",
@@ -23287,6 +23453,28 @@
           "image": "Leia Organa - Strong In the Force.jpg"
         }
       ]
+    },
+    {
+      "id": "swu-SKY-250",
+      "image": "Kylo Ren's Helmet - Reforged",
+      "name": "Kylo Ren's Helmet",
+      "subtitle": "Reforged",
+      "type": "Upgrade",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Item",
+        "Armor"
+      ],
+      "text": "attack to a non-vehicle unit.\naction: play this upgrade from your discard pile on the unit named kylo ren.",
+      "set": "SKY",
+      "number": "250",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
     },
     {
       "id": "swu-SOR-170",

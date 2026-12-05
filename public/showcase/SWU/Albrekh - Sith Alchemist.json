@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-046",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Albrekh",
+  "subtitle": "Sith Alchemist",
+  "trait": "First Order, Sith",
+  "text": "[When Played:] Search the top 8 cards of your deck for an upgrade, reveal it, and draw it. The next copy of that card you play this phase costs [2] less.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "SKY",
+  "number": "046",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

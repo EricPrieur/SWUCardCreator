@@ -67,6 +67,17 @@ const defs: CardDef[] = [
   swu('swu-SKY-212', { cost: 3, power: 1, hp: 3, traits: ['Force', 'Jedi'] }),
   swu('swu-SKY-215', { cost: 5, power: 3, hp: 3, traits: ['Force'] }),
   card('vehicle', { cost: 2, power: 2, hp: 2, traits: ['Vehicle'] }),
+  swu('swu-SKY-003', { type: 'leader', cost: 6, traits: ['Force', 'First Order', 'Official'], unit: { power: 3, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-SKY-044', { cost: 2, power: 3, hp: 2, unique: false, traits: ['Imperial', 'Night', 'Undead', 'Trooper'] }),
+  swu('swu-SKY-046', { cost: 4, power: 3, hp: 5, traits: ['First Order', 'Sith'] }),
+  swu('swu-SKY-049', { cost: 5, power: 4, hp: 7, unique: false, traits: ['First Order', 'Vehicle', 'Walker'] }),
+  swu('swu-SKY-053', { type: 'upgrade', cost: 2, power: 0, hp: 3, arena: undefined, traits: ['Item', 'Weapon', 'Lightsaber'] }),
+  swu('swu-SKY-058', { cost: 2, power: 2, hp: 3, traits: ['Force'] }),
+  swu('swu-SKY-139', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Tactic'] }),
+  swu('swu-SKY-250', { type: 'upgrade', cost: 1, power: 0, hp: 2, arena: undefined, traits: ['Item', 'Armor'] }),
+  card('trooper', { cost: 2, power: 2, hp: 2, traits: ['Trooper'] }),
+  card('upgrade2', { name: 'Upgrade Two', type: 'upgrade', cost: 3, power: 1, hp: 1, arena: undefined }),
+  card('sky-wall', { cost: 4, power: 1, hp: 8 }),
   swu('swu-ASH-109', { cost: 4, power: 2, hp: 6, arena: 'space', traits: ['Jedi', 'Vehicle', 'Transport'] }),
   swu('swu-LAW-133', { type: 'event', cost: 6, arena: undefined, unique: false, traits: ['Innate'] }),
   swu('swu-LAW-041', { type: 'event', cost: 5, arena: undefined, unique: false, traits: ['Innate'] }),
@@ -2977,4 +2988,65 @@ test("Rey (SKY): her Action plays a unit, then discards a Jedi from the top 3; d
   deploy = answer(deploy, '0')
   assert.ok(unit(deploy, 'u10')!.exhausted, "Luke's When Played, as Rey's")
   assert.equal(deploy.players[0].discard.length, 0, 'purged')
+})
+
+test('Kylo Ren, Force Majeure: his Action attacks dealing remaining HP; deployed, friendly attackers do', () => {
+  let state = table({ leader0: 'swu-SKY-003', units0: ['sky-wall'] })
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(state.players[1].base.damage, 8, '8 remaining HP, not 1 power')
+  let deployed = table({ leader0: 'swu-SKY-003', units0: ['sky-wall'] })
+  deployed = act(deployed, 0, { type: 'deploy' })
+  deployed.active = 0
+  deployed = byAI(act(deployed, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(deployed.players[1].base.damage, 8)
+})
+test("Kylo Ren's Lightsaber: the unit defends dealing its remaining HP", () => {
+  let state = table({ units0: ['big'], units1: ['sky-wall'] })
+  state.players[1].units[0].upgrades = [{ id: 'ls', def: 'swu-SKY-053', owner: 1 }]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(state, 'u00'), '11 remaining HP back: the attacker is defeated')
+})
+test("Thrawn's Legionnaire: defeated, inherit Trooper returns it to the hand", () => {
+  let state = table({ units0: ['swu-SKY-044'], units1: ['big'] })
+  state.players[0].discard = [{ id: 'd0', def: 'trooper' }]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(state.players[0].hand.some((c) => c.id === 'u00'), 'back in hand')
+  assert.equal(state.players[0].discard.length, 0, 'the Trooper purged')
+})
+test('Albrekh: an upgrade from the top 8, its next copy 2 less this phase', () => {
+  let state = table({ hand0: ['swu-SKY-046'] })
+  state.players[0].deck = ['big', 'upgrade2', 'big', 'upgrade2'].map((def, i) => ({ id: `k${i}`, def }))
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(state.players[0].hand.some((c) => c.def === 'upgrade2'))
+  assert.equal(handPrice(state, 0, state.defs.upgrade2), 1)
+})
+test('Supporting UA-TT: heals up to 5 among friendly units', () => {
+  let state = table({ units0: ['sky-wall', 'big'], hand0: ['swu-SKY-049'] })
+  state.players[0].units[0].damage = 3
+  state.players[0].units[1].damage = 4
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(state, 'u00')!.damage + unit(state, 'u01')!.damage, 2)
+})
+test('Anakin Skywalker, Small Fry: an Experience token with another unique unit only', () => {
+  let state = table({ units0: ['swu-SKY-206'], hand0: ['swu-SKY-058'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'h0', 'Experience'), 1)
+  let alone = table({ units0: ['big'], hand0: ['swu-SKY-058'] })
+  alone = byAI(act(alone, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(alone, 'h0', 'Experience'), 0)
+})
+test('Bash: a friendly unit deals its remaining HP to another unit in its arena', () => {
+  let state = table({ units0: ['sky-wall'], units1: ['big'], hand0: ['swu-SKY-139'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(state, 'u10'), '8 damage defeats the 5/5')
+})
+test("Kylo Ren's Helmet: played from the discard pile onto Kylo Ren only", () => {
+  const state = table({ leader0: 'swu-SKY-003', units0: ['big'] })
+  state.players[0].discard = [{ id: 'd0', def: 'swu-SKY-250' }]
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'play' && a.card === 'd0'), 'no Kylo Ren')
+  let deployed = act(state, 0, { type: 'deploy' })
+  deployed.active = 0
+  const plays = legalActions(deployed, 0).filter((a) => a.type === 'play' && a.card === 'd0')
+  assert.equal(plays.length, 1)
+  assert.equal(plays[0].type === 'play' && plays[0].attachTo, deployed.players[0].units.find((u) => u.leader)!.id)
 })

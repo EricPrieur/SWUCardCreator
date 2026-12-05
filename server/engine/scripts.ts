@@ -253,6 +253,12 @@ export type Abilities = {
   whenYouResource?: Ability
   // An upgrade's "Attached unit can't ready." (Frozen in Carbonite)
   attachedCantReady?: boolean
+  // "While a friendly unit is attacking, you may have it deal combat damage equal to its
+  // remaining HP instead of its power." (Kylo Ren, Force Majeure, deployed)
+  friendliesAttackWithHp?: boolean
+  // An upgrade's: the unit it is on, "While defending, you may have this unit deal combat damage
+  // equal to its remaining HP instead of its power." (Kylo Ren's Lightsaber)
+  attachedDefendsWithHp?: boolean
 }
 
 export type CardScript = {

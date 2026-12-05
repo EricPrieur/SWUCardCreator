@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-058",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "Small Fry",
+  "trait": "Force",
+  "text": "[When Played:] If you control another [{Unique}] unit, give an Experience token to this unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "058",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

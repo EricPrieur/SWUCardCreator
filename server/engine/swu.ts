@@ -7078,6 +7078,130 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  {
+    card: 'swu-SKY-003',
+    name: 'Kylo Ren',
+    subtitle: 'Force Majeure',
+    text: '[Action [[1], Arrow]:] Attack with a unit. For this attack, it deals combat damage equal to its remaining HP instead of it power.',
+    backText: 'While a friendly unit is attacking, you may have it deal combat damage equal to its remaining HP instead of its power.',
+    front: {
+      actions: [
+        {
+          label: 'Attack with a unit, dealing combat damage equal to its remaining HP',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => g.canAttack(u.id)).length > 0,
+          run: (g, self) => {
+            const ids = friendly(g, self, (u) => g.canAttack(u.id))
+            // The AI: the unit whose remaining HP is the most
+            const most = [...ids].sort((a, b) => left(g, b) - left(g, a))[0]
+            const pick = g.chooseOne(self.controller, 'Kylo Ren: attack with a unit; it deals combat damage equal to its remaining HP', ids, { ai: most, source: self.def.id })
+            if (pick) g.attackWith(pick, { hpDamage: true })
+          },
+        },
+      ],
+    },
+    back: { friendliesAttackWithHp: true },
+  },
+  {
+    card: 'swu-SKY-044',
+    name: "Thrawn's Legionnaire",
+    text: '[When Defeated:] You may inherit [{Trooper}]. If you do, return this unit from your discard pile to your hand.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        if (!g.player(p).discard.some((c) => c.id === self.id)) return
+        if (inherit(g, self, 'Trooper', "Thrawn's Legionnaire: you may inherit Trooper (purge another Trooper card from your discard pile) to return it to your hand", true)) g.fromDiscard(p, self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-046',
+    name: 'Albrekh',
+    subtitle: 'Sith Alchemist',
+    text: '[When Played:] Search the top 8 cards of your deck for an upgrade, reveal it, and draw it. The next copy of that card you play this phase costs [2] less.',
+    front: {
+      whenPlayed: (g, self) => {
+        const pick = searchDeck(g, self, 8, (d) => d.type === 'upgrade', 'an upgrade')
+        if (pick) g.discountNext(self.controller, `name:${g.def(g.card(pick)!).name}`, 2)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-049',
+    name: 'Supporting UA-TT',
+    text: '[When Played:] Heal up to 5 damage from among friendly units.',
+    front: {
+      whenPlayed: (g, self) => {
+        // Unit by unit, each healed as much as is left to heal; the AI: the most damaged first
+        let heal = 5
+        while (heal > 0) {
+          const ids = friendly(g, self, (u) => u.damage > 0)
+          const most = [...ids].sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)[0]
+          const pick = g.chooseOne(self.controller, `Supporting UA-TT: heal up to ${heal} damage from a friendly unit`, ids, { optional: true, ai: most ?? 'none', source: self.def.id })
+          if (!pick) break
+          const amount = Math.min(heal, g.unit(pick)!.damage)
+          g.heal(pick, amount)
+          heal -= amount
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-053',
+    name: "Kylo Ren's Lightsaber",
+    subtitle: 'Watch Your Fingers',
+    text: 'Attach to a non-[{Vehicle}] unit.\n[Attached unit gains:] "While defending, you may have this unit deal combat damage equal to its remaining HP instead of its power."',
+    front: { attachedDefendsWithHp: true },
+  },
+  {
+    card: 'swu-SKY-058',
+    name: 'Anakin Skywalker',
+    subtitle: 'Small Fry',
+    text: '[When Played:] If you control another [{Unique}] unit, give an Experience token to this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (friendly(g, self, (u) => u.id !== self.id && g.def(u).unique).length && g.unit(self.id)) g.giveToken(self.id, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-139',
+    name: 'Bash',
+    text: 'A friendly unit deals damage equal to its remaining HP to another unit in its arena.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const others = (id: string) => all(g, (u) => u.id !== id && u.arena === g.unit(id)!.arena)
+        const ids = friendly(g, self, (u) => others(u.id).length > 0)
+        // The AI: the pair where the hit does most (a kill, the dearest), else the toughest unit
+        let best: string | undefined
+        let bestTarget: string | undefined
+        let bestScore = -1
+        for (const id of ids) {
+          const target = bestHit(g, self, others(id), left(g, id))
+          if (!target) continue
+          const t = g.unit(target)!
+          const score = (left(g, target) <= left(g, id) ? 100 + g.cost(t) : 0) + Math.min(left(g, id), left(g, target))
+          if (score > bestScore) [best, bestTarget, bestScore] = [id, target, score]
+        }
+        const from = g.chooseOne(p, 'Bash: choose a friendly unit; it deals damage equal to its remaining HP', ids, { ai: best ?? 'help', source: self.def.id })
+        if (!from) return
+        const amount = left(g, from)
+        const to = g.chooseOne(p, `Bash: ${g.name(from)} deals ${amount} damage to another unit in its arena`, others(from), { ai: (from === best && bestTarget) || bestHit(g, self, others(from), amount) || 'harm', source: self.def.id })
+        if (to) g.damage(to, amount, { ...self, id: from })
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-250',
+    name: "Kylo Ren's Helmet",
+    subtitle: 'Reforged',
+    // swudb's typo for "Attach to", kept as the card's text
+    text: 'Attack to a non-[{Vehicle}] unit.\n[Action:] Play this upgrade from your discard pile on the unit named Kylo Ren.',
+    // Played from the discard pile (paying its cost) onto a Kylo Ren only
+    front: { discardPlay: (g, _self, unit) => !!unit && g.def(unit).name === 'Kylo Ren' },
+  },
 ]
 
 // --- Legacy of Skywalker's mechanics ---
