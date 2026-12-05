@@ -58,6 +58,15 @@ const defs: CardDef[] = [
   swu('swu-HMW-151', { type: 'event', cost: 5, arena: undefined, unique: false, traits: ['Disaster'] }),
   swu('swu-LOF-096', { cost: 3, power: 3, hp: 5, traits: jedi }),
   swu('swu-SEC-094', { cost: 2, power: 2, hp: 4, traits: ['Separatist', 'Official'] }),
+  // Legacy of Skywalker (SKY)
+  swu('swu-SKY-014', { type: 'leader', cost: 7, traits: ['Force', 'Jedi', 'Resistance'], unit: { power: 5, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-SKY-165', { cost: 7, power: 4, hp: 8, traits: jedi }),
+  swu('swu-SKY-167', { type: 'upgrade', cost: 4, power: 2, hp: 2, arena: undefined, unique: true, traits: ['Item', 'Weapon', 'Lightsaber'] }),
+  swu('swu-SKY-206', { cost: 2, power: 3, hp: 3, traits: jedi }),
+  swu('swu-SKY-210', { cost: 3, power: 3, hp: 4, traits: ['Force', 'Jedi', 'New Republic', 'Spectre'] }),
+  swu('swu-SKY-212', { cost: 3, power: 1, hp: 3, traits: ['Force', 'Jedi'] }),
+  swu('swu-SKY-215', { cost: 5, power: 3, hp: 3, traits: ['Force'] }),
+  card('vehicle', { cost: 2, power: 2, hp: 2, traits: ['Vehicle'] }),
   swu('swu-ASH-109', { cost: 4, power: 2, hp: 6, arena: 'space', traits: ['Jedi', 'Vehicle', 'Transport'] }),
   swu('swu-LAW-133', { type: 'event', cost: 6, arena: undefined, unique: false, traits: ['Innate'] }),
   swu('swu-LAW-041', { type: 'event', cost: 5, arena: undefined, unique: false, traits: ['Innate'] }),
@@ -2840,4 +2849,132 @@ test("Chancellor Palpatine waits for a leader unit (his Spy tokens): round 2, Ky
   state.round = 2
   const move = chooseAction(state, 0)
   assert.equal(move?.type === 'play' && state.defs[state.players[0].hand.find((c) => c.id === move.card)!.def].name, 'Stolen AT-Hauler', `it ${JSON.stringify(move)}`)
+})
+// The AI's moves for player 0 until it passes or claims, the opponent's moves played by the AI too
+function turnOf(state: GameState, steps = 30) {
+  const moves: Action[] = []
+  for (let i = 0; i < steps && state.phase === 'action'; i++) {
+    const p = state.prompt ? state.prompt.player : state.active
+    const move = chooseAction(state, p)
+    if (!move) break
+    if (p === 0 && !state.prompt) moves.push(move)
+    state = act(state, p, move)
+    if (p === 0 && (move.type === 'pass' || move.type === 'initiative')) break
+  }
+  return moves
+}
+test('Support: Migs Mayfeld is played before the only unit attacks, the attack made through him', () => {
+  const state = table({ units0: ['big'], hand0: ['swu-ASH-168'] })
+  for (const pl of state.players) pl.resources = pl.resources.slice(0, 3)
+  const moves = turnOf(state)
+  const play = moves.findIndex((m) => m.type === 'play')
+  const attack = moves.findIndex((m) => m.type === 'attack')
+  assert.ok(play >= 0, `it played Migs: ${JSON.stringify(moves)}`)
+  assert.ok(attack < 0 || play < attack, `Migs before any attack of its own: ${JSON.stringify(moves)}`)
+})
+test("Kylo Ren: the Experience token first, then the Support unit and its attack", () => {
+  const state = table({ leader0: 'swu-IC27-003', units0: ['big'], hand0: ['swu-ASH-168', 'vigilant', 'vigilant'] })
+  for (const pl of state.players) pl.resources = pl.resources.slice(0, 3)
+  const moves = turnOf(state)
+  const at = (test: (m: Action) => boolean) => moves.findIndex(test)
+  const xp = at((m) => m.type === 'ability' && m.source === 'leader')
+  const play = at((m) => m.type === 'play' && m.card === 'h0')
+  const attack = at((m) => m.type === 'attack')
+  assert.ok(play >= 0, `it played Migs: ${JSON.stringify(moves)}`)
+  if (xp >= 0) assert.ok(xp < play, `the token before Migs: ${JSON.stringify(moves)}`)
+  assert.ok(attack < 0 || play < attack, `Migs before any attack of its own: ${JSON.stringify(moves)}`)
+})
+test('Canto Bight: the AI plays its off-aspect card through the base, not at full price', () => {
+  const state = table({ leader0: 'swu-IC27-003', base0: 'swu-LAW-028', hand0: ['vigilant'] })
+  for (const pl of state.players) pl.resources = pl.resources.slice(0, 6)
+  const moves = turnOf(state)
+  assert.ok(!moves.some((m) => m.type === 'play' && m.card === 'h0'), `not paid in full: ${JSON.stringify(moves)}`)
+  assert.ok(moves.some((m) => m.type === 'ability' && m.source === 'base0'), `through Canto Bight: ${JSON.stringify(moves)}`)
+})
+
+// --- Legacy of Skywalker (SKY) ---
+test('Luke Skywalker (SKY): Bolster 2 defeats him for 2 Experience tokens on the unit entering play', () => {
+  let state = table({ units0: ['swu-SKY-212'], hand0: ['cheap'] })
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  assert.equal(state.prompt?.source, 'swu-SKY-212')
+  state = yes(state)
+  assert.ok(!unit(state, 'u00'), 'Luke defeated')
+  assert.equal(tokensOn(state, 'h0', 'Experience'), 2)
+})
+test('Luke Skywalker (SKY): exhausts each other unit in the arena chosen, defeated as the regroup phase starts', () => {
+  let state = table({ units0: ['cheap'], units1: ['big', 'vehicle'], hand0: ['swu-SKY-212'] })
+  state.players[1].units[1].arena = 'space'
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  state = answer(state, '0')
+  assert.ok(unit(state, 'u10')!.exhausted && unit(state, 'u00')!.exhausted)
+  assert.ok(!unit(state, 'u11')!.exhausted, 'space untouched')
+  state = act(state, state.active, { type: 'pass' })
+  state = act(state, state.active, { type: 'pass' })
+  state = byAI(state)
+  assert.ok(!state.players[0].units.some((u) => u.id === 'h0'), 'Luke defeated at the regroup phase')
+})
+test('Mace Windu (SKY): double power attacking a unit, not a base', () => {
+  let state = table({ units0: ['swu-SKY-165'], units1: ['swu-SKY-165'] })
+  state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' })
+  state = byAI(state)
+  assert.equal(unit(state, 'u10')?.damage ?? 8, 8, '8 damage: defeated')
+  let base = table({ units0: ['swu-SKY-165'] })
+  base = byAI(act(base, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(base.players[1].base.damage, 4)
+})
+test('Aayla Secura (SKY): the next Jedi unit played this phase enters play ready', () => {
+  let state = table({ units0: ['swu-SKY-206'], hand0: ['cheap', 'forceUnit'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(played(state, 'cheap').exhausted, 'not a Jedi')
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'play', card: 'h1' }))
+  assert.ok(!played(state, 'forceUnit').exhausted, 'the Jedi enters ready')
+})
+test('Ezra Bridger (SKY): a card discarded returns a unit of the same cost', () => {
+  let state = table({ units1: ['big', 'cheap'], hand0: ['swu-SKY-210', 'cheap'] })
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  state = answer(state, 'h1')
+  state = answer(state, 'u11')
+  assert.ok(!unit(state, 'u11'), 'returned')
+  assert.ok(state.players[1].hand.some((c) => c.id === 'u11'))
+  assert.ok(state.players[0].discard.some((c) => c.id === 'h1'))
+})
+test('Leia Organa (SKY): inherit Force purges a Force card, then returns a unit', () => {
+  let state = table({ units1: ['big'], hand0: ['swu-SKY-215'] })
+  state.players[0].discard = [{ id: 'd0', def: 'forceUnit' }]
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  state = answer(state, 'd0')
+  state = answer(state, 'u10')
+  assert.equal(state.players[0].discard.length, 0, 'purged')
+  assert.ok(!unit(state, 'u10'))
+  const none = table({ units1: ['big'], hand0: ['swu-SKY-215'] })
+  const after = byAI(act(none, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(after, 'u10'), 'nothing to inherit: no return')
+})
+test('The Skywalker Lightsaber (SKY): not on a Vehicle; inherit Jedi for 4 damage, the AI too', () => {
+  const lightsaber = defs.find((d) => d.id === 'swu-SKY-167')!
+  assert.deepEqual(lightsaber.attach?.not, ['Vehicle'])
+  let state = table({ units0: ['cheap'], units1: ['big'], hand0: ['swu-SKY-167'] })
+  state.players[0].discard = [{ id: 'd0', def: 'forceUnit' }]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  assert.equal(unit(state, 'u10')!.damage, 4)
+  assert.equal(state.players[0].discard.length, 0)
+})
+test("Rey (SKY): her Action plays a unit, then discards a Jedi from the top 3; deployed, she uses an inherited card's When Played", () => {
+  let state = table({ leader0: 'swu-SKY-014', hand0: ['cheap'] })
+  state.players[0].deck = ['big', 'forceUnit', 'big', 'big'].map((def, i) => ({ id: `k${i}`, def }))
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  state = byAI(state)
+  assert.ok(played(state, 'cheap'))
+  assert.ok(state.players[0].discard.some((c) => c.def === 'forceUnit'), 'the Jedi discarded')
+  // Deployed with Luke Skywalker (SKY) in the discard pile: his When Played exhausts the enemy ground units
+  let deploy = table({ leader0: 'swu-SKY-014', units1: ['big'] })
+  deploy.players[0].discard = [{ id: 'd0', def: 'swu-SKY-212' }]
+  deploy = act(deploy, 0, { type: 'deploy' })
+  deploy = answer(deploy, 'd0')
+  deploy = answer(deploy, '0')
+  assert.ok(unit(deploy, 'u10')!.exhausted, "Luke's When Played, as Rey's")
+  assert.equal(deploy.players[0].discard.length, 0, 'purged')
 })

@@ -1,0 +1,26 @@
+{
+  "id": "swu-SKY-014",
+  "frameId": "leader-aggression-heroism",
+  "name": "Rey",
+  "subtitle": "All The Jedi",
+  "trait": "Force, Jedi, Resistance",
+  "text": "[Action [Arrow]:] Play a unit. If you do, search the top 3 cards of your deck for a [{Jedi}] card and discard it.",
+  "backText": "[When Deployed:] You may inherit [{Jedi}]. This unit uses the \"[When Played] \" abilities of the inherited card as if she were just played.\n[On Attack:] You may inherit [{Jedi}]. This unit uses the \"[On Attack] \" abilities of the inherited card.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 8,
+  "setCode": "SKY",
+  "number": "014",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

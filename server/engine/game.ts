@@ -1410,6 +1410,7 @@ function moveToResources(player: PlayerState, cards: string[], exhausted: boolea
 // What lasts "this phase" ends with it
 function endPhase(state: GameState) {
   state.discounts = []
+  state.readyNext = []
   // A ban for while a unit is in play lasts as long as it does
   state.banned = state.banned.filter((b) => b.unit && findUnit(state, b.unit))
   state.awakened = []
@@ -1680,6 +1681,13 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
     const unit: UnitState = { ...card, owner: p, arena: d.arena ?? 'ground', damage: 0, exhausted: true, upgrades: [], entered: state.phaseCount }
     player.units.push(unit)
     log(state, `${player.name} plays ${d.name}${using}`, p, d.id)
+    // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura)
+    const ready = (state.readyNext ?? []).find((r) => r.player === p && d.traits.includes(r.trait))
+    if (ready) {
+      unit.exhausted = false
+      state.readyNext = state.readyNext!.filter((r) => r !== ready)
+      log(state, `${d.name} enters play ready`, p)
+    }
     // Shielded first, so a When Played ability can count or spend its Shield token
     queueShielded(state, p, unit)
     queue(state, p, d.name, 'When Played', scriptOf(state, card).whenPlayed, self)
@@ -2920,6 +2928,20 @@ export class Game {
     if (!card) return
     player.discard = player.discard.filter((c) => c !== card)
     player.deck.push(card)
+  }
+  // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura)
+  readyNextUnit(p: PlayerId, trait: string) {
+    this.state.readyNext = [...(this.state.readyNext ?? []), { player: p, trait }]
+    this.log(`The next ${trait} unit ${this.state.players[p].name} plays this phase enters play ready`, p)
+  }
+  // Purged (SKY's inherit): a card from its owner's discard pile, out of the game
+  purge(p: PlayerId, cardId: string) {
+    const player = this.state.players[p]
+    const card = player.discard.find((c) => c.id === cardId)
+    if (!card) return false
+    player.discard = player.discard.filter((c) => c !== card)
+    this.log(`${player.name} purges ${nameOf(this.state, card)} from their discard pile`, p)
+    return true
   }
   // "The next [{Bene Gesserit}] card you play this phase costs [2] less."
   discountNext(p: PlayerId, trait: string, amount: number) {

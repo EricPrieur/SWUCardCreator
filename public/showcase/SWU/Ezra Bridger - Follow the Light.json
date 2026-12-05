@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-210",
+  "frameId": "unit-cunning-heroism",
+  "name": "Ezra Bridger",
+  "subtitle": "Follow the Light",
+  "trait": "Force, Jedi, New Republic, Spectre",
+  "text": "[When Played:] You may discard a card from your hand. If you do, return a non-leader unit that costs the same as the discarded card to its owner's hand.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "SKY",
+  "number": "210",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

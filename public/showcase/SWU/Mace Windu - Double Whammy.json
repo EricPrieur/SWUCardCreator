@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-165",
+  "frameId": "unit-aggression-heroism",
+  "name": "Mace Windu",
+  "subtitle": "Double Whammy",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Overwhelm]\n[On Attack:] If this unit is attacking a unit, double his power for this attack.",
+  "unique": true,
+  "cost": 7,
+  "power": 4,
+  "hp": 8,
+  "setCode": "SKY",
+  "number": "165",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

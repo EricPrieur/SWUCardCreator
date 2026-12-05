@@ -6934,7 +6934,209 @@ export const swuScripts: (CardScript & { card: string })[] = [
     text: '[When Played/On Attack:] Choose a number, then look at the top card of your deck. If its cost is the chosen number, you may reveal and draw it.',
     front: { whenPlayed: (g, self) => protocolGuess(g, self), onAttack: (g, self) => protocolGuess(g, self) },
   },
+  // --- Legacy of Skywalker (SKY, block C, February 2027): its previewed cards ---
+  {
+    card: 'swu-SKY-014',
+    name: 'Rey',
+    subtitle: 'All The Jedi',
+    text: '[Action [Arrow]:] Play a unit. If you do, search the top 3 cards of your deck for a [{Jedi}] card and discard it.',
+    backText: '[When Deployed:] You may inherit [{Jedi}]. This unit uses the "[When Played] " abilities of the inherited card as if she were just played.\n[On Attack:] You may inherit [{Jedi}]. This unit uses the "[On Attack] " abilities of the inherited card.',
+    front: {
+      actions: [
+        {
+          label: 'Play a unit, then discard a Jedi card from the top 3 of your deck',
+          exhaust: true,
+          can: (g, self) => reyUnits(g, self).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = reyUnits(g, self)
+            const pick = g.chooseOne(p, 'Rey: play a unit (paying its cost)', ids, { ai: 'best', source: self.def.id })
+            if (!pick || !g.playCard(p, pick)) return
+            // The top 3: a Jedi card discarded (for her inherit), the others to the bottom
+            const top = g.top(p, 3)
+            const jedi = top.filter((c) => g.def(c).traits.includes('Jedi')).map((c) => c.id)
+            const found = g.chooseOne(p, jedi.length ? 'Rey: discard a Jedi card from the top 3 of your deck' : 'Rey: no Jedi card in the top 3 of your deck', jedi, {
+              ai: 'best',
+              source: self.def.id,
+              seen: top.map((c) => c.id),
+            })
+            if (found) g.mill(p, found)
+            g.shuffleToBottom(p, top.filter((c) => c.id !== found).map((c) => c.id))
+          },
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => reyInherits(g, self, 'whenPlayed'),
+      onAttack: (g, self) => reyInherits(g, self, 'onAttack'),
+    },
+  },
+  {
+    card: 'swu-SKY-165',
+    name: 'Mace Windu',
+    subtitle: 'Double Whammy',
+    text: '[Overwhelm]\n[On Attack:] If this unit is attacking a unit, double his power for this attack.',
+    front: {
+      onAttack: (g, self) => {
+        const unit = g.unit(self.id)
+        if (!unit || !self.attack || self.attack.target === 'base') return
+        g.buff(self.id, g.power(unit), 0, 'attack')
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-167',
+    name: 'The Skywalker Lightsaber',
+    subtitle: 'Legacy Ignited',
+    // swudb's typo for "Attach to", kept as the card's text
+    text: 'Attack to a non-[{Vehicle}] unit.\n[When Played:] You may inherit [{Jedi}]. If you do, deal 4 damage to a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g)
+        const target = bestHit(g, self, ids, 4)
+        if (!inherit(g, self, 'Jedi', 'The Skywalker Lightsaber: you may inherit Jedi (purge a Jedi card from your discard pile) to deal 4 damage to a unit', !!target)) return
+        const pick = g.chooseOne(self.controller, 'The Skywalker Lightsaber: deal 4 damage to a unit', ids, { ai: target ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 4, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-206',
+    name: 'Aayla Secura',
+    subtitle: 'Let It Guide You',
+    text: '[On Attack:] The next [{Jedi}] unit you play this phase enters play ready.',
+    front: { onAttack: (g, self) => g.readyNextUnit(self.controller, 'Jedi') },
+  },
+  {
+    card: 'swu-SKY-210',
+    name: 'Ezra Bridger',
+    subtitle: 'Follow the Light',
+    text: "[When Played:] You may discard a card from your hand. If you do, return a non-leader unit that costs the same as the discarded card to its owner's hand.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const hand = g.player(p).hand
+        const units = (cost: number) => all(g, (u) => !g.isLeader(u) && g.cost(u) === cost)
+        // The AI: the card whose cost matches the dearest enemy unit, the cheapest card for a tie
+        const foes = (cost: number) => enemy(g, self, (u) => !g.isLeader(u) && g.cost(u) === cost)
+        const best = hand
+          .filter((c) => foes(g.def(c).cost).length)
+          .sort((a, b) => g.def(b).cost - g.def(a).cost)[0]
+        const ids = hand.filter((c) => units(g.def(c).cost).length).map((c) => c.id)
+        const pick = g.chooseOne(p, "Ezra Bridger: you may discard a card from your hand to return a non-leader unit of the same cost to its owner's hand", ids, {
+          optional: true,
+          ai: best && g.def(best).cost >= 2 ? best.id : 'none',
+          source: self.def.id,
+        })
+        if (!pick) return
+        const cost = g.def(g.card(pick)!).cost
+        g.discard(p, pick)
+        const targets = units(cost)
+        const back = g.chooseOne(p, `Ezra Bridger: return a non-leader unit that costs ${cost} to its owner's hand`, targets, { ai: mostThreat(g, foes(cost)) ?? foes(cost)[0] ?? 'harm', source: self.def.id })
+        if (back) g.returnToHand(back)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-212',
+    name: 'Luke Skywalker',
+    subtitle: 'See You Around, Kid',
+    text: '[Bolster 2]\n[When Played:] Choose an arena. Exhaust each other unit in that arena.\n[When the regroup phase starts:] Defeat this unit.',
+    front: {
+      // Defeated when the regroup phase starts anyway: the AI always bolsters
+      ...bolster(2, () => true),
+      whenPlayed: (g, self) => {
+        // The AI: the arena where exhausting costs the enemy most, against what it costs itself
+        const net = (arena: string) =>
+          enemy(g, self, (u) => u.arena === arena).reduce((sum, id) => sum + threat(g, id), 0) -
+          friendly(g, self, (u) => u.arena === arena && u.id !== self.id).reduce((sum, id) => sum + threat(g, id), 0)
+        const pick = g.option(self.controller, 'Luke Skywalker: exhaust each other unit in an arena', ['Ground', 'Space'], {
+          ai: net('space') > net('ground') ? 1 : 0,
+          source: self.def.id,
+        })
+        const arena = pick === 1 ? 'space' : 'ground'
+        for (const id of all(g, (u) => u.arena === arena && u.id !== self.id)) g.exhaust(id)
+      },
+      regroupStart: (g, self) => g.defeat(self.id),
+    },
+  },
+  {
+    card: 'swu-SKY-215',
+    name: 'Leia Organa',
+    subtitle: 'Strong In the Force',
+    text: "[When Played:] You may inherit [{Force}]. If you do, return a non-leader unit to its owner's hand.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && u.id !== self.id)
+        const foes = enemy(g, self, (u) => !g.isLeader(u))
+        // The AI: the dearest enemy unit, worth a card from the discard pile at 3 or more
+        const target = [...foes].sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const worth = !!target && g.cost(g.unit(target)!) >= 3
+        if (!inherit(g, self, 'Force', "Leia Organa: you may inherit Force (purge another Force card from your discard pile) to return a non-leader unit to its owner's hand", worth)) return
+        const pick = g.chooseOne(self.controller, "Leia Organa: return a non-leader unit to its owner's hand", ids, { ai: target ?? 'harm', source: self.def.id })
+        if (pick) g.returnToHand(pick)
+      },
+    },
+  },
 ]
+
+// --- Legacy of Skywalker's mechanics ---
+
+// Inherit [{Trait}]: "purge a [Trait] card from your discard pile" (its reminder text; purged:
+// out of the game). "You may": wanted, whether the AI does; it purges the cheapest such card.
+// The card purged, or undefined
+function inherit(g: Game, self: Self, trait: string, text: string, wanted: boolean, pickFor?: (ids: string[]) => string | undefined) {
+  const p = self.controller
+  const ids = g.player(p).discard.filter((c) => c.id !== self.id && g.def(c).traits.includes(trait)).map((c) => c.id)
+  if (!ids.length) return undefined
+  const cheapest = [...ids].sort((a, b) => g.def(g.card(a)!).cost - g.def(g.card(b)!).cost)[0]
+  const pick = g.chooseOne(p, text, ids, { optional: true, ai: wanted ? (pickFor?.(ids) ?? cheapest) : 'none', source: self.def.id })
+  if (!pick) return undefined
+  const def = g.def(g.card(pick)!)
+  g.purge(p, pick)
+  return def
+}
+
+// Bolster N (SKY): "When a friendly unit enters play, you may defeat this unit to give N
+// Experience tokens to that unit." (Admiral Ozzel's reminder text). ai: whether the AI does
+function bolster(n: number, ai: (g: Game, self: Self) => boolean) {
+  return {
+    triggersIf: { whenFriendlyEnters: (g: Game, self: Self) => !!self.other && self.other !== self.id && !!g.unit(self.other) && !!g.unit(self.id) },
+    whenFriendlyEnters: (g: Game, self: Self) => {
+      const to = self.other
+      if (!to || !g.unit(to) || !g.unit(self.id)) return
+      const tokens = n === 1 ? 'an Experience token' : `${n} Experience tokens`
+      if (!g.may(self.controller, `${self.def.name}: Bolster ${n}: defeat ${self.def.name} to give ${tokens} to ${g.name(to)}?`, { yes: 'Defeat it', no: 'Keep it', ai: ai(g, self), source: self.def.id })) return
+      g.defeat(self.id)
+      for (let i = 0; i < n; i++) g.giveToken(to, 'Experience')
+    },
+  }
+}
+
+// Rey's Action: the units in hand she can play, paying for them
+function reyUnits(g: Game, self: Self) {
+  const p = self.controller
+  return g.player(p).hand.filter((c) => g.def(c).type === 'unit' && g.canPlay(p, c.id)).map((c) => c.id)
+}
+
+// Rey's unit side: a Jedi card purged, its "When Played" (as she is deployed) or "On Attack"
+// abilities used as hers. The AI takes the dearest card that has such an ability
+function reyInherits(g: Game, self: Self, kind: 'whenPlayed' | 'onAttack') {
+  const has = (id: string) => {
+    const d = g.def(g.card(id)!)
+    return d.type === 'unit' && !!abilitiesOf(d, 'front')[kind]
+  }
+  const dearest = (ids: string[]) => ids.filter(has).sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+  const what = kind === 'whenPlayed' ? 'When Played' : 'On Attack'
+  const p = self.controller
+  const usable = g.player(p).discard.some((c) => has(c.id) && g.def(c).traits.includes('Jedi'))
+  const def = inherit(g, self, 'Jedi', `Rey: you may inherit Jedi (purge a Jedi card from your discard pile); she uses its "${what}" abilities`, usable, dearest)
+  if (!def) return
+  const ability = def.type === 'unit' ? abilitiesOf(def, 'front')[kind] : undefined
+  if (!ability) return g.log(`Rey: ${def.name} has no "${what}" ability`, p)
+  g.log(`Rey uses ${def.name}'s "${what}" abilities`, p)
+  ability(g, { ...self, def })
+}
 
 // Inspiring Mentor's "[On Attack/When Defeated:] Give an Experience token to another friendly unit.": the
 // unit's friends, not the unit it is on (gone, as it is defeated)

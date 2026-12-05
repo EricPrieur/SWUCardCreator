@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-206",
+  "frameId": "unit-cunning-heroism",
+  "name": "Aayla Secura",
+  "subtitle": "Let It Guide You",
+  "trait": "Force, Jedi, Republic, Twi'lek",
+  "text": "[On Attack:] The next [{Jedi}] unit you play this phase enters play ready.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "206",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

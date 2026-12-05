@@ -246,6 +246,8 @@ export type GameState = {
   // What lasts this phase: cost reductions not yet used, card names opponents can't play, the
   // units defeated (their card ids)
   discounts: Discount[]
+  // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura, SKY)
+  readyNext?: { player: PlayerId; trait: string }[]
   // Names a player can't play: this phase, or while a unit stays in play (Ryder Azadi)
   banned: { player: PlayerId; name: string; unit?: string }[]
   // Unit names a player may play from their discard pile for free this phase, readied as they

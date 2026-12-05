@@ -1,4 +1,4 @@
-import { SETS as SWU_SETS } from '../server/tools/swu-sets.ts'
+import { PREMIER_BLOCKS, SETS as SWU_SETS } from '../server/tools/swu-sets.ts'
 import { SupporterMark, SupportPage } from './Support'
 import { UpdateBanner } from './UpdateBanner'
 import { isSupporter } from '../server/tiers.ts'
@@ -1257,6 +1257,14 @@ function useCardFilters<T>(
     ...(listed.some(({ facts }) => !facts.set) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
   const promoOptions = allSetOptions.filter((o) => isPromoSet(o.value))
+  // Premier (SWU): the sets of the blocks Premier allows ticked at once (A and B until block C's
+  // first set, February 2027); a set of a newer block (Legacy of Skywalker) added in Set as well,
+  // to see it too (the user, 2026-12-04). Lit while every one of them is ticked; clicked then, it
+  // unticks them, a set of another block staying
+  const premierSets = setOptions.map((o) => o.value).filter((code) => PREMIER_BLOCKS.includes(SWU_SETS[code]?.block ?? ''))
+  const premierOn = premierSets.length > 0 && premierSets.every((code) => sets.includes(code))
+  const togglePremier = () =>
+    setSets(premierOn ? sets.filter((code) => !premierSets.includes(code)) : [...new Set([...sets.filter((code) => !promoValues.has(code)), ...premierSets])])
   const promoValues = new Set(promoOptions.map((o) => o.value))
   const creatorOptions = [...new Set(listed.flatMap(({ facts }) => (facts.creator ? [facts.creator] : [])))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
@@ -1345,6 +1353,17 @@ function useCardFilters<T>(
         <CheckDropdown label="Cost" options={costOptions} selected={costs} onChange={setCosts} />
         {hasRarity && (
           <CheckDropdown label="Rarity" options={rarityOptions} selected={rarityPicks} onChange={setRarityPicks} />
+        )}
+        {premierSets.length > 0 && (
+          <button
+            className="chip"
+            type="button"
+            aria-pressed={premierOn}
+            title={`Premier: the ${PREMIER_BLOCKS.join(' and ')} block sets (${premierSets.join(', ')}). Tick a newer set in Set to see it too.`}
+            onClick={togglePremier}
+          >
+            Premier
+          </button>
         )}
         <CheckDropdown label="Set" options={setOptions} selected={sets.filter((v) => !promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => promoValues.has(v)), ...next])} />
         {promoOptions.length > 0 && (

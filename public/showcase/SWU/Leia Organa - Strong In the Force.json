@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-215",
+  "frameId": "unit-cunning-heroism",
+  "name": "Leia Organa",
+  "subtitle": "Strong In the Force",
+  "trait": "Force",
+  "text": "[When Played:] You may inherit [{Force}]. If you do, return a non-leader unit to its owner's hand.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "215",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

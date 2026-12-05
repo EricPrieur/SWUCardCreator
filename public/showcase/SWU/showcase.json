@@ -23043,6 +23043,252 @@
       "released": "2024-07-12"
     },
     {
+      "id": "swu-SKY-014",
+      "image": "Rey - All The Jedi",
+      "back": "Rey - All The Jedi (unit)",
+      "name": "Rey",
+      "subtitle": "All The Jedi",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Resistance"
+      ],
+      "text": "action arrow: play a unit. if you do, search the top 3 cards of your deck for a jedi card and discard it.",
+      "set": "SKY",
+      "number": "014",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "014",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Rey - All The Jedi.jpg",
+          "back": "Rey - All The Jedi (unit).jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-165",
+      "image": "Mace Windu - Double Whammy",
+      "name": "Mace Windu",
+      "subtitle": "Double Whammy",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "overwhelm\non attack: if this unit is attacking a unit, double his power for this attack.",
+      "set": "SKY",
+      "number": "165",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "165",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Mace Windu - Double Whammy.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-167",
+      "image": "The Skywalker Lightsaber - Legacy Ignited",
+      "name": "The Skywalker Lightsaber",
+      "subtitle": "Legacy Ignited",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Item",
+        "Weapon",
+        "Lightsaber"
+      ],
+      "text": "attack to a non-vehicle unit.\nwhen played: you may inherit jedi. if you do, deal 4 damage to a unit.",
+      "set": "SKY",
+      "number": "167",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "167",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "The Skywalker Lightsaber - Legacy Ignited.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-206",
+      "image": "Aayla Secura - Let It Guide You",
+      "name": "Aayla Secura",
+      "subtitle": "Let It Guide You",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic",
+        "Twi'lek"
+      ],
+      "text": "on attack: the next jedi unit you play this phase enters play ready.",
+      "set": "SKY",
+      "number": "206",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "206",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Aayla Secura - Let It Guide You.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-210",
+      "image": "Ezra Bridger - Follow the Light",
+      "name": "Ezra Bridger",
+      "subtitle": "Follow the Light",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "New Republic",
+        "Spectre"
+      ],
+      "text": "when played: you may discard a card from your hand. if you do, return a non-leader unit that costs the same as the discarded card to its owner's hand.",
+      "set": "SKY",
+      "number": "210",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "210",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Ezra Bridger - Follow the Light.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-212",
+      "image": "Luke Skywalker - See You Around, Kid",
+      "name": "Luke Skywalker",
+      "subtitle": "See You Around, Kid",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "bolster 2\nwhen played: choose an arena. exhaust each other unit in that arena.\nwhen the regroup phase starts: defeat this unit.",
+      "set": "SKY",
+      "number": "212",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "212",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Luke Skywalker - See You Around, Kid.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-215",
+      "image": "Leia Organa - Strong In the Force",
+      "name": "Leia Organa",
+      "subtitle": "Strong In the Force",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force"
+      ],
+      "text": "when played: you may inherit force. if you do, return a non-leader unit to its owner's hand.",
+      "set": "SKY",
+      "number": "215",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "215",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Leia Organa - Strong In the Force.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SOR-170",
       "image": "Power Failure",
       "name": "Power Failure",

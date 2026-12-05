@@ -83,7 +83,8 @@ const smuggleLine = /^\[Smuggle\]?\s*\[\[(\d+)[^\]]*\]\]\]?$/i
 const arrakisLine = /^While you control an \[\{?Arrakis\}?\] base, this unit gains (.+)\.$/i
 const spiceCostLine = /^As an additional cost to play this unit, defeat (a|\d+) friendly Spice tokens?\.$/i
 const startSpiceLine = /^You start the game with (a|\d+) \[?Spice Tokens?\]?\.$/i
-const attachLine = /^Attach to an? ((?:(?:friendly|enemy|non-leader|\[\{?[^}\]]+\}?\]|non-\[\{?[^}\]]+\}?\]),? )*)unit(?: with (\d+) or less power)?\.$/i
+// "Attack to": swudb's typo on The Skywalker Lightsaber (SKY, previewed), read as "Attach to"
+const attachLine = /^Atta(?:ch|ck) to an? ((?:(?:friendly|enemy|non-leader|\[\{?[^}\]]+\}?\]|non-\[\{?[^}\]]+\}?\]),? )*)unit(?: with (\d+) or less power)?\.$/i
 const attachedGainsLine = /^Attached unit gains ((?:\[[^\]]+\](?:,? and |, )?)+)\.$/i
 // A pilot's Piloting box: "[Piloting] [[2 Command Villainy]]", its cost and aspects;
 // "Attached unit is a leader unit."

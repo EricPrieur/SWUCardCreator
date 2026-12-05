@@ -30,6 +30,9 @@ export const SETS: Record<string, SwuSet> = {
   ASH: { name: 'Ashes of the Empire', kind: 'core', block: 'B' },
   HMW: { name: 'Homeworlds', kind: 'core', block: 'B' },
   IC27: { name: 'Icons 2027 Edition', kind: 'core', block: 'B' },
+  // Block C, from February 2027 (released 2027-02-12): not Premier legal until then (the user,
+  // 2026-12-04: imported early, its previewed cards)
+  SKY: { name: 'Legacy of Skywalker', kind: 'core', block: 'C' },
   TSOR: { name: 'Spark of Rebellion Tokens', kind: 'token' },
   TSHD: { name: 'Shadows of the Galaxy Tokens', kind: 'token' },
   TJTL: { name: 'Jump to Lightspeed Tokens', kind: 'token', block: 'A' },

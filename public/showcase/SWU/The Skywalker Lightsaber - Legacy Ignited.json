@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-167",
+  "frameId": "upgrade-aggression-heroism",
+  "name": "The Skywalker Lightsaber",
+  "subtitle": "Legacy Ignited",
+  "trait": "Item, Weapon, Lightsaber",
+  "text": "Attack to a non-[{Vehicle}] unit.\n[When Played:] You may inherit [{Jedi}]. If you do, deal 4 damage to a unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 2,
+  "setCode": "SKY",
+  "number": "167",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

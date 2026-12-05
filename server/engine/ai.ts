@@ -184,8 +184,30 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
   // for the Plot cards first (Kylo Ren planned Unveiled Might, then had spent them, 2026-11-25)
   const canDeploy = actions.some((a) => a.type === 'deploy')
   const forPlots = (move: Action) => move.type === 'play' && canDeploy && plotsWaiting && player.hand.some((c) => c.id === move.card)
+  // A Support unit played while another unit can still attack: that attack made through it, with
+  // its abilities, the unit and the attack in one action. Attacking first leaves it nothing to
+  // support (the user, 2026-12-04: Wicket and Kylo Ren attacked with their only unit, then played
+  // Migs Mayfeld). An Experience token given to a unit goes before both, the attacker bigger
+  // (Kylo Ren: the token first, then the Support unit and its attack). Off: AI_OFF=supportfirst
+  const attackers = new Set(actions.flatMap((a) => (a.type === 'attack' ? [a.attacker] : [])))
+  const supportsNow = (move: Action) => {
+    if (OFF.has('supportfirst') || move.type !== 'play' || !attackers.size) return false
+    const card = player.hand.find((c) => c.id === move.card)
+    return !!card && SUPPORT.test(state.defs[card.def].text ?? '')
+  }
+  const pumpsFirst = (move: Action) =>
+    !OFF.has('supportfirst') &&
+    move.type === 'ability' &&
+    move.source === 'leader' &&
+    !player.leader.deployed &&
+    attackers.size > 0 &&
+    GIVES_EXPERIENCE.test(leaderDef.text ?? '')
   const bias = (move: Action) =>
-    move.type !== 'attack'
+    pumpsFirst(move)
+      ? ATTACK_FIRST + 2 * SUPPORT_FIRST
+      : supportsNow(move)
+        ? ATTACK_FIRST + SUPPORT_FIRST
+        : move.type !== 'attack'
       ? forPlots(move)
         ? -2 * AFTER_ATTACKS
         : waits(move)
@@ -215,7 +237,7 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
       single,
       best: Math.max(single, deep ? combo(state, p, move) : -Infinity, after ? awakened(after, p) : -Infinity) + leaderPlays(state, p, move, after) + searchPlays(state, p, move) - uniqueSpent(state, p, move),
       // Kept apart, so a reason to wait (a negative) isn't lost below
-      extra: timing(state, p, move, actions) + saved + readyTokenOnDeath(state, p, move, after) + unstuck(state, p, after),
+      extra: timing(state, p, move, actions) + saved + readyTokenOnDeath(state, p, move, after) + unstuck(state, p, after) + splashPlay(state, p, move, after, actions),
     }
   }
   const tried = moves.map((move) => look(move, false))
@@ -2256,6 +2278,22 @@ function readyTokenOnDeath(state: GameState, p: PlayerId, move: Action, after: G
   if (!unit || after.players[p].units.some((u) => u.id === unit.id)) return 0
   return /\[When Defeated:\][^\n]*token and ready it/i.test(state.defs[unit.def].text ?? '') ? -READY_TOKEN_EXPOSED : 0
 }
+// A splash base's Epic Action (Canto Bight, Aldhani Garrison: a card played ignoring 1 aspect
+// penalty) is judged as the card it plays, its timing too, and 2 resources saved: once a game,
+// the first good off-aspect play takes it (the user, 2026-12-04). It lost to paying full price
+// for the same card: Cunning Ploy's timing counted only for its own play, the resources left
+// not at all (276 Kylo games: Canto Bight used 40 times, Cunning Ploy paid in full 53).
+// Off: AI_OFF=splash
+const SPLASH_SAVES = 2
+const SPLASH_BASE = /\[Epic Action:\] Play a card from your hand, ignoring 1 of its/
+function splashPlay(state: GameState, p: PlayerId, move: Action, after: GameState | undefined, actions: Action[]) {
+  if (OFF.has('splash') || !after || move.type !== 'ability' || move.source !== `base${p}`) return 0
+  const player = state.players[p]
+  if (!SPLASH_BASE.test(state.defs[player.base.def].text ?? '')) return 0
+  const played = player.hand.find((c) => !after.players[p].hand.some((h) => h.id === c.id))
+  return played ? timing(state, p, { type: 'play', card: played.id }, actions) + SPLASH_SAVES : 0
+}
+
 // A move that lets a friendly unit ready at the regroup that otherwise wouldn't (an Experience
 // token on Rampart, 3 power of the 4 it needs): it would sit exhausted every round, a card spent
 // for nothing. Worth the unit's cost and more (the user, 2026-12-04: Kylo Ren claimed the
@@ -2464,6 +2502,11 @@ function oneActionLethal(state: GameState, p: PlayerId) {
 }
 // Attacks come before cards by this much, and base attacks this much more when racing for the win
 const ATTACK_FIRST = 0.5
+// Before the attacks: a Support unit's play, which attacks through it; before that, an Experience
+// token from the leader for the attacker
+const SUPPORT_FIRST = 1
+const SUPPORT = /\[Support\]/
+const GIVES_EXPERIENCE = /Give an Experience token to a unit/i
 // Cards in hand that make it resource one past its plan's target, up to this many resources
 const FULL_HAND = 4
 const MAX_RESOURCES = 10

@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-212",
+  "frameId": "unit-cunning-heroism",
+  "name": "Luke Skywalker",
+  "subtitle": "See You Around, Kid",
+  "trait": "Force, Jedi",
+  "text": "[Bolster 2]\n[When Played:] Choose an arena. Exhaust each other unit in that arena.\n[When the regroup phase starts:] Defeat this unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 1,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "212",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}
