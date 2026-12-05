@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-101",
+  "frameId": "unit-command-heroism",
+  "name": "Yoda",
+  "subtitle": "My Ally is the Force",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Played:] You may use the Force. If you do, heal 5 damage from a base.\n[When you use the Force:] You may deal damage to a unit equal to twice the number of units you control.",
+  "unique": true,
+  "cost": 8,
+  "power": 5,
+  "hp": 9,
+  "setCode": "LOF",
+  "number": "101",
+  "rarity": "L",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

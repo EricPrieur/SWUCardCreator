@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-149",
+  "frameId": "unit-aggression-heroism",
+  "name": "Mace Windu",
+  "subtitle": "Leaping Into Action",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Overwhelm]\n[When Played:] You may use the Force. If you do, deal 4 damage to a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "149",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

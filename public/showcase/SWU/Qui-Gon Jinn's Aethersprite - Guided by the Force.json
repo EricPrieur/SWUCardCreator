@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-197",
+  "frameId": "unit-cunning-heroism-space",
+  "name": "Qui-Gon Jinn's Aethersprite",
+  "subtitle": "Guided by the Force",
+  "trait": "Jedi, Republic, Vehicle, Fighter",
+  "text": "[On Attack:] The next time you use a \"[When Played] \" ability this phase, you may use that ability again.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "197",
+  "rarity": "S",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

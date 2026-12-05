@@ -1,0 +1,26 @@
+{
+  "id": "swu-SEC-096",
+  "frameId": "unit-command-heroism",
+  "name": "Ahsoka Tano",
+  "subtitle": "I Learned It From You",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When this unit completes an attack:] You may disclose [Command][Heroism]. If you do, attack with another unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 5,
+  "setCode": "SEC",
+  "number": "096",
+  "rarity": "S",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

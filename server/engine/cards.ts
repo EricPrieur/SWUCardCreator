@@ -148,6 +148,8 @@ export function enginePlays(line: string) {
   if (keywordLine.test(text)) return addKeyword({}, text.slice(1, -1))
   const gains = text.match(arrakisLine) ?? text.match(attachedGainsLine)
   if (gains) return [...gains[1].matchAll(/\[([^\]]+)\]/g)].every(([, word]) => addKeyword({}, word))
+  // The Credit token's line: the engine pays with Credit tokens itself
+  if (/^While paying resources, you may defeat this token\. If you do, pay 1 less\.$/.test(text)) return true
   return [smuggleLine, spiceCostLine, startSpiceLine, attachLine, pilotingLine, makesLeaderLine, cannotPilotLine].some((pattern) => pattern.test(text))
 }
 

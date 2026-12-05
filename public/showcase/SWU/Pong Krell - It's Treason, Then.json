@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-038",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Pong Krell",
+  "subtitle": "It's Treason, Then",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Grit]\n[When this unit completes an attack:] You may defeat a unit with less remaining HP than this unit's power.",
+  "unique": true,
+  "cost": 7,
+  "power": 2,
+  "hp": 9,
+  "setCode": "LOF",
+  "number": "038",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

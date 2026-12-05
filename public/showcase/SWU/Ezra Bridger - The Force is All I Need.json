@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-209",
+  "frameId": "unit-cunning-heroism",
+  "name": "Ezra Bridger",
+  "subtitle": "The Force is All I Need",
+  "trait": "Force, Jedi, Spectre",
+  "text": "[Support]\n[On Attack:] If this unit is upgraded, you may give a unit -3/-0 for this phase.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "209",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

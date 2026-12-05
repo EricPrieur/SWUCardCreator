@@ -1,0 +1,25 @@
+{
+  "id": "swu-JTL-251",
+  "frameId": "unit-heroism-space",
+  "name": "Jedi Light Cruiser",
+  "trait": "Jedi, Republic, Vehicle, Capital Ship",
+  "text": "",
+  "unique": false,
+  "cost": 6,
+  "power": 6,
+  "hp": 7,
+  "setCode": "JTL",
+  "number": "251",
+  "rarity": "C",
+  "setName": "Jump to Lightspeed",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-03-14",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

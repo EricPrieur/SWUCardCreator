@@ -1,0 +1,26 @@
+{
+  "id": "swu-SEC-119",
+  "frameId": "unit-command-space",
+  "name": "Crucible",
+  "subtitle": "Centuries of Wisdom",
+  "trait": "Jedi, Vehicle, Transport",
+  "text": "[When Played/When Defeated:] Give an Experience token to each other friendly unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 5,
+  "setCode": "SEC",
+  "number": "119",
+  "rarity": "U",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

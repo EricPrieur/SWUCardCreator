@@ -1,0 +1,27 @@
+{
+  "id": "swu-P26-204",
+  "frameId": "unit-command-vigilance-heroism",
+  "name": "Yoda",
+  "subtitle": "Begun, the Clone War Has",
+  "trait": "Force, Jedi, Republic",
+  "text": "If you control 7 or more resources, this unit costs [2] less to play.\n[When Played/When Defeated:] Create a Clone Trooper token and give it [Sentinel] for this phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "P26",
+  "number": "204",
+  "rarity": "R",
+  "setName": "2026 Promos",
+  "setKind": "promo",
+  "released": "2026-01-01",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-05",
+  "printings": [
+    "TS26-14"
+  ]
+}

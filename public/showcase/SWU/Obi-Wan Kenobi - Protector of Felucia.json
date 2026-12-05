@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-036",
+  "frameId": "unit-vigilance-command-heroism",
+  "name": "Obi-Wan Kenobi",
+  "subtitle": "Protector of Felucia",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Sentinel]\nWhile you control 7 or more units, their printed power is considered to be 7 and printed HP is considered to be 7.",
+  "unique": true,
+  "cost": 7,
+  "power": 7,
+  "hp": 7,
+  "setCode": "LAW",
+  "number": "036",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

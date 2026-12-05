@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-113",
+  "frameId": "unit-command",
+  "name": "Jedi Temple Guards",
+  "trait": "Force, Jedi",
+  "text": "[Ambush]\n[Restore 2]",
+  "unique": false,
+  "cost": 4,
+  "power": 2,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "113",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

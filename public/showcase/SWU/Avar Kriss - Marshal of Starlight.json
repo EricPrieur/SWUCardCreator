@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-007",
+  "frameId": "leader-command-heroism",
+  "name": "Avar Kriss",
+  "subtitle": "Marshal of Starlight",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [Arrow]:] The Force is with you.",
+  "backText": "While the Force is with you, this units gets [+4/+0] and gains [Overwhelm].",
+  "unique": true,
+  "cost": 9,
+  "power": 4,
+  "hp": 10,
+  "setCode": "LOF",
+  "number": "007",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-146",
+  "frameId": "unit-aggression-heroism",
+  "name": "Ki-Adi-Mundi",
+  "subtitle": "We Must Push On",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Played:] You may use the Force. If you do, draw 2 cards.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "146",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

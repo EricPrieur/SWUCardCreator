@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-094",
+  "frameId": "unit-command-heroism",
+  "name": "Jedi Consular",
+  "trait": "Force, Jedi",
+  "text": "[Action [Arrow, use the Force]:] Play a unit from your hand. It costs [2] less.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "094",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

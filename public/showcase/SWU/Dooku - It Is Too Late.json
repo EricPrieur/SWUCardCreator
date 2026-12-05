@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-211",
+  "frameId": "unit-cunning",
+  "name": "Dooku",
+  "subtitle": "It Is Too Late",
+  "trait": "Force, Jedi",
+  "text": "[Hidden]\n[When Played:] Each friendly unit with [Hidden] can't be attacked for this phase.",
+  "unique": true,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "211",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

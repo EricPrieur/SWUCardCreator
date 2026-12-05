@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-097",
+  "frameId": "unit-command-heroism",
+  "name": "Eeth Koth",
+  "subtitle": "Spiritual Warrior",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Defeated:] You may use the Force. If you do, put this card into play as a resource.",
+  "unique": true,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "097",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

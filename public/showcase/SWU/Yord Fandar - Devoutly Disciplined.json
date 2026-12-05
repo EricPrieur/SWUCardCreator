@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-074",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Yord Fandar",
+  "subtitle": "Devoutly Disciplined",
+  "trait": "Force, Jedi",
+  "text": "While a base has 15 or more damage on it, this unit gains [Sentinel].",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "074",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

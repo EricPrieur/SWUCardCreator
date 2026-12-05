@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-255",
+  "frameId": "unit-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "You Were Right About Me",
+  "trait": "Force, Jedi",
+  "text": "[Hidden]\n[Saboteur]\n[When Played:] Give a Shield token to another friendly unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 6,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "255",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

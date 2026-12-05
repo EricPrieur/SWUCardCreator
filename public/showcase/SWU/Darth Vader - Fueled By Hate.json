@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-149",
+  "frameId": "unit-aggression-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Fueled By Hate",
+  "trait": "Force, Sith",
+  "text": "This unit gets +2/+0 for each card named Anakin Skywalker in your discard pile.\nWhile this unit has 10 or more power, he gains [Saboteur].",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 8,
+  "setCode": "SKY",
+  "number": "149",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

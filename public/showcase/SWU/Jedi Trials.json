@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-052",
+  "frameId": "upgrade-vigilance-heroism",
+  "name": "Jedi Trials",
+  "trait": "Jedi, Learned",
+  "text": "Attach to a [{Force}] unit.\nAttached unit gains: \"[On Attack:] Give an Experience token to this unit.\"\nWhile attached unit has 4 or more upgrades on it, it gains the [{Jedi}] trait.",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 0,
+  "setCode": "LOF",
+  "number": "052",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

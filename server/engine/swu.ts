@@ -1,5 +1,5 @@
 import type { Game } from './game.ts'
-import { abilitiesOf, searchDeck, type Ability, type CardScript, type Self } from './scripts.ts'
+import { abilitiesOf, searchDeck, type Ability, type ActionAbility, type CardScript, type Self } from './scripts.ts'
 import type { Aspect, CardDef, Keywords, PlayerId, UnitState } from './types.ts'
 
 // The scripts of real Star Wars: Unlimited cards, for the dev-only SWU tab: the cards a swudb.com
@@ -7202,7 +7202,983 @@ export const swuScripts: (CardScript & { card: string })[] = [
     // Played from the discard pile (paying its cost) onto a Kylo Ren only
     front: { discardPlay: (g, _self, unit) => !!unit && g.def(unit).name === 'Kylo Ren' },
   },
+  // --- Premier's Jedi (the user, 2026-12-04: "script them all in batches of 10"), batch 1 ---
+  {
+    card: 'swu-LOF-004',
+    name: 'Kanan Jarrus',
+    subtitle: 'Help Us Survive',
+    text: '[Action [[1], Arrow]:] Give a Shield token to a [{Creature}] or [{Spectre}] unit.',
+    backText: '[Shielded]\nWhile you control another [{Creature}] or [{Spectre}] unit, this unit gets [+2/+2].',
+    front: {
+      actions: [
+        {
+          label: 'Give a Shield token to a Creature or Spectre unit',
+          resources: 1,
+          exhaust: true,
+          can: (g) => all(g, creatureOrSpectre(g)).length > 0,
+          run: (g, self) => {
+            const ids = all(g, creatureOrSpectre(g))
+            const pick = g.chooseOne(self.controller, 'Kanan Jarrus: give a Shield token to a Creature or Spectre unit', ids, { ai: 'help', source: self.def.id })
+            if (pick) g.giveToken(pick, 'Shield')
+          },
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) =>
+        unit.id === self.id && friendly(g, self, (u) => u.id !== self.id && creatureOrSpectre(g)(u)).length ? { power: 2, hp: 2 } : undefined,
+    },
+  },
+  {
+    card: 'swu-LOF-007',
+    name: 'Avar Kriss',
+    subtitle: 'Marshal of Starlight',
+    text: '[Action [Arrow]:] The Force is with you.',
+    backText: 'While the Force is with you, this units gets [+4/+0] and gains [Overwhelm].',
+    front: {
+      actions: [
+        {
+          label: 'The Force is with you',
+          exhaust: true,
+          can: (g, self) => !g.hasForce(self.controller),
+          run: (g, self) => g.forceIsWith(self.controller),
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) => (unit.id === self.id && g.hasForce(self.controller) ? { power: 4, keywords: { overwhelm: true } } : undefined),
+    },
+  },
+  {
+    card: 'swu-LOF-011',
+    name: 'Kit Fisto',
+    subtitle: 'Focused Jedi Master',
+    text: '[Action [[1], Arrow]:] If you attacked with a [{Jedi}] unit this phase, deal 2 damage to a unit.',
+    backText: '[Saboteur]\nThis unit gets [+1/+0] for each other friendly [{Jedi}] unit.',
+    front: {
+      actions: [
+        {
+          label: 'Deal 2 damage to a unit (a Jedi unit attacked this phase)',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => g.attackedThisPhaseBy(self.controller).some((a) => a.traits?.includes('Jedi') ?? a.def.traits.includes('Jedi')) && all(g).length > 0,
+          run: (g, self) => {
+            const ids = all(g)
+            const pick = g.chooseOne(self.controller, 'Kit Fisto: deal 2 damage to a unit', ids, { ai: bestHit(g, self, ids, 2) ?? 'harm', source: self.def.id })
+            if (pick) g.damage(pick, 2, self)
+          },
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const n = friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Jedi')).length
+        return n ? { power: n } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-013',
+    name: 'Barriss Offee',
+    subtitle: 'We Have Become Villains',
+    text: '[Action [Arrow, use the Force]:] Play an event from your hand. It costs [1] less.',
+    backText: '[Action [use the Force]:] Play an event from your hand. It costs [1] less.',
+    front: { actions: [barrissAction(true)] },
+    back: { actions: [barrissAction(false)] },
+  },
+  {
+    card: 'swu-LOF-016',
+    name: 'Qui-Gon Jinn',
+    subtitle: 'Student of the Living Force',
+    text: "[Action [Arrow, use the Force]:] Return a friendly non-leader unit to its owner's hand. Play a non-[{Villainy}] unit that costs less than the returned unit from your hand for free.",
+    backText: "[When this unit completes an attack:] You may return a friendly non-leader unit to its owner's hand. Play a non-[{Villainy}] unit that costs less than the returned unit from your hand for free.",
+    front: {
+      actions: [
+        {
+          label: 'use the Force: return a unit, play a cheaper one for free',
+          exhaust: true,
+          can: (g, self) => g.hasForce(self.controller) && friendly(g, self, (u) => !g.isLeader(u)).length > 0,
+          run: (g, self) => {
+            if (g.useForce(self.controller)) quiGonSwap(g, self, false)
+          },
+        },
+      ],
+    },
+    back: { afterAttack: (g, self) => quiGonSwap(g, self, true) },
+  },
+  {
+    card: 'swu-LOF-018',
+    name: 'Anakin Skywalker',
+    subtitle: 'Tempted by the Dark Side',
+    text: '[Action [Arrow, use the Force]:] Play a [{Villainy}] non-unit card from your hand, ignoring its aspect penalties.',
+    backText: '[Action [use the Force]:] Play a [{Villainy}] non-unit card from your hand, ignoring its aspect penalties.',
+    front: { actions: [temptedAction(true)] },
+    back: { actions: [temptedAction(false)] },
+  },
+  {
+    card: 'swu-LOF-038',
+    name: 'Pong Krell',
+    subtitle: "It's Treason, Then",
+    text: "[Grit]\n[When this unit completes an attack:] You may defeat a unit with less remaining HP than this unit's power.",
+    front: {
+      afterAttack: (g, self) => {
+        const unit = g.unit(self.id)
+        if (!unit) return
+        const ids = all(g, (u) => u.id !== self.id && left(g, u.id) < g.power(unit))
+        const dearest = enemy(g, self).filter((id) => ids.includes(id)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, "Pong Krell: you may defeat a unit with less remaining HP than his power", ids, { optional: true, ai: dearest ?? 'none', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-046',
+    name: 'Ezra Bridger',
+    subtitle: 'Attuned With Life',
+    text: '[On Attack:] You may give an Experience token to another [{Creature}] or [{Spectre}] unit.',
+    front: {
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && creatureOrSpectre(g)(u))
+        const mine = friendly(g, self, (u) => ids.includes(u.id))
+        const pick = g.chooseOne(self.controller, 'Ezra Bridger: you may give an Experience token to another Creature or Spectre unit', ids, { optional: true, ai: mine.length ? 'help' : 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-048',
+    name: 'Itinerant Warrior',
+    text: '[Shielded]\n[When Played:] You may use the Force. If you do, heal 3 damage from a base.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const own = g.player(p).base.damage
+        if (!g.hasForce(p) || !g.may(p, 'Itinerant Warrior: use the Force to heal 3 damage from a base?', { yes: 'Use the Force', no: 'Skip', ai: own >= 3, source: self.def.id })) return
+        if (!g.useForce(p)) return
+        const pick = g.chooseOne(p, 'Itinerant Warrior: heal 3 damage from a base', [baseOf(0), baseOf(1)], { ai: baseOf(p), source: self.def.id })
+        if (pick) g.heal(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-049',
+    name: 'Jedi Guardian',
+    text: 'While this unit is defending, it gets [+2/+0].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.state.attack?.target === self.id ? { power: 2 } : undefined) },
+  },
+  // --- Premier's Jedi, batch 2 ---
+  {
+    card: 'swu-LOF-050',
+    name: 'Plo Koon',
+    subtitle: "I Don't Believe In Chance",
+    text: 'While the Force is with you, this unit gains [Grit].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.hasForce(self.controller) ? { keywords: { grit: true } } : undefined) },
+  },
+  {
+    card: 'swu-LOF-051',
+    name: 'Jedi Holocron',
+    text: 'Attach to a [{Force}] unit.\nAttached unit gains: "[On Attack:] You may heal 3 damage from another unit."',
+    front: {
+      attachedOnAttack: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.attachedTo && u.damage > 0)
+        const mine = friendly(g, self, (u) => ids.includes(u.id)).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)
+        const pick = g.chooseOne(self.controller, 'Jedi Holocron: you may heal 3 damage from another unit', ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.heal(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-052',
+    name: 'Jedi Trials',
+    text: 'Attach to a [{Force}] unit.\nAttached unit gains: "[On Attack:] Give an Experience token to this unit."\nWhile attached unit has 4 or more upgrades on it, it gains the [{Jedi}] trait.',
+    front: {
+      attachedOnAttack: (g, self) => {
+        if (self.attachedTo) g.giveToken(self.attachedTo, 'Experience')
+      },
+      gives: (_g, self, unit) => (unit.id === self.attachedTo && unit.upgrades.length >= 4 ? { traits: ['Jedi'] } : undefined),
+    },
+  },
+  {
+    card: 'swu-LOF-060',
+    name: 'Padawan Starfighter',
+    text: 'While you control a [{Force}] unit or a [{Force}] upgrade, this unit gets [+1/+1].',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const mine = friendly(g, self).map((id) => g.unit(id)!)
+        const force = mine.some((u) => g.hasTrait(u, 'Force')) || mine.some((u) => u.upgrades.some((c) => g.def(c).traits.includes('Force')))
+        return force ? { power: 1, hp: 1 } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-094',
+    name: 'Jedi Consular',
+    text: '[Action [Arrow, use the Force]:] Play a unit from your hand. It costs [2] less.',
+    front: {
+      actions: [
+        {
+          label: 'use the Force: play a unit from your hand for 2 less',
+          exhaust: true,
+          can: (g, self) => g.hasForce(self.controller) && consularUnits(g, self.controller).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            if (!g.useForce(p)) return
+            const pick = g.chooseOne(p, 'Jedi Consular: play a unit from your hand (it costs 2 less)', consularUnits(g, p), { ai: 'best', source: self.def.id })
+            if (pick) g.playCard(p, pick, { discount: 2 })
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LOF-097',
+    name: 'Eeth Koth',
+    subtitle: 'Spiritual Warrior',
+    text: '[When Defeated:] You may use the Force. If you do, put this card into play as a resource.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const owner = g.player(0).discard.some((c) => c.id === self.id) ? 0 : 1
+        if (owner !== p || !g.player(p).discard.some((c) => c.id === self.id) || !g.hasForce(p)) return
+        if (!g.may(p, 'Eeth Koth: use the Force to put him into play as a resource?', { yes: 'Use the Force', no: 'Skip', ai: true, source: self.def.id })) return
+        if (g.useForce(p)) g.resourceFromDiscard(p, self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-099',
+    name: 'Paladin Training Corvette',
+    text: '[When Played:] You may give an Experience token to each of up to 3 [{Force}] units.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => g.hasTrait(u, 'Force'))
+        if (!ids.length) return
+        const mine = friendly(g, self, (u) => ids.includes(u.id)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const picks = g.choose(self.controller, 'Paladin Training Corvette: give an Experience token to each of up to 3 Force units', ids, {
+          min: 0,
+          max: 3,
+          ai: mine.length ? `ids:${mine.slice(0, 3).join(',')}` : 'none',
+          source: self.def.id,
+        })
+        for (const id of picks) g.giveToken(id, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-101',
+    name: 'Yoda',
+    subtitle: 'My Ally is the Force',
+    text: '[When Played:] You may use the Force. If you do, heal 5 damage from a base.\n[When you use the Force:] You may deal damage to a unit equal to twice the number of units you control.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.hasForce(p) || !g.may(p, 'Yoda: use the Force to heal 5 damage from a base?', { yes: 'Use the Force', no: 'Skip', ai: true, source: self.def.id })) return
+        if (!g.useForce(p)) return
+        const pick = g.chooseOne(p, 'Yoda: heal 5 damage from a base', [baseOf(0), baseOf(1)], { ai: baseOf(p), source: self.def.id })
+        if (pick) g.heal(pick, 5, self)
+      },
+      whenYouUseForce: (g, self) => {
+        if (!g.unit(self.id)) return
+        const n = 2 * friendly(g, self).length
+        const ids = all(g)
+        const pick = g.chooseOne(self.controller, `Yoda: you may deal ${n} damage to a unit`, ids, { optional: true, ai: bestHit(g, self, ids, n) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, n, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-117',
+    name: 'Sifo-Dyas',
+    subtitle: 'Commissioning an Army',
+    text: '[When Defeated:] Search the top 8 cards of your deck for any number of [{Clone}] units with combined cost 4 or less and discard them. For this phase, you may play those cards from your discard pile for free.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const top = g.top(p, 8)
+        const clones = top.filter((c) => g.def(c).type === 'unit' && g.def(c).traits.includes('Clone'))
+        // The AI: the dearest that fit in 4, then the next
+        const order = [...clones].sort((a, b) => g.def(b).cost - g.def(a).cost)
+        const auto: string[] = []
+        let room = 4
+        for (const c of order) if (g.def(c).cost <= room) { auto.push(c.id); room -= g.def(c).cost }
+        let picks = clones.length
+          ? g.choose(p, 'Sifo-Dyas: discard any number of Clone units with combined cost 4 or less', clones.map((c) => c.id), {
+              min: 0,
+              max: clones.length,
+              ai: auto.length ? `ids:${auto.join(',')}` : 'none',
+              source: self.def.id,
+              seen: top.map((c) => c.id),
+            })
+          : []
+        // Over 4 in all: the first that fit
+        let sum = 0
+        picks = picks.filter((id) => (sum + g.def(g.card(id)!).cost <= 4 ? ((sum += g.def(g.card(id)!).cost), true) : false))
+        if (!clones.length) g.log('Sifo-Dyas finds no Clone units', p)
+        for (const id of picks) g.mill(p, id)
+        g.shuffleToBottom(p, top.filter((c) => !picks.includes(c.id)).map((c) => c.id))
+        if (picks.length) g.freeFromDiscardThisPhase(p, picks)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-146',
+    name: 'Ki-Adi-Mundi',
+    subtitle: 'We Must Push On',
+    text: '[When Played:] You may use the Force. If you do, draw 2 cards.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.hasForce(p) || !g.may(p, 'Ki-Adi-Mundi: use the Force to draw 2 cards?', { yes: 'Use the Force', no: 'Skip', ai: true, source: self.def.id })) return
+        if (g.useForce(p)) g.draw(p, 2)
+      },
+    },
+  },
+  // --- Premier's Jedi, batch 3 ---
+  {
+    card: 'swu-LOF-149',
+    name: 'Mace Windu',
+    subtitle: 'Leaping Into Action',
+    text: '[Overwhelm]\n[When Played:] You may use the Force. If you do, deal 4 damage to a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const ids = all(g)
+        const best = bestHit(g, self, enemy(g, self), 4)
+        if (!g.hasForce(p) || !g.may(p, 'Mace Windu: use the Force to deal 4 damage to a unit?', { yes: 'Use the Force', no: 'Skip', ai: !!best, source: self.def.id })) return
+        if (!g.useForce(p)) return
+        const pick = g.chooseOne(p, 'Mace Windu: deal 4 damage to a unit', ids, { ai: best ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 4, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-150',
+    name: 'Cin Drallig',
+    subtitle: 'Esteemed Blademaster',
+    text: '[When Played:] You may play a [{Lightsaber}] upgrade from your hand for free on this unit. If you do, ready him.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.unit(self.id)) return
+        const ids = g
+          .player(p)
+          .hand.filter((c) => g.def(c).type === 'upgrade' && g.def(c).traits.includes('Lightsaber') && g.attachable(p, g.def(c), [self.id]).length > 0)
+          .map((c) => c.id)
+        const pick = g.chooseOne(p, 'Cin Drallig: you may play a Lightsaber upgrade from your hand for free on him', ids, { optional: true, ai: 'best', source: self.def.id })
+        if (pick && g.playCard(p, pick, { free: true, onto: [self.id] })) g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-159',
+    name: 'Jedi in Hiding',
+    text: '[Hidden]\n[When Defeated:] You may use the Force. If you do, each opponent discards a card from their hand.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        if (!g.hasForce(p) || !g.player(foe).hand.length) return
+        if (!g.may(p, 'Jedi in Hiding: use the Force to make your opponent discard a card?', { yes: 'Use the Force', no: 'Skip', ai: true, source: self.def.id })) return
+        if (g.useForce(p)) g.discardChosen(foe, 1, 'Jedi in Hiding: discard a card from your hand', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-163',
+    name: 'Quinlan Vos',
+    subtitle: 'Dark Disciple',
+    text: '[On Attack:] If this unit has 6 or more power, you may deal 2 damage to an enemy base.',
+    front: {
+      onAttack: (g, self) => {
+        const unit = g.unit(self.id)
+        if (!unit || g.power(unit) < 6) return
+        if (g.may(self.controller, 'Quinlan Vos: deal 2 damage to the enemy base?', { yes: 'Deal 2', no: 'Skip', ai: true, source: self.def.id }))
+          g.damage(baseOf(g.other(self.controller)), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-167',
+    name: 'Saesee Tiin',
+    subtitle: 'Courageous Warrior',
+    text: '[When Played:] If you have the initiative, deal 1 damage to each of up to 3 units.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.state.initiative !== self.controller) return
+        const ids = all(g, (u) => u.id !== self.id)
+        if (!ids.length) return
+        const order = pingOrder(g, self, enemy(g, self))
+        const picks = g.choose(self.controller, 'Saesee Tiin: deal 1 damage to each of up to 3 units', ids, { min: 0, max: 3, ai: order.length ? `ids:${order.slice(0, 3).join(',')}` : 'none', source: self.def.id })
+        for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-196',
+    name: 'Jedi Sentinel',
+    text: 'While the Force is with you, this unit gains [Sentinel].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.hasForce(self.controller) ? { keywords: { sentinel: true } } : undefined) },
+  },
+  {
+    card: 'swu-LOF-197',
+    name: "Qui-Gon Jinn's Aethersprite",
+    subtitle: 'Guided by the Force',
+    text: '[On Attack:] The next time you use a "[When Played] " ability this phase, you may use that ability again.',
+    front: { onAttack: (g, self) => g.whenPlayedAgainThisPhase(self.controller) },
+  },
+  {
+    card: 'swu-LOF-211',
+    name: 'Dooku',
+    subtitle: 'It Is Too Late',
+    text: "[Hidden]\n[When Played:] Each friendly unit with [Hidden] can't be attacked for this phase.",
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => !!g.keywords(u).hidden)) g.untouchableThisPhase(id)
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-244',
+    name: 'Jedi Vector',
+    text: 'This unit gets [+1/+0] if you control another [{Jedi}] unit and [+1/+0] if you control a [{Lightsaber}] upgrade.',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const mine = friendly(g, self).map((id) => g.unit(id)!)
+        const n =
+          (mine.some((u) => u.id !== self.id && g.hasTrait(u, 'Jedi')) ? 1 : 0) +
+          (mine.some((u) => u.upgrades.some((c) => g.def(c).traits.includes('Lightsaber'))) ? 1 : 0)
+        return n ? { power: n } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-LOF-248',
+    name: 'Jocasta Nu',
+    subtitle: 'The Gift of Knowledge',
+    text: '[When Played:] You may attach a friendly upgrade on a friendly unit to a different eligible unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const upgrades = friendly(g, self).flatMap((id) => g.unit(id)!.upgrades.filter((c) => c.owner === p || g.def(c).token).map((c) => ({ c, on: id })))
+        // The AI: a non-token upgrade off an exhausted unit onto Jocasta, else none
+        const good = upgrades.find(({ c, on }) => !g.def(c).token && g.unit(on)!.exhausted && g.attachable(p, g.def(c), [self.id]).length)
+        const pick = g.chooseOne(p, 'Jocasta Nu: you may move a friendly upgrade to a different eligible unit', upgrades.map(({ c }) => c.id), { optional: true, ai: good?.c.id ?? 'none', source: self.def.id })
+        if (!pick) return
+        const from = upgrades.find(({ c }) => c.id === pick)!
+        const to = g.attachable(p, g.def(from.c), undefined).filter((id) => id !== from.on)
+        const where = g.chooseOne(p, `Jocasta Nu: attach ${g.def(from.c).name} to a different unit`, to, { ai: to.includes(self.id) ? self.id : 'help', source: self.def.id })
+        if (where) g.moveUpgrade(pick, where)
+      },
+    },
+  },
+  // --- Premier's Jedi, batch 4 ---
+  {
+    card: 'swu-SEC-096',
+    name: 'Ahsoka Tano',
+    subtitle: 'I Learned It From You',
+    text: '[When this unit completes an attack:] You may disclose [Command][Heroism]. If you do, attack with another unit.',
+    front: {
+      afterAttack: (g, self) => {
+        const attackers = friendly(g, self, (u) => u.id !== self.id && g.canAttack(u.id))
+        if (!attackers.length || !disclose(g, self, ['Command', 'Heroism'])) return
+        const unit = g.chooseOne(self.controller, 'Ahsoka Tano: attack with another unit', attackers, { ai: 'help', source: self.def.id })
+        if (unit) g.attackWith(unit)
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-119',
+    name: 'Crucible',
+    subtitle: 'Centuries of Wisdom',
+    text: '[When Played/When Defeated:] Give an Experience token to each other friendly unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => u.id !== self.id)) g.giveToken(id, 'Experience')
+      },
+      whenDefeated: (g, self) => {
+        for (const id of friendly(g, self, (u) => u.id !== self.id)) g.giveToken(id, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-201',
+    name: 'Anakin Skywalker',
+    subtitle: 'Secret Husband',
+    text: '[Hidden]\nWhile you control Padmé Amidala, this unit gains [Raid 2].',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const padme = friendly(g, self, (u) => g.def(u).name === 'Padmé Amidala').length > 0 || g.def(g.player(self.controller).leader).name === 'Padmé Amidala'
+        return padme ? { keywords: { raid: 2 } } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-205',
+    name: 'Obi-Wan Kenobi',
+    subtitle: "Finding What Doesn't Exist",
+    text: "[When this unit deals combat damage to a base:] Discard a card from the defending player's deck. For this phase, you may play that card from their discard pile, ignoring its aspect penalties.",
+    front: {
+      whenCombatDamageBase: (g, self) => {
+        if (self.other !== self.id) return
+        const foe = g.other(self.controller)
+        const top = g.top(foe, 1)[0]
+        if (!top) return
+        g.mill(foe, top.id)
+        if (g.player(foe).discard.some((c) => c.id === top.id)) g.playFromTheirDiscardThisPhase(self.controller, top.id)
+      },
+    },
+  },
+  {
+    card: 'swu-P26-134',
+    name: 'Anakin Skywalker',
+    subtitle: 'Protect Her At All Costs',
+    text: '[Action [Arrow]:] If 2 or more friendly units entered play this phase, give a Shield token to 1 of them.',
+    backText: '[Sentinel]\n[On Attack:] Give a Shield token to another friendly unit that entered play this phase.',
+    front: {
+      actions: [
+        {
+          label: 'Give a Shield token to a friendly unit that entered play this phase',
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => g.enteredThisPhase(u)).length >= 2,
+          run: (g, self) => {
+            const ids = friendly(g, self, (u) => g.enteredThisPhase(u))
+            const pick = g.chooseOne(self.controller, 'Anakin Skywalker: give a Shield token to a friendly unit that entered play this phase', ids, { ai: 'help', source: self.def.id })
+            if (pick) g.giveToken(pick, 'Shield')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const ids = friendly(g, self, (u) => u.id !== self.id && g.enteredThisPhase(u))
+        const pick = g.chooseOne(self.controller, 'Anakin Skywalker: give a Shield token to another friendly unit that entered play this phase', ids, { ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-P26-204',
+    name: 'Yoda',
+    subtitle: 'Begun, the Clone War Has',
+    text: 'If you control 7 or more resources, this unit costs [2] less to play.\n[When Played/When Defeated:] Create a Clone Trooper token and give it [Sentinel] for this phase.',
+    front: {
+      costsLessSelf: (g, p) => (g.player(p).resources.length >= 7 ? 2 : 0),
+      whenPlayed: (g, self) => g.grant(g.createToken(self.controller, 'Clone Trooper'), { sentinel: true }, 'phase'),
+      whenDefeated: (g, self) => g.grant(g.createToken(self.controller, 'Clone Trooper'), { sentinel: true }, 'phase'),
+    },
+  },
+  {
+    card: 'swu-LAW-036',
+    name: 'Obi-Wan Kenobi',
+    subtitle: 'Protector of Felucia',
+    text: '[Sentinel]\nWhile you control 7 or more units, their printed power is considered to be 7 and printed HP is considered to be 7.',
+    front: { printedSeven: true },
+  },
+  {
+    card: 'swu-LAW-080',
+    name: 'Luke Skywalker',
+    subtitle: 'Profit or Be Destroyed',
+    text: '[When Played:] An opponent chooses one:\n- They create a Credit token. Ready this unit.</br>\n- You may deal 5 damage to a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        // The opponent's AI: the Credit token and a ready Luke when 5 damage would defeat one of
+        // its units that costs 4 or more, else the damage
+        const theirs = enemy(g, self)
+        const loss = theirs.some((id) => left(g, id) <= 5 && g.cost(g.unit(id)!) >= 4)
+        const pick = g.option(foe, 'Luke Skywalker: choose one', ['Create a Credit token; Luke readies', 'Luke may deal 5 damage to a unit'], { ai: loss ? 0 : 1, source: self.def.id })
+        if (pick === 0) {
+          g.createCredit(foe)
+          if (g.unit(self.id)) g.ready(self.id)
+          return
+        }
+        const ids = all(g)
+        const pickUnit = g.chooseOne(p, 'Luke Skywalker: you may deal 5 damage to a unit', ids, { optional: true, ai: bestHit(g, self, theirs, 5) ?? 'none', source: self.def.id })
+        if (pickUnit) g.damage(pickUnit, 5, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-237',
+    name: 'Qui-Gon Jinn',
+    subtitle: 'Influencing Chance',
+    text: '[Sentinel]\n[When Played/On Attack:] Look at the top 3 cards of your deck. You may discard 1 of them. Put the rest back on top in any order.',
+    front: { whenPlayed: (g, self) => influencingChance(g, self), onAttack: (g, self) => influencingChance(g, self) },
+  },
+  {
+    card: 'swu-ASH-005',
+    name: 'Luke Skywalker',
+    subtitle: 'I Can Save Him',
+    text: "[When a friendly unit's attack ends:] You may exhaust this leader. If you do, heal 1 damage from that unit.",
+    backText: "[When a friendly unit's attack ends:] Heal 2 damage from that unit or from your base.",
+    front: {
+      triggersIf: { whenFriendlyAttackEnds: (g, self) => g.leaderReady(self.controller) && !!self.other && (g.unit(self.other)?.damage ?? 0) > 0 },
+      whenFriendlyAttackEnds: (g, self) => {
+        const p = self.controller
+        const unit = self.other && g.unit(self.other)
+        if (!unit || !unit.damage || !g.leaderReady(p)) return
+        if (!g.may(p, `Luke Skywalker: exhaust this leader to heal 1 damage from ${g.def(unit).name}?`, { yes: 'Exhaust Luke', no: 'Skip', ai: g.cost(unit) >= 3, source: self.def.id })) return
+        g.exhaustLeader(p)
+        g.heal(unit.id, 1, self)
+      },
+    },
+    back: {
+      whenFriendlyAttackEnds: (g, self) => {
+        const p = self.controller
+        const unit = self.other && g.unit(self.other)
+        const ids = [...(unit && unit.damage ? [unit.id] : []), ...(g.player(p).base.damage ? [baseOf(p)] : [])]
+        if (!ids.length) return
+        const pick = g.chooseOne(p, 'Luke Skywalker: heal 2 damage from that unit or from your base', ids, { ai: ids[0], source: self.def.id })
+        if (pick) g.heal(pick, 2, self)
+      },
+    },
+  },
+  // --- Premier's Jedi, batch 5 ---
+  {
+    card: 'swu-ASH-006',
+    name: 'Sabine Wren',
+    subtitle: 'Bargaining on Belief',
+    text: '[Action [Arrow]:] An opponent gives 2 Advantage tokens to a unit they control. If they do, the next unit you play this phase gains [Shielded] for this phase.',
+    backText: '[On Attack:] The next unit you play this phase gains [Shielded] for this phase.',
+    front: {
+      actions: [
+        {
+          label: 'An opponent gives 2 Advantage tokens to a unit; your next unit gains Shielded',
+          exhaust: true,
+          // The AI: when it has a unit in hand to play after
+          can: (g, self) => enemy(g, self).length > 0,
+          run: (g, self) => {
+            const foe = g.other(self.controller)
+            const ids = enemy(g, self)
+            const pick = g.chooseOne(foe, 'Sabine Wren: give 2 Advantage tokens to a unit you control', ids, { ai: 'help', source: self.def.id })
+            if (!pick) return
+            g.giveToken(pick, 'Advantage', 2)
+            g.shieldNextUnit(self.controller)
+          },
+        },
+      ],
+    },
+    back: { onAttack: (g, self) => g.shieldNextUnit(self.controller) },
+  },
+  {
+    card: 'swu-ASH-009',
+    name: 'Ahsoka Tano',
+    subtitle: 'Trust in the Force',
+    text: '[Action [Arrow]:] Choose a unit with less power than a friendly unit. It gets +2/+0 for this phase.',
+    backText: '[Support]\n[On Attack:] You may give a unit with less power than this unit +2/+0 for this phase.',
+    front: {
+      actions: [
+        {
+          label: 'A unit with less power than a friendly unit gets +2/+0 for this phase',
+          exhaust: true,
+          can: (g, self) => trustTargets(g, self).length > 0,
+          run: (g, self) => {
+            const ids = trustTargets(g, self)
+            const mine = friendly(g, self, (u) => ids.includes(u.id) && !u.exhausted)
+            const pick = g.chooseOne(self.controller, 'Ahsoka Tano: a unit with less power than a friendly unit gets +2/+0 for this phase', ids, { ai: mine[0] ?? 'help', source: self.def.id })
+            if (pick) g.buff(pick, 2, 0, 'phase')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const me = g.unit(self.id)
+        if (!me) return
+        const ids = all(g, (u) => u.id !== self.id && g.power(u) < g.power(me))
+        const mine = friendly(g, self, (u) => ids.includes(u.id) && !u.exhausted)
+        const pick = g.chooseOne(self.controller, 'Ahsoka Tano: you may give a unit with less power than her +2/+0 for this phase', ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.buff(pick, 2, 0, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-209',
+    name: 'Ezra Bridger',
+    subtitle: 'The Force is All I Need',
+    text: '[Support]\n[On Attack:] If this unit is upgraded, you may give a unit -3/-0 for this phase.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: ezraWeakens, prefer: (u) => u.upgrades.length > 0 }),
+      onAttack: ezraWeakens,
+    },
+  },
+  {
+    card: 'swu-ASH-255',
+    name: 'Anakin Skywalker',
+    subtitle: 'You Were Right About Me',
+    text: '[Hidden]\n[Saboteur]\n[When Played:] Give a Shield token to another friendly unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = friendly(g, self, (u) => u.id !== self.id)
+        const pick = g.chooseOne(self.controller, 'Anakin Skywalker: give a Shield token to another friendly unit', ids, { ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-036',
+    name: 'Kelnacca',
+    subtitle: 'Solitary Master',
+    text: "[Restore 2]\n[When Played:] You may pay any number of resources. For every 3 resources paid this way, deal damage equal to this unit's power to an enemy unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        let most = 0
+        while (g.canPay(p, 3 * (most + 1))) most++
+        const foes = enemy(g, self)
+        if (!most || !foes.length || !g.unit(self.id)) return
+        // The AI: a hit for each enemy unit his power would defeat, up to what it can pay
+        const power = g.power(g.unit(self.id)!)
+        const kills = foes.filter((id) => left(g, id) <= power).length
+        const labels = Array.from({ length: most + 1 }, (_, i) => (i ? `Pay ${3 * i}: ${i} hit${i > 1 ? 's' : ''} of ${power}` : 'Pay nothing'))
+        const times = g.option(p, 'Kelnacca: pay any number of resources (each 3: his power in damage to an enemy unit)', labels, { ai: Math.min(most, kills), source: self.def.id })
+        if (!times || !g.pay(p, 3 * times)) return
+        for (let i = 0; i < times; i++) {
+          const me = g.unit(self.id)
+          const ids = enemy(g, self)
+          if (!ids.length) break
+          const n = me ? g.power(me) : power
+          const pick = g.chooseOne(p, `Kelnacca: deal ${n} damage to an enemy unit`, ids, { ai: bestHit(g, self, ids, n) ?? 'harm', source: self.def.id })
+          if (pick) g.damage(pick, n, self)
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-074',
+    name: 'Yord Fandar',
+    subtitle: 'Devoutly Disciplined',
+    text: 'While a base has 15 or more damage on it, this unit gains [Sentinel].',
+    front: {
+      gives: (g, self, unit) =>
+        unit.id === self.id && (g.player(0).base.damage >= 15 || g.player(1).base.damage >= 15) ? { keywords: { sentinel: true } } : undefined,
+    },
+  },
+  {
+    card: 'swu-HMW-256',
+    name: 'Jedi Interceptor',
+    text: 'While you control 6 or more resources, this unit gets +2/+0.',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.player(self.controller).resources.length >= 6 ? { power: 2 } : undefined) },
+  },
+  {
+    card: 'swu-HMW-261',
+    name: 'Ben Kenobi',
+    subtitle: "Don't Be Afraid",
+    text: '[When Played:] You may exhaust a unit with 3 or less power.\n[On Attack:] You may heal 3 damage from another unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && g.power(u) <= 3 && !u.exhausted)
+        const foes = enemy(g, self, (u) => ids.includes(u.id)).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Ben Kenobi: you may exhaust a unit with 3 or less power', ids, { optional: true, ai: foes[0] ?? 'none', source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && u.damage > 0)
+        const mine = friendly(g, self, (u) => ids.includes(u.id)).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)
+        const pick = g.chooseOne(self.controller, 'Ben Kenobi: you may heal 3 damage from another unit', ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.heal(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-067',
+    name: 'Luke Skywalker',
+    subtitle: 'Like My Father Before Me',
+    text: '[Restore 5]\n[When Played:] You may inherit [{Jedi}]. If you do, defeat a non-leader unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u))
+        const foes = enemy(g, self, (u) => !g.isLeader(u))
+        const target = [...foes].sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const worth = !!target && g.cost(g.unit(target)!) >= 3
+        if (!inherit(g, self, 'Jedi', 'Luke Skywalker: you may inherit Jedi (purge another Jedi card from your discard pile) to defeat a non-leader unit', worth)) return
+        const pick = g.chooseOne(self.controller, 'Luke Skywalker: defeat a non-leader unit', ids, { ai: target ?? 'harm', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-154',
+    name: 'Anakin Skywalker',
+    subtitle: "I'm Taking Him Now!",
+    text: '[Overwhelm]\n[When Played:] Choose one: Either deal 5 damage to an enemy unit or deal 2 damage to each enemy unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const foes = enemy(g, self)
+        if (!foes.length) return
+        // The AI: 2 to each when that defeats 2 or more, else 5 to one
+        const sweep = foes.filter((id) => left(g, id) <= 2).length
+        const one = bestHit(g, self, foes, 5)
+        const pick = g.option(self.controller, 'Anakin Skywalker: choose one', ['Deal 5 damage to an enemy unit', 'Deal 2 damage to each enemy unit'], { ai: sweep >= 2 || !one ? 1 : 0, source: self.def.id })
+        if (pick === 1) {
+          for (const id of enemy(g, self)) g.damage(id, 2, self)
+          return
+        }
+        const target = g.chooseOne(self.controller, 'Anakin Skywalker: deal 5 damage to an enemy unit', foes, { ai: one ?? 'harm', source: self.def.id })
+        if (target) g.damage(target, 5, self)
+      },
+    },
+  },
+  // --- Legacy of Skywalker, more previews (2026-12-05) ---
+  {
+    card: 'swu-SKY-098',
+    name: 'General Hux',
+    subtitle: 'Malicious Compliance',
+    text: "While you control a [{First Order}] leader, this unit gets +0/+2 and gains [Overwhelm].\nWhile an opponent controls a ground unit, this unit can't attack bases.",
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && g.def(g.player(self.controller).leader).traits.includes('First Order') ? { hp: 2, keywords: { overwhelm: true } } : undefined),
+      cantAttackBases: (g, self) => enemy(g, self, (u) => u.arena === 'ground').length > 0,
+    },
+  },
+  {
+    card: 'swu-SKY-149',
+    name: 'Darth Vader',
+    subtitle: 'Fueled By Hate',
+    text: 'This unit gets +2/+0 for each card named Anakin Skywalker in your discard pile.\nWhile this unit has 10 or more power, he gains [Saboteur].',
+    front: {
+      // Inside a grant, g.power counts no grants (the engine's guard), so his own +2s are added
+      // for the 10 (other cards' grants of power are left out of it)
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const bonus = 2 * g.player(self.controller).discard.filter((c) => g.def(c).name === 'Anakin Skywalker').length
+        const saboteur = g.power(unit) + bonus >= 10
+        return bonus || saboteur ? { power: bonus, ...(saboteur && { keywords: { saboteur: true } }) } : undefined
+      },
+    },
+  },
+  // --- The last two (the user, 2026-12-05: "lets finish those 3") ---
+  {
+    card: 'swu-JTL-235',
+    name: 'Commandeer',
+    text: "Take control of a non-leader [{Vehicle}] unit that costs 6 or less without a [{Pilot}] on it. If you do, ready it. At the start of the next regroup phase, return that unit to its owner's hand.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const ids = all(g, (u) => !g.isLeader(u) && g.hasTrait(u, 'Vehicle') && g.cost(u) <= 6 && !g.pilots(u))
+        if (!ids.length) return
+        // The AI: the dearest enemy Vehicle
+        const foes = enemy(g, self, (u) => ids.includes(u.id)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const pick = g.chooseOne(p, 'Commandeer: take control of a non-leader Vehicle unit that costs 6 or less without a Pilot on it', ids, { ai: foes[0] ?? 'help', source: self.def.id })
+        if (!pick) return
+        g.takeControl(pick, p)
+        if (!g.unit(pick) || g.controller(g.unit(pick)!) !== p) return
+        g.ready(pick)
+        g.returnAtRegroup(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-103',
+    name: 'Mon Mothma',
+    subtitle: 'Clinging To Hope',
+    text: "[Restore 3]\n[When Played:] You may attack with any number of other units, even if those units are exhausted. They can't attack bases for these attacks.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const done: string[] = []
+        for (;;) {
+          const ids = friendly(g, self, (u) => u.id !== self.id && !done.includes(u.id) && g.canAttack(u.id, { exhausted: true, noBases: true }))
+          if (!ids.length) return
+          // The AI: a unit that defeats an enemy unit and survives its hit back
+          const good = ids.find((id) => {
+            const me = g.unit(id)!
+            return enemy(g, self).some((e) => left(g, e) <= g.power(me) && g.power(g.unit(e)!) < left(g, id))
+          })
+          const pick = g.chooseOne(p, "Mon Mothma: you may attack with another unit, even if it's exhausted (not a base)", ids, { optional: true, ai: good ?? 'none', source: self.def.id })
+          if (!pick) return
+          done.push(pick)
+          g.attackWith(pick, { exhausted: true, noBases: true })
+        }
+      },
+    },
+  },
 ]
+
+// --- Premier's Jedi: helpers ---
+
+const consularUnits = (g: Game, p: PlayerId) => g.player(p).hand.filter((c) => g.def(c).type === 'unit' && g.canPlay(p, c.id, { discount: 2 })).map((c) => c.id)
+// Qui-Gon Jinn, Influencing Chance: the top 3 looked at, 1 may be discarded (the AI: an event or
+// upgrade it can't afford soon, the dearest card over its resources), the rest back on top as they were
+function influencingChance(g: Game, self: Self) {
+  const p = self.controller
+  const top = g.top(p, 3)
+  if (!top.length) return
+  const room = g.player(p).resources.length + 1
+  const worst = [...top].filter((c) => g.def(c).cost > room + 1).sort((a, b) => g.def(b).cost - g.def(a).cost)[0]
+  const pick = g.chooseOne(p, 'Qui-Gon Jinn: you may discard 1 of the top 3 cards of your deck', top.map((c) => c.id), { optional: true, ai: worst?.id ?? 'none', source: self.def.id, seen: top.map((c) => c.id) })
+  if (pick) g.mill(p, pick)
+}
+// Ezra Bridger, The Force is All I Need: "[On Attack:] If this unit is upgraded, you may give a
+// unit -3/-0 for this phase." His own, or the one a unit he supports gains (self: the attacker)
+function ezraWeakens(g: Game, self: Self) {
+  if (!g.unit(self.id)?.upgrades.length) return
+  const ids = all(g)
+  const foes = enemy(g, self).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+  const pick = g.chooseOne(self.controller, 'Ezra Bridger: you may give a unit -3/-0 for this phase', ids, { optional: true, ai: foes[0] ?? 'none', source: 'swu-ASH-209' })
+  if (pick) g.buff(pick, -3, 0, 'phase')
+}
+// Ahsoka Tano, Trust in the Force: the units with less power than a friendly unit
+function trustTargets(g: Game, self: Self) {
+  const most = Math.max(-1, ...friendly(g, self).map((id) => g.power(g.unit(id)!)))
+  return all(g, (u) => g.power(u) < most)
+}
+const creatureOrSpectre = (g: Game) => (u: UnitState) => g.hasTrait(u, 'Creature') || g.hasTrait(u, 'Spectre')
+
+// Barriss Offee: "[Action [(Arrow,) use the Force]:] Play an event from your hand. It costs [1] less."
+function barrissAction(exhaust: boolean): ActionAbility {
+  const events = (g: Game, p: PlayerId) => g.player(p).hand.filter((c) => g.def(c).type === 'event' && g.canPlay(p, c.id, { discount: 1 })).map((c) => c.id)
+  return {
+    label: 'use the Force: play an event from your hand for 1 less',
+    exhaust,
+    can: (g, self) => g.hasForce(self.controller) && events(g, self.controller).length > 0,
+    run: (g, self) => {
+      const p = self.controller
+      if (!g.useForce(p)) return
+      const pick = g.chooseOne(p, 'Barriss Offee: play an event from your hand (it costs 1 less)', events(g, p), { ai: 'best', source: self.def.id })
+      if (pick) g.playCard(p, pick, { discount: 1 })
+    },
+  }
+}
+
+// Anakin Skywalker, Tempted by the Dark Side: a Villainy non-unit card, its aspect penalties ignored
+function temptedAction(exhaust: boolean): ActionAbility {
+  const cards = (g: Game, p: PlayerId) =>
+    g.player(p).hand.filter((c) => g.def(c).type !== 'unit' && g.def(c).aspects.includes('Villainy') && g.canPlay(p, c.id, { discount: g.penalty(p, c.id) })).map((c) => c.id)
+  return {
+    label: 'use the Force: play a Villainy non-unit card, ignoring its aspect penalties',
+    exhaust,
+    can: (g, self) => g.hasForce(self.controller) && cards(g, self.controller).length > 0,
+    run: (g, self) => {
+      const p = self.controller
+      if (!g.useForce(p)) return
+      const pick = g.chooseOne(p, 'Anakin Skywalker: play a Villainy non-unit card from your hand, ignoring its aspect penalties', cards(g, p), { ai: 'best', source: self.def.id })
+      if (pick) g.playCard(p, pick, { discount: g.penalty(p, pick) })
+    },
+  }
+}
+
+// Qui-Gon Jinn, Student of the Living Force: a friendly non-leader unit back to its owner's hand,
+// then a non-Villainy unit that costs less from the hand, free. The AI returns a damaged unit
+// that has a cheaper one to swap in (its When Played again, its damage gone); optional: only then
+function quiGonSwap(g: Game, self: Self, optional: boolean) {
+  const p = self.controller
+  const swaps = (cost: number) => g.player(p).hand.filter((c) => g.def(c).type === 'unit' && !g.def(c).aspects.includes('Villainy') && g.def(c).cost < cost)
+  const ids = friendly(g, self, (u) => !g.isLeader(u) && u.id !== (optional ? self.id : ''))
+  const good = ids.filter((id) => swaps(g.cost(g.unit(id)!)).length > 0).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)
+  const best = good.find((id) => g.unit(id)!.damage > 0) ?? (optional ? undefined : good[0])
+  const pick = g.chooseOne(p, "Qui-Gon Jinn: return a friendly non-leader unit to its owner's hand", ids, { optional, ai: best ?? (optional ? 'none' : 'cheap'), source: self.def.id })
+  if (!pick) return
+  const cost = g.cost(g.unit(pick)!)
+  g.returnToHand(pick)
+  const play = swaps(cost).filter((c) => g.canPlay(p, c.id, { free: true })).map((c) => c.id)
+  const next = g.chooseOne(p, `Qui-Gon Jinn: play a non-Villainy unit that costs less than ${cost} from your hand for free`, play, { ai: 'best', source: self.def.id })
+  if (next) g.playCard(p, next, { free: true })
+}
 
 // --- Legacy of Skywalker's mechanics ---
 

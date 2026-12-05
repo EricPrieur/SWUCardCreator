@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-196",
+  "frameId": "unit-cunning-heroism",
+  "name": "Jedi Sentinel",
+  "trait": "Force, Jedi",
+  "text": "While the Force is with you, this unit gains [Sentinel].",
+  "unique": false,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "196",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

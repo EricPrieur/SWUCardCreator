@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-098",
+  "frameId": "unit-command-villainy",
+  "name": "General Hux",
+  "subtitle": "Malicious Compliance",
+  "trait": "First Order, Official",
+  "text": "While you control a [{First Order}] leader, this unit gets +0/+2 and gains [Overwhelm].\nWhile an opponent controls a ground unit, this unit can't attack bases.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "SKY",
+  "number": "098",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

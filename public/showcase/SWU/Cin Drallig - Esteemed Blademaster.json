@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-150",
+  "frameId": "unit-aggression-heroism",
+  "name": "Cin Drallig",
+  "subtitle": "Esteemed Blademaster",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Played:] You may play a [{Lightsaber}] upgrade from your hand for free on this unit. If you do, ready him.",
+  "unique": true,
+  "cost": 8,
+  "power": 5,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "150",
+  "rarity": "L",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-006",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Sabine Wren",
+  "subtitle": "Bargaining on Belief",
+  "trait": "Jedi, Mandalorian, Spectre",
+  "text": "[Action [Arrow]:] An opponent gives 2 Advantage tokens to a unit they control. If they do, the next unit you play this phase gains [Shielded] for this phase.",
+  "backText": "[On Attack:] The next unit you play this phase gains [Shielded] for this phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "006",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

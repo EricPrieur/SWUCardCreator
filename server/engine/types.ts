@@ -187,6 +187,8 @@ export type Effect = {
   source?: string
   // "While that unit is defending, the attacker gets +4/+0." (Jabba the Hutt)
   defendBonus?: number
+  // "Can't be attacked for this phase" (Dooku, It Is Too Late)
+  untouchable?: boolean
 }
 
 // "The next [{Bene Gesserit}] card you play this phase costs [2] less."
@@ -248,16 +250,28 @@ export type GameState = {
   discounts: Discount[]
   // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura, SKY)
   readyNext?: { player: PlayerId; trait: string }[]
+  // "The next unit you play this phase gains [Shielded] for this phase." (Sabine Wren, Bargaining on Belief)
+  shieldNext?: PlayerId[]
   // Names a player can't play: this phase, or while a unit stays in play (Ryder Azadi)
   banned: { player: PlayerId; name: string; unit?: string }[]
   // Unit names a player may play from their discard pile for free this phase, readied as they
   // are played (The Sleeper Has Awakened); a game saved before it had none
   awakened?: { player: PlayerId; name: string }[]
+  // "For this phase, you may play those cards from your discard pile for free." (Sifo-Dyas): the cards
+  freeDiscard?: { player: PlayerId; id: string }[]
+  // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
+  // (Obi-Wan Kenobi, Finding What Doesn't Exist): the cards, in the opponent's discard pile
+  foreignDiscard?: { player: PlayerId; id: string }[]
+  // "The next time you use a \"When Played\" ability this phase, you may use that ability again."
+  // (Qui-Gon Jinn's Aethersprite): the players waiting for it, this phase
+  whenPlayedAgain?: PlayerId[]
   defeatedThisPhase: string[]
   // Every unit defeated this phase, tokens and leaders too: who controlled it, and its card; a
   // game saved before it had none
   fallen?: { player: PlayerId; def: string }[]
   borrowed: Borrowed[]
+  // "At the start of the next regroup phase, return that unit to its owner's hand." (Commandeer)
+  returnAtRegroup?: string[]
   // Units to defeat when the next regroup phase starts (Worm Signs)
   doomed: string[]
   // Abilities waiting for the next action phase to start ("at the start of the next action
@@ -291,7 +305,7 @@ export type Action =
   // From the hand; from the resources using Smuggle; from the discard pile when the card says
   // so; for a Spice token instead of its cost when the card says so
   // pilot: as an upgrade, using Piloting (attachTo the Vehicle)
-  | { type: 'play'; card: string; attachTo?: string; smuggle?: boolean; discard?: boolean; spice?: boolean; awakened?: boolean; pilot?: boolean; creditsFirst?: boolean | number }
+  | { type: 'play'; card: string; attachTo?: string; smuggle?: boolean; discard?: boolean; spice?: boolean; awakened?: boolean; pilot?: boolean; creditsFirst?: boolean | number; foreign?: boolean }
   | { type: 'attack'; attacker: string; target: string | 'base' }
   // attachTo: a pilot leader deployed as an upgrade on that Vehicle
   | { type: 'deploy'; attachTo?: string }

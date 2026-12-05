@@ -1,0 +1,26 @@
+{
+  "id": "swu-SEC-205",
+  "frameId": "unit-cunning-heroism",
+  "name": "Obi-Wan Kenobi",
+  "subtitle": "Finding What Doesn't Exist",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When this unit deals combat damage to a base:] Discard a card from the defending player's deck. For this phase, you may play that card from their discard pile, ignoring its aspect penalties.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "SEC",
+  "number": "205",
+  "rarity": "L",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

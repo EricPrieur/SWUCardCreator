@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-051",
+  "frameId": "upgrade-vigilance-heroism",
+  "name": "Jedi Holocron",
+  "trait": "Jedi, Item",
+  "text": "Attach to a [{Force}] unit.\nAttached unit gains: \"[On Attack:] You may heal 3 damage from another unit.\"",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 1,
+  "setCode": "LOF",
+  "number": "051",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

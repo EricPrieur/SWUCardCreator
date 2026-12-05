@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-163",
+  "frameId": "unit-aggression",
+  "name": "Quinlan Vos",
+  "subtitle": "Dark Disciple",
+  "trait": "Force, Jedi, Republic",
+  "text": "[On Attack:] If this unit has 6 or more power, you may deal 2 damage to an enemy base.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "LOF",
+  "number": "163",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

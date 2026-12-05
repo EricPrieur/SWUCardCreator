@@ -66,11 +66,16 @@ const stale = (file: string) => {
 async function printing(set: string, number: string): Promise<Printing> {
   const file = `${raw}${set}-${number}.json`
   if (!existsSync(file) || stale(file)) {
-    const response = await fetch('https://swudb.com/api/card/getPrintingInfo', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ expansionAbbreviation: set, cardNumber: number, isFoil: false, language: 'EN', stamp: null }),
-    })
+    // A printing only made in foil (Anakin Skywalker, Protect Her At All Costs: P26 134, a
+    // Showcase promo) is asked for as one
+    const ask = (isFoil: boolean) =>
+      fetch('https://swudb.com/api/card/getPrintingInfo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ expansionAbbreviation: set, cardNumber: number, isFoil, language: 'EN', stamp: null }),
+      })
+    let response = await ask(false)
+    if (response.status === 404) response = await ask(true)
     if (!response.ok) throw new Error(`swudb: ${set} ${number}: ${response.status}`)
     writeFileSync(file, await response.text())
     await pause(250)
@@ -129,6 +134,9 @@ export function markup(text = '') {
       // A trait swudb capitalised ({Fighter}); not one {trait}…{/trait} made [{Kashyyyk}] already,
       // which came out [[{Kashyyyk}]] (Overgrowth, The First Legion: their scripts no longer matched)
       .replace(/(?<!\[)\{([A-Z][a-z]+)\}(?!\])/g, '[{$1}]')
+      // A trait of more than one word swudb wrote in lower case ({first order}: General Hux, Malicious
+      // Compliance); one word goes by the keyword and aspect rule below
+      .replace(/(?<!\[)\{([a-z]+(?: [a-z]+)+)\}(?!\])/g, (_, t: string) => `[{${t.replace(/\b[a-z]/g, (c) => c.toUpperCase())}}]`)
       .replace(/\{R(\d+)\}/g, '[$1]')
       .replace(/\{T\}/g, 'Arrow')
       // Not a trait already made [{Gambit}] ({trait}gambit{/trait})

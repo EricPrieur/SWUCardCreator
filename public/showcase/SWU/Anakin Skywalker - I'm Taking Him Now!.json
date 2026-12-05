@@ -1,0 +1,30 @@
+{
+  "id": "swu-SKY-154",
+  "frameId": "unit-aggression-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "I'm Taking Him Now!",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Overwhelm]\n[When Played:] Choose one: Either deal 5 damage to an enemy unit or deal 2 damage to each enemy unit.",
+  "unique": true,
+  "aspects": [
+    "Aggression",
+    "Aggression",
+    "Heroism"
+  ],
+  "cost": 6,
+  "power": 7,
+  "hp": 5,
+  "setCode": "SKY",
+  "number": "154",
+  "rarity": "L",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

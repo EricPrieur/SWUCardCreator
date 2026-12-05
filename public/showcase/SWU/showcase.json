@@ -2,6 +2,179 @@
   "title": "Star Wars: Unlimited",
   "cards": [
     {
+      "id": "swu-ASH-005",
+      "image": "Luke Skywalker - I Can Save Him",
+      "back": "Luke Skywalker - I Can Save Him (unit)",
+      "name": "Luke Skywalker",
+      "subtitle": "I Can Save Him",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel"
+      ],
+      "text": "when a friendly unit's attack ends: you may exhaust this leader. if you do, heal 1 damage from that unit.",
+      "set": "ASH",
+      "number": "005",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "005",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-005.webp",
+          "back": "art/ASH-005 back.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "269",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Luke Skywalker - I Can Save Him.jpg",
+          "back": "Luke Skywalker - I Can Save Him (unit).jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "771",
+          "variant": "Showcase",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-771.webp",
+          "back": "art/ASH-771 back.webp"
+        },
+        {
+          "set": "CST",
+          "number": "1",
+          "variant": "Special",
+          "setName": "Costco Exclusive",
+          "released": "2026-09-10",
+          "image": "art/CST-1.webp",
+          "back": "art/CST-1 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-006",
+      "image": "Sabine Wren - Bargaining on Belief",
+      "back": "Sabine Wren - Bargaining on Belief (unit)",
+      "name": "Sabine Wren",
+      "subtitle": "Bargaining on Belief",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Jedi",
+        "Mandalorian",
+        "Spectre"
+      ],
+      "text": "action arrow: an opponent gives 2 advantage tokens to a unit they control. if they do, the next unit you play this phase gains shielded for this phase.",
+      "set": "ASH",
+      "number": "006",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "006",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-006.webp",
+          "back": "art/ASH-006 back.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "270",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Sabine Wren - Bargaining on Belief.jpg",
+          "back": "Sabine Wren - Bargaining on Belief (unit).jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "772",
+          "variant": "Showcase",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-772.webp",
+          "back": "art/ASH-772 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-009",
+      "image": "Ahsoka Tano - Trust in the Force",
+      "back": "Ahsoka Tano - Trust in the Force (unit)",
+      "name": "Ahsoka Tano",
+      "subtitle": "Trust in the Force",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "action arrow: choose a unit with less power than a friendly unit. it gets +2/+0 for this phase.",
+      "set": "ASH",
+      "number": "009",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "009",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-009.webp",
+          "back": "art/ASH-009 back.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "273",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Ahsoka Tano - Trust in the Force.jpg",
+          "back": "Ahsoka Tano - Trust in the Force (unit).jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "775",
+          "variant": "Showcase",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-775.webp",
+          "back": "art/ASH-775 back.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-013",
       "image": "Ezra Bridger - It's Now or Never",
       "back": "Ezra Bridger - It's Now or Never (unit)",
@@ -2271,6 +2444,57 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-209",
+      "image": "Ezra Bridger - The Force is All I Need",
+      "name": "Ezra Bridger",
+      "subtitle": "The Force is All I Need",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Spectre"
+      ],
+      "text": "support\non attack: if this unit is upgraded, you may give a unit -3/-0 for this phase.",
+      "set": "ASH",
+      "number": "209",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "209",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-209.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "473",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Ezra Bridger - The Force is All I Need.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "812",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-812.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-219",
       "image": "Jod Na Nawood - Keeping Secrets",
       "name": "Jod Na Nawood",
@@ -2541,6 +2765,63 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-255",
+      "image": "Anakin Skywalker - You Were Right About Me",
+      "name": "Anakin Skywalker",
+      "subtitle": "You Were Right About Me",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "hidden\nsaboteur\nwhen played: give a shield token to another friendly unit.",
+      "set": "ASH",
+      "number": "255",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "255",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-255.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "519",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Anakin Skywalker - You Were Right About Me.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "831",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-831.webp"
+        },
+        {
+          "set": "P26",
+          "number": "152",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-152.webp"
+        }
+      ]
     },
     {
       "id": "swu-HMW-003",
@@ -3114,6 +3395,49 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-036",
+      "image": "Kelnacca - Solitary Master",
+      "name": "Kelnacca",
+      "subtitle": "Solitary Master",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Wookiee"
+      ],
+      "text": "restore 2\nwhen played: you may pay any number of resources. for every 3 resources paid this way, deal damage equal to this unit's power to an enemy unit.",
+      "set": "HMW",
+      "number": "036",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "036",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-036.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "308",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Kelnacca - Solitary Master.jpg"
+        }
+      ]
     },
     {
       "id": "swu-HMW-038",
@@ -3701,6 +4025,56 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-074",
+      "image": "Yord Fandar - Devoutly Disciplined",
+      "name": "Yord Fandar",
+      "subtitle": "Devoutly Disciplined",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "while a base has 15 or more damage on it, this unit gains sentinel.",
+      "set": "HMW",
+      "number": "074",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "074",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-074.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "346",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Yord Fandar - Devoutly Disciplined.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "844",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-844.webp"
+        }
+      ]
     },
     {
       "id": "swu-HMW-078",
@@ -5439,6 +5813,90 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-256",
+      "image": "Jedi Interceptor",
+      "name": "Jedi Interceptor",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "while you control 6 or more resources, this unit gets +2/+0.",
+      "set": "HMW",
+      "number": "256",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "256",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-256.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "528",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Jedi Interceptor.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-261",
+      "image": "Ben Kenobi - Don't Be Afraid",
+      "name": "Ben Kenobi",
+      "subtitle": "Don't Be Afraid",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Fringe",
+        "Jedi"
+      ],
+      "text": "when played: you may exhaust a unit with 3 or less power.\non attack: you may heal 3 damage from another unit.",
+      "set": "HMW",
+      "number": "261",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "261",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-261.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "533",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Ben Kenobi - Don't Be Afraid.jpg"
+        }
+      ]
     },
     {
       "id": "swu-IBH-052",
@@ -16371,7 +16829,33 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "JTL",
+          "number": "182",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-182.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "444",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Rampart - Enjoy the Exit.jpg"
+        },
+        {
+          "set": "JTL",
+          "number": "1037",
+          "variant": "Prestige",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-1037.webp"
+        }
+      ]
     },
     {
       "id": "swu-JTL-183",
@@ -16395,7 +16879,25 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "JTL",
+          "number": "183",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-183.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "445",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Zygerrian Starhopper.jpg"
+        }
+      ]
     },
     {
       "id": "swu-JTL-201",
@@ -16597,7 +17099,25 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "JTL",
+          "number": "217",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-217.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "479",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Death Space Skirmisher.jpg"
+        }
+      ]
     },
     {
       "arts": [
@@ -16699,7 +17219,25 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "JTL",
+          "number": "237",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-237.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "499",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "TIE Bomber.jpg"
+        }
+      ]
     },
     {
       "id": "swu-JTL-249",
@@ -16825,6 +17363,48 @@
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A"
+    },
+    {
+      "id": "swu-JTL-251",
+      "image": "Jedi Light Cruiser",
+      "name": "Jedi Light Cruiser",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "",
+      "set": "JTL",
+      "number": "251",
+      "arena": "Space",
+      "setName": "Jump to Lightspeed",
+      "released": "2025-03-14",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "JTL",
+          "number": "251",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-251.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "513",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Jedi Light Cruiser.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LAW-006",
@@ -16986,7 +17566,77 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "028",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-028.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "292",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Canto Bight.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "132",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-132.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-036",
+      "image": "Obi-Wan Kenobi - Protector of Felucia",
+      "name": "Obi-Wan Kenobi",
+      "subtitle": "Protector of Felucia",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "sentinel\nwhile you control 7 or more units, their printed power is considered to be 7 and printed hp is considered to be 7.",
+      "set": "LAW",
+      "number": "036",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "036",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-036.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "300",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Obi-Wan Kenobi - Protector of Felucia.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LAW-039",
@@ -17637,6 +18287,106 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-080",
+      "image": "Luke Skywalker - Profit or Be Destroyed",
+      "name": "Luke Skywalker",
+      "subtitle": "Profit or Be Destroyed",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel"
+      ],
+      "text": "when played: an opponent chooses one:\n- they create a credit token. ready this unit.</br>\n- you may deal 5 damage to a unit.",
+      "set": "LAW",
+      "number": "080",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "080",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-080.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "344",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Luke Skywalker - Profit or Be Destroyed.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "806",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-806.webp"
+        },
+        {
+          "set": "J26",
+          "number": "4",
+          "variant": "Special",
+          "setName": "2026 Judge Promos",
+          "released": "2026-11-01",
+          "image": "art/J26-4.webp"
+        },
+        {
+          "set": "P26",
+          "number": "112",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-112.webp"
+        },
+        {
+          "set": "P26",
+          "number": "113",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-113.webp"
+        },
+        {
+          "set": "P26",
+          "number": "114",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-114.webp"
+        },
+        {
+          "set": "P26",
+          "number": "115",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-115.webp"
+        },
+        {
+          "set": "P26",
+          "number": "116",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-116.webp"
+        }
+      ]
     },
     {
       "id": "swu-LAW-086",
@@ -18773,6 +19523,56 @@
       "block": "B"
     },
     {
+      "id": "swu-LAW-237",
+      "image": "Qui-Gon Jinn - Influencing Chance",
+      "name": "Qui-Gon Jinn",
+      "subtitle": "Influencing Chance",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "sentinel\nwhen played/on attack: look at the top 3 cards of your deck. you may discard 1 of them. put the rest back on top in any order.",
+      "set": "LAW",
+      "number": "237",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "237",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-237.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "501",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Qui-Gon Jinn - Influencing Chance.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "128",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-128.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-246",
       "image": "The Axe Forgets",
       "name": "The Axe Forgets",
@@ -18865,6 +19665,117 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-004",
+      "image": "Kanan Jarrus - Help Us Survive",
+      "back": "Kanan Jarrus - Help Us Survive (unit)",
+      "name": "Kanan Jarrus",
+      "subtitle": "Help Us Survive",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "action 1, arrow: give a shield token to a creature or spectre unit.",
+      "set": "LOF",
+      "number": "004",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "004",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-004.webp",
+          "back": "art/LOF-004 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "268",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Kanan Jarrus - Help Us Survive.jpg",
+          "back": "Kanan Jarrus - Help Us Survive (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1008",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1008.webp",
+          "back": "art/LOF-1008 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-007",
+      "image": "Avar Kriss - Marshal of Starlight",
+      "back": "Avar Kriss - Marshal of Starlight (unit)",
+      "name": "Avar Kriss",
+      "subtitle": "Marshal of Starlight",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 9,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action arrow: the force is with you.",
+      "set": "LOF",
+      "number": "007",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "007",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-007.webp",
+          "back": "art/LOF-007 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "271",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Avar Kriss - Marshal of Starlight.jpg",
+          "back": "Avar Kriss - Marshal of Starlight (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1011",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1011.webp",
+          "back": "art/LOF-1011 back.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-008",
       "image": "Obi-Wan Kenobi - Courage Makes Heroes",
       "back": "Obi-Wan Kenobi - Courage Makes Heroes (unit)",
@@ -18918,6 +19829,233 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-011",
+      "image": "Kit Fisto - Focused Jedi Master",
+      "back": "Kit Fisto - Focused Jedi Master (unit)",
+      "name": "Kit Fisto",
+      "subtitle": "Focused Jedi Master",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action 1, arrow: if you attacked with a jedi unit this phase, deal 2 damage to a unit.",
+      "set": "LOF",
+      "number": "011",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "011",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-011.webp",
+          "back": "art/LOF-011 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "275",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Kit Fisto - Focused Jedi Master.jpg",
+          "back": "Kit Fisto - Focused Jedi Master (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1015",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1015.webp",
+          "back": "art/LOF-1015 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-013",
+      "image": "Barriss Offee - We Have Become Villains",
+      "back": "Barriss Offee - We Have Become Villains (unit)",
+      "name": "Barriss Offee",
+      "subtitle": "We Have Become Villains",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action arrow, use the force: play an event from your hand. it costs 1 less.",
+      "set": "LOF",
+      "number": "013",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "013",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-013.webp",
+          "back": "art/LOF-013 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "277",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Barriss Offee - We Have Become Villains.jpg",
+          "back": "Barriss Offee - We Have Become Villains (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1017",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1017.webp",
+          "back": "art/LOF-1017 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-016",
+      "image": "Qui-Gon Jinn - Student of the Living Force",
+      "back": "Qui-Gon Jinn - Student of the Living Force (unit)",
+      "name": "Qui-Gon Jinn",
+      "subtitle": "Student of the Living Force",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action arrow, use the force: return a friendly non-leader unit to its owner's hand. play a non-villainy unit that costs less than the returned unit from your hand for free.",
+      "set": "LOF",
+      "number": "016",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "016",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-016.webp",
+          "back": "art/LOF-016 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "280",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Qui-Gon Jinn - Student of the Living Force.jpg",
+          "back": "Qui-Gon Jinn - Student of the Living Force (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1020",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1020.webp",
+          "back": "art/LOF-1020 back.webp"
+        },
+        {
+          "set": "G25",
+          "number": "1",
+          "variant": "Special",
+          "setName": "Gift Box 2025",
+          "released": "2025-11-07",
+          "image": "art/G25-1.webp",
+          "back": "art/G25-1 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-018",
+      "image": "Anakin Skywalker - Tempted by the Dark Side",
+      "back": "Anakin Skywalker - Tempted by the Dark Side (unit)",
+      "name": "Anakin Skywalker",
+      "subtitle": "Tempted by the Dark Side",
+      "type": "Leader",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action arrow, use the force: play a villainy non-unit card from your hand, ignoring its aspect penalties.",
+      "set": "LOF",
+      "number": "018",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "018",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-018.webp",
+          "back": "art/LOF-018 back.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "282",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Anakin Skywalker - Tempted by the Dark Side.jpg",
+          "back": "Anakin Skywalker - Tempted by the Dark Side (unit).jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1022",
+          "variant": "Showcase",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1022.webp",
+          "back": "art/LOF-1022 back.webp"
+        }
+      ]
     },
     {
       "id": "swu-LOF-020",
@@ -19117,6 +20255,57 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-038",
+      "image": "Pong Krell - It's Treason, Then",
+      "name": "Pong Krell",
+      "subtitle": "It's Treason, Then",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "grit\nwhen this unit completes an attack: you may defeat a unit with less remaining hp than this unit's power.",
+      "set": "LOF",
+      "number": "038",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "038",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-038.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "302",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Pong Krell - It's Treason, Then.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1028",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1028.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-045",
       "image": "Yaddle - A Chance To Make Things Right",
       "name": "Yaddle",
@@ -19182,6 +20371,287 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-046",
+      "image": "Ezra Bridger - Attuned With Life",
+      "name": "Ezra Bridger",
+      "subtitle": "Attuned With Life",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "on attack: you may give an experience token to another creature or spectre unit.",
+      "set": "LOF",
+      "number": "046",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "046",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-046.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "310",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Ezra Bridger - Attuned With Life.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1032",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1032.webp"
+        },
+        {
+          "set": "P25",
+          "number": "77",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-77.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-048",
+      "image": "Itinerant Warrior",
+      "name": "Itinerant Warrior",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "shielded\nwhen played: you may use the force. if you do, heal 3 damage from a base.",
+      "set": "LOF",
+      "number": "048",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "048",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-048.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "312",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Itinerant Warrior.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-049",
+      "image": "Jedi Guardian",
+      "name": "Jedi Guardian",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "while this unit is defending, it gets +2/+0.",
+      "set": "LOF",
+      "number": "049",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "049",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-049.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "313",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Guardian.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-050",
+      "image": "Plo Koon - I Don't Believe In Chance",
+      "name": "Plo Koon",
+      "subtitle": "I Don't Believe In Chance",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "while the force is with you, this unit gains grit.",
+      "set": "LOF",
+      "number": "050",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "050",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-050.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "314",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Plo Koon - I Don't Believe In Chance.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1034",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1034.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-051",
+      "image": "Jedi Holocron",
+      "name": "Jedi Holocron",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Jedi",
+        "Item"
+      ],
+      "text": "attach to a force unit.\nattached unit gains: \"on attack: you may heal 3 damage from another unit.\"",
+      "set": "LOF",
+      "number": "051",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "051",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-051.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "315",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Holocron.jpg"
+        },
+        {
+          "set": "P25",
+          "number": "13",
+          "variant": "Promo",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-13.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-052",
+      "image": "Jedi Trials",
+      "name": "Jedi Trials",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Jedi",
+        "Learned"
+      ],
+      "text": "attach to a force unit.\nattached unit gains: \"on attack: give an experience token to this unit.\"\nwhile attached unit has 4 or more upgrades on it, it gains the jedi trait.",
+      "set": "LOF",
+      "number": "052",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "052",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-052.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "316",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Trials.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LOF-057",
@@ -19262,6 +20732,64 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-060",
+      "image": "Padawan Starfighter",
+      "name": "Padawan Starfighter",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "while you control a force unit or a force upgrade, this unit gets +1/+1.",
+      "set": "LOF",
+      "number": "060",
+      "arena": "Space",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "060",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-060.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "324",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-324.webp"
+        },
+        {
+          "set": "TWI",
+          "number": "058",
+          "variant": "Normal",
+          "setName": "Twilight of the Republic",
+          "released": "2024-11-05",
+          "image": "art/TWI-058.webp"
+        },
+        {
+          "set": "TWI",
+          "number": "331",
+          "variant": "Hyperspace",
+          "setName": "Twilight of the Republic",
+          "released": "2024-11-05",
+          "image": "Padawan Starfighter.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LOF-061",
@@ -19712,6 +21240,55 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-094",
+      "image": "Jedi Consular",
+      "name": "Jedi Consular",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "action arrow, use the force: play a unit from your hand. it costs 2 less.",
+      "set": "LOF",
+      "number": "094",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "094",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-094.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "358",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Consular.jpg"
+        },
+        {
+          "set": "LOFP",
+          "number": "5",
+          "variant": "Promo",
+          "setName": "Legends of the Force Organized Play",
+          "released": "2025-07-11",
+          "image": "art/LOFP-5.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-096",
       "image": "Obi-Wan Kenobi - Protective Padawan",
       "name": "Obi-Wan Kenobi",
@@ -19779,6 +21356,100 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-097",
+      "image": "Eeth Koth - Spiritual Warrior",
+      "name": "Eeth Koth",
+      "subtitle": "Spiritual Warrior",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when defeated: you may use the force. if you do, put this card into play as a resource.",
+      "set": "LOF",
+      "number": "097",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "097",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-097.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "361",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Eeth Koth - Spiritual Warrior.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1054",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1054.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-099",
+      "image": "Paladin Training Corvette",
+      "name": "Paladin Training Corvette",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played: you may give an experience token to each of up to 3 force units.",
+      "set": "LOF",
+      "number": "099",
+      "arena": "Space",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "099",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-099.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "363",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Paladin Training Corvette.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-100",
       "image": "Kelleran Beq - The Sabered Hand",
       "name": "Kelleran Beq",
@@ -19828,6 +21499,73 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-101",
+      "image": "Yoda - My Ally is the Force",
+      "name": "Yoda",
+      "subtitle": "My Ally is the Force",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when played: you may use the force. if you do, heal 5 damage from a base.\nwhen you use the force: you may deal damage to a unit equal to twice the number of units you control.",
+      "set": "LOF",
+      "number": "101",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "101",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-101.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "365",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Yoda - My Ally is the Force.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1057",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1057.webp"
+        },
+        {
+          "set": "LOFP",
+          "number": "6",
+          "variant": "Promo",
+          "setName": "Legends of the Force Organized Play",
+          "released": "2025-07-11",
+          "image": "art/LOFP-6.webp"
+        },
+        {
+          "set": "J25",
+          "number": "11",
+          "variant": "Special",
+          "setName": "2025 Judge Promos",
+          "released": "2025-01-27",
+          "image": "art/J25-11.webp"
+        }
+      ]
     },
     {
       "id": "swu-LOF-102",
@@ -19968,6 +21706,96 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-113",
+      "image": "Jedi Temple Guards",
+      "name": "Jedi Temple Guards",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "ambush\nrestore 2",
+      "set": "LOF",
+      "number": "113",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "113",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-113.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "377",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Temple Guards.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-117",
+      "image": "Sifo-Dyas - Commissioning an Army",
+      "name": "Sifo-Dyas",
+      "subtitle": "Commissioning an Army",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when defeated: search the top 8 cards of your deck for any number of clone units with combined cost 4 or less and discard them. for this phase, you may play those cards from your discard pile for free.",
+      "set": "LOF",
+      "number": "117",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "117",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-117.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "381",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Sifo-Dyas - Commissioning an Army.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1049",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1049.webp"
+        }
+      ]
     },
     {
       "id": "swu-LOF-128",
@@ -20224,6 +22052,57 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-146",
+      "image": "Ki-Adi-Mundi - We Must Push On",
+      "name": "Ki-Adi-Mundi",
+      "subtitle": "We Must Push On",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when played: you may use the force. if you do, draw 2 cards.",
+      "set": "LOF",
+      "number": "146",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "146",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-146.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "410",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Ki-Adi-Mundi - We Must Push On.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1058",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1058.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-147",
       "image": "Kit Fisto's Aethersprite - Good Hunting",
       "name": "Kit Fisto's Aethersprite",
@@ -20335,6 +22214,124 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-149",
+      "image": "Mace Windu - Leaping Into Action",
+      "name": "Mace Windu",
+      "subtitle": "Leaping Into Action",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "overwhelm\nwhen played: you may use the force. if you do, deal 4 damage to a unit.",
+      "set": "LOF",
+      "number": "149",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "149",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-149.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "413",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Mace Windu - Leaping Into Action.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1056",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1056.webp"
+        },
+        {
+          "set": "LOFP",
+          "number": "10",
+          "variant": "Promo",
+          "setName": "Legends of the Force Organized Play",
+          "released": "2025-07-11",
+          "image": "art/LOFP-10.webp"
+        },
+        {
+          "set": "P25",
+          "number": "69",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-69.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-150",
+      "image": "Cin Drallig - Esteemed Blademaster",
+      "name": "Cin Drallig",
+      "subtitle": "Esteemed Blademaster",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when played: you may play a lightsaber upgrade from your hand for free on this unit. if you do, ready him.",
+      "set": "LOF",
+      "number": "150",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "150",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-150.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "414",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Cin Drallig - Esteemed Blademaster.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1059",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1059.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-151",
       "image": "Knight's Saber",
       "name": "Knight's Saber",
@@ -20423,6 +22420,146 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-159",
+      "image": "Jedi in Hiding",
+      "name": "Jedi in Hiding",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "hidden\nwhen defeated: you may use the force. if you do, each opponent discards a card from their hand.",
+      "set": "LOF",
+      "number": "159",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "159",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-159.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "423",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi in Hiding.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-163",
+      "image": "Quinlan Vos - Dark Disciple",
+      "name": "Quinlan Vos",
+      "subtitle": "Dark Disciple",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "on attack: if this unit has 6 or more power, you may deal 2 damage to an enemy base.",
+      "set": "LOF",
+      "number": "163",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "163",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-163.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "427",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Quinlan Vos - Dark Disciple.jpg"
+        },
+        {
+          "set": "P25",
+          "number": "85",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-85.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-167",
+      "image": "Saesee Tiin - Courageous Warrior",
+      "name": "Saesee Tiin",
+      "subtitle": "Courageous Warrior",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when played: if you have the initiative, deal 1 damage to each of up to 3 units.",
+      "set": "LOF",
+      "number": "167",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "167",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-167.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "431",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Saesee Tiin - Courageous Warrior.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1044",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1044.webp"
+        }
+      ]
     },
     {
       "id": "swu-LOF-183",
@@ -20656,6 +22793,91 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-196",
+      "image": "Jedi Sentinel",
+      "name": "Jedi Sentinel",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "while the force is with you, this unit gains sentinel.",
+      "set": "LOF",
+      "number": "196",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "196",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-196.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "460",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Sentinel.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-197",
+      "image": "Qui-Gon Jinn's Aethersprite - Guided by the Force",
+      "name": "Qui-Gon Jinn's Aethersprite",
+      "subtitle": "Guided by the Force",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Jedi",
+        "Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: the next time you use a \"when played \" ability this phase, you may use that ability again.",
+      "set": "LOF",
+      "number": "197",
+      "arena": "Space",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "197",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-197.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "461",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Qui-Gon Jinn's Aethersprite - Guided by the Force.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-199",
       "image": "Depa Billaba - A Higher Purpose",
       "name": "Depa Billaba",
@@ -20804,6 +23026,55 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-LOF-211",
+      "image": "Dooku - It Is Too Late",
+      "name": "Dooku",
+      "subtitle": "It Is Too Late",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "hidden\nwhen played: each friendly unit with hidden can't be attacked for this phase.",
+      "set": "LOF",
+      "number": "211",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "211",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-211.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "475",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Dooku - It Is Too Late.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1043",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1043.webp"
+        }
+      ]
     },
     {
       "id": "swu-LOF-213",
@@ -20989,6 +23260,46 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-230",
+      "image": "Fallen Jedi",
+      "name": "Fallen Jedi",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "",
+      "set": "LOF",
+      "number": "230",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "230",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-230.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "494",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Fallen Jedi.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-231",
       "image": "Darth Tyranus - Servant of Sidious",
       "name": "Darth Tyranus",
@@ -21047,6 +23358,97 @@
       "block": "A"
     },
     {
+      "id": "swu-LOF-244",
+      "image": "Jedi Vector",
+      "name": "Jedi Vector",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Jedi",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "this unit gets +1/+0 if you control another jedi unit and +1/+0 if you control a lightsaber upgrade.",
+      "set": "LOF",
+      "number": "244",
+      "arena": "Space",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "244",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-244.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "508",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jedi Vector.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LOF-248",
+      "image": "Jocasta Nu - The Gift of Knowledge",
+      "name": "Jocasta Nu",
+      "subtitle": "The Gift of Knowledge",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when played: you may attach a friendly upgrade on a friendly unit to a different eligible unit.",
+      "set": "LOF",
+      "number": "248",
+      "arena": "Ground",
+      "setName": "Legends of the Force",
+      "released": "2025-07-11",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LOF",
+          "number": "248",
+          "variant": "Normal",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-248.webp"
+        },
+        {
+          "set": "LOF",
+          "number": "512",
+          "variant": "Hyperspace",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "Jocasta Nu - The Gift of Knowledge.jpg"
+        },
+        {
+          "set": "LOF",
+          "number": "1038",
+          "variant": "Prestige",
+          "setName": "Legends of the Force",
+          "released": "2025-07-11",
+          "image": "art/LOF-1038.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LOF-261",
       "image": "Constructed Lightsaber",
       "name": "Constructed Lightsaber",
@@ -21091,6 +23493,94 @@
       "setName": "Legends of the Force",
       "released": "2025-07-11",
       "block": "A"
+    },
+    {
+      "id": "swu-P26-134",
+      "image": "Anakin Skywalker - Protect Her At All Costs",
+      "back": "Anakin Skywalker - Protect Her At All Costs (unit)",
+      "name": "Anakin Skywalker",
+      "subtitle": "Protect Her At All Costs",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "action arrow: if 2 or more friendly units entered play this phase, give a shield token to 1 of them.",
+      "set": "P26",
+      "number": "134",
+      "arena": "Ground",
+      "setName": "2026 Promos",
+      "released": "2026-01-01",
+      "premier": false,
+      "arts": [
+        {
+          "set": "TS26",
+          "number": "02",
+          "variant": "Normal",
+          "setName": "2026 Twin Suns",
+          "released": "2026-05-08",
+          "image": "art/TS26-02.webp",
+          "back": "art/TS26-02 back.webp"
+        },
+        {
+          "set": "P26",
+          "number": "134",
+          "variant": "Normal",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "Anakin Skywalker - Protect Her At All Costs.jpg",
+          "back": "Anakin Skywalker - Protect Her At All Costs (unit).jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-P26-204",
+      "image": "Yoda - Begun, the Clone War Has",
+      "name": "Yoda",
+      "subtitle": "Begun, the Clone War Has",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "if you control 7 or more resources, this unit costs 2 less to play.\nwhen played/when defeated: create a clone trooper token and give it sentinel for this phase.",
+      "set": "P26",
+      "number": "204",
+      "arena": "Ground",
+      "setName": "2026 Promos",
+      "released": "2026-01-01",
+      "premier": false,
+      "arts": [
+        {
+          "set": "TS26",
+          "number": "14",
+          "variant": "Normal",
+          "setName": "2026 Twin Suns",
+          "released": "2026-05-08",
+          "image": "art/TS26-14.webp"
+        },
+        {
+          "set": "P26",
+          "number": "204",
+          "variant": "Normal",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "Yoda - Begun, the Clone War Has.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SEC-016",
@@ -21389,6 +23879,46 @@
       "block": "A"
     },
     {
+      "id": "swu-SEC-058",
+      "image": "Lost Jedi",
+      "name": "Lost Jedi",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "grit",
+      "set": "SEC",
+      "number": "058",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "058",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-058.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "322",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Lost Jedi.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SEC-069",
       "image": "Nimble Prowess",
       "name": "Nimble Prowess",
@@ -21613,6 +24143,49 @@
       "setName": "Secrets of Power",
       "released": "2025-11-07",
       "block": "A"
+    },
+    {
+      "id": "swu-SEC-096",
+      "image": "Ahsoka Tano - I Learned It From You",
+      "name": "Ahsoka Tano",
+      "subtitle": "I Learned It From You",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when this unit completes an attack: you may disclose commandheroism. if you do, attack with another unit.",
+      "set": "SEC",
+      "number": "096",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "096",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-096.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "360",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Ahsoka Tano - I Learned It From You.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SEC-098",
@@ -21941,6 +24514,48 @@
       "released": "2025-11-07",
       "block": "A",
       "premier": true
+    },
+    {
+      "id": "swu-SEC-119",
+      "image": "Crucible - Centuries of Wisdom",
+      "name": "Crucible",
+      "subtitle": "Centuries of Wisdom",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Jedi",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played/when defeated: give an experience token to each other friendly unit.",
+      "set": "SEC",
+      "number": "119",
+      "arena": "Space",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "119",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-119.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "383",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Crucible - Centuries of Wisdom.jpg"
+        }
+      ]
     },
     {
       "arts": [
@@ -22593,6 +25208,49 @@
       "block": "A"
     },
     {
+      "id": "swu-SEC-201",
+      "image": "Anakin Skywalker - Secret Husband",
+      "name": "Anakin Skywalker",
+      "subtitle": "Secret Husband",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "hidden\nwhile you control padmé amidala, this unit gains raid 2.",
+      "set": "SEC",
+      "number": "201",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "201",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-201.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "465",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Anakin Skywalker - Secret Husband.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SEC-204",
       "image": "Blue Ace - Colorful Racer",
       "name": "Blue Ace",
@@ -22634,6 +25292,57 @@
       "setName": "Secrets of Power",
       "released": "2025-11-07",
       "block": "A"
+    },
+    {
+      "id": "swu-SEC-205",
+      "image": "Obi-Wan Kenobi - Finding What Doesn't Exist",
+      "name": "Obi-Wan Kenobi",
+      "subtitle": "Finding What Doesn't Exist",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "when this unit deals combat damage to a base: discard a card from the defending player's deck. for this phase, you may play that card from their discard pile, ignoring its aspect penalties.",
+      "set": "SEC",
+      "number": "205",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "205",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-205.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "469",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Obi-Wan Kenobi - Finding What Doesn't Exist.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "149",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-149.webp"
+        }
+      ]
     },
     {
       "id": "swu-SEC-207",
@@ -22860,7 +25569,25 @@
       "setName": "Secrets of Power",
       "released": "2025-11-07",
       "block": "A",
-      "premier": true
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "215",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-215.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "479",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Emissary's Sheathipede.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SEC-233",
@@ -23066,7 +25793,18 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "003",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Kylo Ren - Force Majeure.jpg",
+          "back": "Kylo Ren - Force Majeure (unit).jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-014",
@@ -23128,7 +25866,17 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "044",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Thrawn's Legionnaire.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-046",
@@ -23152,7 +25900,17 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "046",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Albrekh - Sith Alchemist.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-049",
@@ -23176,7 +25934,17 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "049",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Supporting UA-TT.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-053",
@@ -23200,7 +25968,17 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "053",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Kylo Ren's Lightsaber - Watch Your Fingers.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-058",
@@ -23219,6 +25997,85 @@
       "text": "when played: if you control another unique unit, give an experience token to this unit.",
       "set": "SKY",
       "number": "058",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "058",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Anakin Skywalker - Small Fry.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-067",
+      "image": "Luke Skywalker - Like My Father Before Me",
+      "name": "Luke Skywalker",
+      "subtitle": "Like My Father Before Me",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 8,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel"
+      ],
+      "text": "restore 5\nwhen played: you may inherit jedi. if you do, defeat a non-leader unit.",
+      "set": "SKY",
+      "number": "067",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "067",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Luke Skywalker - Like My Father Before Me.jpg"
+        }
+      ]
+    },
+    {
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "098",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "General Hux - Malicious Compliance.jpg"
+        }
+      ],
+      "id": "swu-SKY-098",
+      "image": "General Hux - Malicious Compliance",
+      "name": "General Hux",
+      "subtitle": "Malicious Compliance",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "First Order",
+        "Official"
+      ],
+      "text": "while you control a first order leader, this unit gets +0/+2 and gains overwhelm.\nwhile an opponent controls a ground unit, this unit can't attack bases.",
+      "set": "SKY",
+      "number": "098",
       "arena": "Ground",
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
@@ -23243,7 +26100,87 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "139",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Bash.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-149",
+      "image": "Darth Vader - Fueled By Hate",
+      "name": "Darth Vader",
+      "subtitle": "Fueled By Hate",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Sith"
+      ],
+      "text": "this unit gets +2/+0 for each card named anakin skywalker in your discard pile.\nwhile this unit has 10 or more power, he gains saboteur.",
+      "set": "SKY",
+      "number": "149",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "149",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Darth Vader - Fueled By Hate.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-154",
+      "image": "Anakin Skywalker - I'm Taking Him Now!",
+      "name": "Anakin Skywalker",
+      "subtitle": "I'm Taking Him Now!",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "overwhelm\nwhen played: choose one: either deal 5 damage to an enemy unit or deal 2 damage to each enemy unit.",
+      "set": "SKY",
+      "number": "154",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "154",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Anakin Skywalker - I'm Taking Him Now!.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-165",
@@ -23474,7 +26411,17 @@
       "setName": "Legacy of Skywalker",
       "released": "2027-02-12",
       "block": "C",
-      "premier": false
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "250",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Kylo Ren's Helmet - Reforged.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SOR-170",
@@ -24175,6 +27122,62 @@
       "released": "2025-11-14",
       "block": "A",
       "premier": true
+    },
+    {
+      "id": "swu-TTWI-T02",
+      "image": "Clone Trooper",
+      "name": "Clone Trooper",
+      "type": "Token",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 0,
+      "traits": [
+        "Republic",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "",
+      "set": "TTWI",
+      "number": "T02",
+      "arena": "Ground",
+      "setName": "TTWI",
+      "released": "2024-11-08",
+      "premier": false,
+      "arts": [
+        {
+          "set": "TS26",
+          "number": "T02",
+          "variant": "Normal",
+          "setName": "2026 Twin Suns",
+          "released": "2026-05-08",
+          "image": "art/TS26-T02.webp"
+        },
+        {
+          "set": "TTWI",
+          "number": "T02",
+          "variant": "Normal",
+          "setName": "",
+          "released": "2024-11-08",
+          "image": "art/TTWI-T02.webp"
+        },
+        {
+          "set": "TTWI",
+          "number": "T04",
+          "variant": "Hyperspace",
+          "setName": "Twilight of the Republic Tokens",
+          "released": "2024-11-08",
+          "image": "Clone Trooper.jpg"
+        },
+        {
+          "set": "P25",
+          "number": "T03",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-T03.webp"
+        }
+      ]
     },
     {
       "id": "swu-TWI-153",

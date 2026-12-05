@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-013",
+  "frameId": "leader-cunning-villainy",
+  "name": "Barriss Offee",
+  "subtitle": "We Have Become Villains",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [Arrow, use the Force]:] Play an event from your hand. It costs [1] less.",
+  "backText": "[Action [use the Force]:] Play an event from your hand. It costs [1] less.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "LOF",
+  "number": "013",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-067",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Luke Skywalker",
+  "subtitle": "Like My Father Before Me",
+  "trait": "Force, Jedi, Rebel",
+  "text": "[Restore 5]\n[When Played:] You may inherit [{Jedi}]. If you do, defeat a non-leader unit.",
+  "unique": true,
+  "cost": 8,
+  "power": 6,
+  "hp": 7,
+  "setCode": "SKY",
+  "number": "067",
+  "rarity": "L",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-05"
+}

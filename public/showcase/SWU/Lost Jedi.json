@@ -1,0 +1,25 @@
+{
+  "id": "swu-SEC-058",
+  "frameId": "unit-vigilance",
+  "name": "Lost Jedi",
+  "trait": "Force, Jedi",
+  "text": "[Grit]",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "SEC",
+  "number": "058",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

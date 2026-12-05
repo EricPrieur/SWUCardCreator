@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-049",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Jedi Guardian",
+  "trait": "Force, Jedi",
+  "text": "While this unit is defending, it gets [+2/+0].",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 8,
+  "setCode": "LOF",
+  "number": "049",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

@@ -139,6 +139,11 @@ export type Abilities = {
   whenYouDealDamage?: Ability
   // "When this unit completes an attack:": it survived; self.attack is the attack
   afterAttack?: Ability
+  // "[When you use the Force:]" (Yoda, My Ally is the Force)
+  whenYouUseForce?: Ability
+  // "While you control 7 or more units, their printed power is considered to be 7 and printed HP
+  // is considered to be 7." (Obi-Wan Kenobi, Protector of Felucia)
+  printedSeven?: boolean
   // "When Attack Ends:": once its attack is over, whether it survived or not (self.survived);
   // self.other is the defending unit (none for a base)
   whenAttackEnds?: Ability
@@ -194,7 +199,8 @@ export type Abilities = {
   ignoresAdditionalCost?: (g: Game, self: Self, card: CardDef) => boolean
   // A unit that can't attack some units; one that can't attack bases
   cantAttack?: (g: Game, self: Self, target: UnitState) => boolean
-  cantAttackBases?: boolean
+  // (or while: "While an opponent controls a ground unit, this unit can't attack bases.", General Hux)
+  cantAttackBases?: boolean | ((g: Game, self: Self) => boolean)
   // "Enemy upgrades cannot be attached to friendly units." (Industrial Squee-G): upgrade cards an
   // opponent plays; a token upgrade on a unit is its controller's (1.9 g)
   blocksEnemyUpgrades?: boolean

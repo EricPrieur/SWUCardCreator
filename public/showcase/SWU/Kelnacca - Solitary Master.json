@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-036",
+  "frameId": "unit-vigilance-command",
+  "name": "Kelnacca",
+  "subtitle": "Solitary Master",
+  "trait": "Force, Jedi, Wookiee",
+  "text": "[Restore 2]\n[When Played:] You may pay any number of resources. For every 3 resources paid this way, deal damage equal to this unit's power to an enemy unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "036",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

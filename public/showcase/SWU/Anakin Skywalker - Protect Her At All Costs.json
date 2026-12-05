@@ -1,0 +1,28 @@
+{
+  "id": "swu-P26-134",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "Protect Her At All Costs",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [Arrow]:] If 2 or more friendly units entered play this phase, give a Shield token to 1 of them.",
+  "backText": "[Sentinel]\n[On Attack:] Give a Shield token to another friendly unit that entered play this phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "P26",
+  "number": "134",
+  "rarity": "R",
+  "setName": "2026 Promos",
+  "setKind": "promo",
+  "released": "2026-01-01",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-05",
+  "printings": [
+    "TS26-02"
+  ]
+}

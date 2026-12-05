@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-016",
+  "frameId": "leader-cunning-heroism",
+  "name": "Qui-Gon Jinn",
+  "subtitle": "Student of the Living Force",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [Arrow, use the Force]:] Return a friendly non-leader unit to its owner's hand. Play a non-[{Villainy}] unit that costs less than the returned unit from your hand for free.",
+  "backText": "[When this unit completes an attack:] You may return a friendly non-leader unit to its owner's hand. Play a non-[{Villainy}] unit that costs less than the returned unit from your hand for free.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "LOF",
+  "number": "016",
+  "rarity": "S",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

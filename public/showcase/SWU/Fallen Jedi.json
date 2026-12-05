@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-230",
+  "frameId": "unit-villainy",
+  "name": "Fallen Jedi",
+  "trait": "Force, Jedi",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "230",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

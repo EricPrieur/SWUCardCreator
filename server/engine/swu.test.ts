@@ -76,6 +76,78 @@ const defs: CardDef[] = [
   swu('swu-SKY-139', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Tactic'] }),
   swu('swu-SKY-250', { type: 'upgrade', cost: 1, power: 0, hp: 2, arena: undefined, traits: ['Item', 'Armor'] }),
   card('trooper', { cost: 2, power: 2, hp: 2, traits: ['Trooper'] }),
+  // Premier's Jedi, batch 1
+  swu('swu-LOF-004', { type: 'leader', cost: 6, aspects: ['Vigilance', 'Heroism'], traits: ['Force', 'Jedi', 'Rebel', 'Spectre'], unit: { power: 3, hp: 6, arena: 'ground', keywords: { shielded: true } } }),
+  swu('swu-LOF-007', { type: 'leader', cost: 9, traits: jedi, unit: { power: 4, hp: 10, arena: 'ground', keywords: {} } }),
+  swu('swu-LOF-011', { type: 'leader', cost: 5, traits: jedi, unit: { power: 1, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
+  swu('swu-LOF-013', { type: 'leader', cost: 6, traits: jedi, unit: { power: 4, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-LOF-016', { type: 'leader', cost: 6, traits: jedi, unit: { power: 4, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-LOF-018', { type: 'leader', cost: 5, aspects: ['Heroism'], traits: jedi, unit: { power: 4, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-LOF-038', { cost: 7, power: 2, hp: 9, traits: jedi }),
+  swu('swu-LOF-046', { cost: 3, power: 3, hp: 5, traits: ['Force', 'Jedi', 'Rebel', 'Spectre'] }),
+  swu('swu-LOF-048', { cost: 4, power: 4, hp: 4, unique: false, traits: ['Force', 'Jedi'] }),
+  swu('swu-LOF-049', { cost: 5, power: 4, hp: 8, unique: false, traits: ['Force', 'Jedi'] }),
+  card('spectre', { cost: 2, power: 2, hp: 3, traits: ['Spectre'] }),
+  // Premier's Jedi, batch 2
+  swu('swu-LOF-050', { cost: 6, power: 6, hp: 8, traits: jedi }),
+  swu('swu-LOF-051', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined, unique: false, traits: ['Jedi', 'Item'], attach: { only: ['Force'] } }),
+  swu('swu-LOF-052', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Jedi', 'Learned'], attach: { only: ['Force'] } }),
+  swu('swu-LOF-060', { cost: 2, power: 1, hp: 3, arena: 'space', unique: false, traits: ['Jedi', 'Republic', 'Vehicle', 'Fighter'] }),
+  swu('swu-LOF-094', { cost: 2, power: 1, hp: 4, unique: false, traits: ['Force', 'Jedi'] }),
+  swu('swu-LOF-097', { cost: 4, power: 5, hp: 4, traits: jedi }),
+  swu('swu-LOF-099', { cost: 5, power: 3, hp: 5, arena: 'space', unique: false, traits: ['Jedi', 'Republic', 'Vehicle', 'Capital Ship'] }),
+  swu('swu-LOF-101', { cost: 8, power: 5, hp: 9, traits: jedi }),
+  swu('swu-LOF-117', { cost: 5, power: 4, hp: 4, traits: jedi }),
+  swu('swu-LOF-146', { cost: 4, power: 4, hp: 4, traits: jedi }),
+  card('clone2', { cost: 2, power: 2, hp: 2, traits: ['Clone', 'Trooper'] }),
+  card('forceOnly', { cost: 2, power: 2, hp: 3, traits: ['Force'] }),
+  // Premier's Jedi, batch 3
+  swu('swu-LOF-149', { cost: 6, power: 6, hp: 6, traits: jedi, keywords: { overwhelm: true } }),
+  swu('swu-LOF-150', { cost: 8, power: 5, hp: 6, traits: jedi }),
+  swu('swu-LOF-159', { cost: 3, power: 3, hp: 3, unique: false, traits: ['Force', 'Jedi'], keywords: { hidden: true } }),
+  swu('swu-LOF-163', { cost: 4, power: 4, hp: 5, traits: jedi }),
+  swu('swu-LOF-167', { cost: 5, power: 4, hp: 6, traits: jedi }),
+  swu('swu-LOF-196', { cost: 4, power: 5, hp: 4, unique: false, traits: ['Force', 'Jedi'] }),
+  swu('swu-LOF-197', { cost: 5, power: 3, hp: 6, arena: 'space', traits: ['Jedi', 'Republic', 'Vehicle', 'Fighter'] }),
+  swu('swu-LOF-211', { cost: 4, power: 5, hp: 4, traits: ['Force', 'Jedi'], keywords: { hidden: true } }),
+  swu('swu-LOF-244', { cost: 2, power: 1, hp: 3, arena: 'space', unique: false, traits: ['Jedi', 'Vehicle', 'Fighter'] }),
+  swu('swu-LOF-248', { cost: 3, power: 3, hp: 4, traits: jedi }),
+  card('saber', { type: 'upgrade', cost: 3, power: 2, hp: 0, arena: undefined, traits: ['Item', 'Weapon', 'Lightsaber'] }),
+  card('pinger', { cost: 2, power: 1, hp: 1 }),
+  // Premier's Jedi, batch 4
+  swu('swu-SEC-096', { cost: 3, power: 2, hp: 5, aspects: ['Command', 'Heroism'], traits: jedi }),
+  swu('swu-SEC-119', { cost: 6, power: 5, hp: 5, arena: 'space', traits: ['Jedi', 'Vehicle', 'Transport'] }),
+  swu('swu-SEC-201', { cost: 3, power: 3, hp: 4, traits: jedi, keywords: { hidden: true } }),
+  swu('swu-SEC-205', { cost: 4, power: 4, hp: 5, traits: jedi }),
+  swu('swu-P26-134', { type: 'leader', cost: 5, traits: jedi, unit: { power: 4, hp: 5, arena: 'ground', keywords: { sentinel: true } } }),
+  swu('swu-P26-204', { cost: 5, power: 4, hp: 4, traits: jedi }),
+  swu('swu-LAW-036', { cost: 7, power: 7, hp: 7, traits: jedi, keywords: { sentinel: true } }),
+  swu('swu-LAW-080', { cost: 7, power: 9, hp: 7, traits: ['Force', 'Jedi', 'Rebel'] }),
+  swu('swu-LAW-237', { cost: 4, power: 3, hp: 5, traits: jedi, keywords: { sentinel: true } }),
+  swu('swu-ASH-005', { type: 'leader', cost: 7, traits: ['Force', 'Jedi', 'Rebel'], unit: { power: 6, hp: 7, arena: 'ground', keywords: {} } }),
+  card('padme', { name: 'Padmé Amidala', cost: 2, power: 1, hp: 3 }),
+  card('swu-TTWI-T02', { name: 'Clone Trooper', token: true, cost: 0, power: 2, hp: 2, traits: ['Republic', 'Clone', 'Trooper'] }),
+  card('foeEvent', { type: 'event', cost: 1, arena: undefined, aspects: ['Aggression', 'Villainy'] }),
+  // Premier's Jedi, batch 5
+  swu('swu-ASH-006', { type: 'leader', cost: 5, traits: ['Jedi', 'Mandalorian', 'Spectre'], unit: { power: 3, hp: 5, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-009', { type: 'leader', cost: 6, traits: ['Force', 'Jedi'], unit: { power: 5, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-209', { cost: 6, power: 6, hp: 6, traits: ['Force', 'Jedi', 'Spectre'] }),
+  swu('swu-ASH-255', { cost: 5, power: 6, hp: 4, traits: ['Force', 'Jedi'], keywords: { hidden: true, saboteur: true } }),
+  swu('swu-HMW-036', { cost: 4, power: 4, hp: 5, traits: ['Force', 'Jedi', 'Wookiee'], keywords: { restore: 2 } }),
+  swu('swu-HMW-074', { cost: 2, power: 2, hp: 4, traits: ['Force', 'Jedi'] }),
+  swu('swu-HMW-256', { cost: 2, power: 2, hp: 2, arena: 'space', unique: false, traits: ['Jedi', 'Republic', 'Vehicle', 'Fighter'] }),
+  swu('swu-HMW-261', { cost: 5, power: 5, hp: 5, traits: ['Force', 'Fringe', 'Jedi'] }),
+  swu('swu-SKY-067', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Rebel'], keywords: { restore: 5 } }),
+  swu('swu-SKY-154', { cost: 6, power: 7, hp: 5, traits: jedi, keywords: { overwhelm: true } }),
+  // Legacy of Skywalker, more previews
+  swu('swu-SKY-098', { cost: 4, power: 4, hp: 5, traits: ['First Order', 'Official'] }),
+  swu('swu-SKY-149', { cost: 6, power: 4, hp: 8, traits: ['Force', 'Sith', 'Imperial'] }),
+  card('foLeader', { type: 'leader', cost: 5, traits: ['First Order'], unit: { power: 3, hp: 5, arena: 'ground', keywords: {} } }),
+  card('anakinCard', { name: 'Anakin Skywalker', cost: 3, power: 3, hp: 3 }),
+  swu('swu-JTL-235', { type: 'event', cost: 5, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Trick'] }),
+  swu('swu-SEC-103', { cost: 7, power: 5, hp: 8, traits: ['Rebel', 'Official'], keywords: { restore: 3 } }),
+  card('walker', { cost: 5, power: 5, hp: 5, traits: ['Vehicle', 'Walker'] }),
+  card('villainEvent', { type: 'event', cost: 2, arena: undefined, aspects: ['Aggression', 'Villainy'] }),
   card('upgrade2', { name: 'Upgrade Two', type: 'upgrade', cost: 3, power: 1, hp: 1, arena: undefined }),
   card('sky-wall', { cost: 4, power: 1, hp: 8 }),
   swu('swu-ASH-109', { cost: 4, power: 2, hp: 6, arena: 'space', traits: ['Jedi', 'Vehicle', 'Transport'] }),
@@ -3049,4 +3121,441 @@ test("Kylo Ren's Helmet: played from the discard pile onto Kylo Ren only", () =>
   const plays = legalActions(deployed, 0).filter((a) => a.type === 'play' && a.card === 'd0')
   assert.equal(plays.length, 1)
   assert.equal(plays[0].type === 'play' && plays[0].attachTo, deployed.players[0].units.find((u) => u.leader)!.id)
+})
+
+// --- Premier's Jedi, batch 1 ---
+const leaderUnit = (state: GameState, p: PlayerId = 0) => state.players[p].units.find((u) => u.leader)!
+test('Kanan Jarrus, Help Us Survive: a Shield token on a Spectre for 1; deployed, +2/+2 beside another Spectre', () => {
+  let state = table({ leader0: 'swu-LOF-004', units0: ['spectre', 'big'] })
+  assert.ok(legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'leader'))
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  state = byAI(state)
+  assert.equal(tokensOn(state, 'u00', 'Shield'), 1)
+  let deployed = table({ leader0: 'swu-LOF-004', units0: ['spectre'] })
+  deployed = byAI(act(deployed, 0, { type: 'deploy' }))
+  assert.equal(powerOf(deployed, leaderUnit(deployed)), 5)
+})
+test('Avar Kriss: her Action makes the Force with you; deployed with it, +4/+0 and Overwhelm', () => {
+  let state = table({ leader0: 'swu-LOF-007' })
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  assert.ok(state.force?.[0])
+  let deployed = table({ leader0: 'swu-LOF-007' })
+  deployed.force = [true, false]
+  deployed = byAI(act(deployed, 0, { type: 'deploy' }))
+  const avar = leaderUnit(deployed)
+  assert.equal(powerOf(deployed, avar), 8)
+  assert.ok(keywordsOf(deployed, avar).overwhelm)
+})
+test('Kit Fisto: 2 damage once a Jedi unit attacked this phase; deployed, +1/+0 for each other Jedi', () => {
+  let state = table({ leader0: 'swu-LOF-011', units0: ['forceUnit'], units1: ['cheap'] })
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'leader'), 'no Jedi attacked yet')
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(!unit(state, 'u10'), 'the 2/2 defeated')
+  let deployed = table({ leader0: 'swu-LOF-011', units0: ['forceUnit', 'forceUnit'] })
+  deployed = byAI(act(deployed, 0, { type: 'deploy' }))
+  assert.equal(powerOf(deployed, leaderUnit(deployed)), 3)
+})
+test('Barriss Offee: use the Force, an event from hand for 1 less', () => {
+  let state = table({ leader0: 'swu-LOF-013', hand0: ['command'] })
+  state.force = [true, false]
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(state.players[0].discard.some((c) => c.id === 'h0'), 'the event played')
+  assert.equal(before - ready(state, 0), 2, '1, its Command penalty 2, 1 less')
+  assert.ok(!state.force?.[0])
+})
+test('Qui-Gon Jinn, Student of the Living Force: a unit back to hand, a cheaper one played free', () => {
+  let state = table({ leader0: 'swu-LOF-016', units0: ['big'], hand0: ['cheap'] })
+  state.force = [true, false]
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(state.players[0].hand.some((c) => c.id === 'u00'), 'the 5-cost returned')
+  assert.ok(played(state, 'cheap'), 'the 2-cost played')
+  assert.equal(ready(state, 0), before)
+})
+test('Anakin Skywalker, Tempted by the Dark Side: a Villainy event, its aspect penalties ignored', () => {
+  let state = table({ leader0: 'swu-LOF-018', hand0: ['villainEvent'] })
+  state.force = [true, false]
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(state.players[0].discard.some((c) => c.id === 'h0'))
+  assert.equal(before - ready(state, 0), 2, 'its printed cost only')
+})
+test('Pong Krell: having attacked, he may defeat a unit with less remaining HP than his power', () => {
+  let state = table({ units0: ['swu-LOF-038'], units1: ['small', 'big'] })
+  state.players[1].units[1].damage = 4
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(!unit(state, 'u11'), '1 remaining HP, under his 2 power')
+  assert.ok(unit(state, 'u10'), '4 HP stays')
+})
+test('Ezra Bridger, Attuned With Life: an Experience token on another Spectre as he attacks', () => {
+  let state = table({ units0: ['swu-LOF-046', 'spectre'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(tokensOn(state, 'u01', 'Experience'), 1)
+})
+test('Itinerant Warrior: use the Force to heal 3 from a base', () => {
+  let state = table({ hand0: ['swu-LOF-048'] })
+  state.force = [true, false]
+  state.players[0].base.damage = 5
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[0].base.damage, 2)
+  assert.equal(tokensOn(state, 'h0', 'Shield'), 1)
+})
+test('Jedi Guardian: +2/+0 while defending', () => {
+  let state = table({ units0: ['big'], units1: ['swu-LOF-049'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(state, 'u00'), '6 back defeats the 5/5')
+})
+
+// --- Premier's Jedi, batch 2 ---
+test('Plo Koon: Grit while the Force is with you', () => {
+  const state = table({ units0: ['swu-LOF-050'] })
+  state.players[0].units[0].damage = 3
+  assert.equal(powerOf(state, state.players[0].units[0]), 6)
+  state.force = [true, false]
+  assert.equal(powerOf(state, state.players[0].units[0]), 9)
+})
+test('Jedi Holocron: its unit heals 3 from another unit as it attacks', () => {
+  let state = table({ units0: ['forceUnit', 'big'], hand0: ['swu-LOF-051'] })
+  state.players[0].units[1].damage = 4
+  state = byAI(act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(unit(state, 'u01')!.damage, 1)
+})
+test('Jedi Trials: an Experience token as it attacks; the Jedi trait at 4 upgrades', () => {
+  let state = table({ units0: ['forceOnly'], hand0: ['swu-LOF-052'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+  const g = new Game(state)
+  assert.ok(!g.hasTrait(unit(state, 'u00')!, 'Jedi'))
+  g.giveToken('u00', 'Experience')
+  g.giveToken('u00', 'Shield')
+  assert.ok(g.hasTrait(unit(state, 'u00')!, 'Jedi'))
+})
+test('Padawan Starfighter: +1/+1 beside a Force unit', () => {
+  const state = table({ units0: ['swu-LOF-060'] })
+  assert.equal(powerOf(state, state.players[0].units[0]), 1)
+  const with2 = table({ units0: ['swu-LOF-060', 'forceUnit'] })
+  assert.equal(powerOf(with2, with2.players[0].units[0]), 2)
+})
+test('Jedi Consular: use the Force, a unit from hand for 2 less', () => {
+  let state = table({ units0: ['swu-LOF-094'], hand0: ['big'] })
+  state.force = [true, false]
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, { type: 'ability', source: 'u00', index: 0 }))
+  assert.ok(unit(state, 'h0'))
+  assert.equal(before - ready(state, 0), 3)
+})
+test('Eeth Koth: defeated, the Force puts him into play as a resource', () => {
+  let state = table({ units0: ['swu-LOF-097'], units1: ['huge'] })
+  state.force = [true, false]
+  const before = state.players[0].resources.length
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(state.players[0].resources.length, before + 1)
+  assert.ok(!state.players[0].discard.some((c) => c.id === 'u00'))
+})
+test('Paladin Training Corvette: Experience tokens on up to 3 Force units', () => {
+  let state = table({ units0: ['forceUnit', 'forceUnit'], hand0: ['swu-LOF-099'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+  assert.equal(tokensOn(state, 'u01', 'Experience'), 1)
+})
+test('Yoda, My Ally is the Force: using the Force deals twice his side\'s units in damage', () => {
+  let state = table({ units0: ['swu-LOF-101', 'cheap'], units1: ['huge'], hand0: ['swu-LOF-048'] })
+  state.force = [true, false]
+  state.players[0].base.damage = 5
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(state, 'u10')!.damage, 6, '3 units: 6 damage')
+})
+test('Sifo-Dyas: defeated, Clone units of 4 or less discarded and free to play this phase', () => {
+  let state = table({ units0: ['swu-LOF-117'], units1: ['huge'] })
+  state.players[0].deck = [{ id: 'd1', def: 'clone2' }, { id: 'd2', def: 'clone2' }, { id: 'd3', def: 'clone2' }, { id: 'd4', def: 'cheap' }]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  const freed = state.players[0].discard.filter((c) => c.def === 'clone2').map((c) => c.id)
+  assert.equal(freed.length, 2)
+  state.active = 0
+  const plays = legalActions(state, 0).filter((a) => a.type === 'play' && freed.includes(a.card))
+  assert.equal(plays.length, 2)
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, plays[0]))
+  assert.equal(ready(state, 0), before, 'free')
+})
+test('Ki-Adi-Mundi: use the Force to draw 2', () => {
+  let state = table({ hand0: ['swu-LOF-146'] })
+  state.force = [true, false]
+  state.players[0].deck = [{ id: 'd1', def: 'cheap' }, { id: 'd2', def: 'cheap' }, { id: 'd3', def: 'cheap' }]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[0].hand.length, 2)
+})
+
+// --- Premier's Jedi, batch 3 ---
+test('Mace Windu, Leaping Into Action: use the Force for 4 damage', () => {
+  let state = table({ hand0: ['swu-LOF-149'], units1: ['big'] })
+  state.force = [true, false]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(state, 'u10')!.damage, 4)
+})
+test('Cin Drallig: a Lightsaber from hand onto him for free, and he readies', () => {
+  let state = table({ hand0: ['swu-LOF-150', 'saber'] })
+  state.players[0].resources = state.players[0].resources.concat(Array.from({ length: 4 }, (_, i) => ({ card: { id: `xr${i}`, def: 'cheap' }, exhausted: false })))
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const cin = unit(state, 'h0')!
+  assert.ok(cin.upgrades.some((c) => c.id === 'h1'))
+  assert.ok(!cin.exhausted)
+})
+test('Jedi in Hiding: defeated, the Force makes the opponent discard', () => {
+  let state = table({ units0: ['swu-LOF-159'], units1: ['huge'] })
+  state.force = [true, false]
+  const before = state.players[1].hand.length
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(state.players[1].hand.length, before - 1)
+})
+test('Quinlan Vos: at 6 power, 2 more to the enemy base', () => {
+  let state = table({ units0: ['swu-LOF-163'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(state.players[1].base.damage, 4)
+  let strong = table({ units0: ['swu-LOF-163'] })
+  new Game(strong).giveToken('u00', 'Experience')
+  new Game(strong).giveToken('u00', 'Experience')
+  strong = byAI(act(strong, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(strong.players[1].base.damage, 8)
+})
+test('Saesee Tiin: with the initiative, 1 damage to each of up to 3 units', () => {
+  let state = table({ hand0: ['swu-LOF-167'], units1: ['pinger', 'pinger', 'pinger'] })
+  state.initiative = 0
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[1].units.length, 0)
+})
+test('Jedi Sentinel: Sentinel while the Force is with you', () => {
+  const state = table({ units0: ['swu-LOF-196'] })
+  assert.ok(!keywordsOf(state, state.players[0].units[0]).sentinel)
+  state.force = [true, false]
+  assert.ok(keywordsOf(state, state.players[0].units[0]).sentinel)
+})
+test("Qui-Gon Jinn's Aethersprite: the next When Played ability is used again", () => {
+  let state = table({ units0: ['swu-LOF-197'], hand0: ['swu-LOF-149'], units1: ['huge'] })
+  state.force = [true, false]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  state.active = 0
+  state.force = [true, false]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(state, 'u10')!.damage, 4, 'the second use has no Force left')
+  assert.ok(state.log.some((l) => /When Played ability again/.test(typeof l === 'string' ? l : l.text)))
+})
+test("Dooku, It Is Too Late: friendly Hidden units can't be attacked this phase", () => {
+  let state = table({ units0: ['swu-LOF-159'], hand0: ['swu-LOF-211'], units1: ['big'] })
+  state.players[0].units[0].entered = -5
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const targets = legalActions(state, 1).filter((a) => a.type === 'attack').map((a) => (a as { target: string }).target)
+  assert.ok(!targets.includes('u00') && !targets.includes('h0'))
+})
+test('Jedi Vector: +1/+0 beside another Jedi, +1/+0 for a Lightsaber', () => {
+  const state = table({ units0: ['swu-LOF-244', 'forceUnit'] })
+  assert.equal(powerOf(state, state.players[0].units[0]), 2)
+  state.players[0].units[1].upgrades.push({ id: 'sab', def: 'saber', owner: 0 })
+  assert.equal(powerOf(state, state.players[0].units[0]), 3)
+})
+test('Jocasta Nu: a friendly upgrade moved to another unit', () => {
+  let state = table({ units0: ['big'], hand0: ['swu-LOF-248'] })
+  state.players[0].units[0].upgrades.push({ id: 'sab', def: 'saber', owner: 0 })
+  state.players[0].units[0].exhausted = true
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'h0')!.upgrades.some((c) => c.id === 'sab'))
+})
+
+// --- Premier's Jedi, batch 4 ---
+test('Ahsoka Tano, I Learned It From You: disclose, then attack with another unit', () => {
+  let state = table({ units0: ['swu-SEC-096', 'big'], hand0: ['command', 'swu-SEC-096'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(unit(state, 'u01')!.exhausted, 'the 5/5 attacked too')
+  assert.equal(state.players[1].base.damage, 7)
+})
+test('Crucible: Experience tokens on each other friendly unit, played and defeated', () => {
+  let state = table({ units0: ['cheap', 'cheap'], hand0: ['swu-SEC-119'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+  assert.equal(tokensOn(state, 'u01', 'Experience'), 1)
+  assert.equal(tokensOn(state, 'h0', 'Experience'), 0)
+})
+test('Anakin Skywalker, Secret Husband: Raid 2 beside Padmé', () => {
+  const state = table({ units0: ['swu-SEC-201'] })
+  assert.ok(!keywordsOf(state, state.players[0].units[0]).raid)
+  const withPadme = table({ units0: ['swu-SEC-201', 'padme'] })
+  assert.equal(keywordsOf(withPadme, withPadme.players[0].units[0]).raid, 2)
+})
+test("Obi-Wan Kenobi, Finding What Doesn't Exist: the defender's top card, playable from their discard", () => {
+  let state = table({ units0: ['swu-SEC-205'] })
+  state.players[1].deck = [{ id: 'fd0', def: 'foeEvent' }, ...state.players[1].deck]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(state.players[1].discard.some((c) => c.id === 'fd0'))
+  state.active = 0
+  const play = legalActions(state, 0).find((a) => a.type === 'play' && a.card === 'fd0')
+  assert.ok(play, 'playable')
+  assert.doesNotThrow(() => chooseAction(state, 0), 'the AI weighs it')
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, play!))
+  assert.equal(before - ready(state, 0), 1, 'its aspect penalty ignored')
+  assert.ok(state.players[1].discard.some((c) => c.id === 'fd0'), 'back to its owner')
+})
+test('Anakin Skywalker, Protect Her At All Costs: a Shield token once 2 friendly units entered play', () => {
+  let state = table({ leader0: 'swu-P26-134', hand0: ['cheap', 'cheap'] })
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'leader'))
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'play', card: 'h1' }))
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(tokensOn(state, 'h0', 'Shield') + tokensOn(state, 'h1', 'Shield'), 1)
+})
+test('Yoda, Begun, the Clone War Has: 2 less at 7 resources; a Sentinel Clone Trooper', () => {
+  let state = table({ hand0: ['swu-P26-204'] })
+  const all10 = state.players[0].resources
+  state.players[0].resources = all10.slice(0, 6)
+  assert.equal(handPrice(state, 0, defs.find((d) => d.id === 'swu-P26-204')!), 5)
+  state.players[0].resources = all10
+  assert.equal(handPrice(state, 0, defs.find((d) => d.id === 'swu-P26-204')!), 3)
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const clone = state.players[0].units.find((u) => new Game(state).def(u).name === 'Clone Trooper')!
+  assert.ok(keywordsOf(state, clone).sentinel)
+})
+test('Obi-Wan Kenobi, Protector of Felucia: at 7 units, printed 7/7', () => {
+  const state = table({ units0: ['swu-LAW-036', 'cheap', 'cheap', 'cheap', 'cheap', 'cheap'] })
+  assert.equal(powerOf(state, state.players[0].units[1]), 2)
+  const seven = table({ units0: ['swu-LAW-036', 'cheap', 'cheap', 'cheap', 'cheap', 'cheap', 'cheap'] })
+  assert.equal(powerOf(seven, seven.players[0].units[1]), 7)
+  assert.equal(hpOf(seven, seven.players[0].units[1]), 7)
+})
+test('Luke Skywalker, Profit or Be Destroyed: the opponent chooses', () => {
+  let state = table({ hand0: ['swu-LAW-080'], units1: ['big'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const credit = state.players[1].units.some((u) => new Game(state).def(u).name === 'Credit') || state.log.some((l) => /creates a Credit/.test(l.text))
+  assert.ok(credit ? !unit(state, 'h0')!.exhausted : unit(state, 'u10')!.damage === 5, 'either a Credit and a ready Luke, or 5 damage')
+})
+test('Qui-Gon Jinn, Influencing Chance: one of the top 3 may be discarded', () => {
+  let state = table({ hand0: ['swu-LAW-237'] })
+  state.players[0].resources = state.players[0].resources.slice(0, 4)
+  state.players[0].deck = [{ id: 'd1', def: 'cheap' }, { id: 'd2', def: 'huge' }, { id: 'd3', def: 'cheap' }, { id: 'd4', def: 'cheap' }]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(state.players[0].discard.some((c) => c.id === 'd2'))
+  assert.deepEqual(state.players[0].deck.map((c) => c.id), ['d1', 'd3', 'd4'])
+})
+test("Luke Skywalker, I Can Save Him: exhausted to heal 1 after an attack; deployed, heals 2", () => {
+  let state = table({ leader0: 'swu-ASH-005', units0: ['big'], units1: ['cheap'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(state, 'u00')!.damage, 1)
+})
+
+// --- Premier's Jedi, batch 5 ---
+test('Sabine Wren, Bargaining on Belief: 2 Advantage tokens to an enemy unit, the next unit Shielded', () => {
+  let state = table({ leader0: 'swu-ASH-006', units1: ['big'], hand0: ['cheap'] })
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(tokensOn(state, 'u10', 'Advantage'), 2)
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'h0', 'Shield'), 1)
+})
+test('Ahsoka Tano, Trust in the Force: +2/+0 to a unit with less power than a friendly unit', () => {
+  let state = table({ leader0: 'swu-ASH-009', units0: ['big', 'cheap'] })
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(powerOf(state, unit(state, 'u01')!), 4)
+})
+test('Ezra Bridger, The Force is All I Need: upgraded, -3/-0 to a unit as he attacks', () => {
+  let state = table({ units0: ['swu-ASH-209'], units1: ['big'] })
+  new Game(state).giveToken('u00', 'Experience')
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(powerOf(state, unit(state, 'u10')!), 2)
+})
+test('Anakin Skywalker, You Were Right About Me: a Shield token on another friendly unit', () => {
+  let state = table({ units0: ['cheap'], hand0: ['swu-ASH-255'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'u00', 'Shield'), 1)
+})
+test('Kelnacca: each 3 resources paid, his power in damage to an enemy unit', () => {
+  let state = table({ hand0: ['swu-HMW-036'], units1: ['cheap', 'cheap'] })
+  const before = ready(state, 0)
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[1].units.length, 0)
+  assert.equal(before - ready(state, 0), 4 + 6)
+})
+test('Yord Fandar: Sentinel while a base has 15 damage', () => {
+  const state = table({ units0: ['swu-HMW-074'] })
+  assert.ok(!keywordsOf(state, state.players[0].units[0]).sentinel)
+  state.players[1].base.damage = 15
+  assert.ok(keywordsOf(state, state.players[0].units[0]).sentinel)
+})
+test('Jedi Interceptor: +2/+0 at 6 resources', () => {
+  const state = table({ units0: ['swu-HMW-256'] })
+  assert.equal(powerOf(state, state.players[0].units[0]), 4)
+  state.players[0].resources = state.players[0].resources.slice(0, 5)
+  assert.equal(powerOf(state, state.players[0].units[0]), 2)
+})
+test("Ben Kenobi, Don't Be Afraid: exhausts a unit with 3 or less power; heals 3 as he attacks", () => {
+  let state = table({ hand0: ['swu-HMW-261'], units0: ['big'], units1: ['cheap'] })
+  state.players[0].units[0].damage = 3
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'u10')!.exhausted)
+  state.active = 0
+  unit(state, 'h0')!.exhausted = false
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'h0', target: 'base' }))
+  assert.equal(unit(state, 'u00')!.damage, 0)
+})
+test('Luke Skywalker, Like My Father Before Me: inherit Jedi to defeat a non-leader unit', () => {
+  let state = table({ hand0: ['swu-SKY-067'], units1: ['big'] })
+  state.players[0].discard.push({ id: 'dj', def: 'forceUnit' })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(state, 'u10'))
+  assert.ok(!state.players[0].discard.some((c) => c.id === 'dj'), 'purged')
+})
+test("Anakin Skywalker, I'm Taking Him Now!: 5 to one, or 2 to each", () => {
+  let state = table({ hand0: ['swu-SKY-154'], units1: ['big'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(state, 'u10'))
+  let wide = table({ hand0: ['swu-SKY-154'], units1: ['cheap', 'cheap', 'big'] })
+  wide = byAI(act(wide, 0, { type: 'play', card: 'h0' }))
+  const swept = wide.players[1].units.length === 1 && unit(wide, 'u12')!.damage === 2
+  assert.ok(swept || !unit(wide, 'u12'), '2 to each, or 5 to the 5/5')
+})
+
+// --- Legacy of Skywalker, more previews ---
+test('General Hux, Malicious Compliance: +0/+2 and Overwhelm with a First Order leader; no bases while the foe has a ground unit', () => {
+  const plain = table({ units0: ['swu-SKY-098'], units1: ['cheap'] })
+  assert.equal(hpOf(plain, plain.players[0].units[0]), 5)
+  assert.ok(!legalActions(plain, 0).some((a) => a.type === 'attack' && a.target === 'base'))
+  const fo = table({ leader0: 'foLeader', units0: ['swu-SKY-098'] })
+  assert.equal(hpOf(fo, fo.players[0].units[0]), 7)
+  assert.ok(keywordsOf(fo, fo.players[0].units[0]).overwhelm)
+  assert.ok(legalActions(fo, 0).some((a) => a.type === 'attack' && a.target === 'base'))
+})
+test('Darth Vader, Fueled By Hate: +2/+0 for each Anakin Skywalker in the discard pile; Saboteur at 10', () => {
+  const state = table({ units0: ['swu-SKY-149'] })
+  assert.equal(powerOf(state, state.players[0].units[0]), 4)
+  state.players[0].discard.push({ id: 'a1', def: 'anakinCard' }, { id: 'a2', def: 'anakinCard' })
+  assert.equal(powerOf(state, state.players[0].units[0]), 8)
+  assert.ok(!keywordsOf(state, state.players[0].units[0]).saboteur)
+  state.players[0].discard.push({ id: 'a3', def: 'anakinCard' })
+  assert.equal(powerOf(state, state.players[0].units[0]), 10)
+  assert.ok(keywordsOf(state, state.players[0].units[0]).saboteur)
+})
+
+// --- The last two ---
+test('Commandeer: an enemy Vehicle taken and readied, back to its owner\'s hand at the regroup', () => {
+  let state = table({ hand0: ['swu-JTL-235'], units1: ['walker'] })
+  state.players[1].units[0].exhausted = true
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const walker = state.players[0].units.find((u) => u.id === 'u10')
+  assert.ok(walker && !walker.exhausted, 'ours, ready')
+  for (let i = 0; i < 6 && state.phase === 'action'; i++) state = byAI(act(state, state.active, { type: 'pass' }))
+  assert.ok(state.players[1].hand.some((c) => c.id === 'u10'), "in its owner's hand")
+})
+test('Mon Mothma, Clinging To Hope: exhausted units attack units, not bases', () => {
+  let state = table({ hand0: ['swu-SEC-103'], units0: ['big', 'big'], units1: ['cheap', 'cheap'] })
+  state.players[0].units.forEach((u) => (u.exhausted = true))
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[1].units.length, 0)
+  assert.equal(state.players[1].base.damage, 0)
 })

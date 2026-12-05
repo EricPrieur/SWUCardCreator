@@ -1,0 +1,25 @@
+{
+  "id": "swu-TTWI-T02",
+  "frameId": "unit-token-text-neutral",
+  "name": "Clone Trooper",
+  "trait": "Republic, Clone, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 0,
+  "power": 2,
+  "hp": 2,
+  "setCode": "TTWI",
+  "number": "T02",
+  "rarity": "C",
+  "setName": "TTWI",
+  "released": "2024-11-08",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-05",
+  "printings": [
+    "TS26-T02"
+  ]
+}

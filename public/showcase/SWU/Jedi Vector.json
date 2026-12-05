@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-244",
+  "frameId": "unit-heroism-space",
+  "name": "Jedi Vector",
+  "trait": "Jedi, Vehicle, Fighter",
+  "text": "This unit gets [+1/+0] if you control another [{Jedi}] unit and [+1/+0] if you control a [{Lightsaber}] upgrade.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "LOF",
+  "number": "244",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

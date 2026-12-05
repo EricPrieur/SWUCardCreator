@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-117",
+  "frameId": "unit-command",
+  "name": "Sifo-Dyas",
+  "subtitle": "Commissioning an Army",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Defeated:] Search the top 8 cards of your deck for any number of [{Clone}] units with combined cost 4 or less and discard them. For this phase, you may play those cards from your discard pile for free.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LOF",
+  "number": "117",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

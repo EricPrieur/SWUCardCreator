@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-046",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Ezra Bridger",
+  "subtitle": "Attuned With Life",
+  "trait": "Force, Jedi, Rebel, Spectre",
+  "text": "[On Attack:] You may give an Experience token to another [{Creature}] or [{Spectre}] unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 5,
+  "setCode": "LOF",
+  "number": "046",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

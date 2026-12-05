@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-004",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Kanan Jarrus",
+  "subtitle": "Help Us Survive",
+  "trait": "Force, Jedi, Rebel, Spectre",
+  "text": "[Action [[1], Arrow]:] Give a Shield token to a [{Creature}] or [{Spectre}] unit.",
+  "backText": "[Shielded]\nWhile you control another [{Creature}] or [{Spectre}] unit, this unit gets [+2/+2].",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "004",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

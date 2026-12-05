@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-261",
+  "frameId": "unit-heroism",
+  "name": "Ben Kenobi",
+  "subtitle": "Don't Be Afraid",
+  "trait": "Force, Fringe, Jedi",
+  "text": "[When Played:] You may exhaust a unit with 3 or less power.\n[On Attack:] You may heal 3 damage from another unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "261",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

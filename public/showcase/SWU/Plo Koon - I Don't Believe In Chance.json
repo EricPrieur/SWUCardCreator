@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-050",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Plo Koon",
+  "subtitle": "I Don't Believe In Chance",
+  "trait": "Force, Jedi, Republic",
+  "text": "While the Force is with you, this unit gains [Grit].",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 8,
+  "setCode": "LOF",
+  "number": "050",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

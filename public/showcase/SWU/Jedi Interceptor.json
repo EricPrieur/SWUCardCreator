@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-256",
+  "frameId": "unit-heroism-space",
+  "name": "Jedi Interceptor",
+  "trait": "Jedi, Republic, Vehicle, Fighter",
+  "text": "While you control 6 or more resources, this unit gets +2/+0.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "256",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

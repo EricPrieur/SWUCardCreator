@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-080",
+  "frameId": "unit-aggression-cunning-heroism",
+  "name": "Luke Skywalker",
+  "subtitle": "Profit or Be Destroyed",
+  "trait": "Force, Jedi, Rebel",
+  "text": "[When Played:] An opponent chooses one:\n- They create a Credit token. Ready this unit.</br>\n- You may deal 5 damage to a unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 9,
+  "hp": 7,
+  "setCode": "LAW",
+  "number": "080",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

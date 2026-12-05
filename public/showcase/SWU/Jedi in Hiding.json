@@ -1,0 +1,25 @@
+{
+  "id": "swu-LOF-159",
+  "frameId": "unit-aggression",
+  "name": "Jedi in Hiding",
+  "trait": "Force, Jedi",
+  "text": "[Hidden]\n[When Defeated:] You may use the Force. If you do, each opponent discards a card from their hand.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "LOF",
+  "number": "159",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

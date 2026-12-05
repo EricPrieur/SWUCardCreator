@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-009",
+  "frameId": "leader-command-heroism",
+  "name": "Ahsoka Tano",
+  "subtitle": "Trust in the Force",
+  "trait": "Force, Jedi",
+  "text": "[Action [Arrow]:] Choose a unit with less power than a friendly unit. It gets +2/+0 for this phase.",
+  "backText": "[Support]\n[On Attack:] You may give a unit with less power than this unit +2/+0 for this phase.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "009",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

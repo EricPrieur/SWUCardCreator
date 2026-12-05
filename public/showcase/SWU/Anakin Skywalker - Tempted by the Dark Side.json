@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-018",
+  "frameId": "leader-heroism",
+  "name": "Anakin Skywalker",
+  "subtitle": "Tempted by the Dark Side",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [Arrow, use the Force]:] Play a [{Villainy}] non-unit card from your hand, ignoring its aspect penalties.",
+  "backText": "[Action [use the Force]:] Play a [{Villainy}] non-unit card from your hand, ignoring its aspect penalties.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "018",
+  "rarity": "R",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

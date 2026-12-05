@@ -1,0 +1,28 @@
+{
+  "id": "swu-LOF-060",
+  "frameId": "unit-vigilance-space",
+  "name": "Padawan Starfighter",
+  "trait": "Jedi, Republic, Vehicle, Fighter",
+  "text": "While you control a [{Force}] unit or a [{Force}] upgrade, this unit gets [+1/+1].",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "LOF",
+  "number": "060",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05",
+  "printings": [
+    "TWI-058"
+  ]
+}

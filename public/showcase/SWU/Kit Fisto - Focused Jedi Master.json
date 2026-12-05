@@ -1,0 +1,27 @@
+{
+  "id": "swu-LOF-011",
+  "frameId": "leader-aggression-heroism",
+  "name": "Kit Fisto",
+  "subtitle": "Focused Jedi Master",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Action [[1], Arrow]:] If you attacked with a [{Jedi}] unit this phase, deal 2 damage to a unit.",
+  "backText": "[Saboteur]\nThis unit gets [+1/+0] for each other friendly [{Jedi}] unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 1,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "011",
+  "rarity": "C",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}

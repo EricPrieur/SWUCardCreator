@@ -287,7 +287,7 @@ export const isLeaderUnit = (state: GameState, unit: UnitState) => !!unit.leader
 
 export function hpOf(state: GameState, unit: UnitState) {
   const card = def(state, unit)
-  const printed = unit.leader ? (card.unit?.hp ?? 0) : card.hp
+  const printed = printedSeven(state, unit) ? 7 : unit.leader ? (card.unit?.hp ?? 0) : card.hp
   return (
     printed +
     unit.upgrades.reduce((sum, u) => sum + modifier(state, u, 'hp'), 0) +
@@ -296,6 +296,14 @@ export function hpOf(state: GameState, unit: UnitState) {
   )
 }
 
+// "While you control 7 or more units, their printed power is considered to be 7 and printed HP
+// is considered to be 7." (Obi-Wan Kenobi, Protector of Felucia)
+function printedSeven(state: GameState, unit: UnitState) {
+  const mine = state.players[controllerOf(state, unit)].units
+  return mine.length >= 7 && mine.some((u) => unitScript(state, u).printedSeven)
+}
+// "Can't be attacked for this phase" (Dooku, It Is Too Late)
+const untouchable = (state: GameState, unit: UnitState) => state.effects.some((e) => e.unit === unit.id && e.untouchable)
 // Hidden (7.5.18): a unit with it can't be attacked the phase it entered play
 export const isHidden = (state: GameState, unit: UnitState) => !!keywordsOf(state, unit).hidden && unit.entered === state.phaseCount
 
@@ -310,7 +318,7 @@ function defendedBonus(state: GameState, unit: UnitState) {
 export function powerOf(state: GameState, unit: UnitState, attacking = false) {
   const card = def(state, unit)
   const keywords = keywordsOf(state, unit)
-  const printed = unit.leader ? (card.unit?.power ?? 0) : card.power
+  const printed = printedSeven(state, unit) ? 7 : unit.leader ? (card.unit?.power ?? 0) : card.power
   return Math.max(
     0,
     printed +
@@ -610,6 +618,7 @@ function queue(state: GameState, player: PlayerId, source: string, what: string,
       const before = state.log.length
       ability(new Game(state, player), self)
       if (what === 'When Defeated') usedWhenDefeated(state, player, ability, self, state.log.length > before)
+      if (what === 'When Played') usedWhenPlayed(state, player, ability, self, state.log.length > before)
     },
     same: [ability, self.id],
     last,
@@ -627,6 +636,19 @@ function usedWhenDefeated(state: GameState, p: PlayerId, ability: Ability, self:
   const again = holders(state, p).find(({ self: by, abilities }) => abilities.repeatsWhenDefeated?.(g, by, self, did))
   if (!again) return
   log(state, `${again.self.def.name}: ${self.def.name}'s When Defeated ability again`, p)
+  ability(new Game(state, p), self)
+}
+
+// "The next time you use a "When Played" ability this phase, you may use that ability again."
+// (Qui-Gon Jinn's Aethersprite): the next one used, again if the player says yes (the AI: when it
+// did something)
+function usedWhenPlayed(state: GameState, p: PlayerId, ability: Ability, self: Self, did: boolean) {
+  const waiting = state.whenPlayedAgain ?? []
+  if (!waiting.includes(p)) return
+  state.whenPlayedAgain = waiting.filter((x, i) => x !== p || i !== waiting.indexOf(p))
+  const g = new Game(state, p)
+  if (!g.may(p, `Qui-Gon Jinn's Aethersprite: use ${self.def.name}'s When Played ability again?`, { yes: 'Use it again', no: 'Skip', ai: did, source: 'swu-LOF-197' })) return
+  log(state, `Qui-Gon Jinn's Aethersprite: ${self.def.name}'s When Played ability again`, p)
   ability(new Game(state, p), self)
 }
 
@@ -717,6 +739,7 @@ type Hook =
   | 'whenFriendlyEnters'
   | 'whenFriendlyDamagesBase'
   | 'whenYouResource'
+  | 'whenYouUseForce'
 
 // The trigger as the card words it, "[When you play a [{Bene Gesserit}] card:]" read as "when you
 // play a Bene Gesserit card"; a deployed leader's from its unit side
@@ -745,6 +768,7 @@ const hookNames: Record<Hook, string> = {
   whenFriendlyEnters: 'when another friendly unit enters play',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
   whenYouResource: 'when you resource a card',
+  whenYouUseForce: 'when you use the Force',
 }
 
 // An event on a player's side, which the abilities there that wait for it resolve after
@@ -1005,15 +1029,17 @@ function attackTargets(state: GameState, p: PlayerId, attacker: UnitState): (str
   if (sentinels.length) {
     const cantAttack = unitScript(state, attacker).cantAttack
     const self: Self = { id: attacker.id, controller: p, def: def(state, attacker) }
-    return sentinels.filter((u) => !cantAttack?.(new Game(state), self, u)).map((u) => u.id)
+    return sentinels.filter((u) => !cantAttack?.(new Game(state), self, u) && !untouchable(state, u)).map((u) => u.id)
   }
   // "This unit can't attack units named Paul Atreides."
   const cant = unitScript(state, attacker).cantAttack
   const g = new Game(state)
   const self: Self = { id: attacker.id, controller: p, def: def(state, attacker) }
-  const allowed = (u: UnitState) => !isHidden(state, u) && !cant?.(g, self, u)
+  const allowed = (u: UnitState) => !isHidden(state, u) && !untouchable(state, u) && !cant?.(g, self, u)
   // "This unit can't attack bases." (Wicket)
-  return [...enemies.filter(allowed).map((u) => u.id), ...(unitScript(state, attacker).cantAttackBases ? [] : ['base' as const])]
+  const noBases = unitScript(state, attacker).cantAttackBases
+  const barred = typeof noBases === 'function' ? noBases(g, self) : !!noBases
+  return [...enemies.filter(allowed).map((u) => u.id), ...(barred ? [] : ['base' as const])]
 }
 
 function choose<T>(list: T[], count: number): T[][] {
@@ -1152,7 +1178,21 @@ export function legalActions(state: GameState, p: PlayerId): Action[] {
     const abilities = scriptOf(state, card)
     if (abilities.discardPlay) plays(card, 'discard')
     if (abilities.spicePlay) plays(card, 'discard', true)
-    if (isAwakened(state, p, def(state, card))) plays(card, 'discard', false, true)
+    if (isAwakened(state, p, def(state, card)) || freedFromDiscard(state, p, card.id)) plays(card, 'discard', false, true)
+  }
+  // A card in the opponent's discard pile this player may play this phase, ignoring its aspect
+  // penalties (Obi-Wan Kenobi, Finding What Doesn't Exist)
+  for (const f of state.foreignDiscard ?? []) {
+    if (f.player !== p) continue
+    const card = state.players[other(p)].discard.find((c) => c.id === f.id)
+    if (!card) continue
+    const d = def(state, card)
+    if (d.token || isBanned(state, p, d) || !canPayAdditional(state, p, d)) continue
+    const discount = aspectPenalty(state, p, d)
+    const price = (target?: string) => priceOf(state, p, d, 'discard', { discount, target }) - spiceRoom(state, p, d)
+    if (d.type === 'upgrade' && !d.keywords.fortify) {
+      for (const unit of units) if (canAttach(state, p, d, unit) && price(unit.id) <= ready) actions.push({ type: 'play', card: card.id, attachTo: unit.id, discard: true, foreign: true })
+    } else if (price() <= ready) actions.push({ type: 'play', card: card.id, ...(d.keywords.fortify && { attachTo: baseId(p) }), discard: true, foreign: true })
   }
   for (const unit of player.units) {
     if (unit.exhausted) continue
@@ -1284,10 +1324,16 @@ function perform(state: GameState, p: PlayerId, action: Action) {
       state.passes++
       break
     case 'play': {
-      const awakened = !!(action.discard && action.awakened) && wakeUp(state, p, action.card)
+      if (action.foreign) {
+        playForeign(state, p, action.card, action.attachTo)
+        state.passes = 0
+        break
+      }
+      const freed = !!(action.discard && action.awakened) && freeFromDiscard(state, p, action.card)
+      const awakened = !freed && !!(action.discard && action.awakened) && wakeUp(state, p, action.card)
       playCard(state, p, action.card, action.attachTo, action.smuggle ? 'smuggle' : action.discard ? 'discard' : 'hand', {
         spiceInstead: action.spice,
-        free: awakened,
+        free: awakened || freed,
         awakened,
         pilot: action.pilot,
         creditsFirst: action.creditsFirst,
@@ -1411,9 +1457,13 @@ function moveToResources(player: PlayerState, cards: string[], exhausted: boolea
 function endPhase(state: GameState) {
   state.discounts = []
   state.readyNext = []
+  state.shieldNext = []
   // A ban for while a unit is in play lasts as long as it does
   state.banned = state.banned.filter((b) => b.unit && findUnit(state, b.unit))
   state.awakened = []
+  state.freeDiscard = []
+  state.foreignDiscard = []
+  state.whenPlayedAgain = []
   state.defeatedThisPhase = []
   state.fallen = []
 }
@@ -1464,6 +1514,8 @@ function startRegroup(state: GameState) {
     if (unit && controllerOf(state, unit) !== owner) moveUnit(state, unit, owner)
   }
   state.borrowed = []
+  for (const id of state.returnAtRegroup ?? []) new Game(state).returnToHand(id)
+  state.returnAtRegroup = []
   for (const id of state.doomed) {
     const unit = findUnit(state, id)
     if (unit) defeatUnit(state, unit)
@@ -1571,6 +1623,37 @@ const spiceRoom = (state: GameState, p: PlayerId, card: CardDef) =>
 // A unit a player may play from their discard pile for free this phase (The Sleeper Has Awakened)
 const isAwakened = (state: GameState, p: PlayerId, card: CardDef) =>
   card.type === 'unit' && (state.awakened ?? []).some((a) => a.player === p && a.name === card.name)
+
+// Playing a card from the opponent's discard pile, its aspect penalties ignored: it stays theirs
+// (its owner), back to their discard pile when it leaves play or resolves (Obi-Wan Kenobi, Finding
+// What Doesn't Exist)
+function playForeign(state: GameState, p: PlayerId, id: string, attachTo?: string) {
+  const foe = other(p)
+  const card = state.players[foe].discard.find((c) => c.id === id)
+  if (!card) return
+  state.foreignDiscard = (state.foreignDiscard ?? []).filter((f) => f.id !== id)
+  state.players[foe].discard = state.players[foe].discard.filter((c) => c !== card)
+  state.players[p].discard.push(card)
+  playCard(state, p, id, attachTo, 'discard', { discount: aspectPenalty(state, p, def(state, card)) })
+  const unit = findUnit(state, id)
+  if (unit) unit.owner = foe
+  for (const u of [...state.players[0].units, ...state.players[1].units]) for (const up of u.upgrades) if (up.id === id) up.owner = foe
+  for (const up of [...(state.players[0].base.upgrades ?? []), ...(state.players[1].base.upgrades ?? [])]) if (up.id === id) up.owner = foe
+  const back = state.players[p].discard.find((c) => c.id === id)
+  if (back) {
+    state.players[p].discard = state.players[p].discard.filter((c) => c !== back)
+    state.players[foe].discard.push(back)
+  }
+}
+
+// A card a player may play from their discard pile for free this phase (Sifo-Dyas), and playing it
+// using that up
+const freedFromDiscard = (state: GameState, p: PlayerId, id: string) => (state.freeDiscard ?? []).some((f) => f.player === p && f.id === id)
+function freeFromDiscard(state: GameState, p: PlayerId, id: string) {
+  if (!freedFromDiscard(state, p, id)) return false
+  state.freeDiscard = state.freeDiscard!.filter((f) => !(f.player === p && f.id === id))
+  return true
+}
 
 // Playing it uses that permission up
 function wakeUp(state: GameState, p: PlayerId, id: string) {
@@ -1692,6 +1775,12 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
       unit.exhausted = false
       state.readyNext = state.readyNext!.filter((r) => r !== ready)
       log(state, `${d.name} enters play ready`, p)
+    }
+    // "The next unit you play this phase gains [Shielded] for this phase." (Sabine Wren)
+    const shield = (state.shieldNext ?? []).indexOf(p)
+    if (shield >= 0) {
+      state.shieldNext = state.shieldNext!.filter((_, i) => i !== shield)
+      state.effects.push({ unit: unit.id, power: 0, hp: 0, keywords: { shielded: true }, until: 'phase' })
     }
     // Shielded first, so a When Played ability can count or spend its Shield token
     queueShielded(state, p, unit)
@@ -2832,6 +2921,7 @@ export class Game {
     this.state.force = [...this.state.force!] as [boolean, boolean]
     this.state.force[p] = false
     this.log(`${this.player(p).name} uses the Force`, p)
+    trigger(this.state, p, 'whenYouUseForce')
     return true
   }
 
@@ -2869,6 +2959,14 @@ export class Game {
     moveUnit(this.state, unit, p)
     if (untilRegroup && before !== p) this.state.borrowed.push({ unit: unitId, owner: unit.owner })
     checkUnique(this.state, p)
+  }
+  // "At the start of the next regroup phase, return that unit to its owner's hand." (Commandeer)
+  returnAtRegroup(unitId: string) {
+    this.state.returnAtRegroup = [...(this.state.returnAtRegroup ?? []), unitId]
+  }
+  // A Pilot on it: a card attached using Piloting, or an upgrade with the Pilot trait
+  pilots(unit: UnitState) {
+    return pilotsOn(this.state, unit)
   }
   // An upgrade moved to another unit
   moveUpgrade(upgradeId: string, unitId: string) {
@@ -2948,6 +3046,11 @@ export class Game {
     player.deck.push(card)
   }
   // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura)
+  // "The next unit you play this phase gains [Shielded] for this phase." (Sabine Wren)
+  shieldNextUnit(p: PlayerId) {
+    this.state.shieldNext = [...(this.state.shieldNext ?? []), p]
+    this.log(`The next unit ${this.player(p).name} plays this phase gains Shielded`, p)
+  }
   readyNextUnit(p: PlayerId, trait: string) {
     this.state.readyNext = [...(this.state.readyNext ?? []), { player: p, trait }]
     this.log(`The next ${trait} unit ${this.state.players[p].name} plays this phase enters play ready`, p)
@@ -2984,7 +3087,35 @@ export class Game {
   awaken(p: PlayerId, name: string) {
     this.state.awakened = [...(this.state.awakened ?? []), { player: p, name }]
     this.log(`${this.state.players[p].name} may play ${name} from their discard pile for free this phase`, p)
+  }  // "Can't be attacked for this phase" (Dooku, It Is Too Late)
+  untouchableThisPhase(unitId: string) {
+    this.state.effects.push({ unit: unitId, power: 0, hp: 0, until: 'phase', untouchable: true })
+    this.log(`${this.name(unitId)} can't be attacked for this phase`)
   }
+  // "The next time you use a "When Played" ability this phase, you may use that ability again."
+  whenPlayedAgainThisPhase(p: PlayerId) {
+    this.state.whenPlayedAgain = [...(this.state.whenPlayedAgain ?? []), p]
+  }
+  // "For this phase, you may play those cards from your discard pile for free." (Sifo-Dyas)
+  freeFromDiscardThisPhase(p: PlayerId, ids: string[]) {
+    this.state.freeDiscard = [...(this.state.freeDiscard ?? []), ...ids.map((id) => ({ player: p, id }))]
+  }
+  // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
+  playFromTheirDiscardThisPhase(p: PlayerId, id: string) {
+    this.state.foreignDiscard = [...(this.state.foreignDiscard ?? []), { player: p, id }]
+  }
+  // A card from a discard pile put into play as a resource, exhausted (Eeth Koth)
+  resourceFromDiscard(p: PlayerId, cardId: string) {
+    const player = this.state.players[p]
+    const card = player.discard.find((c) => c.id === cardId)
+    if (!card) return false
+    player.discard = player.discard.filter((c) => c !== card)
+    player.resources.push({ card, exhausted: true })
+    this.log(`${player.name} puts ${nameOf(this.state, card)} into play as a resource`, p)
+    trigger(this.state, p, 'whenYouResource')
+    return true
+  }
+
   // Defeated when the next regroup phase starts
   doom(unitId: string) {
     if (!this.state.doomed.includes(unitId)) this.state.doomed.push(unitId)

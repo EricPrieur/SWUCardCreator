@@ -1,0 +1,26 @@
+{
+  "id": "swu-LOF-167",
+  "frameId": "unit-aggression",
+  "name": "Saesee Tiin",
+  "subtitle": "Courageous Warrior",
+  "trait": "Force, Jedi, Republic",
+  "text": "[When Played:] If you have the initiative, deal 1 damage to each of up to 3 units.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "LOF",
+  "number": "167",
+  "rarity": "U",
+  "setName": "Legends of the Force",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-07-11",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-05"
+}
