@@ -153,7 +153,16 @@ def extract(kind, key):
     reached = np.isin(labels, art[art > 0])
     alpha = np.where(clear & ndimage.binary_dilation(reached, iterations=2), 0.0, 255.0)
     alpha[:, :][~clear] = 255
-    alpha[same_art] = 0
+    # Only the art the window reaches: where the Hyperspace art is as black as the Standard
+    # border (above the top bar, past the right edge) the two agree too, and that is border (the
+    # user, 2026-12-06: holes in the Heroism leader's top border let the art through)
+    # (the two print the same frame too: only where the Hyperspace master is see-through counts,
+    # or its bars would join the border to the window)
+    if hyper.exists():
+        same_art &= load(hyper, size)[..., 3] < 128
+    labels, _ = ndimage.label(same_art)
+    touching = np.unique(labels[max(y0 - 3, 0):y1 + 3, max(x0 - 3, 0):x1 + 3])
+    alpha[np.isin(labels, touching[touching > 0])] = 0
     frame[..., 3] = np.minimum(np.maximum(frame[..., 3], 0), alpha)
     # The Hyperspace master on top: its name, trait and text panels, icons and bars are the
     # Standard frame's too, clean; only the border around the art comes from the scans
