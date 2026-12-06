@@ -201,6 +201,37 @@ router.get('/games/:id', async (req, res) => {
     .catch(fail(res, 'game'))
 })
 
+// A game analyzed: { shadows: { [step]: action }, version } kept in its record, each person's
+// move with what the AI would have done there (Admin's Analyze game, worked out in the browser
+// and saved as it goes)
+const MAX_SHADOW = 4000
+router.put('/games/:id/shadows', async (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id)) return res.status(400).json({ error: 'Bad game id' })
+  const shadows = req.body?.shadows
+  const version = String(req.body?.version ?? '').slice(0, 120)
+  if (!shadows || typeof shadows !== 'object' || Array.isArray(shadows) || !version) return res.status(400).json({ error: 'Shadows and an AI version are needed' })
+  try {
+    const { rows } = await query(`SELECT record FROM ${SCHEMA}.games WHERE id = $1`, [id])
+    if (!rows.length) return res.status(404).json({ error: 'Game not found' })
+    const record = rows[0].record
+    let added = 0
+    for (const [key, action] of Object.entries(shadows)) {
+      const step = record.actions?.[Number(key)]
+      if (!step || !Number.isInteger(Number(key))) continue
+      if (!action || typeof action !== 'object' || typeof action.type !== 'string' || JSON.stringify(action).length > MAX_SHADOW) continue
+      step.shadow = action
+      added++
+    }
+    record.analyzed = { version, at: new Date().toISOString() }
+    const json = JSON.stringify(record)
+    await query(`UPDATE ${SCHEMA}.games SET record = $1::jsonb, bytes = $2 WHERE id = $3`, [json, json.length, id])
+    res.json({ added })
+  } catch (err) {
+    fail(res, 'shadows')(err)
+  }
+})
+
 // The games over that the stats count, and each side's how it went
 async function sidesOver(req) {
   const { rows } = await query(`SELECT winner, draw, sides, names FROM ${SCHEMA}.games ${and(gameFilter(req), OVER)} ORDER BY started_at`)

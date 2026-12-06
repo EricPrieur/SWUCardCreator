@@ -155,3 +155,52 @@ test('a room is opened, joined, played and left', async () => {
   }
   assert.fail('the end was not saved')
 })
+
+// The SWU tab's games online too (the user, 2026-12-05): its real SWU cards, its own room list
+test('an SWU room is opened, joined and played', async () => {
+  const { poolDefs } = await import('../sets.js')
+  const defs = await poolDefs('SWU')
+  const leader = defs.find((d) => d.id === 'swu-SKY-014').id
+  const base = defs.find((d) => d.type === 'base' && !d.id.endsWith('#back')).id
+  const units = defs.filter((d) => d.type === 'unit' && !d.token && d.cost <= 4).slice(0, 15).map((d) => d.id)
+  const deck = { leader, base, deck: [...units, ...units] }
+  const host = await call('POST', '/rooms', { deck, deckName: 'Rey', public: true, pool: 'SWU' })
+  assert.equal(host.status, 200)
+  const { id } = host.body
+  assert.deepEqual((await call('GET', '/rooms?pool=SWU')).body.rooms.map((r) => [r.id, r.pool]), [[id, 'SWU']])
+  assert.ok(!(await call('GET', '/rooms')).body.rooms.some((r) => r.id === id), "not in DUNE's list")
+  // A DUNE deck is no deck here
+  assert.equal((await call('POST', `/rooms/${id}/join`, { deck: deckList('rabban', loadDefs()) })).status, 400)
+  const guest = await call('POST', `/rooms/${id}/join`, { deck, deckName: 'Rey too' })
+  assert.equal(guest.status, 200)
+  const keys = [host.body.key, guest.body.key]
+  const seen = [follow(id, keys[0]), follow(id, keys[1])]
+  // Twenty moves, each the first the seat waited on may make, the next snapshot awaited
+  let views = await Promise.all(seen.map((s) => s.next('room', (r) => r.status === 'playing')))
+  let moves = 0
+  for (; moves < 20; moves++) {
+    const mover = views.findIndex((v) => v.view?.actions?.length)
+    assert.ok(mover >= 0, 'someone to move')
+    const action = views[mover].view.actions.find((a) => a.type !== 'concede') ?? views[mover].view.actions[0]
+    const done = await call('POST', `/rooms/${id}/act`, { key: keys[mover], action })
+    assert.equal(done.status, 200, JSON.stringify(done.body))
+    const logged = views.map((v) => v.view.log.length)
+    views = await Promise.all(seen.map((s, i) => s.next('room', (r) => r.view.log.length > logged[i] || r.status === 'over')))
+    if (views[0].status === 'over') break
+  }
+  assert.equal(moves, 20)
+  for (const s of seen) s.stop()
+  const { rows } = await pool.query(`SELECT pool, mode FROM dune.games WHERE sides->0->>'deck' = 'Rey'`)
+  assert.deepEqual(rows, [{ pool: 'SWU', mode: 'online' }])
+  // Analyzed in Admin: shadows saved into its record, an admin's only
+  const admin = (await call('POST', '/auth/login', { username: 'alice', password: 'longenough' })).body.token
+  const { rows: ids } = await pool.query(`SELECT id, record FROM dune.games WHERE sides->0->>'deck' = 'Rey'`)
+  const shadow = ids[0].record.actions[0].action
+  assert.equal((await call('PUT', `/admin/games/${ids[0].id}/shadows`, { shadows: { 0: shadow }, version: 'test' })).status, 401)
+  const saved = await call('PUT', `/admin/games/${ids[0].id}/shadows`, { shadows: { 0: shadow, 99999: shadow }, version: 'test AI' }, admin)
+  assert.deepEqual(saved.body, { added: 1 })
+  const { rows: after } = await pool.query(`SELECT record FROM dune.games WHERE id = $1`, [ids[0].id])
+  assert.deepEqual(after[0].record.actions[0].shadow, shadow)
+  assert.equal(after[0].record.analyzed.version, 'test AI')
+  await call('POST', `/rooms/${id}/leave`, { key: keys[1] })
+})

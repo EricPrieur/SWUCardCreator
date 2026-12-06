@@ -192,7 +192,7 @@ export async function loadCommunitySet(): Promise<SetCards> {
 }
 
 // Which cards a Simulator plays, and where its decks are: DUNE's, the community's, or the real SWU
-// cards of the SWU tab (no online games, no Sealed; games against the AI only)
+// cards of the SWU tab (no Sealed; online games since 2026-12-05)
 export type SimPool = 'DUNE' | 'community' | 'SWU'
 const poolKey = (pool: SimPool, key: string) => (pool === 'DUNE' ? key : `${key}.${pool}`)
 
@@ -876,17 +876,15 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
         <button type="button" role="tab" aria-selected={view === 'ai'} onClick={() => setView('ai')}>
           Play vs AI
         </button>
-        {pool !== 'SWU' && (
-          <button type="button" role="tab" aria-selected={view === 'online'} onClick={() => setView('online')}>
-            Online Game
-          </button>
-        )}
+        <button type="button" role="tab" aria-selected={view === 'online'} onClick={() => setView('online')}>
+          Online Game
+        </button>
       </div>
       {failed || !set ? (
         <div className="sim-menu-panel">
           <p>{failed || `Loading the ${community ? 'community' : pool === 'SWU' ? 'SWU' : SET} cards…`}</p>
         </div>
-      ) : view === 'online' && pool !== 'SWU' ? (
+      ) : view === 'online' ? (
         <>
           {setNames.length > 1 && <SetChoice names={setNames} off={setsOff} onToggle={toggleSet} />}
           <OnlineLobby account={account} set={playing!.set} decks={playing!.decks} invited={invited} onSeat={takeSeat} pool={pool} />
@@ -1183,13 +1181,13 @@ function OnlineLobby(props: {
   // The room a link invites to
   invited: string | null
   onSeat: (seat: OnlineSeat) => void
-  // Its rooms and games: DUNE's, or the community's
+  // Its rooms and games: DUNE's, the community's, or the SWU tab's
   pool: SimPool
 }) {
   const { account, set, decks, pool } = props
   const [deck, setDeck] = useState<Choice>(() => {
     try {
-      return (localStorage.getItem(ONLINE_DECK_KEY) as Choice | null) ?? 'random-generated'
+      return (localStorage.getItem(poolKey(pool, ONLINE_DECK_KEY)) as Choice | null) ?? 'random-generated'
     } catch {
       return 'random-generated'
     }
@@ -1197,7 +1195,7 @@ function OnlineLobby(props: {
   const chooseDeck = (choice: Choice) => {
     setDeck(choice)
     try {
-      localStorage.setItem(ONLINE_DECK_KEY, choice)
+      localStorage.setItem(poolKey(pool, ONLINE_DECK_KEY), choice)
     } catch {
       // Not remembered, then
     }

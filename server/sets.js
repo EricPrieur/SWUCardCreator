@@ -2,29 +2,31 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { cardDef } from './engine/cards.ts'
 
-// The DUNE set as the Simulator plays it, for the games the server runs (online games): the
-// cards exported to public/showcase/DUNE. On this computer they are read there; on Railway,
-// which has only the server, from the site, which has them as soon as they are pushed. Kept a
-// while, then read again, so an export is played without a restart.
-const localDir = fileURLToPath(new URL('../public/showcase/DUNE/', import.meta.url))
-const SET_URL = (process.env.SET_URL ?? 'https://ericprieur.github.io/SWUCardCreator/showcase/DUNE/').replace(/\/?$/, '/')
+// The sets as the Simulator plays them, for the games the server runs (online games): DUNE's
+// cards exported to public/showcase/DUNE, and the SWU tab's real cards in public/showcase/SWU. On
+// this computer they are read there; on Railway, which has only the server, from the site, which
+// has them as soon as they are pushed. Kept a while, then read again, so an export is played
+// without a restart.
+const SITE = (process.env.SET_URL ?? 'https://ericprieur.github.io/SWUCardCreator/showcase/DUNE/').replace(/\/?$/, '/').replace(/DUNE\/$/, '')
+const localDir = (folder) => fileURLToPath(new URL(`../public/showcase/${folder}/`, import.meta.url))
 const KEEP_FOR = 10 * 60 * 1000
 
-let kept = null
-let loading = null
+const kept = new Map()
+const loading = new Map()
 
-async function readFile(name) {
-  if (existsSync(localDir + 'showcase.json')) return JSON.parse(readFileSync(localDir + name, 'utf8'))
-  const res = await fetch(SET_URL + encodeURIComponent(name), { cache: 'no-cache' })
-  if (!res.ok) throw new Error(`${name}: ${res.status}`)
+async function readFile(folder, name) {
+  const dir = localDir(folder)
+  if (existsSync(dir + 'showcase.json')) return JSON.parse(readFileSync(dir + name, 'utf8'))
+  const res = await fetch(`${SITE}${folder}/${encodeURIComponent(name)}`, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`${folder}/${name}: ${res.status}`)
   return res.json()
 }
 
 // Each card's definition, a two-sided base's back as a card of its own (id#back), as in the
 // Simulator
-async function load() {
-  const list = (await readFile('showcase.json')).cards
-  const cards = await Promise.all(list.map((entry) => readFile(`${entry.image}.json`).catch(() => null)))
+async function load(folder) {
+  const list = (await readFile(folder, 'showcase.json')).cards
+  const cards = await Promise.all(list.map((entry) => readFile(folder, `${entry.image}.json`).catch(() => null)))
   const defs = []
   for (const card of cards) {
     const def = card && cardDef(card)
@@ -36,32 +38,37 @@ async function load() {
   return defs
 }
 
-// The cards a game of a pool plays: DUNE's, or the community's with DUNE's
-export const POOLS = ['DUNE', 'community']
-export const poolOf = (value) => (value === 'community' ? 'community' : 'DUNE')
-// A saved game's: also SWU, the SWU tab's games against the AI (real SWU cards, played in the
-// browser: no online rooms), kept to study them (tools/stored-games.ts)
-export const gamePoolOf = (value) => (value === 'SWU' ? 'SWU' : poolOf(value))
+// The cards a game of a pool plays: DUNE's, the community's with DUNE's, or the SWU tab's real
+// SWU cards (the user, 2026-12-05: online play for all three)
+export const POOLS = ['DUNE', 'community', 'SWU']
+export const poolOf = (value) => (value === 'community' || value === 'SWU' ? value : 'DUNE')
+// A saved game's pool: the same
+export const gamePoolOf = poolOf
 export async function poolDefs(pool) {
+  if (pool === 'SWU') return folderDefs('SWU')
   if (pool !== 'community') return setDefs()
   const { communityDefs } = await import('./community.js')
   const [dune, community] = await Promise.all([setDefs().catch(() => []), communityDefs()])
   return [...dune, ...community]
 }
 
-export async function setDefs() {
-  if (kept && Date.now() - kept.at < KEEP_FOR) return kept.defs
-  loading ??= load()
-    .then((defs) => {
-      kept = { defs, at: Date.now() }
-      return defs
-    })
-    .finally(() => {
-      loading = null
-    })
+export const setDefs = () => folderDefs('DUNE')
+function folderDefs(folder) {
+  const now = kept.get(folder)
+  if (now && Date.now() - now.at < KEEP_FOR) return Promise.resolve(now.defs)
+  if (!loading.has(folder))
+    loading.set(
+      folder,
+      load(folder)
+        .then((defs) => {
+          kept.set(folder, { defs, at: Date.now() })
+          return defs
+        })
+        .finally(() => loading.delete(folder)),
+    )
   // A read that fails keeps the cards read before, when there are some
-  return loading.catch((err) => {
-    if (kept) return kept.defs
+  return loading.get(folder).catch((err) => {
+    if (kept.has(folder)) return kept.get(folder).defs
     throw err
   })
 }

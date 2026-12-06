@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, type Session } from './api'
 import { describe } from '../server/engine/describe.ts'
 import { replay, sameMove, type GameRecord, type Step } from '../server/engine/record.ts'
+import type { Action, CardDef, GameState } from '../server/engine/types.ts'
 
 // The Admin panel's tabs about the Simulator's games, as on The Chrome Grid: what is being
 // played (Stats), each game (Games), the leaders and decks played (Decks) and each card (Cards)
@@ -254,12 +255,16 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
   // Only the person's moves the AI would have made otherwise (and the flags)
   const [differs, setDiffers] = useState(false)
   const game = data?.game
+  // The cards the game is replayed with, and a count that replays it again once shadows are added
+  const cards = useRef<CardDef[] | null>(null)
+  const [shadowed, setShadowed] = useState(0)
   useEffect(() => {
     if (!game) return
     let gone = false
     import('./Simulator').then(async ({ loadSet, loadCommunitySet }) => {
       // Played with the community's cards, or the SWU tab's: replayed with them
       const set = await (game.pool === 'community' ? loadCommunitySet() : loadSet(game.pool === 'SWU' ? 'SWU' : undefined))
+      cards.current = set.defs
       const list: Move[] = []
       let logged = 0
       let broke: string | undefined
@@ -289,7 +294,66 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
     return () => {
       gone = true
     }
-  }, [game])
+  }, [game, shadowed])
+
+  // Analyze game (the user, 2026-12-05): the shadows a game lacks (an online game's, an older
+  // one's), worked out here with the AI as it is today: each person's move, what the AI would
+  // have done in that spot. A move at a time, saved every few, so leaving keeps what is done.
+  const [analysis, setAnalysis] = useState<{ done: number; total: number; error?: string } | null>(null)
+  const leaving = useRef(false)
+  // Set again on mounting: React's dev mode mounts twice
+  useEffect(() => {
+    leaving.current = false
+    return () => {
+      leaving.current = true
+    }
+  }, [])
+  const person = (p: number) => game?.record.players[p]?.kind === 'human'
+  const unshadowed = game ? game.record.actions.filter((step) => person(step.p) && !step.shadow).length : 0
+  const analyze = async () => {
+    if (!game || !cards.current || analysis) return
+    const { chooseAction, AI_VERSION } = await import('../server/engine/ai.ts')
+    const record = game.record
+    // Each person's spot still unshadowed, as the replay passes it (up to where a replay breaks)
+    const spots: [number, GameState][] = []
+    try {
+      replay(record, cards.current, undefined, (state, step, i) => {
+        if (person(step.p) && !step.shadow) spots.push([i, state])
+      })
+    } catch {
+      // The rest can't be replayed: analyzed up to there
+    }
+    let batch: Record<number, Action> = {}
+    const save = async () => {
+      if (!Object.keys(batch).length) return
+      const sending = batch
+      batch = {}
+      await api(`/api/admin/games/${game.id}/shadows`, { method: 'PUT', token: props.session.token, body: { shadows: sending, version: AI_VERSION } })
+      for (const [i, action] of Object.entries(sending)) record.actions[Number(i)].shadow = action
+      record.analyzed = { version: AI_VERSION, at: new Date().toISOString() }
+      if (!leaving.current) setShadowed((n) => n + 1)
+    }
+    setAnalysis({ done: 0, total: spots.length })
+    try {
+      for (let n = 0; n < spots.length && !leaving.current; n++) {
+        // A breath between moves, so the page keeps answering
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        const [i, state] = spots[n]
+        try {
+          const action = chooseAction(structuredClone(state), record.actions[i].p)
+          if (action) batch[i] = action
+        } catch {
+          // Not shadowed, then
+        }
+        if (!leaving.current) setAnalysis({ done: n + 1, total: spots.length })
+        if (Object.keys(batch).length >= 10) await save()
+      }
+      await save()
+      if (!leaving.current) setAnalysis(null)
+    } catch (err) {
+      if (!leaving.current) setAnalysis((now) => now && { ...now, error: (err as Error).message })
+    }
+  }
 
   const download = () => {
     if (!game) return
@@ -310,6 +374,17 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
         {game && (
           <button className="chip" type="button" onClick={download} title="The record, to replay with the server's game tools">
             Download record
+          </button>
+        )}
+        {game && moves && (unshadowed > 0 || analysis) && (
+          <button
+            className="chip"
+            type="button"
+            disabled={!!analysis && !analysis.error}
+            onClick={analyze}
+            title="Works out what the AI would have done at each person's move it has no shadow for (online games, older ones), with the AI as it is today, and saves it with the game"
+          >
+            {analysis && !analysis.error ? `Analyzing move ${analysis.done} of ${analysis.total}…` : `Analyze game (${unshadowed} moves)`}
           </button>
         )}
       </div>
@@ -362,13 +437,29 @@ function GameView(props: { session: Session; id: number; onBack: () => void }) {
                   The replay stopped at move {moves.list.length}: {moves.broke}. A card may have changed since this game.
                 </p>
               )}
+              {analysis?.error && <p className="account-error">The analysis stopped: {analysis.error}. Analyze again to go on.</p>}
               {(() => {
                 const shadowed = moves.list.filter((m) => m.step.shadow)
                 if (!shadowed.length) return null
-                const agreed = shadowed.filter((m) => !m.shadow).length
+                // Each person's agreement with the AI: two in an online game or Hot Seat
+                const players = [0, 1]
+                  .map((p) => {
+                    const theirs = shadowed.filter((m) => m.step.p === p)
+                    return { who: theirs[0]?.who ?? `Player ${p + 1}`, total: theirs.length, agreed: theirs.filter((m) => !m.shadow).length }
+                  })
+                  .filter((x) => x.total)
+                const pct = (x: { agreed: number; total: number }) => Math.round((100 * x.agreed) / x.total)
+                const analyzed = game.record.analyzed
                 return (
                   <p className="account-note">
-                    Shadowed: the AI would have made the same move {agreed} of {shadowed.length} times ({Math.round((100 * agreed) / shadowed.length)}%).{' '}
+                    {players.length === 1
+                      ? `Shadowed: the AI would have made the same move ${players[0].agreed} of ${players[0].total} times (${pct(players[0])}%).`
+                      : `Shadowed: the same move as the AI, ${players.map((x) => `${x.who} ${pct(x)}% (${x.agreed} of ${x.total})`).join(', ')}.`}{' '}
+                    {analyzed && (
+                      <span className="dim">
+                        Analyzed with AI {analyzed.version}, {when(analyzed.at)}.{' '}
+                      </span>
+                    )}
                     <label>
                       <input type="checkbox" checked={differs} onChange={(event) => setDiffers(event.target.checked)} /> Only where it differs
                     </label>

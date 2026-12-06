@@ -23,6 +23,9 @@ export type GameRecord = {
   chooser?: PlayerId
   // Moves flagged by the player with a comment, for the AI's review (the user, 2026-12-04)
   flags?: Flag[]
+  // Shadows worked out afterwards, in Admin's Analyze game (online games, older ones): with which
+  // AI, and when (the user, 2026-12-05)
+  analyzed?: { version: string; at: string }
 }
 // A position flagged: at which step (before actions[step]), the round, the seat waited on, the
 // comment, and what the AI suggested there (Hot Seat), as an action and in words
