@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-007",
+  "frameId": "leader-command-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Might of the Empire",
+  "trait": "Force, Imperial, Sith",
+  "text": "Friendly units that cost 3 or more gain [Raid 1].",
+  "backText": "[Raid 1]\nOther friendly units that cost 3 or more gain [Raid 1].",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "007",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

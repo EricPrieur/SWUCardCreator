@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-010",
+  "frameId": "leader-command-heroism",
+  "name": "Tarfful",
+  "subtitle": "Fighting from the Shadowlands",
+  "trait": "Rebel, Wookiee",
+  "text": "[Action [[2], Arrow, discard a card from your hand]:] Create a Beast token.",
+  "backText": "[Sentinel]\n[On Attack:] You may pay [1]. If you do, create a Beast token.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "010",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

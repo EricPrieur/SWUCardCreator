@@ -425,25 +425,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-034",
-      "image": "Wicket - Yub Nub!",
-      "name": "Wicket",
-      "subtitle": "Yub Nub!",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Aggression",
-        "Heroism"
-      ],
-      "cost": 1,
-      "traits": [
-        "Ewok"
-      ],
-      "text": "saboteur\nthis unit can't attack bases.",
-      "set": "ASH",
-      "number": "034",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -494,9 +475,28 @@
           "image": "art/P26-274.webp"
         }
       ],
+      "id": "swu-ASH-034",
+      "image": "Wicket - Yub Nub!",
+      "name": "Wicket",
+      "subtitle": "Yub Nub!",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "saboteur\nthis unit can't attack bases.",
+      "set": "ASH",
+      "number": "034",
+      "arena": "Ground",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-040",
@@ -557,6 +557,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "043",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-043.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "307",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Corona Four - Justice for Alderaan.jpg"
+        }
+      ],
       "id": "swu-ASH-043",
       "image": "Corona Four - Justice for Alderaan",
       "name": "Corona Four",
@@ -577,28 +595,10 @@
       "set": "ASH",
       "number": "043",
       "arena": "Space",
-      "premier": true,
-      "arts": [
-        {
-          "set": "ASH",
-          "number": "043",
-          "variant": "Normal",
-          "setName": "Ashes of the Empire",
-          "released": "2026-07-17",
-          "image": "art/ASH-043.webp"
-        },
-        {
-          "set": "ASH",
-          "number": "307",
-          "variant": "Hyperspace",
-          "setName": "Ashes of the Empire",
-          "released": "2026-07-17",
-          "image": "Corona Four - Justice for Alderaan.jpg"
-        }
-      ],
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-048",
@@ -865,24 +865,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-062",
-      "image": "The Mandalorian - Devoted Rescuer",
-      "name": "The Mandalorian",
-      "subtitle": "Devoted Rescuer",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Mandalorian"
-      ],
-      "text": "shielded\nif damage would be dealt to another friendly unit, you may defeat a shield token on this unit. if you do, prevent that damage.",
-      "set": "ASH",
-      "number": "062",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -925,9 +907,27 @@
           "image": "art/P26-191.webp"
         }
       ],
+      "id": "swu-ASH-062",
+      "image": "The Mandalorian - Devoted Rescuer",
+      "name": "The Mandalorian",
+      "subtitle": "Devoted Rescuer",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "shielded\nif damage would be dealt to another friendly unit, you may defeat a shield token on this unit. if you do, prevent that damage.",
+      "set": "ASH",
+      "number": "062",
+      "arena": "Ground",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-065",
@@ -1269,25 +1269,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-112",
-      "image": "Luke Skywalker - Answering the Call",
-      "name": "Luke Skywalker",
-      "subtitle": "Answering the Call",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Heroism"
-      ],
-      "cost": 6,
-      "traits": [
-        "Force",
-        "Jedi"
-      ],
-      "text": "restore 1\nwhen played: if you control at least 4 units, deal 3 damage to each enemy unit.",
-      "set": "ASH",
-      "number": "112",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -1354,9 +1335,28 @@
           "image": "art/P26-188.webp"
         }
       ],
+      "id": "swu-ASH-112",
+      "image": "Luke Skywalker - Answering the Call",
+      "name": "Luke Skywalker",
+      "subtitle": "Answering the Call",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "restore 1\nwhen played: if you control at least 4 units, deal 3 damage to each enemy unit.",
+      "set": "ASH",
+      "number": "112",
+      "arena": "Ground",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-114",
@@ -1559,6 +1559,47 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-124",
+      "image": "Protectorate Fighter",
+      "name": "Protectorate Fighter",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: if you control a unique unit, create a mandalorian token.",
+      "set": "ASH",
+      "number": "124",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "124",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-124.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "388",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Protectorate Fighter.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-133",
@@ -1961,22 +2002,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-163",
-      "image": "Reckless Sacrifice",
-      "name": "Reckless Sacrifice",
-      "type": "Event",
-      "aspects": [
-        "Aggression",
-        "Heroism"
-      ],
-      "cost": 2,
-      "traits": [
-        "Gambit"
-      ],
-      "text": "discard a unit from your hand. deal 5 damage to a unit that costs more than the discarded card.",
-      "set": "ASH",
-      "number": "163",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -1995,28 +2020,27 @@
           "image": "Reckless Sacrifice.jpg"
         }
       ],
-      "setName": "Ashes of the Empire",
-      "released": "2026-07-17",
-      "block": "B"
-    },
-    {
-      "id": "swu-ASH-168",
-      "image": "Migs Mayfeld - How About a Toast",
-      "name": "Migs Mayfeld",
-      "subtitle": "How About a Toast?",
-      "type": "Unit",
+      "id": "swu-ASH-163",
+      "image": "Reckless Sacrifice",
+      "name": "Reckless Sacrifice",
+      "type": "Event",
       "aspects": [
-        "Aggression"
+        "Aggression",
+        "Heroism"
       ],
       "cost": 2,
       "traits": [
-        "Fringe"
+        "Gambit"
       ],
-      "text": "support\non attack: deal 1 damage to the defending unit. if this unit is upgraded, deal 2 damage to the defending unit instead.",
+      "text": "discard a unit from your hand. deal 5 damage to a unit that costs more than the discarded card.",
       "set": "ASH",
-      "number": "168",
-      "arena": "Ground",
-      "premier": true,
+      "number": "163",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "ASH",
@@ -2035,9 +2059,26 @@
           "image": "Migs Mayfeld - How About a Toast.jpg"
         }
       ],
+      "id": "swu-ASH-168",
+      "image": "Migs Mayfeld - How About a Toast",
+      "name": "Migs Mayfeld",
+      "subtitle": "How About a Toast?",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "support\non attack: deal 1 damage to the defending unit. if this unit is upgraded, deal 2 damage to the defending unit instead.",
+      "set": "ASH",
+      "number": "168",
+      "arena": "Ground",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-179",
@@ -2097,22 +2138,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-183",
-      "image": "Whistling Birds",
-      "name": "Whistling Birds",
-      "type": "Upgrade",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 3,
-      "traits": [
-        "Item",
-        "Weapon"
-      ],
-      "text": "attach to a non-vehicle unit.\nattached unit gains: \"when attack ends: if this unit dealt combat damage to an opponent's base, deal 2 damage to each unit that opponent controls in this unit's arena.\"",
-      "set": "ASH",
-      "number": "183",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -2139,9 +2164,25 @@
           "image": "art/ASH-807.webp"
         }
       ],
+      "id": "swu-ASH-183",
+      "image": "Whistling Birds",
+      "name": "Whistling Birds",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Item",
+        "Weapon"
+      ],
+      "text": "attach to a non-vehicle unit.\nattached unit gains: \"when attack ends: if this unit dealt combat damage to an opponent's base, deal 2 damage to each unit that opponent controls in this unit's arena.\"",
+      "set": "ASH",
+      "number": "183",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-192",
@@ -2311,25 +2352,6 @@
       "block": "B"
     },
     {
-      "id": "swu-ASH-206",
-      "image": "Kelleran Beq - Where are the Others",
-      "name": "Kelleran Beq",
-      "subtitle": "Where are the Others?",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Force",
-        "Jedi"
-      ],
-      "text": "ambush\nthis unit gets +1/+0 for each other unit with 0 power.",
-      "set": "ASH",
-      "number": "206",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "ASH",
@@ -2348,9 +2370,28 @@
           "image": "Kelleran Beq - Where are the Others.jpg"
         }
       ],
+      "id": "swu-ASH-206",
+      "image": "Kelleran Beq - Where are the Others",
+      "name": "Kelleran Beq",
+      "subtitle": "Where are the Others?",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi"
+      ],
+      "text": "ambush\nthis unit gets +1/+0 for each other unit with 0 power.",
+      "set": "ASH",
+      "number": "206",
+      "arena": "Ground",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-207",
@@ -2824,6 +2865,113 @@
       ]
     },
     {
+      "id": "swu-HMW-001",
+      "image": "Asajj Ventress - No Time For Regret",
+      "back": "Asajj Ventress - No Time For Regret (unit)",
+      "name": "Asajj Ventress",
+      "subtitle": "No Time For Regret",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Night"
+      ],
+      "text": "action arrow : attack with a unit. for this attack, replace any raid it has or gains with restore, or vice versa.",
+      "set": "HMW",
+      "number": "001",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "001",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-001.webp",
+          "back": "art/HMW-001 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "273",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Asajj Ventress - No Time For Regret.jpg",
+          "back": "Asajj Ventress - No Time For Regret (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "783",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-783.webp",
+          "back": "art/HMW-783 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-002",
+      "image": "Maz Kanata - Eclectic Pirate Queen",
+      "back": "Maz Kanata - Eclectic Pirate Queen (unit)",
+      "name": "Maz Kanata",
+      "subtitle": "Eclectic Pirate Queen",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow: play a fringe or underworld unit from your hand. if costs 1 less. give a weakness token to it.",
+      "set": "HMW",
+      "number": "002",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "002",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-002.webp",
+          "back": "art/HMW-002 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "274",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Maz Kanata - Eclectic Pirate Queen.jpg",
+          "back": "Maz Kanata - Eclectic Pirate Queen (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "784",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-784.webp",
+          "back": "art/HMW-784 back.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-HMW-003",
       "image": "Doctor Hemlock - Emotion Has No Place Here",
       "back": "Doctor Hemlock - Emotion Has No Place Here (unit)",
@@ -2876,6 +3024,383 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-004",
+      "image": "Grand Moff Tarkin - Tyrant of the Outer Rim",
+      "back": "Grand Moff Tarkin - Tyrant of the Outer Rim (unit)",
+      "name": "Grand Moff Tarkin",
+      "subtitle": "Tyrant of the Outer Rim",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 9,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "ignore the aspect penalties on upgrades with fortify you play.",
+      "set": "HMW",
+      "number": "004",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "004",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-004.webp",
+          "back": "art/HMW-004 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "276",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Grand Moff Tarkin - Tyrant of the Outer Rim.jpg",
+          "back": "Grand Moff Tarkin - Tyrant of the Outer Rim (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "786",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-786.webp",
+          "back": "art/HMW-786 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-005",
+      "image": "Jar Jar Binks - Bombad General",
+      "back": "Jar Jar Binks - Bombad General (unit)",
+      "name": "Jar Jar Binks",
+      "subtitle": "Bombad General",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Gungan"
+      ],
+      "text": "action 1, arrow: if you gave a token upgrade to a unit this phase, deal 1 damage to a unit and heal 1 damage from a base.",
+      "set": "HMW",
+      "number": "005",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "005",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-005.webp",
+          "back": "art/HMW-005 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "277",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Jar Jar Binks - Bombad General.jpg",
+          "back": "Jar Jar Binks - Bombad General (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "787",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-787.webp",
+          "back": "art/HMW-787 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-006",
+      "image": "Omega - Close Your Eyes and Focus",
+      "back": "Omega - Close Your Eyes and Focus (unit)",
+      "name": "Omega",
+      "subtitle": "Close Your Eyes and Focus",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Clone"
+      ],
+      "text": "action 1, arrow: attack with a heroism unit. it gains grit for this attack.",
+      "set": "HMW",
+      "number": "006",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "006",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-006.webp",
+          "back": "art/HMW-006 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "278",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Omega - Close Your Eyes and Focus.jpg",
+          "back": "Omega - Close Your Eyes and Focus (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "788",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-788.webp",
+          "back": "art/HMW-788 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-007",
+      "image": "Darth Vader - Might of the Empire",
+      "back": "Darth Vader - Might of the Empire (unit)",
+      "name": "Darth Vader",
+      "subtitle": "Might of the Empire",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith"
+      ],
+      "text": "friendly units that cost 3 or more gain raid 1.",
+      "set": "HMW",
+      "number": "007",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "007",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-007.webp",
+          "back": "art/HMW-007 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "279",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Darth Vader - Might of the Empire.jpg",
+          "back": "Darth Vader - Might of the Empire (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "789",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-789.webp",
+          "back": "art/HMW-789 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-008",
+      "image": "General Grievous - Separatist Warlord",
+      "back": "General Grievous - Separatist Warlord (unit)",
+      "name": "General Grievous",
+      "subtitle": "Separatist Warlord",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "action arrow: play 2 units from your hand.",
+      "set": "HMW",
+      "number": "008",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "008",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-008.webp",
+          "back": "art/HMW-008 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "280",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "General Grievous - Separatist Warlord.jpg",
+          "back": "General Grievous - Separatist Warlord (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "790",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-790.webp",
+          "back": "art/HMW-790 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-009",
+      "image": "Chewbacca - Relentless Rebel",
+      "back": "Chewbacca - Relentless Rebel (unit)",
+      "name": "Chewbacca",
+      "subtitle": "Relentless Rebel",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Wookiee"
+      ],
+      "text": "action 2, arrow: attack with a unit, even if it's exhausted. it can't attack bases for this attack.",
+      "set": "HMW",
+      "number": "009",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "009",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-009.webp",
+          "back": "art/HMW-009 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "281",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Chewbacca - Relentless Rebel.jpg",
+          "back": "Chewbacca - Relentless Rebel (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "791",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-791.webp",
+          "back": "art/HMW-791 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-010",
+      "image": "Tarfful - Fighting from the Shadowlands",
+      "back": "Tarfful - Fighting from the Shadowlands (unit)",
+      "name": "Tarfful",
+      "subtitle": "Fighting from the Shadowlands",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel",
+        "Wookiee"
+      ],
+      "text": "action 2, arrow, discard a card from your hand: create a beast token.",
+      "set": "HMW",
+      "number": "010",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "010",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-010.webp",
+          "back": "art/HMW-010 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "282",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Tarfful - Fighting from the Shadowlands.jpg",
+          "back": "Tarfful - Fighting from the Shadowlands (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "792",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-792.webp",
+          "back": "art/HMW-792 back.webp"
+        }
+      ]
     },
     {
       "id": "swu-HMW-011",
@@ -2932,25 +3457,113 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-014",
-      "image": "Wicket - Few Greater Battles to Fight",
-      "back": "Wicket - Few Greater Battles to Fight (unit)",
-      "name": "Wicket",
-      "subtitle": "Few Greater Battles to Fight",
+      "id": "swu-HMW-012",
+      "image": "Poggle the Lesser - Let the Executions Begin",
+      "back": "Poggle the Lesser - Let the Executions Begin (unit)",
+      "name": "Poggle the Lesser",
+      "subtitle": "Let the Executions Begin",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "action 1, arrow: ready a friendly creature unit and deal 1 damage to it.",
+      "set": "HMW",
+      "number": "012",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "012",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-012.webp",
+          "back": "art/HMW-012 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "284",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Poggle the Lesser - Let the Executions Begin.jpg",
+          "back": "Poggle the Lesser - Let the Executions Begin (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "794",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-794.webp",
+          "back": "art/HMW-794 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-013",
+      "image": "Cham Syndulla - Hammer of Ryloth",
+      "back": "Cham Syndulla - Hammer of Ryloth (unit)",
+      "name": "Cham Syndulla",
+      "subtitle": "Hammer of Ryloth",
       "type": "Leader",
       "aspects": [
         "Aggression",
         "Heroism"
       ],
-      "cost": 4,
+      "cost": 6,
       "traits": [
-        "Ewok"
+        "Twi'lek"
       ],
-      "text": "when a friendly unit attacks a unit that costs more than it: you may exhaust this leader. if you do, draw a card.",
+      "text": "when non-combat damage is dealt to a friendly unit or base: you may exhaust this leader. if you do, deal 1 damage to an enemy unit or base.",
       "set": "HMW",
-      "number": "014",
+      "number": "013",
       "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
       "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "013",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-013.webp",
+          "back": "art/HMW-013 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "285",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Cham Syndulla - Hammer of Ryloth.jpg",
+          "back": "Cham Syndulla - Hammer of Ryloth (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "795",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-795.webp",
+          "back": "art/HMW-795 back.webp"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -2980,25 +3593,244 @@
           "back": "art/HMW-796 back.webp"
         }
       ],
+      "id": "swu-HMW-014",
+      "image": "Wicket - Few Greater Battles to Fight",
+      "back": "Wicket - Few Greater Battles to Fight (unit)",
+      "name": "Wicket",
+      "subtitle": "Few Greater Battles to Fight",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "when a friendly unit attacks a unit that costs more than it: you may exhaust this leader. if you do, draw a card.",
+      "set": "HMW",
+      "number": "014",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
-      "id": "swu-HMW-019",
-      "image": "Dune Sea",
-      "name": "Dune Sea",
-      "type": "Base",
+      "id": "swu-HMW-015",
+      "image": "Bossk - Cruel Hunter",
+      "back": "Bossk - Cruel Hunter (unit)",
+      "name": "Bossk",
+      "subtitle": "Cruel Hunter",
+      "type": "Leader",
       "aspects": [
-        "Vigilance"
+        "Cunning",
+        "Villainy"
       ],
+      "cost": 5,
       "traits": [
-        "Tatooine"
+        "Underworld",
+        "Bounty Hunter"
       ],
-      "text": "",
+      "text": "action arrow: heal 1 damage from a damaged enemy unit and give a weakness token to it.",
       "set": "HMW",
-      "number": "019",
+      "number": "015",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
       "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "015",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-015.webp",
+          "back": "art/HMW-015 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "287",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Bossk - Cruel Hunter.jpg",
+          "back": "Bossk - Cruel Hunter (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "797",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-797.webp",
+          "back": "art/HMW-797 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-016",
+      "image": "Maul - Old Master",
+      "back": "Maul - Old Master (unit)",
+      "name": "Maul",
+      "subtitle": "Old Master",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Fringe"
+      ],
+      "text": "action arrow : play a unit from your hand. it costs 1 less. then, defeat it.",
+      "set": "HMW",
+      "number": "016",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "016",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-016.webp",
+          "back": "art/HMW-016 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "288",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Maul - Old Master.jpg",
+          "back": "Maul - Old Master (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "798",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-798.webp",
+          "back": "art/HMW-798 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-017",
+      "image": "Osha - Haunted By Her Past",
+      "back": "Osha - Haunted By Her Past (unit)",
+      "name": "Osha",
+      "subtitle": "Haunted By Her Past",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force"
+      ],
+      "text": "action arrow: if a friendly heroism unit was defeated this phase, play a villainy unit from your resources, ignoring its villainy aspect penalties. if you do so, you may resource a card from your hand.",
+      "set": "HMW",
+      "number": "017",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "017",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-017.webp",
+          "back": "art/HMW-017 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "289",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Osha - Haunted By Her Past.jpg",
+          "back": "Osha - Haunted By Her Past (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "799",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-799.webp",
+          "back": "art/HMW-799 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-018",
+      "image": "The Warrior - Deft Duelist",
+      "back": "The Warrior - Deft Duelist (unit)",
+      "name": "The Warrior",
+      "subtitle": "Deft Duelist",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Tusken"
+      ],
+      "text": "action 1, arrow: play a unit with 3 or less power from your hand and give it ambush for this phase.",
+      "set": "HMW",
+      "number": "018",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "018",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-018.webp",
+          "back": "art/HMW-018 back.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "290",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "The Warrior - Deft Duelist.jpg",
+          "back": "The Warrior - Deft Duelist (unit).jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "800",
+          "variant": "Showcase",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-800.webp",
+          "back": "art/HMW-800 back.webp"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -3017,9 +3849,23 @@
           "image": "Dune Sea.jpg"
         }
       ],
+      "id": "swu-HMW-019",
+      "image": "Dune Sea",
+      "name": "Dune Sea",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Tatooine"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "019",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-020",
@@ -3096,6 +3942,67 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-022",
+      "image": "Shield Generator Complex",
+      "name": "Shield Generator Complex",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Endor"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "022",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "022",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-022.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "294",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-294.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "020",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-020.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "282",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Shield Generator Complex.jpg"
+        },
+        {
+          "set": "P25",
+          "number": "97",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-97.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-HMW-023",
       "image": "Bright Tree Village",
       "name": "Bright Tree Village",
@@ -3168,6 +4075,104 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-025",
+      "image": "Theed Palace",
+      "name": "Theed Palace",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Naboo"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "025",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "025",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-025.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "297",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-297.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "023",
+          "variant": "Normal",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "art/JTL-023.webp"
+        },
+        {
+          "set": "JTL",
+          "number": "285",
+          "variant": "Hyperspace",
+          "setName": "Jump to Lightspeed",
+          "released": "2025-03-14",
+          "image": "Theed Palace.jpg"
+        },
+        {
+          "set": "P25",
+          "number": "98",
+          "variant": "Special",
+          "setName": "2025 Promos",
+          "released": "2025-03-14",
+          "image": "art/P25-98.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-026",
+      "image": "Tusken Camp",
+      "name": "Tusken Camp",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Tatooine"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "026",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "026",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-026.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "298",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Tusken Camp.jpg"
+        }
+      ]
     },
     {
       "id": "swu-HMW-027",
@@ -3318,6 +4323,80 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-031",
+      "image": "Kyyyalstaad Swamp",
+      "name": "Kyyyalstaad Swamp",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Kashyyyk"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "031",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "031",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-031.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "303",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Kyyyalstaad Swamp.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-033",
+      "image": "Otoh Gunga",
+      "name": "Otoh Gunga",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Naboo"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "033",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "033",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-033.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "305",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Otoh Gunga.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-HMW-034",
       "image": "Research Station 9",
       "name": "Research Station 9",
@@ -3440,6 +4519,45 @@
       ]
     },
     {
+      "id": "swu-HMW-037",
+      "image": "Bacta Tank",
+      "name": "Bacta Tank",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nwhen played: heal up to 3 damage from a non-vehicle unit.\naction defeat this upgrade: put a non-vehicle unit from your discard pile on top of your deck.",
+      "set": "HMW",
+      "number": "037",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "037",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-037.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "309",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Bacta Tank.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-HMW-038",
       "image": "Bestial Bond",
       "name": "Bestial Bond",
@@ -3477,6 +4595,150 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-039",
+      "image": "Mother Talzin - Pledged to the Sisterhood",
+      "name": "Mother Talzin",
+      "subtitle": "Pledged to the Sisterhood",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Night"
+      ],
+      "text": "raid 1\neach other friendly unit gains restore 1.",
+      "set": "HMW",
+      "number": "039",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "039",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-039.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "311",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Mother Talzin - Pledged to the Sisterhood.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "840",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-840.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-040",
+      "image": "Talzin's Shuttle - Mysterious Arrival",
+      "name": "Talzin's Shuttle",
+      "subtitle": "Mysterious Arrival",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Night",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "raid 1\nwhen played: if an opponent played 2 or more cards this phase, you may give 2 weakness tokens to a unit.",
+      "set": "HMW",
+      "number": "040",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "040",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-040.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "312",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Talzin's Shuttle - Mysterious Arrival.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-041",
+      "image": "Keeper of Skara Nal - Awoken",
+      "name": "Keeper of Skara Nal",
+      "subtitle": "Awoken",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Droid",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "restore 2\non attack: you may discard 2 cards named keeper of skara nal from your hand. if you do, this unit gets +15/+0 and gains overwhelm for this attack.",
+      "set": "HMW",
+      "number": "041",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "041",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-041.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "313",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Keeper of Skara Nal - Awoken.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "822",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-822.webp"
+        }
+      ]
     },
     {
       "id": "swu-HMW-042",
@@ -3618,24 +4880,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-045",
-      "image": "Logray - Bright Tree Shaman",
-      "name": "Logray",
-      "subtitle": "Bright Tree Shaman",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Aggression"
-      ],
-      "cost": 2,
-      "traits": [
-        "Ewok"
-      ],
-      "text": "when another friendly unit that costs 3 or less is dealt damage: you may deal 1 damage to an enemy unit.",
-      "set": "HMW",
-      "number": "045",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -3662,9 +4906,27 @@
           "image": "art/HMW-801.webp"
         }
       ],
+      "id": "swu-HMW-045",
+      "image": "Logray - Bright Tree Shaman",
+      "name": "Logray",
+      "subtitle": "Bright Tree Shaman",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "when another friendly unit that costs 3 or less is dealt damage: you may deal 1 damage to an enemy unit.",
+      "set": "HMW",
+      "number": "045",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-046",
@@ -3715,6 +4977,57 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-047",
+      "image": "Eravana - Hauling Rathtars",
+      "name": "Eravana",
+      "subtitle": "Hauling Rathtars",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "on attack: create a beast token and ready it.",
+      "set": "HMW",
+      "number": "047",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "047",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-047.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "319",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Eravana - Hauling Rathtars.jpg"
+        },
+        {
+          "set": "HMWP",
+          "number": "1",
+          "variant": "Promo",
+          "setName": "Homeworlds Weekly Play",
+          "released": "2026-10-09",
+          "image": "art/HMWP-1.webp"
+        }
+      ]
     },
     {
       "id": "swu-HMW-048",
@@ -3826,6 +5139,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "056",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-056.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "328",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Yoda - Trickster in Exile.jpg"
+        }
+      ],
       "id": "swu-HMW-056",
       "image": "Yoda - Trickster in Exile",
       "name": "Yoda",
@@ -3846,28 +5177,10 @@
       "set": "HMW",
       "number": "056",
       "arena": "Ground",
-      "premier": true,
-      "arts": [
-        {
-          "set": "HMW",
-          "number": "056",
-          "variant": "Normal",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "art/HMW-056.webp"
-        },
-        {
-          "set": "HMW",
-          "number": "328",
-          "variant": "Hyperspace",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "Yoda - Trickster in Exile.jpg"
-        }
-      ],
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-062",
@@ -4077,26 +5390,6 @@
       ]
     },
     {
-      "id": "swu-HMW-078",
-      "image": "Qui-Gon Jinn - We'll Handle This",
-      "name": "Qui-Gon Jinn",
-      "subtitle": "We'll Handle This",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 5,
-      "traits": [
-        "Force",
-        "Jedi",
-        "Republic"
-      ],
-      "text": "grit\nwhen played: you may defeat a unit that attacked your base this phase. if it's a leader unit, defeat this unit.",
-      "set": "HMW",
-      "number": "078",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4155,9 +5448,29 @@
           "image": "art/P26-37.webp"
         }
       ],
+      "id": "swu-HMW-078",
+      "image": "Qui-Gon Jinn - We'll Handle This",
+      "name": "Qui-Gon Jinn",
+      "subtitle": "We'll Handle This",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "grit\nwhen played: you may defeat a unit that attacked your base this phase. if it's a leader unit, defeat this unit.",
+      "set": "HMW",
+      "number": "078",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-081",
@@ -4335,25 +5648,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-115",
-      "image": "Leia Organa - These Are My Friends",
-      "name": "Leia Organa",
-      "subtitle": "These Are My Friends",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Heroism"
-      ],
-      "cost": 1,
-      "traits": [
-        "Rebel",
-        "Official"
-      ],
-      "text": "when you play another unit that costs 3 or less: heal 1 damage from your base.",
-      "set": "HMW",
-      "number": "115",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4372,9 +5666,28 @@
           "image": "Leia Organa - These Are My Friends.jpg"
         }
       ],
+      "id": "swu-HMW-115",
+      "image": "Leia Organa - These Are My Friends",
+      "name": "Leia Organa",
+      "subtitle": "These Are My Friends",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "when you play another unit that costs 3 or less: heal 1 damage from your base.",
+      "set": "HMW",
+      "number": "115",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-118",
@@ -4476,22 +5789,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-126",
-      "image": "Verdant Fortress",
-      "name": "Verdant Fortress",
-      "type": "Upgrade",
-      "aspects": [
-        "Command",
-        "Heroism"
-      ],
-      "cost": 2,
-      "traits": [
-        "Fortification"
-      ],
-      "text": "fortify\nattached base gains: \"friendly units gain raid 1 \"",
-      "set": "HMW",
-      "number": "126",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4518,9 +5815,25 @@
           "image": "art/P26-267.webp"
         }
       ],
+      "id": "swu-HMW-126",
+      "image": "Verdant Fortress",
+      "name": "Verdant Fortress",
+      "type": "Upgrade",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nattached base gains: \"friendly units gain raid 1 \"",
+      "set": "HMW",
+      "number": "126",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-128",
@@ -4573,24 +5886,45 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-130",
-      "image": "Emerie Karr - For Your Own Good",
-      "name": "Emerie Karr",
-      "subtitle": "For Your Own Good",
+      "id": "swu-HMW-129",
+      "image": "Child of Dathomir",
+      "name": "Child of Dathomir",
       "type": "Unit",
       "aspects": [
         "Command"
       ],
       "cost": 1,
       "traits": [
-        "Imperial",
-        "Clone"
+        "Night"
       ],
-      "text": "when played: you may deal 1 damage to another ground unit. if you control that unit, the next unit you play this phase costs 1 less.",
+      "text": "while you control 3 or more units, this unit gets +2/+0",
       "set": "HMW",
-      "number": "130",
+      "number": "129",
       "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
       "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "129",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-129.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "401",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Child of Dathomir.jpg"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -4609,9 +5943,27 @@
           "image": "Emerie Karr - For Your Own Good.jpg"
         }
       ],
+      "id": "swu-HMW-130",
+      "image": "Emerie Karr - For Your Own Good",
+      "name": "Emerie Karr",
+      "subtitle": "For Your Own Good",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Clone"
+      ],
+      "text": "when played: you may deal 1 damage to another ground unit. if you control that unit, the next unit you play this phase costs 1 less.",
+      "set": "HMW",
+      "number": "130",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-134",
@@ -4968,23 +6320,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-175",
-      "image": "Fennec Shand - A Ship For A Life",
-      "name": "Fennec Shand",
-      "subtitle": "A Ship For A Life",
-      "type": "Unit",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 1,
-      "traits": [
-        "Underworld"
-      ],
-      "text": "raid 2",
-      "set": "HMW",
-      "number": "175",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5003,9 +6338,26 @@
           "image": "Fennec Shand - A Ship For A Life.jpg"
         }
       ],
+      "id": "swu-HMW-175",
+      "image": "Fennec Shand - A Ship For A Life",
+      "name": "Fennec Shand",
+      "subtitle": "A Ship For A Life",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "raid 2",
+      "set": "HMW",
+      "number": "175",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-177",
@@ -5063,23 +6415,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-186",
-      "image": "Mining Guild Trespasser",
-      "name": "Mining Guild Trespasser",
-      "type": "Unit",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 6,
-      "traits": [
-        "Vehicle",
-        "Transport"
-      ],
-      "text": "when played: you may deal 2 damage to a base and 2 damage to an enemy unit.",
-      "set": "HMW",
-      "number": "186",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5098,9 +6433,26 @@
           "image": "Mining Guild Trespasser.jpg"
         }
       ],
+      "id": "swu-HMW-186",
+      "image": "Mining Guild Trespasser",
+      "name": "Mining Guild Trespasser",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may deal 2 damage to a base and 2 damage to an enemy unit.",
+      "set": "HMW",
+      "number": "186",
+      "arena": "Space",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-193",
@@ -5392,24 +6744,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-211",
-      "image": "Tech - I Thought It Was Obvious",
-      "name": "Tech",
-      "subtitle": "I Thought It Was Obvious",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Clone"
-      ],
-      "text": "when this unit is dealt damage and survives: you may exhaust a unit.",
-      "set": "HMW",
-      "number": "211",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5428,28 +6762,29 @@
           "image": "Tech - I Thought It Was Obvious.jpg"
         }
       ],
-      "setName": "Homeworlds",
-      "released": "2026-10-09",
-      "block": "B"
-    },
-    {
-      "id": "swu-HMW-218",
-      "image": "New Tactics",
-      "name": "New Tactics",
-      "type": "Event",
+      "id": "swu-HMW-211",
+      "image": "Tech - I Thought It Was Obvious",
+      "name": "Tech",
+      "subtitle": "I Thought It Was Obvious",
+      "type": "Unit",
       "aspects": [
         "Cunning",
         "Heroism"
       ],
-      "cost": 5,
+      "cost": 3,
       "traits": [
-        "Learned",
-        "Tactic"
+        "Clone"
       ],
-      "text": "choose a non-leader unit. its owner puts it on the top or bottom of their deck.",
+      "text": "when this unit is dealt damage and survives: you may exhaust a unit.",
       "set": "HMW",
-      "number": "218",
-      "premier": true,
+      "number": "211",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -5476,9 +6811,26 @@
           "image": "art/HMWP-18.webp"
         }
       ],
+      "id": "swu-HMW-218",
+      "image": "New Tactics",
+      "name": "New Tactics",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Learned",
+        "Tactic"
+      ],
+      "text": "choose a non-leader unit. its owner puts it on the top or bottom of their deck.",
+      "set": "HMW",
+      "number": "218",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-219",
@@ -5563,22 +6915,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-234",
-      "image": "Ritual Dragon",
-      "name": "Ritual Dragon",
-      "type": "Unit",
-      "aspects": [
-        "Cunning"
-      ],
-      "cost": 8,
-      "traits": [
-        "Creature"
-      ],
-      "text": "saboteur\nwhile you control a tatooine base, friendly units enter play ready.",
-      "set": "HMW",
-      "number": "234",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5605,9 +6941,25 @@
           "image": "art/HMW-833.webp"
         }
       ],
+      "id": "swu-HMW-234",
+      "image": "Ritual Dragon",
+      "name": "Ritual Dragon",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 8,
+      "traits": [
+        "Creature"
+      ],
+      "text": "saboteur\nwhile you control a tatooine base, friendly units enter play ready.",
+      "set": "HMW",
+      "number": "234",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-235",
@@ -5766,24 +7118,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-254",
-      "image": "Captain Tarpals - Grand Army Captain",
-      "name": "Captain Tarpals",
-      "subtitle": "Grand Army Captain",
-      "type": "Unit",
-      "aspects": [
-        "Heroism"
-      ],
-      "cost": 1,
-      "traits": [
-        "Gungan",
-        "Trooper"
-      ],
-      "text": "shielded\nraid 2",
-      "set": "HMW",
-      "number": "254",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5810,9 +7144,27 @@
           "image": "art/HMW-821.webp"
         }
       ],
+      "id": "swu-HMW-254",
+      "image": "Captain Tarpals - Grand Army Captain",
+      "name": "Captain Tarpals",
+      "subtitle": "Grand Army Captain",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Gungan",
+        "Trooper"
+      ],
+      "text": "shielded\nraid 2",
+      "set": "HMW",
+      "number": "254",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-256",
@@ -7667,24 +9019,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-037",
-      "image": "Finn - Stand and Fight",
-      "name": "Finn",
-      "subtitle": "Stand and Fight",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Resistance"
-      ],
-      "text": "sentinel\nwhile this unit is upgraded, he gains restore 2.",
-      "set": "IC27",
-      "number": "037",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -7703,9 +9037,27 @@
           "image": "Finn - Stand and Fight.jpg"
         }
       ],
+      "id": "swu-IC27-037",
+      "image": "Finn - Stand and Fight",
+      "name": "Finn",
+      "subtitle": "Stand and Fight",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Resistance"
+      ],
+      "text": "sentinel\nwhile this unit is upgraded, he gains restore 2.",
+      "set": "IC27",
+      "number": "037",
+      "arena": "Ground",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-038",
@@ -7758,6 +9110,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "039",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-039.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "228",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Ahsoka Tano - Not on My Death Watch.jpg"
+        }
+      ],
       "id": "swu-IC27-039",
       "image": "Ahsoka Tano - Not on My Death Watch",
       "name": "Ahsoka Tano",
@@ -7777,28 +9147,10 @@
       "set": "IC27",
       "number": "039",
       "arena": "Ground",
-      "premier": true,
-      "arts": [
-        {
-          "set": "IC27",
-          "number": "039",
-          "variant": "Normal",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "art/IC27-039.webp"
-        },
-        {
-          "set": "IC27",
-          "number": "228",
-          "variant": "Hyperspace",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "Ahsoka Tano - Not on My Death Watch.jpg"
-        }
-      ],
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-040",
@@ -7842,26 +9194,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-041",
-      "image": "Captain Rex - Staunch Advocate",
-      "name": "Captain Rex",
-      "subtitle": "Staunch Advocate",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 7,
-      "traits": [
-        "Republic",
-        "Clone",
-        "Trooper"
-      ],
-      "text": "sentinel\nshielded\nrestore 3",
-      "set": "IC27",
-      "number": "041",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -7888,9 +9220,29 @@
           "image": "art/P26-243.webp"
         }
       ],
+      "id": "swu-IC27-041",
+      "image": "Captain Rex - Staunch Advocate",
+      "name": "Captain Rex",
+      "subtitle": "Staunch Advocate",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Republic",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "sentinel\nshielded\nrestore 3",
+      "set": "IC27",
+      "number": "041",
+      "arena": "Ground",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-042",
@@ -7936,6 +9288,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "043",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-043.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "232",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Raddus - Hope of the Resistance.jpg"
+        }
+      ],
       "id": "swu-IC27-043",
       "image": "Raddus - Hope of the Resistance",
       "name": "Raddus",
@@ -7955,28 +9325,10 @@
       "set": "IC27",
       "number": "043",
       "arena": "Space",
-      "premier": true,
-      "arts": [
-        {
-          "set": "IC27",
-          "number": "043",
-          "variant": "Normal",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "art/IC27-043.webp"
-        },
-        {
-          "set": "IC27",
-          "number": "232",
-          "variant": "Hyperspace",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "Raddus - Hope of the Resistance.jpg"
-        }
-      ],
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-044",
@@ -9094,6 +10446,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "IC27",
+          "number": "071",
+          "variant": "Normal",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "art/IC27-071.webp"
+        },
+        {
+          "set": "IC27",
+          "number": "260",
+          "variant": "Hyperspace",
+          "setName": "Icons 2027 Edition",
+          "released": "2026-11-20",
+          "image": "Avar Kriss - For Light and Life.jpg"
+        }
+      ],
       "id": "swu-IC27-071",
       "image": "Avar Kriss - For Light and Life",
       "name": "Avar Kriss",
@@ -9113,28 +10483,10 @@
       "set": "IC27",
       "number": "071",
       "arena": "Ground",
-      "premier": true,
-      "arts": [
-        {
-          "set": "IC27",
-          "number": "071",
-          "variant": "Normal",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "art/IC27-071.webp"
-        },
-        {
-          "set": "IC27",
-          "number": "260",
-          "variant": "Hyperspace",
-          "setName": "Icons 2027 Edition",
-          "released": "2026-11-20",
-          "image": "Avar Kriss - For Light and Life.jpg"
-        }
-      ],
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-072",
@@ -12723,25 +14075,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-151",
-      "image": "R2-D2 - The First Protagonist",
-      "name": "R2-D2",
-      "subtitle": "The First Protagonist",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 1,
-      "traits": [
-        "Rebel",
-        "Droid"
-      ],
-      "text": "on attack: choose one:\n• ready a resource.\n• deal 1 damage to a ground unit.\n• look at the top card of your deck. you may discard it.",
-      "set": "IC27",
-      "number": "151",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -12760,9 +14093,28 @@
           "image": "R2-D2 - The First Protagonist.jpg"
         }
       ],
+      "id": "swu-IC27-151",
+      "image": "R2-D2 - The First Protagonist",
+      "name": "R2-D2",
+      "subtitle": "The First Protagonist",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Rebel",
+        "Droid"
+      ],
+      "text": "on attack: choose one:\n• ready a resource.\n• deal 1 damage to a ground unit.\n• look at the top card of your deck. you may discard it.",
+      "set": "IC27",
+      "number": "151",
+      "arena": "Ground",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-152",
@@ -13044,25 +14396,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-157",
-      "image": "The Mandalorian - From the Shadows",
-      "name": "The Mandalorian",
-      "subtitle": "From the Shadows",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Mandalorian",
-        "Bounty Hunter"
-      ],
-      "text": "shielded\non attack: if the defending unit is exhausted, it gets -4/-0 for this attack.",
-      "set": "IC27",
-      "number": "157",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -13081,9 +14414,28 @@
           "image": "The Mandalorian - From the Shadows.jpg"
         }
       ],
+      "id": "swu-IC27-157",
+      "image": "The Mandalorian - From the Shadows",
+      "name": "The Mandalorian",
+      "subtitle": "From the Shadows",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Mandalorian",
+        "Bounty Hunter"
+      ],
+      "text": "shielded\non attack: if the defending unit is exhausted, it gets -4/-0 for this attack.",
+      "set": "IC27",
+      "number": "157",
+      "arena": "Ground",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-158",
@@ -13421,25 +14773,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-165",
-      "image": "Luke Skywalker - Overplaying His Hand",
-      "name": "Luke Skywalker",
-      "subtitle": "Overplaying His Hand",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 8,
-      "traits": [
-        "Force",
-        "Rebel"
-      ],
-      "text": "when played: you may put an enemy non-leader unit on the bottom of its owner's deck. its owner draws 2 cards.",
-      "set": "IC27",
-      "number": "165",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -13458,27 +14791,30 @@
           "image": "Luke Skywalker - Overplaying His Hand.jpg"
         }
       ],
-      "setName": "Icons 2027 Edition",
-      "released": "2026-11-20",
-      "block": "B"
-    },
-    {
-      "id": "swu-IC27-166",
-      "image": "I've Got A Bad Feeling",
-      "name": "I've Got A Bad Feeling",
-      "type": "Event",
+      "id": "swu-IC27-165",
+      "image": "Luke Skywalker - Overplaying His Hand",
+      "name": "Luke Skywalker",
+      "subtitle": "Overplaying His Hand",
+      "type": "Unit",
       "aspects": [
         "Cunning",
         "Heroism"
       ],
-      "cost": 4,
+      "cost": 8,
       "traits": [
-        "Innate"
+        "Force",
+        "Rebel"
       ],
-      "text": "return a non-leader unit to its owner's hand.\ngive a shield token to a friendly unit.",
+      "text": "when played: you may put an enemy non-leader unit on the bottom of its owner's deck. its owner draws 2 cards.",
       "set": "IC27",
-      "number": "166",
-      "premier": true,
+      "number": "165",
+      "arena": "Ground",
+      "setName": "Icons 2027 Edition",
+      "released": "2026-11-20",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "IC27",
@@ -13505,9 +14841,25 @@
           "image": "art/P26-269.webp"
         }
       ],
+      "id": "swu-IC27-166",
+      "image": "I've Got A Bad Feeling",
+      "name": "I've Got A Bad Feeling",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Innate"
+      ],
+      "text": "return a non-leader unit to its owner's hand.\ngive a shield token to a friendly unit.",
+      "set": "IC27",
+      "number": "166",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-167",
@@ -15524,21 +16876,6 @@
       "block": "A"
     },
     {
-      "id": "swu-JTL-078",
-      "image": "Direct Hit",
-      "name": "Direct Hit",
-      "type": "Event",
-      "aspects": [
-        "Vigilance"
-      ],
-      "cost": 4,
-      "traits": [
-        "Tactic"
-      ],
-      "text": "defeat a non-leader vehicle unit.",
-      "set": "JTL",
-      "number": "078",
-      "premier": true,
       "arts": [
         {
           "set": "JTL",
@@ -15557,9 +16894,24 @@
           "image": "Direct Hit.jpg"
         }
       ],
+      "id": "swu-JTL-078",
+      "image": "Direct Hit",
+      "name": "Direct Hit",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "defeat a non-leader vehicle unit.",
+      "set": "JTL",
+      "number": "078",
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-081",
@@ -15846,26 +17198,6 @@
       "block": "A"
     },
     {
-      "id": "swu-JTL-096",
-      "image": "Blue Leader - Scarif Air Support",
-      "name": "Blue Leader",
-      "subtitle": "Scarif Air Support",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Rebel",
-        "Vehicle",
-        "Fighter"
-      ],
-      "text": "ambush\nwhen played: you may pay 2. if you do, move this unit to the ground arena and give 2 experience tokens to it.",
-      "set": "JTL",
-      "number": "096",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "JTL",
@@ -15892,9 +17224,29 @@
           "image": "art/JTL-1026.webp"
         }
       ],
+      "id": "swu-JTL-096",
+      "image": "Blue Leader - Scarif Air Support",
+      "name": "Blue Leader",
+      "subtitle": "Scarif Air Support",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "ambush\nwhen played: you may pay 2. if you do, move this unit to the ground arena and give 2 experience tokens to it.",
+      "set": "JTL",
+      "number": "096",
+      "arena": "Space",
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-102",
@@ -17298,26 +18650,6 @@
       "block": "A"
     },
     {
-      "id": "swu-JTL-250",
-      "image": "Sabine's Masterpiece - Crazy Colorful",
-      "name": "Sabine's Masterpiece",
-      "subtitle": "Crazy Colorful",
-      "type": "Unit",
-      "aspects": [
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Rebel",
-        "Vehicle",
-        "Fighter",
-        "Spectre"
-      ],
-      "text": "on attack: if you control a:\n• vigilance unit, heal 2 damage from a base.\n• command unit, give an experience token to a unit.\n• aggression unit, deal 1 damage to a unit or base.\n• cunning unit, exhaust or ready a resource.",
-      "set": "JTL",
-      "number": "250",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "JTL",
@@ -17360,9 +18692,29 @@
           "image": "art/P26-101.webp"
         }
       ],
+      "id": "swu-JTL-250",
+      "image": "Sabine's Masterpiece - Crazy Colorful",
+      "name": "Sabine's Masterpiece",
+      "subtitle": "Crazy Colorful",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter",
+        "Spectre"
+      ],
+      "text": "on attack: if you control a:\n• vigilance unit, heal 2 damage from a base.\n• command unit, give an experience token to a unit.\n• aggression unit, deal 1 damage to a unit or base.\n• cunning unit, exhaust or ready a resource.",
+      "set": "JTL",
+      "number": "250",
+      "arena": "Space",
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-JTL-251",
@@ -17460,25 +18812,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-018",
-      "image": "Lando Calrissian - Full Sabacc",
-      "back": "Lando Calrissian - Full Sabacc (unit)",
-      "name": "Lando Calrissian",
-      "subtitle": "Full Sabacc",
-      "type": "Leader",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 6,
-      "traits": [
-        "Underworld"
-      ],
-      "text": "action 1, arrow: choose an aspect, then discard a card from a deck. if it has the chosen aspect, create a credit token.",
-      "set": "LAW",
-      "number": "018",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -17508,9 +18841,28 @@
           "back": "art/LAW-784 back.webp"
         }
       ],
+      "id": "swu-LAW-018",
+      "image": "Lando Calrissian - Full Sabacc",
+      "back": "Lando Calrissian - Full Sabacc (unit)",
+      "name": "Lando Calrissian",
+      "subtitle": "Full Sabacc",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action 1, arrow: choose an aspect, then discard a card from a deck. if it has the chosen aspect, create a credit token.",
+      "set": "LAW",
+      "number": "018",
+      "arena": "Ground",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-022",
@@ -17548,6 +18900,51 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-024",
+      "image": "Imperial Command Complex",
+      "name": "Imperial Command Complex",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Lothal"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "024",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "024",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-024.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "288",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Imperial Command Complex.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "130",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-130.webp"
+        }
+      ]
     },
     {
       "id": "swu-LAW-028",
@@ -17635,6 +19032,71 @@
           "setName": "A Lawless Time",
           "released": "2026-03-06",
           "image": "Obi-Wan Kenobi - Protector of Felucia.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-037",
+      "image": "Han Solo - Hibernation Sick",
+      "name": "Han Solo",
+      "subtitle": "Hibernation Sick",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 1,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "shielded\non attack: give an experience token to this unit.",
+      "set": "LAW",
+      "number": "037",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "037",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-037.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "301",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Han Solo - Hibernation Sick.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "811",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-811.webp"
+        },
+        {
+          "set": "P26",
+          "number": "81",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-81.webp"
+        },
+        {
+          "set": "P26",
+          "number": "97",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-97.webp"
         }
       ]
     },
@@ -17793,26 +19255,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-045",
-      "image": "Zeb Orellios - Spectre Four",
-      "name": "Zeb Orellios",
-      "subtitle": "Spectre Four",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Aggression",
-        "Heroism"
-      ],
-      "cost": 5,
-      "traits": [
-        "Rebel",
-        "Spectre"
-      ],
-      "text": "sentinel\nwhen played: you may deal 3 damage to a ground unit. if you control a command or cunning unit, you may deal 5 damage to a ground unit instead.",
-      "set": "LAW",
-      "number": "045",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -17855,9 +19297,29 @@
           "image": "art/P26-147.webp"
         }
       ],
+      "id": "swu-LAW-045",
+      "image": "Zeb Orellios - Spectre Four",
+      "name": "Zeb Orellios",
+      "subtitle": "Spectre Four",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "sentinel\nwhen played: you may deal 3 damage to a ground unit. if you control a command or cunning unit, you may deal 5 damage to a ground unit instead.",
+      "set": "LAW",
+      "number": "045",
+      "arena": "Ground",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-050",
@@ -18170,27 +19632,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-078",
-      "image": "Sabine Wren - Spectre Five",
-      "name": "Sabine Wren",
-      "subtitle": "Spectre Five",
-      "type": "Unit",
-      "aspects": [
-        "Aggression",
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Mandalorian",
-        "Rebel",
-        "Spectre"
-      ],
-      "text": "ambush\nwhen played: you may defeat a non-unique upgrade. if you control a vigilance or command unit, you may defeat an upgrade instead.",
-      "set": "LAW",
-      "number": "078",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -18217,9 +19658,30 @@
           "image": "art/LAW-796.webp"
         }
       ],
+      "id": "swu-LAW-078",
+      "image": "Sabine Wren - Spectre Five",
+      "name": "Sabine Wren",
+      "subtitle": "Spectre Five",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "ambush\nwhen played: you may defeat a non-unique upgrade. if you control a vigilance or command unit, you may defeat an upgrade instead.",
+      "set": "LAW",
+      "number": "078",
+      "arena": "Ground",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-079",
@@ -18440,28 +19902,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-089",
-      "image": "Kanan Jarrus - Spectre One",
-      "name": "Kanan Jarrus",
-      "subtitle": "Spectre One",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Force",
-        "Jedi",
-        "Rebel",
-        "Spectre"
-      ],
-      "text": "restore 1\nwhen played: you may return a non-leader unit that costs 2 or less to its owner's hand. if you control a command or aggression unit, you may return a non-leader unit that costs 4 or less instead.",
-      "set": "LAW",
-      "number": "089",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -18496,9 +19936,31 @@
           "image": "art/LAWP-10.webp"
         }
       ],
+      "id": "swu-LAW-089",
+      "image": "Kanan Jarrus - Spectre One",
+      "name": "Kanan Jarrus",
+      "subtitle": "Spectre One",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "restore 1\nwhen played: you may return a non-leader unit that costs 2 or less to its owner's hand. if you control a command or aggression unit, you may return a non-leader unit that costs 4 or less instead.",
+      "set": "LAW",
+      "number": "089",
+      "arena": "Ground",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-097",
@@ -18659,21 +20121,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-133",
-      "image": "Lost and Forgotten",
-      "name": "Lost and Forgotten",
-      "type": "Event",
-      "aspects": [
-        "Vigilance"
-      ],
-      "cost": 6,
-      "traits": [
-        "Innate"
-      ],
-      "text": "defeat a non-leader unit. if you do, heal 3 damage from your base.",
-      "set": "LAW",
-      "number": "133",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -18692,9 +20139,24 @@
           "image": "Lost and Forgotten.jpg"
         }
       ],
+      "id": "swu-LAW-133",
+      "image": "Lost and Forgotten",
+      "name": "Lost and Forgotten",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 6,
+      "traits": [
+        "Innate"
+      ],
+      "text": "defeat a non-leader unit. if you do, heal 3 damage from your base.",
+      "set": "LAW",
+      "number": "133",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-135",
@@ -19109,23 +20571,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-191",
-      "image": "Arvel Skeen - Win and Walk Away",
-      "name": "Arvel Skeen",
-      "subtitle": "Win and Walk Away",
-      "type": "Unit",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 3,
-      "traits": [
-        "Rebel"
-      ],
-      "text": "when played/on attack: you may defeat a credit token. if you do, deal 1 damage to a unit or base.",
-      "set": "LAW",
-      "number": "191",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -19144,26 +20589,28 @@
           "image": "Arvel Skeen - Win and Walk Away.jpg"
         }
       ],
-      "setName": "A Lawless Time",
-      "released": "2026-03-06",
-      "block": "B"
-    },
-    {
-      "id": "swu-LAW-205",
-      "image": "Flash the Vents",
-      "name": "Flash the Vents",
-      "type": "Event",
+      "id": "swu-LAW-191",
+      "image": "Arvel Skeen - Win and Walk Away",
+      "name": "Arvel Skeen",
+      "subtitle": "Win and Walk Away",
+      "type": "Unit",
       "aspects": [
         "Aggression"
       ],
-      "cost": 1,
+      "cost": 3,
       "traits": [
-        "Gambit"
+        "Rebel"
       ],
-      "text": "attack with a unit. it gets +2/+0 and gains overwhelm for this attack. after completing this attack, if that unit damaged a base, defeat that unit.",
+      "text": "when played/on attack: you may defeat a credit token. if you do, deal 1 damage to a unit or base.",
       "set": "LAW",
-      "number": "205",
-      "premier": true,
+      "number": "191",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "LAW",
@@ -19182,9 +20629,24 @@
           "image": "Flash the Vents.jpg"
         }
       ],
+      "id": "swu-LAW-205",
+      "image": "Flash the Vents",
+      "name": "Flash the Vents",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Gambit"
+      ],
+      "text": "attack with a unit. it gets +2/+0 and gains overwhelm for this attack. after completing this attack, if that unit damaged a base, defeat that unit.",
+      "set": "LAW",
+      "number": "205",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-206",
@@ -19306,25 +20768,6 @@
       "block": "B"
     },
     {
-      "id": "swu-LAW-219",
-      "image": "Anakin's Podracer - So Wizard!",
-      "name": "Anakin's Podracer",
-      "subtitle": "So Wizard!",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Vehicle",
-        "Speeder"
-      ],
-      "text": "ambush\nwhile attacking, if no other units have attacked this phase, this unit deals combat damage before the defending unit.",
-      "set": "LAW",
-      "number": "219",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LAW",
@@ -19343,15 +20786,10 @@
           "image": "Anakin's Podracer - So Wizard!.jpg"
         }
       ],
-      "setName": "A Lawless Time",
-      "released": "2026-03-06",
-      "block": "B"
-    },
-    {
-      "id": "swu-LAW-221",
-      "image": "Lieutenant Gorn - I Deserve Worse",
-      "name": "Lieutenant Gorn",
-      "subtitle": "I Deserve Worse",
+      "id": "swu-LAW-219",
+      "image": "Anakin's Podracer - So Wizard!",
+      "name": "Anakin's Podracer",
+      "subtitle": "So Wizard!",
       "type": "Unit",
       "aspects": [
         "Cunning",
@@ -19359,14 +20797,19 @@
       ],
       "cost": 3,
       "traits": [
-        "Imperial",
-        "Rebel"
+        "Vehicle",
+        "Speeder"
       ],
-      "text": "on attack: take control of an enemy credit token.",
+      "text": "ambush\nwhile attacking, if no other units have attacked this phase, this unit deals combat damage before the defending unit.",
       "set": "LAW",
-      "number": "221",
+      "number": "219",
       "arena": "Ground",
-      "premier": true,
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "LAW",
@@ -19385,9 +20828,28 @@
           "image": "Lieutenant Gorn - I Deserve Worse.jpg"
         }
       ],
+      "id": "swu-LAW-221",
+      "image": "Lieutenant Gorn - I Deserve Worse",
+      "name": "Lieutenant Gorn",
+      "subtitle": "I Deserve Worse",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Rebel"
+      ],
+      "text": "on attack: take control of an enemy credit token.",
+      "set": "LAW",
+      "number": "221",
+      "arena": "Ground",
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-222",
@@ -19432,6 +20894,24 @@
       "block": "B"
     },
     {
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "224",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-224.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "488",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Liberty - Draw Their Fire!.jpg"
+        }
+      ],
       "id": "swu-LAW-224",
       "image": "Liberty - Draw Their Fire!",
       "name": "Liberty",
@@ -19451,28 +20931,10 @@
       "set": "LAW",
       "number": "224",
       "arena": "Space",
-      "premier": true,
-      "arts": [
-        {
-          "set": "LAW",
-          "number": "224",
-          "variant": "Normal",
-          "setName": "A Lawless Time",
-          "released": "2026-03-06",
-          "image": "art/LAW-224.webp"
-        },
-        {
-          "set": "LAW",
-          "number": "488",
-          "variant": "Hyperspace",
-          "setName": "A Lawless Time",
-          "released": "2026-03-06",
-          "image": "Liberty - Draw Their Fire!.jpg"
-        }
-      ],
       "setName": "A Lawless Time",
       "released": "2026-03-06",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-229",
@@ -21149,26 +22611,6 @@
       "premier": true
     },
     {
-      "id": "swu-LOF-093",
-      "image": "Gungi - Finding Himself",
-      "name": "Gungi",
-      "subtitle": "Finding Himself",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Heroism"
-      ],
-      "cost": 2,
-      "traits": [
-        "Force",
-        "Jedi",
-        "Wookiee"
-      ],
-      "text": "",
-      "set": "LOF",
-      "number": "093",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LOF",
@@ -21235,9 +22677,29 @@
           "image": "art/P25-133.webp"
         }
       ],
+      "id": "swu-LOF-093",
+      "image": "Gungi - Finding Himself",
+      "name": "Gungi",
+      "subtitle": "Finding Himself",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Wookiee"
+      ],
+      "text": "",
+      "set": "LOF",
+      "number": "093",
+      "arena": "Ground",
       "setName": "Legends of the Force",
       "released": "2025-07-11",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-094",
@@ -22929,26 +24391,6 @@
       "block": "A"
     },
     {
-      "id": "swu-LOF-200",
-      "image": "Qui-Gon Jinn - The Negotiations Will Be Short",
-      "name": "Qui-Gon Jinn",
-      "subtitle": "The Negotiations Will Be Short",
-      "type": "Unit",
-      "aspects": [
-        "Cunning",
-        "Heroism"
-      ],
-      "cost": 7,
-      "traits": [
-        "Force",
-        "Jedi",
-        "Republic"
-      ],
-      "text": "ambush\nwhen defeated: you may choose a non-leader ground unit. its owner puts it on the top or bottom of their deck.",
-      "set": "LOF",
-      "number": "200",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "LOF",
@@ -23023,9 +24465,29 @@
           "image": "art/P25-94.webp"
         }
       ],
+      "id": "swu-LOF-200",
+      "image": "Qui-Gon Jinn - The Negotiations Will Be Short",
+      "name": "Qui-Gon Jinn",
+      "subtitle": "The Negotiations Will Be Short",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "ambush\nwhen defeated: you may choose a non-leader ground unit. its owner puts it on the top or bottom of their deck.",
+      "set": "LOF",
+      "number": "200",
+      "arena": "Ground",
       "setName": "Legends of the Force",
       "released": "2025-07-11",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-LOF-211",
@@ -23718,24 +25180,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-046",
-      "image": "Galen Erso - You'll Never Win",
-      "name": "Galen Erso",
-      "subtitle": "You'll Never Win",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Heroism"
-      ],
-      "cost": 4,
-      "traits": [
-        "Imperial"
-      ],
-      "text": "when played: name a card. while this unit is in play, each non-leader card an opponent owns with that name, including those not in play, loses all abilities.\nplot",
-      "set": "SEC",
-      "number": "046",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -23778,29 +25222,29 @@
           "image": "art/P25-31.webp"
         }
       ],
-      "setName": "Secrets of Power",
-      "released": "2025-11-07",
-      "block": "A"
-    },
-    {
-      "id": "swu-SEC-051",
-      "image": "Bo-Katan Kryze - Alone",
-      "name": "Bo-Katan Kryze",
-      "subtitle": "Alone",
+      "id": "swu-SEC-046",
+      "image": "Galen Erso - You'll Never Win",
+      "name": "Galen Erso",
+      "subtitle": "You'll Never Win",
       "type": "Unit",
       "aspects": [
         "Vigilance",
         "Heroism"
       ],
-      "cost": 9,
+      "cost": 4,
       "traits": [
-        "Mandalorian"
+        "Imperial"
       ],
-      "text": "when played: give each enemy unit -3/-3 for this phase.\nwhen an enemy unit is defeated: give an experience token to a friendly unit.",
+      "text": "when played: name a card. while this unit is in play, each non-leader card an opponent owns with that name, including those not in play, loses all abilities.\nplot",
       "set": "SEC",
-      "number": "051",
+      "number": "046",
       "arena": "Ground",
-      "premier": true,
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "SEC",
@@ -23835,9 +25279,27 @@
           "image": "art/SECP-2.webp"
         }
       ],
+      "id": "swu-SEC-051",
+      "image": "Bo-Katan Kryze - Alone",
+      "name": "Bo-Katan Kryze",
+      "subtitle": "Alone",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 9,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "when played: give each enemy unit -3/-3 for this phase.\nwhen an enemy unit is defeated: give an experience token to a friendly unit.",
+      "set": "SEC",
+      "number": "051",
+      "arena": "Ground",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-052",
@@ -23957,21 +25419,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-078",
-      "image": "Hyperspace Disaster",
-      "name": "Hyperspace Disaster",
-      "type": "Event",
-      "aspects": [
-        "Vigilance"
-      ],
-      "cost": 7,
-      "traits": [
-        "Disaster"
-      ],
-      "text": "defeat all space units.",
-      "set": "SEC",
-      "number": "078",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -23990,9 +25437,24 @@
           "image": "Hyperspace Disaster.jpg"
         }
       ],
+      "id": "swu-SEC-078",
+      "image": "Hyperspace Disaster",
+      "name": "Hyperspace Disaster",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 7,
+      "traits": [
+        "Disaster"
+      ],
+      "text": "defeat all space units.",
+      "set": "SEC",
+      "number": "078",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-080",
@@ -24596,6 +26058,44 @@
       "premier": true
     },
     {
+      "id": "swu-SEC-127",
+      "image": "Charged with Corruption",
+      "name": "Charged with Corruption",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Law"
+      ],
+      "text": "you may disclose commandcommand. if you do, a friendly unit captures an enemy non-leader unit.",
+      "set": "SEC",
+      "number": "127",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true,
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "127",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-127.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "391",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Charged with Corruption.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SEC-146",
       "image": "Rebellious Functionary",
       "name": "Rebellious Functionary",
@@ -24653,24 +26153,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-148",
-      "image": "Karis Nemik - Freedom Is a Pure Idea",
-      "name": "Karis Nemik",
-      "subtitle": "Freedom Is a Pure Idea",
-      "type": "Unit",
-      "aspects": [
-        "Aggression",
-        "Heroism"
-      ],
-      "cost": 2,
-      "traits": [
-        "Rebel"
-      ],
-      "text": "hidden\nwhen defeated: you may disclose aggressionheroism. if you do, create a spy token and ready it.",
-      "set": "SEC",
-      "number": "148",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -24737,9 +26219,27 @@
           "image": "art/J25-17.webp"
         }
       ],
+      "id": "swu-SEC-148",
+      "image": "Karis Nemik - Freedom Is a Pure Idea",
+      "name": "Karis Nemik",
+      "subtitle": "Freedom Is a Pure Idea",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "hidden\nwhen defeated: you may disclose aggressionheroism. if you do, create a spy token and ready it.",
+      "set": "SEC",
+      "number": "148",
+      "arena": "Ground",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-160",
@@ -24798,23 +26298,6 @@
       "block": "A"
     },
     {
-      "id": "swu-SEC-163",
-      "image": "Outer Rim Constable",
-      "name": "Outer Rim Constable",
-      "type": "Unit",
-      "aspects": [
-        "Aggression"
-      ],
-      "cost": 2,
-      "traits": [
-        "Fringe",
-        "Official"
-      ],
-      "text": "when played: you may defeat an upgrade.",
-      "set": "SEC",
-      "number": "163",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "SEC",
@@ -24833,9 +26316,26 @@
           "image": "Outer Rim Constable.jpg"
         }
       ],
+      "id": "swu-SEC-163",
+      "image": "Outer Rim Constable",
+      "name": "Outer Rim Constable",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fringe",
+        "Official"
+      ],
+      "text": "when played: you may defeat an upgrade.",
+      "set": "SEC",
+      "number": "163",
+      "arena": "Ground",
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-164",
@@ -25251,6 +26751,24 @@
       ]
     },
     {
+      "arts": [
+        {
+          "set": "SEC",
+          "number": "204",
+          "variant": "Normal",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "art/SEC-204.webp"
+        },
+        {
+          "set": "SEC",
+          "number": "468",
+          "variant": "Hyperspace",
+          "setName": "Secrets of Power",
+          "released": "2025-11-07",
+          "image": "Blue Ace - Colorful Racer.jpg"
+        }
+      ],
       "id": "swu-SEC-204",
       "image": "Blue Ace - Colorful Racer",
       "name": "Blue Ace",
@@ -25270,28 +26788,10 @@
       "set": "SEC",
       "number": "204",
       "arena": "Space",
-      "premier": true,
-      "arts": [
-        {
-          "set": "SEC",
-          "number": "204",
-          "variant": "Normal",
-          "setName": "Secrets of Power",
-          "released": "2025-11-07",
-          "image": "art/SEC-204.webp"
-        },
-        {
-          "set": "SEC",
-          "number": "468",
-          "variant": "Hyperspace",
-          "setName": "Secrets of Power",
-          "released": "2025-11-07",
-          "image": "Blue Ace - Colorful Racer.jpg"
-        }
-      ],
       "setName": "Secrets of Power",
       "released": "2025-11-07",
-      "block": "A"
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-205",
@@ -26525,22 +28025,6 @@
       "released": "2024-03-08"
     },
     {
-      "id": "swu-TASH-T01",
-      "image": "Mandalorian",
-      "name": "Mandalorian",
-      "type": "Token",
-      "aspects": [
-        "Vigilance"
-      ],
-      "cost": 0,
-      "traits": [
-        "Mandalorian"
-      ],
-      "text": "shielded",
-      "set": "TASH",
-      "number": "T01",
-      "arena": "Ground",
-      "premier": true,
       "arts": [
         {
           "set": "TASH",
@@ -26567,9 +28051,25 @@
           "image": "art/P26-125.webp"
         }
       ],
+      "id": "swu-TASH-T01",
+      "image": "Mandalorian",
+      "name": "Mandalorian",
+      "type": "Token",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 0,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "shielded",
+      "set": "TASH",
+      "number": "T01",
+      "arena": "Ground",
       "setName": "Ashes of the Empire Tokens",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-TASH-T02",
@@ -26772,19 +28272,6 @@
       "block": "B"
     },
     {
-      "id": "swu-THMW-T02",
-      "image": "Weakness",
-      "name": "Weakness",
-      "type": "Token",
-      "aspects": [],
-      "cost": 0,
-      "traits": [
-        "Condition"
-      ],
-      "text": "",
-      "set": "THMW",
-      "number": "T02",
-      "premier": true,
       "arts": [
         {
           "set": "THMW",
@@ -26803,25 +28290,24 @@
           "image": "Weakness.jpg"
         }
       ],
-      "setName": "Homeworlds Tokens",
-      "released": "2026-10-09",
-      "block": "B"
-    },
-    {
-      "id": "swu-THMW-T03",
-      "image": "Beast",
-      "name": "Beast",
+      "id": "swu-THMW-T02",
+      "image": "Weakness",
+      "name": "Weakness",
       "type": "Token",
       "aspects": [],
       "cost": 0,
       "traits": [
-        "Creature"
+        "Condition"
       ],
       "text": "",
       "set": "THMW",
-      "number": "T03",
-      "arena": "Ground",
-      "premier": true,
+      "number": "T02",
+      "setName": "Homeworlds Tokens",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "THMW",
@@ -26872,9 +28358,23 @@
           "image": "art/THMW-T10.webp"
         }
       ],
+      "id": "swu-THMW-T03",
+      "image": "Beast",
+      "name": "Beast",
+      "type": "Token",
+      "aspects": [],
+      "cost": 0,
+      "traits": [
+        "Creature"
+      ],
+      "text": "",
+      "set": "THMW",
+      "number": "T03",
+      "arena": "Ground",
       "setName": "Homeworlds Tokens",
       "released": "2026-10-09",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-TJTL-T01",

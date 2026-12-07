@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-001",
+  "frameId": "leader-vigilance-aggression",
+  "name": "Asajj Ventress",
+  "subtitle": "No Time For Regret",
+  "trait": "Force, Night",
+  "text": "[Action [Arrow]] : Attack with a unit. For this attack, replace any [Raid] it has or gains with [Restore], or vice versa.",
+  "backText": "[Restore 2]\n[Action:] Attack with a unit. For this attack, replace any [Raid] it has or gains with [Restore], or vice versa.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "001",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

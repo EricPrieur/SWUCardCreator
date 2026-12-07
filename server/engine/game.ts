@@ -55,7 +55,7 @@ export const baseUpgrades = (state: GameState, p: PlayerId) => (state.players[p]
 // Damage to a player's base, counted as one more time it was dealt damage this phase. Damage
 // that can be prevented (preventable: combat and abilities, not indirect damage nor an empty
 // deck's) may be, by a Fortification guarding it (Alliance Shield Generator). How much was dealt.
-export function hitBase(state: GameState, p: PlayerId, amount: number, preventable = false) {
+export function hitBase(state: GameState, p: PlayerId, amount: number, preventable = false, combat = false) {
   if (amount <= 0) return 0
   const base = state.players[p].base
   if (preventable) {
@@ -75,6 +75,8 @@ export function hitBase(state: GameState, p: PlayerId, amount: number, preventab
   if (base.hitPhase !== state.phaseCount) base.hits = 0
   base.hitPhase = state.phaseCount
   base.hits = (base.hits ?? 0) + 1
+  // "When non-combat damage is dealt to a friendly unit or base:" (Cham Syndulla)
+  if (!combat) trigger(state, p, 'whenFriendlyNonCombat', { other: `base${p}` })
   return amount
 }
 // How many times a player's base was dealt damage this phase
@@ -437,10 +439,17 @@ function createUnitToken(state: GameState, p: PlayerId, name: string) {
 }
 
 // attached: whether this token counts as upgrades attaching (false for the 2nd and 3rd of 3 at once)
-function giveToken(state: GameState, unit: UnitState, name: string, attached = true) {
+// What each player did this phase, as later cards ask: the cards they played (Talzin's Shuttle),
+// whether they gave a token upgrade to a unit (Jar Jar Binks, Bombad General)
+export function notePhase(state: GameState) {
+  if (state.thisPhase?.phase !== state.phaseCount) state.thisPhase = { phase: state.phaseCount, played: [0, 0], gaveToken: [false, false] }
+  return state.thisPhase
+}
+function giveToken(state: GameState, unit: UnitState, name: string, attached = true, by?: PlayerId) {
   const token = tokenDef(state, name)
   // A community card's token (Ink) not in the game: its card isn't supported
   if (!token) return
+  notePhase(state).gaveToken[by ?? state.active] = true
   const id = `k${state.nextId++}`
   unit.upgrades.push({ id, def: token.id, owner: controllerOf(state, unit) })
   log(state, `${nameOf(state, unit)} gets ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} token`, controllerOf(state, unit))
@@ -492,6 +501,7 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
     unit.damage += amount
     const p = controllerOf(state, unit)
     trigger(state, p, 'whenFriendlyDamaged', { other: unit.id }, unit.id)
+    trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
     queue(state, p, nameOf(state, unit), 'when dealt damage', unitScript(state, unit).whenDealtDamage, { id: unit.id, controller: p, def: def(state, unit) })
     return amount
   }
@@ -534,6 +544,7 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
   unit.damage += amount
   // "When another friendly unit … is dealt damage:" (Logray)
   if (amount > 0) trigger(state, p, 'whenFriendlyDamaged', { other: unit.id }, unit.id)
+  if (amount > 0 && !combat) trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
   // "When this unit is dealt damage and survives:": the script checks it survived as it resolves
   if (amount > 0) queue(state, p, nameOf(state, unit), 'when dealt damage', unitScript(state, unit).whenDealtDamage, { id: unit.id, controller: p, def: def(state, unit) })
   return amount
@@ -740,6 +751,7 @@ type Hook =
   | 'whenFriendlyDamagesBase'
   | 'whenYouResource'
   | 'whenYouUseForce'
+  | 'whenFriendlyNonCombat'
 
 // The trigger as the card words it, "[When you play a [{Bene Gesserit}] card:]" read as "when you
 // play a Bene Gesserit card"; a deployed leader's from its unit side
@@ -768,6 +780,7 @@ const hookNames: Record<Hook, string> = {
   whenFriendlyEnters: 'when another friendly unit enters play',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
   whenYouResource: 'when you resource a card',
+  whenFriendlyNonCombat: 'when non-combat damage is dealt to a friendly unit or base',
   whenYouUseForce: 'when you use the Force',
 }
 
@@ -1457,6 +1470,7 @@ function moveToResources(player: PlayerState, cards: string[], exhausted: boolea
 function endPhase(state: GameState) {
   state.discounts = []
   state.readyNext = []
+  state.grantNext = []
   state.shieldNext = []
   // A ban for while a unit is in play lasts as long as it does
   state.banned = state.banned.filter((b) => b.unit && findUnit(state, b.unit))
@@ -1782,6 +1796,13 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
       state.shieldNext = state.shieldNext!.filter((_, i) => i !== shield)
       state.effects.push({ unit: unit.id, power: 0, hp: 0, keywords: { shielded: true }, until: 'phase' })
     }
+    // "Play a unit … and give it [Ambush] for this phase." (The Warrior, Deft Duelist): set just
+    // before the play, so it has the keyword as it enters
+    const gains = (state.grantNext ?? []).find((g) => g.player === p)
+    if (gains) {
+      state.grantNext = state.grantNext!.filter((g) => g !== gains)
+      state.effects.push({ unit: unit.id, power: 0, hp: 0, keywords: gains.keywords, until: 'phase' })
+    }
     // Shielded first, so a When Played ability can count or spend its Shield token
     queueShielded(state, p, unit)
     queue(state, p, d.name, 'When Played', scriptOf(state, card).whenPlayed, self)
@@ -1817,6 +1838,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
   // A second copy of a unique card: one is defeated before its When Played resolves
   if (d.type !== 'event') checkUnique(state, p)
   // Abilities that trigger on another card being played
+  notePhase(state).played[p]++
   trigger(state, p, 'whenYouPlay', { other: card.id, otherDef: d }, card.id)
   trigger(state, other(p), 'whenOpponentPlays', { other: card.id, otherDef: d })
   checkDefeats(state)
@@ -2141,7 +2163,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     // Restore (7.5.9): when it attacks, heal that much damage from your base
     if (keywords.restore) heal(state, p, keywords.restore)
     if (!defender) {
-      toBase = hitBase(state, other(p), power, true)
+      toBase = hitBase(state, other(p), power, true, true)
       dealtDamage(state, p, [[baseId(other(p)), toBase]])
       if (toBase || !power) log(state, `${nameOf(state, still)} deals ${power} damage to ${nameOf(state, enemy.base)}`, p)
       if (toBase > 0) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
@@ -2195,7 +2217,7 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       // Overwhelm (7.5.7): damage beyond what defeats the defender goes to its controller's base,
       // unless a Shield token prevented it (7.5.7e)
       if (keywords.overwhelm && dealt && hit > remaining) {
-        toBase = hitBase(state, other(p), hit - remaining, true)
+        toBase = hitBase(state, other(p), hit - remaining, true, true)
         if (toBase) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
         if (toBase) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })
       }
@@ -2876,7 +2898,7 @@ export class Game {
   giveToken(unitId: string, name: string, count = 1) {
     const unit = this.unit(unitId)
     if (!unit) return
-    for (let i = 0; i < count; i++) giveToken(this.state, unit, name, i === 0)
+    for (let i = 0; i < count; i++) giveToken(this.state, unit, name, i === 0, this.by)
     checkDefeats(this.state)
   }
   // What a player attacked with this phase, as each unit was as it attacked
@@ -3050,6 +3072,21 @@ export class Game {
   shieldNextUnit(p: PlayerId) {
     this.state.shieldNext = [...(this.state.shieldNext ?? []), p]
     this.log(`The next unit ${this.player(p).name} plays this phase gains Shielded`, p)
+  }
+  // The next unit a player plays gains keywords for this phase (cleared at the end of the phase)
+  grantNextUnit(p: PlayerId, keywords: Keywords) {
+    this.state.grantNext = [...(this.state.grantNext ?? []), { player: p, keywords }]
+  }
+  // A card's aspect penalty for a player, as a card being played (Grand Moff Tarkin ignores it)
+  penaltyOf(p: PlayerId, card: CardDef, only?: Aspect[]) {
+    return aspectPenalty(this.state, p, card, only)
+  }
+  // A base defeated outright (Grand Moff Tarkin, Tyrant of the Outer Rim): the game ends
+  defeatBase(p: PlayerId) {
+    const base = this.state.players[p].base
+    base.damage = Math.max(base.damage, def(this.state, base).hp)
+    this.log(`${def(this.state, base).name} is defeated`)
+    checkDefeats(this.state)
   }
   readyNextUnit(p: PlayerId, trait: string) {
     this.state.readyNext = [...(this.state.readyNext ?? []), { player: p, trait }]

@@ -425,6 +425,31 @@ const defs: CardDef[] = [
   swu('swu-JTL-217', { cost: 3, power: 3, hp: 3, arena: 'space', unique: false, traits: ['Imperial', 'Vehicle', 'Fighter'], aspects: [] }),
   swu('swu-SEC-215', { cost: 2, power: 2, hp: 4, arena: 'space', unique: false, traits: ['Vehicle', 'Transport'], aspects: [] }),
   swu('swu-JTL-182', { cost: 2, power: 3, hp: 3, arena: 'space', traits: ['Vehicle', 'Transport'], aspects: [] }),
+  // Wicket, Melbourne 2nd
+  swu('swu-HMW-129', { cost: 1, power: 1, hp: 2, unique: false, traits: ['Night', 'Nightsister'], aspects: [] }),
+  swu('swu-ASH-124', { cost: 3, power: 2, hp: 1, arena: 'space', unique: false, traits: ['Mandalorian', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-SEC-127', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
+  swu('swu-LAW-037', { cost: 1, power: 1, hp: 1, traits: ['Underworld'], aspects: [] }),
+  // Homeworlds 001-047
+  swu('swu-HMW-001', { type: 'leader', cost: 5, aspects: [], unit: { power: 3, hp: 6, arena: 'ground', keywords: { restore: 2 } } }),
+  swu('swu-HMW-002', { type: 'leader', cost: 6, aspects: [], unit: { power: 4, hp: 4, arena: 'ground', keywords: { hidden: true } } }),
+  swu('swu-HMW-004', { type: 'leader', cost: 9, aspects: [], unit: { power: 2, hp: 12, arena: 'ground', keywords: {} } }),
+  swu('swu-HMW-005', { type: 'leader', cost: 6, aspects: [], unit: { power: 4, hp: 5, arena: 'ground', keywords: { shielded: true } } }),
+  swu('swu-HMW-007', { type: 'leader', cost: 6, aspects: [], unit: { power: 5, hp: 5, arena: 'ground', keywords: { raid: 1 } } }),
+  swu('swu-HMW-008', { type: 'leader', cost: 5, aspects: [], unit: { power: 3, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-HMW-013', { type: 'leader', cost: 6, aspects: [], unit: { power: 3, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-HMW-017', { type: 'leader', cost: 6, aspects: [], unit: { power: 5, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
+  swu('swu-HMW-018', { type: 'leader', cost: 5, aspects: [], unit: { power: 3, hp: 6, arena: 'ground', keywords: { ambush: true, raid: 1 } } }),
+  swu('swu-HMW-037', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Fortification'], aspects: [] }),
+  swu('swu-HMW-040', { cost: 3, power: 2, hp: 4, arena: 'space', traits: ['Night', 'Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-HMW-041', { cost: 6, power: 5, hp: 8, traits: ['Droid', 'Vehicle', 'Walker'], aspects: [] }),
+  swu('swu-HMW-047', { cost: 5, power: 1, hp: 7, arena: 'space', traits: ['Underworld', 'Vehicle', 'Transport'], aspects: [] }),
+  card('fringe', { cost: 3, power: 3, hp: 3, traits: ['Fringe'] }),
+  swu('swu-HMW-186', { cost: 6, power: 5, hp: 5, arena: 'space', unique: false, traits: ['Vehicle'], aspects: [] }),
+  card('raider', { cost: 2, power: 2, hp: 3, keywords: { raid: 2 } }),
+  card('villain', { cost: 3, power: 3, hp: 3, aspects: ['Villainy'] }),
+  card('hero', { cost: 2, power: 2, hp: 2, aspects: ['Heroism'] }),
+  card('fortAggro', { type: 'upgrade', cost: 2, power: 0, hp: 0, arena: undefined, keywords: { fortify: true }, aspects: ['Aggression'] }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -3592,4 +3617,146 @@ test("Rey (SKY), the AI: her Action discards the Jedi most worth inheriting (Obi
   state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
   for (let i = 0; i < 6 && state.prompt; i++) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
   assert.ok(state.players[0].discard.some((c) => c.id === 'ob'), "Obi-Wan Kenobi: an 8-cost When Played for Rey's deploy")
+})
+
+test('Child of Dathomir gets +2/+0 while you control 3 or more units', () => {
+  const two = table({ units0: ['swu-HMW-129', 'cheap'] })
+  assert.equal(powerOf(two, unit(two, 'u00')!), 1)
+  const three = table({ units0: ['swu-HMW-129', 'cheap', 'cheap'] })
+  assert.equal(powerOf(three, unit(three, 'u00')!), 3)
+})
+test('Protectorate Fighter: a Mandalorian token only while you control a unique unit', () => {
+  const mandos = (state: GameState) => state.players[0].units.filter((u) => state.defs[u.def].name === 'Mandalorian').length
+  let state = table({ units0: ['cheap'], hand0: ['swu-ASH-124'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(mandos(state), 0, 'no unique unit')
+  state = table({ units0: ['swu-HMW-115'], hand0: ['swu-ASH-124'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(mandos(state), 1)
+})
+test('Charged with Corruption: disclose Command Command, a friendly unit captures an enemy non-leader unit', () => {
+  let state = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-SEC-127', 'command', 'command'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.deepEqual(state.players[1].units, [])
+  assert.deepEqual(unit(state, 'u00')!.captured?.map((c) => c.id), ['u10'])
+  state = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-SEC-127', 'command'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[1].units.length, 1, 'one Command icon is not enough')
+})
+test('Han Solo, Hibernation Sick: an Experience token on attack', () => {
+  let state = table({ units0: ['swu-LAW-037'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+})
+
+// --- Homeworlds 001-047 ---
+test('Darth Vader, Might of the Empire: friendly units that cost 3 or more gain Raid 1', () => {
+  const state = table({ leader0: 'swu-HMW-007', units0: ['big', 'cheap'] })
+  assert.equal(keywordsOf(state, unit(state, 'u00')!).raid, 1)
+  assert.ok(!keywordsOf(state, unit(state, 'u01')!).raid)
+})
+test('General Grievous: play 2 units from your hand; deployed, +3/+0 with more units', () => {
+  let state = table({ leader0: 'swu-HMW-008', hand0: ['cheap', 'cheap'] })
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(state.players[0].units.length, 2)
+  state = table({ leader0: 'swu-HMW-008', units0: ['cheap'] })
+  state = act(state, 0, { type: 'deploy' })
+  assert.equal(powerOf(state, unit(state, 'L0')!), 6)
+})
+test('Maz Kanata: a Fringe unit for 1 less, with a Weakness token', () => {
+  let state = table({ leader0: 'swu-HMW-002', hand0: ['fringe'] })
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  const fringe = played(state, 'fringe')
+  assert.equal(tokensOn(state, fringe.id, 'Weakness'), 1)
+  assert.equal(ready(state, 0), 8)
+})
+test('Cham Syndulla: non-combat damage to a friendly unit or base, not combat damage', () => {
+  let state = table({ leader0: 'swu-HMW-013', units0: ['big'], units1: ['big'] })
+  state.active = 1
+  state.players[1].hand = [{ id: 'fh0', def: 'swu-HMW-186' }]
+  state = byAI(act(state, 1, { type: 'play', card: 'fh0' }))
+  assert.ok(state.players[0].leader.exhausted, 'he exhausts for 1 damage')
+  assert.ok(state.players[1].base.damage + state.players[1].units.reduce((n, u) => n + u.damage, 0) >= 1)
+  state = table({ leader0: 'swu-HMW-013', units0: ['big'], units1: ['big'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!state.players[0].leader.exhausted, 'combat damage')
+})
+test('Osha: after a Heroism unit was defeated, a Villainy unit played from the resources, a card resourced instead', () => {
+  let state = table({ leader0: 'swu-HMW-017', hand0: ['cheap'] })
+  const res = state.players[0].resources
+  res[0] = { card: { id: 'rv', def: 'villain' }, exhausted: false }
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'leader'), 'no Heroism unit defeated yet')
+  state.players[0].discard.push({ id: 'dh', def: 'hero' })
+  state.defeatedThisPhase.push('dh')
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(played(state, 'villain'))
+  assert.equal(state.players[0].resources.length, 10, 'the hand card took its place')
+})
+test("Talzin's Shuttle: 2 Weakness tokens when the opponent played 2 or more cards this phase", () => {
+  let state = table({ units1: ['big'], hand0: ['swu-HMW-040'] })
+  state.thisPhase = { phase: state.phaseCount, played: [0, 2], gaveToken: [false, false] }
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'u10', 'Weakness'), 2)
+  state = table({ units1: ['big'], hand0: ['swu-HMW-040'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(tokensOn(state, 'u10', 'Weakness'), 0, 'not this time')
+})
+test('Keeper of Skara Nal: discard 2 copies for +15/+0 and Overwhelm', () => {
+  let state = table({ units0: ['swu-HMW-041'], hand0: ['swu-HMW-041', 'swu-HMW-041'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(state.players[1].base.damage, 20)
+  assert.equal(state.players[0].hand.length, 0)
+})
+test('The Warrior: a unit with 3 or less power played with Ambush', () => {
+  let state = table({ leader0: 'swu-HMW-018', hand0: ['cheap'], units1: ['small'] })
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  if (state.prompt?.options.some((o) => o.id === 'h0')) state = answer(state, 'h0')
+  const c = played(state, 'cheap')
+  assert.ok(keywordsOf(state, c).ambush)
+})
+test('Asajj Ventress: a Raid 2 unit attacks with Restore 2 instead', () => {
+  let state = table({ leader0: 'swu-HMW-001', units0: ['raider'] })
+  state.players[0].base.damage = 10
+  state = act(state, 0, { type: 'ability', source: 'leader', index: 0 })
+  for (let i = 0; i < 5 && state.prompt; i++) {
+    const labels = state.prompt.options.map((o) => o.label ?? o.id)
+    if (state.prompt.options.some((o) => o.id === 'base1')) state = answer(state, 'base1')
+    else if (labels.some((l) => /Raid becomes Restore/.test(String(l)))) state = answer(state, state.prompt.options[0].id)
+    else state = act(state, 0, chooseAction(state, 0)!)
+  }
+  assert.equal(state.players[1].base.damage, 2, 'no Raid')
+  assert.equal(state.players[0].base.damage, 8, 'Restore 2')
+})
+test('Grand Moff Tarkin: no aspect penalty on Fortify upgrades', () => {
+  let state = table({ leader0: 'swu-HMW-004', hand0: ['fortAggro'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0', attachTo: 'base0' }))
+  assert.equal(ready(state, 0), 8)
+})
+test('Jar Jar Binks: after giving a token upgrade, 1 damage to a unit and heal 1 from a base', () => {
+  let state = table({ leader0: 'swu-HMW-005', units1: ['big'] })
+  state.players[0].base.damage = 3
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'ability' && a.source === 'leader'))
+  state.thisPhase = { phase: state.phaseCount, played: [0, 0], gaveToken: [true, false] }
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(unit(state, 'u10')!.damage, 1)
+  assert.equal(state.players[0].base.damage, 2)
+})
+test('Bacta Tank: heals 3 as it is played; defeated, a unit from the discard pile on top of the deck', () => {
+  let state = table({ units0: ['big'], hand0: ['swu-HMW-037'] })
+  unit(state, 'u00')!.damage = 4
+  state = byAI(act(state, 0, { type: 'play', card: 'h0', attachTo: 'base0' }))
+  assert.equal(unit(state, 'u00')!.damage, 1)
+  state.players[0].discard.push({ id: 'dc', def: 'cheap' })
+  state.active = 0
+  const use = legalActions(state, 0).find((a) => a.type === 'ability' && a.source !== 'leader')
+  assert.ok(use)
+  state = byAI(act(state, 0, use!))
+  assert.equal(state.players[0].deck[0].id, 'dc')
+  assert.ok(!(state.players[0].base.upgrades ?? []).length)
+})
+test('Eravana: a ready Beast token on attack', () => {
+  let state = table({ units0: ['swu-HMW-047'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  const beast = state.players[0].units.find((u) => state.defs[u.def].name === 'Beast')
+  assert.ok(beast && !beast.exhausted)
 })

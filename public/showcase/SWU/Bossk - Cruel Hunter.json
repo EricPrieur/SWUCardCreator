@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-015",
+  "frameId": "leader-cunning-villainy",
+  "name": "Bossk",
+  "subtitle": "Cruel Hunter",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Action [Arrow]:] Heal 1 damage from a damaged enemy unit and give a Weakness token to it.",
+  "backText": "[On Attack:] You may deal 2 damage to a unit with a token upgrade on it.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "015",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

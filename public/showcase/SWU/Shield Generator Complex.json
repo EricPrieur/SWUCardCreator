@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-022",
+  "frameId": "base-vigilance-text",
+  "name": "Shield Generator Complex",
+  "trait": "Endor",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "022",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07",
+  "printings": [
+    "JTL-020"
+  ]
+}

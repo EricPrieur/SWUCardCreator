@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-016",
+  "frameId": "leader-cunning-villainy",
+  "name": "Maul",
+  "subtitle": "Old Master",
+  "trait": "Force, Fringe",
+  "text": "[Action [Arrow]] : Play a unit from your hand. It costs [1] less. Then, defeat it.",
+  "backText": "[Shielded]\n[When Deployed:] You may play a unit that was defeated this phase from your discard pile. It costs [5] less.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "016",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

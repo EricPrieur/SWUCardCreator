@@ -1,0 +1,23 @@
+{
+  "id": "swu-SEC-127",
+  "frameId": "event-command",
+  "name": "Charged with Corruption",
+  "trait": "Law",
+  "text": "You may disclose [Command][Command]. If you do, a friendly unit captures an enemy non-leader unit.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "SEC",
+  "number": "127",
+  "rarity": "U",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-06"
+}

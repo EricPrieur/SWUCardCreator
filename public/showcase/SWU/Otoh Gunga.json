@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-033",
+  "frameId": "base-cunning-text",
+  "name": "Otoh Gunga",
+  "trait": "Naboo",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "033",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

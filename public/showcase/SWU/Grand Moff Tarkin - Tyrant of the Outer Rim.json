@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-004",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Grand Moff Tarkin",
+  "subtitle": "Tyrant of the Outer Rim",
+  "trait": "Imperial, Official",
+  "text": "Ignore the aspect penalties on upgrades with [Fortify] you play.",
+  "backText": "Ignore the aspect penalties on upgrades with [Fortify] you play.\n[When the regroup phase starts:] You may defeat a base with 10 or less remaining HP.",
+  "unique": true,
+  "cost": 9,
+  "power": 2,
+  "hp": 12,
+  "setCode": "HMW",
+  "number": "004",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

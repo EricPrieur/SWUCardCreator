@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-005",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Jar Jar Binks",
+  "subtitle": "Bombad General",
+  "trait": "Gungan",
+  "text": "[Action [[1], Arrow]:] If you gave a token upgrade to a unit this phase, deal 1 damage to a unit and heal 1 damage from a base.",
+  "backText": "[Shielded]\n[On Attack:] If you gave a token upgrade to a unit this phase, you may deal 1 damage to a unit and heal 1 damage from a base.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "005",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

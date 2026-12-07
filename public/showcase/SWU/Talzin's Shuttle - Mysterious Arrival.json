@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-040",
+  "frameId": "unit-vigilance-aggression-space",
+  "name": "Talzin's Shuttle",
+  "subtitle": "Mysterious Arrival",
+  "trait": "Night, Vehicle, Transport",
+  "text": "[Raid 1]\n[When Played:] If an opponent played 2 or more cards this phase, you may give 2 Weakness tokens to a unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "040",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

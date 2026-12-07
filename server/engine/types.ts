@@ -268,6 +268,10 @@ export type GameState = {
   // (Qui-Gon Jinn's Aethersprite): the players waiting for it, this phase
   whenPlayedAgain?: PlayerId[]
   defeatedThisPhase: string[]
+  // What each player did this phase (game.ts notePhase): cards played, a token upgrade given
+  thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean] }
+  // The next unit a player plays gains these keywords for this phase (The Warrior)
+  grantNext?: { player: PlayerId; keywords: Keywords }[]
   // Every unit defeated this phase, tokens and leaders too: who controlled it, and its card; a
   // game saved before it had none
   fallen?: { player: PlayerId; def: string }[]

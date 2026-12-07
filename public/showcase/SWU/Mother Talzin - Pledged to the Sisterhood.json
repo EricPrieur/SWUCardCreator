@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-039",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Mother Talzin",
+  "subtitle": "Pledged to the Sisterhood",
+  "trait": "Force, Night",
+  "text": "[Raid 1]\nEach other friendly unit gains [Restore 1].",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "039",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

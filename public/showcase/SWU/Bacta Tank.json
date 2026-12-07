@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-037",
+  "frameId": "upgrade-vigilance-command",
+  "name": "Bacta Tank",
+  "trait": "Fortification",
+  "text": "[Fortify]\n[When Played:] Heal up to 3 damage from a non-[{Vehicle}] unit.\n[Action [defeat this upgrade]:] Put a non-[{Vehicle}] unit from your discard pile on top of your deck.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "037",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

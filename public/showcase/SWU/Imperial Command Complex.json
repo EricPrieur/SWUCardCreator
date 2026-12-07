@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-024",
+  "frameId": "base-command-text",
+  "name": "Imperial Command Complex",
+  "trait": "Lothal",
+  "text": "[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.",
+  "unique": false,
+  "hp": 27,
+  "setCode": "LAW",
+  "number": "024",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-06"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-047",
+  "frameId": "unit-command-cunning-space",
+  "name": "Eravana",
+  "subtitle": "Hauling Rathtars",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[On Attack:] Create a Beast token and ready it.",
+  "unique": true,
+  "cost": 5,
+  "power": 1,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "047",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

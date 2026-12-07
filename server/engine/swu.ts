@@ -641,7 +641,570 @@ const ignoreOnePenalty = (name: string): CardScript['front'] => ({
   ],
 })
 
+// --- Homeworlds helpers (Block B, 2026-12-06) ---
+// "Attack with a unit. For this attack, replace any [Raid] it has or gains with [Restore], or vice
+// versa." (Asajj Ventress, No Time For Regret): the way chosen as it attacks; Raid or Restore it
+// gains later in the attack stays as it is
+const asajjSwap = (name: string): ActionAbility => ({
+  label: 'attack with a unit, Raid and Restore swapped',
+  can: (g, self) => friendly(g, self, (u) => g.canAttack(u.id)).length > 0,
+  run: (g, self) => {
+    const p = self.controller
+    const pick = g.chooseOne(p, `${name}: attack with a unit; its Raid becomes Restore, or its Restore Raid`, friendly(g, self, (u) => g.canAttack(u.id)), { ai: 'help', source: self.def.id })
+    const unit = pick && g.unit(pick)
+    if (!unit) return
+    const k = g.keywords(unit)
+    const raid = typeof k.raid === 'number' ? k.raid : 0
+    const restore = typeof k.restore === 'number' ? k.restore : 0
+    if (raid || restore) {
+      // The AI heals when its base has taken more than the enemy's, else it hits harder
+      const mine = g.player(p).base.damage
+      const theirs = g.player(g.other(p)).base.damage
+      const toRestore = raid > 0 && (!restore || mine > theirs)
+      const way = g.option(p, `${name}: for this attack`, ['Raid becomes Restore', 'Restore becomes Raid'], { ai: toRestore ? 0 : 1, source: self.def.id })
+      if (way === 0 && raid) {
+        g.strip(pick, ['raid'], 'attack')
+        g.grant(pick, { restore: raid }, 'attack')
+      } else if (way === 1 && restore) {
+        g.strip(pick, ['restore'], 'attack')
+        g.grant(pick, { raid: restore }, 'attack')
+      }
+    }
+    g.attackWith(pick)
+  },
+})
+// "Play a [{Fringe}] or [{Underworld}] unit from your hand. It costs [1] less. Give a Weakness token to it." (Maz Kanata)
+const mazUnits = (g: Game, p: PlayerId) =>
+  g.player(p).hand.filter((c) => g.def(c).type === 'unit' && (g.def(c).traits.includes('Fringe') || g.def(c).traits.includes('Underworld')) && g.canPlay(p, c.id, { discount: 1 })).map((c) => c.id)
+const mazPlay: ActionAbility = {
+  label: 'play a Fringe or Underworld unit for 1 less, with a Weakness token',
+  can: (g, self) => mazUnits(g, self.controller).length > 0,
+  run: (g, self) => {
+    const p = self.controller
+    const pick = g.chooseOne(p, 'Maz Kanata: play a Fringe or Underworld unit from your hand for 1 less; it gets a Weakness token', mazUnits(g, p), { ai: 'best', source: self.def.id })
+    if (!pick) return
+    g.playCard(p, pick, { discount: 1 })
+    if (g.unit(pick)) g.giveToken(pick, 'Weakness')
+  },
+}
+// "Ignore the aspect penalties on upgrades with [Fortify] you play." (Grand Moff Tarkin)
+const tarkinFortify = (g: Game, self: Self, card: CardDef) => (card.type === 'upgrade' && card.keywords.fortify ? g.penaltyOf(self.controller, card) : 0)
+// Whether a player gave a token upgrade to a unit this phase (Jar Jar Binks, Bombad General)
+const gaveToken = (g: Game, p: PlayerId) => g.state.thisPhase?.phase === g.state.phaseCount && g.state.thisPhase.gaveToken[p]
+function jarJarHit(g: Game, self: Self) {
+  const p = self.controller
+  const ids = all(g)
+  const pick = ids.length ? g.chooseOne(p, 'Jar Jar Binks: deal 1 damage to a unit', ids, { ai: bestHit(g, self, ids, 1) ?? 'harm', firm: true, source: self.def.id }) : undefined
+  if (pick) g.damage(pick, 1, self)
+  const base = g.chooseOne(p, 'Jar Jar Binks: heal 1 damage from a base', [baseOf(p), baseOf(g.other(p))], { ai: baseOf(p), firm: true, source: self.def.id })
+  if (base) g.heal(base, 1, self)
+}
+const heroic = (g: Game, unit: UnitState) => g.def(unit).aspects.includes('Heroism')
+// The units a player can play from their hand (for so much less)
+const unitsToPlay = (g: Game, p: PlayerId, discount = 0) => g.player(p).hand.filter((c) => g.def(c).type === 'unit' && g.canPlay(p, c.id, { discount })).map((c) => c.id)
+// "Attack with a unit, even if it's exhausted. It can't attack bases for this attack." (Chewbacca, Relentless Rebel)
+const chewieAttack: ActionAbility = {
+  label: "attack with a unit, even if it's exhausted (not a base)",
+  can: (g, self) => friendly(g, self, (u) => g.canAttack(u.id, { exhausted: true, noBases: true })).length > 0,
+  run: (g, self) => {
+    const ids = friendly(g, self, (u) => g.canAttack(u.id, { exhausted: true, noBases: true }))
+    // The AI: an exhausted unit first, the one a ready unit can't replace
+    const tired = ids.filter((id) => g.unit(id)!.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+    const pick = g.chooseOne(self.controller, "Chewbacca: attack with a unit, even if it's exhausted; not a base", ids, { ai: tired ?? 'help', source: self.def.id })
+    if (pick) g.attackWith(pick, { exhausted: true, noBases: true })
+  },
+}
+// "Ready a friendly [{Creature}] unit and deal 1 damage to it." (Poggle the Lesser)
+const poggleTargets = (g: Game, self: Self) => friendly(g, self, (u) => g.hasTrait(u, 'Creature') && u.exhausted && g.hp(u) - u.damage > 1)
+function poggleReady(g: Game, self: Self, optional: boolean) {
+  const ids = friendly(g, self, (u) => g.hasTrait(u, 'Creature'))
+  if (!ids.length) return
+  const best = poggleTargets(g, self).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+  const pick = g.chooseOne(self.controller, 'Poggle the Lesser: ready a friendly Creature unit and deal 1 damage to it', ids, { optional, ai: best ?? 'none', source: self.def.id })
+  if (!pick) return
+  g.ready(pick)
+  g.damage(pick, 1, self)
+}
+// "Deal 1 damage to an enemy unit or base." (Cham Syndulla)
+function chamHit(g: Game, self: Self, optional = false) {
+  const ids = [...enemy(g, self), baseOf(g.other(self.controller))]
+  const pick = g.chooseOne(self.controller, 'Cham Syndulla: deal 1 damage to an enemy unit or base', ids, { optional, ai: bestHit(g, self, enemy(g, self), 1) ?? baseOf(g.other(self.controller)), source: self.def.id })
+  if (pick) g.damage(pick, 1, self)
+}
+// Osha, Haunted By Her Past: a friendly Heroism unit defeated this phase; the Villainy units in her resources she can play
+const heroDefeated = (g: Game, p: PlayerId) => g.player(p).discard.some((c) => g.defeatedThisPhase(c.id) && g.def(c).type === 'unit' && g.def(c).aspects.includes('Heroism'))
+const oshaUnits = (g: Game, p: PlayerId) =>
+  g.player(p).resources
+    .map((r) => r.card)
+    .filter((c) => g.def(c).type === 'unit' && g.def(c).aspects.includes('Villainy') && g.canPlay(p, c.id, { discount: g.penalty(p, c.id, ['Villainy']) }))
+    .map((c) => c.id)
+function oshaPlay(g: Game, self: Self) {
+  const p = self.controller
+  const pick = g.chooseOne(p, 'Osha: play a Villainy unit from your resources, ignoring its Villainy aspect penalties', oshaUnits(g, p), { ai: 'best', source: self.def.id })
+  if (!pick) return
+  g.playCard(p, pick, { discount: g.penalty(p, pick, ['Villainy']) })
+  if (!g.unit(pick)) return
+  const hand = g.player(p).hand.map((c) => c.id)
+  if (!hand.length) return
+  const card = g.chooseOne(p, 'Osha: you may resource a card from your hand', hand, { optional: true, ai: 'discard', source: self.def.id })
+  if (card) g.resourceFromHand(p, card)
+}
+// The Warrior: a unit with 3 or less power from the hand
+const warriorUnits = (g: Game, p: PlayerId, extra = 0) =>
+  g.player(p).hand.filter((c) => g.def(c).type === 'unit' && (g.def(c).power ?? 0) <= 3 && g.canPay(p, extra) && g.canPlay(p, c.id)).map((c) => c.id)
+// Bacta Tank: non-Vehicle units in the discard pile
+const bactaUnits = (g: Game, p: PlayerId) => g.player(p).discard.filter((c) => g.def(c).type === 'unit' && !g.def(c).traits.includes('Vehicle')).map((c) => c.id)
+
 export const swuScripts: (CardScript & { card: string })[] = [
+  // --- Homeworlds, Block B (the user, 2026-12-06): 001-047 ---
+  {
+    card: 'swu-HMW-001',
+    name: "Asajj Ventress",
+    subtitle: "No Time For Regret",
+    text: "[Action [Arrow]] : Attack with a unit. For this attack, replace any [Raid] it has or gains with [Restore], or vice versa.",
+    backText: "[Restore 2]\n[Action:] Attack with a unit. For this attack, replace any [Raid] it has or gains with [Restore], or vice versa.",
+    front: { actions: [{ ...asajjSwap('Asajj Ventress'), exhaust: true }] },
+    back: { actions: [asajjSwap('Asajj Ventress')] },
+  },
+  {
+    card: 'swu-HMW-002',
+    name: "Maz Kanata",
+    subtitle: "Eclectic Pirate Queen",
+    text: "[Action [Arrow]:] Play a [{Fringe}] or [{Underworld}] unit from your hand. If costs [1] less. Give a Weakness token to it.",
+    backText: "[Hidden]\n[Action:] Play a [{Fringe}] or [{Underworld}] unit form your hand. It costs [1] less. Give a Weakness token to it.",
+    front: { actions: [{ ...mazPlay, exhaust: true }] },
+    back: { actions: [mazPlay] },
+  },
+  {
+    card: 'swu-HMW-004',
+    name: "Grand Moff Tarkin",
+    subtitle: "Tyrant of the Outer Rim",
+    text: "Ignore the aspect penalties on upgrades with [Fortify] you play.",
+    backText: "Ignore the aspect penalties on upgrades with [Fortify] you play.\n[When the regroup phase starts:] You may defeat a base with 10 or less remaining HP.",
+    front: { costsLess: tarkinFortify },
+    back: {
+      costsLess: tarkinFortify,
+      regroupStart: (g, self) => {
+        const p = self.controller
+        const left = (q: PlayerId) => g.def(g.player(q).base).hp - g.player(q).base.damage
+        const bases = ([g.other(p), p] as PlayerId[]).filter((q) => left(q) <= 10)
+        if (!bases.length) return
+        const pick = g.chooseOne(p, 'Grand Moff Tarkin: you may defeat a base with 10 or less remaining HP', bases.map(baseOf), { optional: true, ai: bases.includes(g.other(p)) ? baseOf(g.other(p)) : 'none', source: self.def.id })
+        if (pick) g.defeatBase(pick === baseOf(0) ? 0 : 1)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-005',
+    name: "Jar Jar Binks",
+    subtitle: "Bombad General",
+    text: "[Action [[1], Arrow]:] If you gave a token upgrade to a unit this phase, deal 1 damage to a unit and heal 1 damage from a base.",
+    backText: "[Shielded]\n[On Attack:] If you gave a token upgrade to a unit this phase, you may deal 1 damage to a unit and heal 1 damage from a base.",
+    front: {
+      actions: [
+        {
+          label: 'after a token upgrade: 1 damage to a unit, heal 1 from a base',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => gaveToken(g, self.controller) && g.units().length > 0,
+          run: (g, self) => jarJarHit(g, self),
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        if (!gaveToken(g, self.controller)) return
+        if (!g.may(self.controller, 'Jar Jar Binks: deal 1 damage to a unit and heal 1 damage from a base?', { ai: true, source: self.def.id })) return
+        jarJarHit(g, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-006',
+    name: "Omega",
+    subtitle: "Close Your Eyes and Focus",
+    text: "[Action [[1], Arrow]:] Attack with a [Heroism] unit. It gains [Grit] for this attack.",
+    backText: "Other friendly [Heroism] units gains [Grit].",
+    front: {
+      actions: [
+        {
+          label: 'attack with a Heroism unit; it gains Grit',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => heroic(g, u) && g.canAttack(u.id)).length > 0,
+          run: (g, self) => {
+            const pick = g.chooseOne(self.controller, 'Omega: attack with a Heroism unit; it gains Grit', friendly(g, self, (u) => heroic(g, u) && g.canAttack(u.id)), { ai: 'help', source: self.def.id })
+            if (!pick) return
+            g.grant(pick, { grit: true }, 'attack')
+            g.attackWith(pick)
+          },
+        },
+      ],
+    },
+    back: { gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller && heroic(g, unit) ? { keywords: { grit: true } } : undefined) },
+  },
+  {
+    card: 'swu-HMW-007',
+    name: "Darth Vader",
+    subtitle: "Might of the Empire",
+    text: "Friendly units that cost 3 or more gain [Raid 1].",
+    backText: "[Raid 1]\nOther friendly units that cost 3 or more gain [Raid 1].",
+    front: { gives: (g, self, unit) => (g.controller(unit) === self.controller && g.cost(unit) >= 3 ? { keywords: { raid: 1 } } : undefined) },
+    back: { gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller && g.cost(unit) >= 3 ? { keywords: { raid: 1 } } : undefined) },
+  },
+  {
+    card: 'swu-HMW-008',
+    name: "General Grievous",
+    subtitle: "Separatist Warlord",
+    text: "[Action [Arrow]:] Play 2 units from your hand.",
+    backText: "While you control more units than an opponent, this unit gets +3/+0.",
+    front: {
+      actions: [
+        {
+          label: 'play 2 units from your hand',
+          exhaust: true,
+          can: (g, self) => unitsToPlay(g, self.controller).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            for (let n = 0; n < 2; n++) {
+              const ids = unitsToPlay(g, p)
+              if (!ids.length) return
+              const pick = g.chooseOne(p, `General Grievous: play a unit from your hand (${n + 1} of 2)`, ids, { optional: n > 0, ai: 'best', source: self.def.id })
+              if (!pick) return
+              g.playCard(p, pick)
+            }
+          },
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) => (unit.id === self.id && friendly(g, self).length > enemy(g, self).length ? { power: 3 } : undefined),
+    },
+  },
+  {
+    card: 'swu-HMW-009',
+    name: "Chewbacca",
+    subtitle: "Relentless Rebel",
+    text: "[Action [[2], Arrow]:] Attack with a unit, even if it's exhausted. It can't attack bases for this attack.",
+    backText: "[Action:] Attack with a unit, even if it's exhausted. It can't attack bases for this attack. Use this ability only once each round.",
+    front: { actions: [{ ...chewieAttack, resources: 2, exhaust: true }] },
+    back: { actions: [{ ...chewieAttack, can: (g, self) => !g.used(self) && chewieAttack.can!(g, self), run: (g, self) => (g.use(self), chewieAttack.run(g, self)) }] },
+  },
+  {
+    card: 'swu-HMW-010',
+    name: "Tarfful",
+    subtitle: "Fighting from the Shadowlands",
+    text: "[Action [[2], Arrow, discard a card from your hand]:] Create a Beast token.",
+    backText: "[Sentinel]\n[On Attack:] You may pay [1]. If you do, create a Beast token.",
+    front: {
+      actions: [
+        {
+          label: 'discard a card: create a Beast token',
+          resources: 2,
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).hand.length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const card = g.chooseOne(p, 'Tarfful: discard a card from your hand', g.player(p).hand.map((c) => c.id), { ai: 'discard', firm: true, source: self.def.id })
+            if (!card) return
+            g.discard(p, card)
+            g.createToken(p, 'Beast')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        if (!g.canPay(p, 1) || !g.may(p, 'Tarfful: pay 1 to create a Beast token?', { yes: 'Pay 1', no: 'Skip', ai: true, source: self.def.id })) return
+        if (g.pay(p, 1)) g.createToken(p, 'Beast')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-012',
+    name: "Poggle the Lesser",
+    subtitle: "Let the Executions Begin",
+    text: "[Action [[1], Arrow]:] Ready a friendly [{Creature}] unit and deal 1 damage to it.",
+    backText: "[When Deployed:] Create a Beast token.\n[On Attack:] You may ready a friendly [{Creature}] unit and deal 1 damage to it.",
+    front: {
+      actions: [
+        {
+          label: 'ready a friendly Creature unit, 1 damage to it',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => poggleTargets(g, self).length > 0,
+          run: (g, self) => poggleReady(g, self, false),
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => g.createToken(self.controller, 'Beast'),
+      onAttack: (g, self) => poggleReady(g, self, true),
+    },
+  },
+  {
+    card: 'swu-HMW-013',
+    name: "Cham Syndulla",
+    subtitle: "Hammer of Ryloth",
+    text: "[When non-combat damage is dealt to a friendly unit or base:] You may exhaust this leader. If you do, deal 1 damage to an enemy unit or base.",
+    backText: "[When non-combat damage is dealt to a friendly unit or base:] You may deal 1 damage to an enemy unit or base.",
+    front: {
+      whenFriendlyNonCombat: (g, self) => {
+        const p = self.controller
+        if (!g.leaderReady(p)) return
+        if (!g.may(p, 'Cham Syndulla: exhaust him to deal 1 damage to an enemy unit or base?', { ai: true, source: self.def.id })) return
+        g.exhaustLeader(p)
+        chamHit(g, self)
+      },
+    },
+    back: {
+      whenFriendlyNonCombat: (g, self) => chamHit(g, self, true),
+    },
+  },
+  {
+    card: 'swu-HMW-015',
+    name: "Bossk",
+    subtitle: "Cruel Hunter",
+    text: "[Action [Arrow]:] Heal 1 damage from a damaged enemy unit and give a Weakness token to it.",
+    backText: "[On Attack:] You may deal 2 damage to a unit with a token upgrade on it.",
+    front: {
+      actions: [
+        {
+          label: 'heal 1 from a damaged enemy unit, Weakness token to it',
+          exhaust: true,
+          can: (g, self) => enemy(g, self, (u) => u.damage > 0).length > 0,
+          run: (g, self) => {
+            const ids = enemy(g, self, (u) => u.damage > 0)
+            const pick = g.chooseOne(self.controller, 'Bossk: heal 1 damage from a damaged enemy unit and give it a Weakness token', ids, { ai: 'harm', source: self.def.id })
+            if (!pick) return
+            g.heal(pick, 1, self)
+            g.giveToken(pick, 'Weakness')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.upgrades.some((x) => !!g.def(x).token))
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Bossk: you may deal 2 damage to a unit with a token upgrade on it', ids, { optional: true, ai: bestHit(g, self, ids, 2) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-016',
+    name: "Maul",
+    subtitle: "Old Master",
+    text: "[Action [Arrow]] : Play a unit from your hand. It costs [1] less. Then, defeat it.",
+    backText: "[Shielded]\n[When Deployed:] You may play a unit that was defeated this phase from your discard pile. It costs [5] less.",
+    front: {
+      actions: [
+        {
+          label: 'play a unit for 1 less, then defeat it',
+          exhaust: true,
+          can: (g, self) => unitsToPlay(g, self.controller, 1).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = unitsToPlay(g, p, 1)
+            // The AI: a unit whose When Played or When Defeated is the point of it
+            const wanted = ids.find((id) => {
+              const front = abilitiesOf(g.def(g.card(id)!), 'front')
+              return !!(front.whenPlayed || front.whenDefeated)
+            })
+            const pick = g.chooseOne(p, 'Maul: play a unit from your hand for 1 less; then it is defeated', ids, { ai: wanted ?? 'cheap', source: self.def.id })
+            if (!pick) return
+            g.playCard(p, pick, { discount: 1 })
+            if (g.unit(pick)) g.defeat(pick, self)
+          },
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => {
+        const p = self.controller
+        const ids = g.player(p).discard.filter((c) => g.def(c).type === 'unit' && g.defeatedThisPhase(c.id) && g.canPlay(p, c.id, { discount: 5 })).map((c) => c.id)
+        if (!ids.length) return
+        const pick = g.chooseOne(p, 'Maul: you may play a unit defeated this phase from your discard pile for 5 less', ids, { optional: true, ai: 'best', source: self.def.id })
+        if (pick) g.playCard(p, pick, { discount: 5 })
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-017',
+    name: "Osha",
+    subtitle: "Haunted By Her Past",
+    text: "[Action [Arrow]:] If a friendly [Heroism] unit was defeated this phase, play a [Villainy] unit from your resources, ignoring its [Villainy] aspect penalties. If you do so, you may resource a card from your hand.",
+    backText: "[Saboteur]\n[Action:] Play a [Villainy] unit from your resources, ignoring its [Villainy] aspect penalties. If you do, you may resource a card from your hand.",
+    front: {
+      actions: [
+        {
+          label: 'play a Villainy unit from your resources',
+          exhaust: true,
+          can: (g, self) => heroDefeated(g, self.controller) && oshaUnits(g, self.controller).length > 0,
+          run: (g, self) => oshaPlay(g, self),
+        },
+      ],
+    },
+    back: { actions: [{ label: 'play a Villainy unit from your resources', can: (g, self) => oshaUnits(g, self.controller).length > 0, run: (g, self) => oshaPlay(g, self) }] },
+  },
+  {
+    card: 'swu-HMW-018',
+    name: "The Warrior",
+    subtitle: "Deft Duelist",
+    text: "[Action [[1], Arrow]:] Play a unit with 3 or less power from your hand and give it [Ambush] for this phase.",
+    backText: "[Ambush]\n[Raid 1]",
+    front: {
+      actions: [
+        {
+          label: 'play a unit with 3 or less power; it gains Ambush',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => warriorUnits(g, self.controller, 1).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const pick = g.chooseOne(p, 'The Warrior: play a unit with 3 or less power from your hand; it gains Ambush for this phase', warriorUnits(g, p, 1), { ai: 'best', source: self.def.id })
+            if (!pick) return
+            g.grantNextUnit(p, { ambush: true })
+            g.playCard(p, pick)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-HMW-037',
+    name: "Bacta Tank",
+    text: "[Fortify]\n[When Played:] Heal up to 3 damage from a non-[{Vehicle}] unit.\n[Action [defeat this upgrade]:] Put a non-[{Vehicle}] unit from your discard pile on top of your deck.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.damage > 0 && !g.hasTrait(u, 'Vehicle'))
+        if (!ids.length) return
+        const mine = friendly(g, self, (u) => u.damage > 0 && !g.hasTrait(u, 'Vehicle')).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)[0]
+        const pick = g.chooseOne(self.controller, 'Bacta Tank: heal up to 3 damage from a non-Vehicle unit', ids, { optional: true, ai: mine ?? 'none', source: self.def.id })
+        if (pick) g.heal(pick, 3, self)
+      },
+      actions: [
+        {
+          label: 'defeat it: a unit from your discard pile on top of your deck',
+          can: (g, self) => bactaUnits(g, self.controller).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = bactaUnits(g, p)
+            const best = [...ids].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+            const pick = g.chooseOne(p, 'Bacta Tank: put a non-Vehicle unit from your discard pile on top of your deck', ids, { ai: best, firm: true, source: self.def.id })
+            if (!pick) return
+            g.defeatUpgrade(self.id)
+            const pl = g.player(p)
+            const card = pl.discard.find((c) => c.id === pick)!
+            pl.discard = pl.discard.filter((c) => c !== card)
+            pl.deck.unshift(card)
+            g.log(`${pl.name} puts ${g.def(card).name} on top of their deck`, p)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-HMW-039',
+    name: "Mother Talzin",
+    subtitle: "Pledged to the Sisterhood",
+    text: "[Raid 1]\nEach other friendly unit gains [Restore 1].",
+    front: { gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller ? { keywords: { restore: 1 } } : undefined) },
+  },
+  {
+    card: 'swu-HMW-040',
+    name: "Talzin's Shuttle",
+    subtitle: "Mysterious Arrival",
+    text: "[Raid 1]\n[When Played:] If an opponent played 2 or more cards this phase, you may give 2 Weakness tokens to a unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const note = g.state.thisPhase
+        if (!note || note.phase !== g.state.phaseCount || note.played[g.other(p)] < 2) return
+        const ids = all(g)
+        const pick = g.chooseOne(p, "Talzin's Shuttle: you may give 2 Weakness tokens to a unit", ids, { optional: true, ai: 'harm', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Weakness', 2)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-041',
+    name: "Keeper of Skara Nal",
+    subtitle: "Awoken",
+    text: "[Restore 2]\n[On Attack:] You may discard 2 cards named Keeper of Skara Nal from your hand. If you do, this unit gets +15/+0 and gains [Overwhelm] for this attack.",
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const named = g.player(p).hand.filter((c) => g.def(c).name === 'Keeper of Skara Nal').map((c) => c.id)
+        if (named.length < 2) return
+        if (!g.may(p, 'Keeper of Skara Nal: discard 2 cards named Keeper of Skara Nal for +15/+0 and Overwhelm?', { ai: true, source: self.def.id })) return
+        for (const id of named.slice(0, 2)) g.discard(p, id)
+        g.buff(self.id, 15, 0, 'attack')
+        g.grant(self.id, { overwhelm: true }, 'attack')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-047',
+    name: "Eravana",
+    subtitle: "Hauling Rathtars",
+    text: "[On Attack:] Create a Beast token and ready it.",
+    front: { onAttack: (g, self) => g.createToken(self.controller, 'Beast', { ready: true }) },
+  },
+  // Wicket, Melbourne Sector Qualifier 2nd (the user, 2026-12-06)
+  {
+    card: 'swu-LAW-024',
+    name: 'Imperial Command Complex',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Imperial Command Complex'),
+  },
+  {
+    card: 'swu-LAW-037',
+    name: 'Han Solo',
+    subtitle: 'Hibernation Sick',
+    text: '[Shielded]\n[On Attack:] Give an Experience token to this unit.',
+    front: {
+      onAttack: (g, self) => g.giveToken(self.id, 'Experience'),
+    },
+  },
+  {
+    card: 'swu-HMW-129',
+    name: 'Child of Dathomir',
+    text: 'While you control 3 or more units, this unit gets +2/+0',
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && friendly(g, self).length >= 3 ? { power: 2 } : undefined),
+    },
+  },
+  {
+    card: 'swu-ASH-124',
+    name: 'Protectorate Fighter',
+    text: '[When Played:] If you control a [{Unique}] unit, create a Mandalorian token.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (friendly(g, self, (u) => !!g.def(u).unique).length) g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-127',
+    name: 'Charged with Corruption',
+    text: 'You may disclose [Command][Command]. If you do, a friendly unit captures an enemy non-leader unit.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const captors = friendly(g, self)
+        const targets = enemy(g, self, (u) => !g.isLeader(u))
+        if (!captors.length || !targets.length || !disclose(g, self, ['Command', 'Command'])) return
+        const target = g.chooseOne(p, 'Charged with Corruption: choose an enemy non-leader unit to capture', targets, { ai: 'harm', firm: true, source: self.def.id })
+        if (!target) return
+        // The captor of the same arena when there is one: it keeps the captive (and loses it when defeated)
+        const captor = g.chooseOne(p, 'Charged with Corruption: choose a friendly unit to capture it', captors, { ai: 'best', firm: true, source: self.def.id })
+        if (captor) g.capture(captor, target)
+      },
+    },
+  },
   {
     card: 'swu-LAW-028',
     name: 'Canto Bight',

@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-017",
+  "frameId": "leader-cunning-heroism",
+  "name": "Osha",
+  "subtitle": "Haunted By Her Past",
+  "trait": "Force",
+  "text": "[Action [Arrow]:] If a friendly [Heroism] unit was defeated this phase, play a [Villainy] unit from your resources, ignoring its [Villainy] aspect penalties. If you do so, you may resource a card from your hand.",
+  "backText": "[Saboteur]\n[Action:] Play a [Villainy] unit from your resources, ignoring its [Villainy] aspect penalties. If you do, you may resource a card from your hand.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "017",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

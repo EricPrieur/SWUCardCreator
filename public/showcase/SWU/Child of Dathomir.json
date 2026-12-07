@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-129",
+  "frameId": "unit-command",
+  "name": "Child of Dathomir",
+  "trait": "Night",
+  "text": "While you control 3 or more units, this unit gets +2/+0",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "129",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-06"
+}

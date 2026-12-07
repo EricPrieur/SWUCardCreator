@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-018",
+  "frameId": "leader-cunning-heroism",
+  "name": "The Warrior",
+  "subtitle": "Deft Duelist",
+  "trait": "Tusken",
+  "text": "[Action [[1], Arrow]:] Play a unit with 3 or less power from your hand and give it [Ambush] for this phase.",
+  "backText": "[Ambush]\n[Raid 1]",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "018",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

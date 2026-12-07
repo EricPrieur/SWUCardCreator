@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-041",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Keeper of Skara Nal",
+  "subtitle": "Awoken",
+  "trait": "Droid, Vehicle, Walker",
+  "text": "[Restore 2]\n[On Attack:] You may discard 2 cards named Keeper of Skara Nal from your hand. If you do, this unit gets +15/+0 and gains [Overwhelm] for this attack.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "041",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-006",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Omega",
+  "subtitle": "Close Your Eyes and Focus",
+  "trait": "Clone",
+  "text": "[Action [[1], Arrow]:] Attack with a [Heroism] unit. It gains [Grit] for this attack.",
+  "backText": "Other friendly [Heroism] units gains [Grit].",
+  "unique": true,
+  "cost": 5,
+  "power": 2,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "006",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

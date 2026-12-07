@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-012",
+  "frameId": "leader-aggression-villainy",
+  "name": "Poggle the Lesser",
+  "subtitle": "Let the Executions Begin",
+  "trait": "Separatist, Official",
+  "text": "[Action [[1], Arrow]:] Ready a friendly [{Creature}] unit and deal 1 damage to it.",
+  "backText": "[When Deployed:] Create a Beast token.\n[On Attack:] You may ready a friendly [{Creature}] unit and deal 1 damage to it.",
+  "unique": true,
+  "cost": 5,
+  "power": 1,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "012",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

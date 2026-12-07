@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-013",
+  "frameId": "leader-aggression-heroism",
+  "name": "Cham Syndulla",
+  "subtitle": "Hammer of Ryloth",
+  "trait": "Twi'lek",
+  "text": "[When non-combat damage is dealt to a friendly unit or base:] You may exhaust this leader. If you do, deal 1 damage to an enemy unit or base.",
+  "backText": "[When non-combat damage is dealt to a friendly unit or base:] You may deal 1 damage to an enemy unit or base.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "013",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

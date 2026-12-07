@@ -141,6 +141,9 @@ export type Abilities = {
   afterAttack?: Ability
   // "[When you use the Force:]" (Yoda, My Ally is the Force)
   whenYouUseForce?: Ability
+  // "When non-combat damage is dealt to a friendly unit or base:" (Cham Syndulla): self.other is
+  // the unit, or base0 / base1
+  whenFriendlyNonCombat?: Ability
   // "While you control 7 or more units, their printed power is considered to be 7 and printed HP
   // is considered to be 7." (Obi-Wan Kenobi, Protector of Felucia)
   printedSeven?: boolean

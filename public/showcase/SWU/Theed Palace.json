@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-025",
+  "frameId": "base-command-text",
+  "name": "Theed Palace",
+  "trait": "Naboo",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "025",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07",
+  "printings": [
+    "JTL-023"
+  ]
+}

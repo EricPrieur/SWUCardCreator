@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-026",
+  "frameId": "base-command-text",
+  "name": "Tusken Camp",
+  "trait": "Tatooine",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "HMW",
+  "number": "026",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

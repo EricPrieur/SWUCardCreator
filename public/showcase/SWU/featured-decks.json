@@ -1520,5 +1520,241 @@
       }
     ],
     "artVariant": "Hyperspace"
+  },
+  {
+    "id": "hub-40758",
+    "name": "Lando Blue (Melbourne 1st)",
+    "leader": "swu-LAW-018",
+    "base": "swu-HMW-019",
+    "cards": [
+      {
+        "id": "swu-IC27-151",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-219",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-221",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-211",
+        "count": 1
+      },
+      {
+        "id": "swu-HMW-056",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-037",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-046",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-089",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-206",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-062",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-039",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-078",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-041",
+        "count": 1
+      },
+      {
+        "id": "swu-LOF-200",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-165",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-051",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-043",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-204",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-224",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-043",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-166",
+        "count": 2
+      }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-JTL-078",
+        "count": 2
+      },
+      {
+        "id": "swu-IC27-157",
+        "count": 1
+      },
+      {
+        "id": "swu-HMW-218",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-133",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-078",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-234",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "hub-40759",
+    "name": "Wicket (Melbourne 2nd)",
+    "leader": "swu-HMW-014",
+    "base": "swu-LAW-024",
+    "cards": [
+      {
+        "id": "swu-HMW-254",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-129",
+        "count": 1
+      },
+      {
+        "id": "swu-HMW-130",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-175",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-037",
+        "count": 3
+      },
+      {
+        "id": "swu-HMW-115",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-034",
+        "count": 3
+      },
+      {
+        "id": "swu-IC27-071",
+        "count": 2
+      },
+      {
+        "id": "swu-LOF-093",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-148",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-045",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-168",
+        "count": 3
+      },
+      {
+        "id": "swu-SEC-163",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-045",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-112",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-096",
+        "count": 2
+      },
+      {
+        "id": "swu-ASH-124",
+        "count": 2
+      },
+      {
+        "id": "swu-JTL-250",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-186",
+        "count": 1
+      },
+      {
+        "id": "swu-LAW-205",
+        "count": 2
+      },
+      {
+        "id": "swu-SEC-127",
+        "count": 3
+      },
+      {
+        "id": "swu-ASH-183",
+        "count": 2
+      }
+    ],
+    "sideboard": [
+      {
+        "id": "swu-ASH-163",
+        "count": 2
+      },
+      {
+        "id": "swu-HMW-126",
+        "count": 2
+      },
+      {
+        "id": "swu-LAW-191",
+        "count": 3
+      },
+      {
+        "id": "swu-LAW-078",
+        "count": 1
+      },
+      {
+        "id": "swu-HMW-186",
+        "count": 2
+      }
+    ]
   }
 ]

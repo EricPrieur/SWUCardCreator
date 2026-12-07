@@ -1,0 +1,27 @@
+{
+  "id": "swu-HMW-008",
+  "frameId": "leader-command-villainy",
+  "name": "General Grievous",
+  "subtitle": "Separatist Warlord",
+  "trait": "Separatist, Official",
+  "text": "[Action [Arrow]:] Play 2 units from your hand.",
+  "backText": "While you control more units than an opponent, this unit gets +3/+0.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "008",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}
