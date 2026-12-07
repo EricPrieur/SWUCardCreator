@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-051",
+  "frameId": "unit-aggression-cunning-villainy",
+  "name": "Third Sister",
+  "subtitle": "Cycle of Vengeance",
+  "trait": "Force,  Imperial,  Inquisitor",
+  "text": "[When Played:] You may deal 2 damage to a unit. If you do, that unit's controller may deal 3 damage to a unit. If they do, that unit's controller may deal 4 damage to a unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 6,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "051",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

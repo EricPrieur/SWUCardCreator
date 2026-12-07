@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-052",
+  "frameId": "unit-aggression-cunning",
+  "name": "A'Koba",
+  "subtitle": "Restless Raider",
+  "trait": "Tusken",
+  "text": "[Raid 1]\n[When Played:] Give a unit +2/+0 for this phase.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "052",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

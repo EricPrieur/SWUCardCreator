@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-059",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Clone X Assassin",
+  "trait": "Imperial, Clone, Trooper",
+  "text": "[When Defeated:] You may give a Weakness token to a unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "059",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-063",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Rho Medical Shuttle",
+  "trait": "Imperial, Vehicle, Transport",
+  "text": "[When Played/On Attack:] You may heal 1 damage from another unit or base.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "063",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

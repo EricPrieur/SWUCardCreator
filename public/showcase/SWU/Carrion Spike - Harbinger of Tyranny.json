@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-066",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Carrion Spike",
+  "subtitle": "Harbinger of Tyranny",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[Shielded]\nFor each upgrade on your base, this unit gets +1/+0 and gains [Restore 1].",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "066",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

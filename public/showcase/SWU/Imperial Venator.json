@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-069",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Imperial Venator",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[Sentinel]\n[Grit]",
+  "unique": false,
+  "cost": 7,
+  "power": 7,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "069",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

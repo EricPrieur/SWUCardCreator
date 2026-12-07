@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-054",
+  "frameId": "event-aggression-cunning",
+  "name": "Seismic Detonation",
+  "trait": "Tactic",
+  "text": "Choose an arena. At the start of the next regroup phase, deal 3 damage to each enemy unit in that arena.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "HMW",
+  "number": "054",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

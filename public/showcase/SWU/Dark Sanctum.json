@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-070",
+  "frameId": "upgrade-vigilance-villainy",
+  "name": "Dark Sanctum",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"[When the regroup phase starts:] Draw a card and deal 2 damage to this base.\"",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "070",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

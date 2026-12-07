@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-049",
+  "frameId": "unit-command-cunning",
+  "name": "Greater Sarlacc",
+  "trait": "Creature",
+  "text": "[Overwhelm]\nWhile playing this unit, you may defeat any number of ready resources you control. For each resource defeated this way, this unit costs [3] less to play.",
+  "unique": false,
+  "cost": 9,
+  "power": 9,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "049",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-060",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Vice Admiral Rampart",
+  "subtitle": "A New Era of Safety",
+  "trait": "Imperial, Official",
+  "text": "If an upgrade on your base would be defeated, you may defeat this unit instead.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "060",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

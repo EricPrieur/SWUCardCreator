@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-065",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Clone of the Zillo Beast",
+  "subtitle": "Emperor's Experiment",
+  "trait": "Clone, Creature",
+  "text": "Other friendly units get -2/-2.\n[On Attack:] You may give a Weakness token to a unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 6,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "065",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-058",
+  "frameId": "event-cunning-vigilance",
+  "name": "Mysterious Disappearance",
+  "trait": "Trick",
+  "text": "A player chooses a non-leader unit they control. You may defeat that unit. If you do, that player creates a Beast token.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "058",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

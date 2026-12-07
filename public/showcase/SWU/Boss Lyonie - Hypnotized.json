@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-057",
+  "frameId": "unit-cunning-vigilance",
+  "name": "Boss Lyonie",
+  "subtitle": "Hypnotized",
+  "trait": "Gungan, Official",
+  "text": "[When Played/On Attack:] You may choose a token upgrade attached to another unit. Give another one of those tokens to that unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "057",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

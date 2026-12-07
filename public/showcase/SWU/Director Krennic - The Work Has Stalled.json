@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-061",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Director Krennic",
+  "subtitle": "The Work Has Stalled",
+  "trait": "Imperial, Official",
+  "text": "[On Attack:] If your base is upgraded, draw a card.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "061",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

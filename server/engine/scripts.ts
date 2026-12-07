@@ -235,6 +235,13 @@ export type Abilities = {
   discardPlay?: (g: Game, self: Self, unit?: UnitState) => boolean
   spicePlay?: boolean
   spiceReduces?: number
+  // "While playing this unit, you may defeat any number of ready resources you control. For each
+  // resource defeated this way, this unit costs [3] less to play." (Greater Sarlacc): 3
+  resourceDefeatSaves?: number
+  // "Friendly units can attack bases while using [Ambush]." (Fett's Firespray)
+  ambushBases?: boolean
+  // "If an upgrade on your base would be defeated, you may defeat this unit instead." (Vice Admiral Rampart)
+  savesBaseUpgrade?: boolean
   toResources?: boolean
   // A leader's "Draw N more cards in your starting hand."
   startingHand?: number

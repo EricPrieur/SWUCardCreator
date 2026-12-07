@@ -272,6 +272,8 @@ export type GameState = {
   thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean] }
   // The next unit a player plays gains these keywords for this phase (The Warrior)
   grantNext?: { player: PlayerId; keywords: Keywords }[]
+  // Damage to each enemy unit in an arena at the start of the next regroup phase (Seismic Detonation)
+  regroupBlasts?: { player: PlayerId; name: string; arena: 'ground' | 'space'; amount: number }[]
   // Every unit defeated this phase, tokens and leaders too: who controlled it, and its card; a
   // game saved before it had none
   fallen?: { player: PlayerId; def: string }[]

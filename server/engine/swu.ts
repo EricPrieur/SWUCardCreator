@@ -631,7 +631,10 @@ const ignoreOnePenalty = (name: string): CardScript['front'] => ({
       run: (g, self) => {
         const p = self.controller
         const ids = garrisonCards(g, p)
-        const wanted = [...ids].sort((a, b) => garrisonWorth(g, b) - garrisonWorth(g, a))[0]
+        // Early (rounds 1-2) the cheapest, a turn-1 play the deck is built for (Han Solo,
+        // Hibernation Sick, with Wicket: the user, 2026-12-06); later the dearest
+        const early = !(env.AI_OFF ?? '').split(',').includes('basecheap') && g.state.round <= 2 && !ids.some((id) => ['Latts Razzi', 'Nothing Left to Fear'].includes(g.def(g.card(id)!).name))
+        const wanted = [...ids].sort((a, b) => (early ? g.def(g.card(a)!).cost - g.def(g.card(b)!).cost : garrisonWorth(g, b) - garrisonWorth(g, a)))[0]
         const pick = g.chooseOne(p, `${name}: play a card, ignoring 1 aspect penalty`, ids, { ai: wanted, firm: true, source: self.def.id })
         if (!pick) return
         g.useOnce(self)
@@ -755,7 +758,279 @@ const warriorUnits = (g: Game, p: PlayerId, extra = 0) =>
 // Bacta Tank: non-Vehicle units in the discard pile
 const bactaUnits = (g: Game, p: PlayerId) => g.player(p).discard.filter((c) => g.def(c).type === 'unit' && !g.def(c).traits.includes('Vehicle')).map((c) => c.id)
 
+// "You may give a Weakness token to a unit." (Clone X Assassin, Clone of the Zillo Beast)
+function weakenOne(g: Game, self: Self, name: string) {
+  const ids = all(g)
+  if (!ids.length) return
+  const foes = enemy(g, self)
+  const pick = g.chooseOne(self.controller, `${name}: you may give a Weakness token to a unit`, ids, { optional: true, ai: foes.length ? 'harm' : 'none', source: self.def.id })
+  if (pick) g.giveToken(pick, 'Weakness')
+}
+// "You may choose a token upgrade attached to another unit. Give another one of those tokens to that unit." (Boss Lyonie)
+function bossLyonie(g: Game, self: Self) {
+  const p = self.controller
+  const tokens = g.upgrades().filter((u) => u.unit && u.unit.id !== self.id && g.def(u).token)
+  if (!tokens.length) return
+  // The AI: a friendly unit's Experience or Shield, else an enemy's Weakness
+  const good = (u: (typeof tokens)[number]) => (g.controller(u.unit!) === p ? ['Experience', 'Shield', 'Advantage'].includes(g.def(u).name) : g.def(u).name === 'Weakness')
+  const pick = g.chooseOne(p, 'Boss Lyonie: you may choose a token upgrade on another unit; that unit gets another one', tokens.map((u) => u.id), { optional: true, ai: tokens.find(good)?.id ?? 'none', source: self.def.id })
+  const chosen = tokens.find((u) => u.id === pick)
+  if (chosen) g.giveToken(chosen.unit!.id, g.def(chosen).name)
+}
+// "You may heal 1 damage from another unit or base." (Rho Medical Shuttle)
+function rhoHeal(g: Game, self: Self) {
+  const p = self.controller
+  const ids = [...all(g, (u) => u.id !== self.id && u.damage > 0), ...([0, 1] as PlayerId[]).filter((q) => g.player(q).base.damage > 0).map(baseOf)]
+  if (!ids.length) return
+  const mine = g.player(p).base.damage > 0 ? baseOf(p) : friendly(g, self, (u) => u.id !== self.id && u.damage > 0)[0]
+  const pick = g.chooseOne(p, 'Rho Medical Shuttle: you may heal 1 damage from another unit or base', ids, { optional: true, ai: mine ?? 'none', source: self.def.id })
+  if (pick) g.heal(pick, 1, self)
+}
+
 export const swuScripts: (CardScript & { card: string })[] = [
+  // --- Homeworlds 049-072 (the user, 2026-12-06) ---
+  {
+    card: 'swu-HMW-049',
+    name: "Greater Sarlacc",
+    text: "[Overwhelm]\nWhile playing this unit, you may defeat any number of ready resources you control. For each resource defeated this way, this unit costs [3] less to play.",
+    front: { resourceDefeatSaves: 3 },
+  },
+  {
+    card: 'swu-HMW-050',
+    name: "Low Altitude Combat",
+    text: "Move a space unit to the ground arena. If you do, you may attack with a ground unit. It gets +2/+0 for this attack.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const space = all(g, (u) => u.arena === 'space')
+        if (!space.length) return
+        // The AI: an enemy space unit its ground units can then reach, else its own strongest
+        const mine = friendly(g, self, (u) => u.arena === 'space').sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const theirs = enemy(g, self, (u) => u.arena === 'space').sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const move = g.chooseOne(p, 'Low Altitude Combat: move a space unit to the ground arena', space, { ai: theirs ?? mine, firm: true, source: self.def.id })
+        if (!move || !g.moveToArena(move, 'ground')) return
+        const ids = friendly(g, self, (u) => u.arena === 'ground' && g.canAttack(u.id))
+        if (!ids.length) return
+        const pick = g.chooseOne(p, 'Low Altitude Combat: you may attack with a ground unit; it gets +2/+0', ids, { optional: true, ai: 'help', source: self.def.id })
+        if (!pick) return
+        g.buff(pick, 2, 0, 'attack')
+        g.attackWith(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-051',
+    name: "Third Sister",
+    subtitle: "Cycle of Vengeance",
+    text: "[When Played:] You may deal 2 damage to a unit. If you do, that unit's controller may deal 3 damage to a unit. If they do, that unit's controller may deal 4 damage to a unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        // Each step: the player may deal the damage; the next is for the controller of the unit hit
+        let p = self.controller
+        for (const amount of [2, 3, 4]) {
+          const ids = all(g)
+          if (!ids.length) return
+          const foes = ids.filter((id) => g.controller(g.unit(id)!) !== p)
+          const pick = g.chooseOne(p, `Third Sister: you may deal ${amount} damage to a unit`, ids, { optional: true, ai: bestHit(g, { ...self, controller: p }, foes, amount) ?? 'none', source: self.def.id })
+          if (!pick) return
+          const hit = g.unit(pick)!
+          const owner = g.controller(hit)
+          g.damage(pick, amount, { ...self, controller: p })
+          p = owner
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-052',
+    name: "A'Koba",
+    subtitle: "Restless Raider",
+    text: "[Raid 1]\n[When Played:] Give a unit +2/+0 for this phase.",
+    front: {
+      whenPlayed: (g, self) => {
+        const pick = g.chooseOne(self.controller, "A'Koba: give a unit +2/+0 for this phase", all(g), { ai: 'help', firm: true, source: self.def.id })
+        if (pick) g.buff(pick, 2, 0, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-053',
+    name: "Fett's Firespray",
+    subtitle: "Settling the Score",
+    text: "Friendly units can attack bases while using [Ambush].",
+    front: { ambushBases: true },
+  },
+  {
+    card: 'swu-HMW-054',
+    name: "Seismic Detonation",
+    text: "Choose an arena. At the start of the next regroup phase, deal 3 damage to each enemy unit in that arena.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const count = (arena: 'ground' | 'space') => enemy(g, self, (u) => u.arena === arena).length
+        const way = g.option(p, 'Seismic Detonation: choose an arena', ['Ground', 'Space'], { ai: count('space') > count('ground') ? 1 : 0, source: self.def.id })
+        const arena = way === 1 ? 'space' : 'ground'
+        g.state.regroupBlasts = [...(g.state.regroupBlasts ?? []), { player: p, name: 'Seismic Detonation', arena, amount: 3 }]
+        g.log(`Seismic Detonation: 3 damage to each enemy ${arena} unit at the start of the next regroup phase`, p)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-057',
+    name: "Boss Lyonie",
+    subtitle: "Hypnotized",
+    text: "[When Played/On Attack:] You may choose a token upgrade attached to another unit. Give another one of those tokens to that unit.",
+    front: { whenPlayed: (g, self) => bossLyonie(g, self), onAttack: (g, self) => bossLyonie(g, self) },
+  },
+  {
+    card: 'swu-HMW-058',
+    name: "Mysterious Disappearance",
+    text: "A player chooses a non-leader unit they control. You may defeat that unit. If you do, that player creates a Beast token.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const who = g.option(p, 'Mysterious Disappearance: choose a player to choose a non-leader unit they control', ['Your opponent', 'You'], { ai: 0, source: self.def.id })
+        const q = who === 1 ? p : g.other(p)
+        const ids = g.units((u) => g.controller(u) === q && !g.isLeader(u)).map((u) => u.id)
+        if (!ids.length) return
+        // Each picks their least: the cheapest
+        const least = [...ids].sort((a, b) => g.cost(g.unit(a)!) - g.cost(g.unit(b)!))[0]
+        const pick = g.chooseOne(q, 'Mysterious Disappearance: choose a non-leader unit you control', ids, { ai: least, firm: true, source: self.def.id })
+        if (!pick) return
+        const worth = q !== p && g.cost(g.unit(pick)!) >= 3
+        if (!g.may(p, `Mysterious Disappearance: defeat ${g.name(pick)}? (its controller creates a Beast token)`, { ai: worth, source: self.def.id })) return
+        g.defeat(pick, self)
+        g.createToken(q, 'Beast')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-059',
+    name: "Clone X Assassin",
+    text: "[When Defeated:] You may give a Weakness token to a unit.",
+    front: { whenDefeated: (g, self) => weakenOne(g, self, 'Clone X Assassin') },
+  },
+  {
+    card: 'swu-HMW-060',
+    name: "Vice Admiral Rampart",
+    subtitle: "A New Era of Safety",
+    text: "If an upgrade on your base would be defeated, you may defeat this unit instead.",
+    front: { savesBaseUpgrade: true },
+  },
+  {
+    card: 'swu-HMW-061',
+    name: "Director Krennic",
+    subtitle: "The Work Has Stalled",
+    text: "[On Attack:] If your base is upgraded, draw a card.",
+    front: { onAttack: (g, self) => (g.player(self.controller).base.upgrades?.length ? g.draw(self.controller, 1) : undefined) },
+  },
+  {
+    card: 'swu-HMW-063',
+    name: "Rho Medical Shuttle",
+    text: "[When Played/On Attack:] You may heal 1 damage from another unit or base.",
+    front: { whenPlayed: (g, self) => rhoHeal(g, self), onAttack: (g, self) => rhoHeal(g, self) },
+  },
+  {
+    card: 'swu-HMW-065',
+    name: "Clone of the Zillo Beast",
+    subtitle: "Emperor's Experiment",
+    text: "Other friendly units get -2/-2.\n[On Attack:] You may give a Weakness token to a unit.",
+    front: {
+      gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller ? { power: -2, hp: -2 } : undefined),
+      onAttack: (g, self) => weakenOne(g, self, 'Clone of the Zillo Beast'),
+    },
+  },
+  {
+    card: 'swu-HMW-066',
+    name: "Carrion Spike",
+    subtitle: "Harbinger of Tyranny",
+    text: "[Shielded]\nFor each upgrade on your base, this unit gets +1/+0 and gains [Restore 1].",
+    front: {
+      gives: (g, self, unit) => {
+        const n = g.player(self.controller).base.upgrades?.length ?? 0
+        return unit.id === self.id && n ? { power: n, keywords: { restore: n } } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-067',
+    name: "The Great Progenitor",
+    subtitle: "First of the Drengir",
+    text: "[When Attack Ends:] You may give a Weakness token to this unit. If you do, create a Beast token for each Weakness token on this unit.",
+    front: {
+      whenAttackEnds: (g, self) => {
+        if (!g.unit(self.id)) return
+        const unit = g.unit(self.id)!
+        // The AI: while it can take one more -2/-2 and live
+        const safe = g.hp(unit) - unit.damage > 2 && g.power(unit) > 2
+        if (!g.may(self.controller, 'The Great Progenitor: give it a Weakness token, then create a Beast token for each Weakness token on it?', { ai: safe, source: self.def.id })) return
+        g.giveToken(self.id, 'Weakness')
+        const still = g.unit(self.id)
+        const n = still ? still.upgrades.filter((x) => g.def(x).name === 'Weakness').length : 0
+        for (let i = 0; i < n; i++) g.createToken(self.controller, 'Beast')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-068',
+    name: "Imperial Commandos",
+    text: "[When Played:] You may defeat a non-leader unit with 4 or less power.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.power(u) <= 4)
+        if (!ids.length) return
+        const dearest = enemy(g, self).filter((id) => ids.includes(id)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Imperial Commandos: you may defeat a non-leader unit with 4 or less power', ids, { optional: true, ai: dearest ?? 'none', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-069',
+    name: "Imperial Venator",
+    text: "[Sentinel]\n[Grit]",
+    front: {},
+  },
+  {
+    card: 'swu-HMW-070',
+    name: "Dark Sanctum",
+    text: "[Fortify]\nAttached base gains: \"[When the regroup phase starts:] Draw a card and deal 2 damage to this base.\"",
+    front: {
+      regroupStart: (g, self) => {
+        g.draw(self.controller, 1)
+        g.damage(baseOf(self.controller), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-071',
+    name: "Ravage",
+    text: "Distribute up to 3 Weakness tokens among any number of units.",
+    front: {
+      play: (g, self) => {
+        for (let n = 0; n < 3; n++) {
+          const ids = all(g)
+          if (!ids.length) return
+          const pick = g.chooseOne(self.controller, `Ravage: you may give a Weakness token to a unit (${n + 1} of 3)`, ids, { optional: true, ai: 'harm', source: self.def.id })
+          if (!pick) return
+          g.giveToken(pick, 'Weakness')
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-072',
+    name: "Grand Army Marine",
+    text: "[When Played:] Give a Shield token to a friendly [{Gungan}] unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = friendly(g, self, (u) => g.hasTrait(u, 'Gungan'))
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Grand Army Marine: give a Shield token to a friendly Gungan unit', ids, { ai: 'help', firm: true, source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
   // --- Homeworlds, Block B (the user, 2026-12-06): 001-047 ---
   {
     card: 'swu-HMW-001',
@@ -1199,8 +1474,16 @@ export const swuScripts: (CardScript & { card: string })[] = [
         if (!captors.length || !targets.length || !disclose(g, self, ['Command', 'Command'])) return
         const target = g.chooseOne(p, 'Charged with Corruption: choose an enemy non-leader unit to capture', targets, { ai: 'harm', firm: true, source: self.def.id })
         if (!target) return
-        // The captor of the same arena when there is one: it keeps the captive (and loses it when defeated)
-        const captor = g.chooseOne(p, 'Charged with Corruption: choose a friendly unit to capture it', captors, { ai: 'best', firm: true, source: self.def.id })
+        // The captor keeps the captive until it is defeated (the captive is then rescued): the AI
+        // gives it to the toughest, its HP left and a Shield token counted, the leader unit last
+        // as it attacks most (a 1/1 Han Solo lost Obi-Wan Kenobi back next turn, the user's
+        // Melbourne Wicket games, 2026-12-06)
+        const toughness = (id: string) => {
+          const u = g.unit(id)!
+          return g.hp(u) - u.damage + 3 * u.upgrades.filter((x) => g.def(x).name === 'Shield').length - (g.isLeader(u) ? 2 : 0)
+        }
+        const sturdiest = [...captors].sort((a, b) => toughness(b) - toughness(a))[0]
+        const captor = g.chooseOne(p, 'Charged with Corruption: choose a friendly unit to capture it', captors, { ai: (env.AI_OFF ?? '').split(',').includes('captor') ? 'best' : sturdiest, firm: true, source: self.def.id })
         if (captor) g.capture(captor, target)
       },
     },

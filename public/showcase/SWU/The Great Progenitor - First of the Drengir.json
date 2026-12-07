@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-067",
+  "frameId": "unit-vigilance-villainy",
+  "name": "The Great Progenitor",
+  "subtitle": "First of the Drengir",
+  "trait": "Creature",
+  "text": "[When Attack Ends:] You may give a Weakness token to this unit. If you do, create a Beast token for each Weakness token on this unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "067",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

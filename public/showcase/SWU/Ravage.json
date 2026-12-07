@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-071",
+  "frameId": "event-vigilance-villainy",
+  "name": "Ravage",
+  "trait": "Disaster, Tactic",
+  "text": "Distribute up to 3 Weakness tokens among any number of units.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "HMW",
+  "number": "071",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

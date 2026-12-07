@@ -4519,6 +4519,24 @@
       ]
     },
     {
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "037",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-037.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "309",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Bacta Tank.jpg"
+        }
+      ],
       "id": "swu-HMW-037",
       "image": "Bacta Tank",
       "name": "Bacta Tank",
@@ -4537,25 +4555,7 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
-      "premier": true,
-      "arts": [
-        {
-          "set": "HMW",
-          "number": "037",
-          "variant": "Normal",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "art/HMW-037.webp"
-        },
-        {
-          "set": "HMW",
-          "number": "309",
-          "variant": "Hyperspace",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "Bacta Tank.jpg"
-        }
-      ]
+      "premier": true
     },
     {
       "id": "swu-HMW-038",
@@ -4597,28 +4597,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-039",
-      "image": "Mother Talzin - Pledged to the Sisterhood",
-      "name": "Mother Talzin",
-      "subtitle": "Pledged to the Sisterhood",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Aggression"
-      ],
-      "cost": 3,
-      "traits": [
-        "Force",
-        "Night"
-      ],
-      "text": "raid 1\neach other friendly unit gains restore 1.",
-      "set": "HMW",
-      "number": "039",
-      "arena": "Ground",
-      "setName": "Homeworlds",
-      "released": "2026-10-09",
-      "block": "B",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4644,9 +4622,49 @@
           "released": "2026-10-09",
           "image": "art/HMW-840.webp"
         }
-      ]
+      ],
+      "id": "swu-HMW-039",
+      "image": "Mother Talzin - Pledged to the Sisterhood",
+      "name": "Mother Talzin",
+      "subtitle": "Pledged to the Sisterhood",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Night"
+      ],
+      "text": "raid 1\neach other friendly unit gains restore 1.",
+      "set": "HMW",
+      "number": "039",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "040",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-040.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "312",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Talzin's Shuttle - Mysterious Arrival.jpg"
+        }
+      ],
       "id": "swu-HMW-040",
       "image": "Talzin's Shuttle - Mysterious Arrival",
       "name": "Talzin's Shuttle",
@@ -4669,50 +4687,9 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
-      "premier": true,
-      "arts": [
-        {
-          "set": "HMW",
-          "number": "040",
-          "variant": "Normal",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "art/HMW-040.webp"
-        },
-        {
-          "set": "HMW",
-          "number": "312",
-          "variant": "Hyperspace",
-          "setName": "Homeworlds",
-          "released": "2026-10-09",
-          "image": "Talzin's Shuttle - Mysterious Arrival.jpg"
-        }
-      ]
+      "premier": true
     },
     {
-      "id": "swu-HMW-041",
-      "image": "Keeper of Skara Nal - Awoken",
-      "name": "Keeper of Skara Nal",
-      "subtitle": "Awoken",
-      "type": "Unit",
-      "aspects": [
-        "Vigilance",
-        "Aggression"
-      ],
-      "cost": 6,
-      "traits": [
-        "Droid",
-        "Vehicle",
-        "Walker"
-      ],
-      "text": "restore 2\non attack: you may discard 2 cards named keeper of skara nal from your hand. if you do, this unit gets +15/+0 and gains overwhelm for this attack.",
-      "set": "HMW",
-      "number": "041",
-      "arena": "Ground",
-      "setName": "Homeworlds",
-      "released": "2026-10-09",
-      "block": "B",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -4738,7 +4715,30 @@
           "released": "2026-10-09",
           "image": "art/HMW-822.webp"
         }
-      ]
+      ],
+      "id": "swu-HMW-041",
+      "image": "Keeper of Skara Nal - Awoken",
+      "name": "Keeper of Skara Nal",
+      "subtitle": "Awoken",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Droid",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "restore 2\non attack: you may discard 2 cards named keeper of skara nal from your hand. if you do, this unit gets +15/+0 and gains overwhelm for this attack.",
+      "set": "HMW",
+      "number": "041",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-042",
@@ -4979,29 +4979,6 @@
       "block": "B"
     },
     {
-      "id": "swu-HMW-047",
-      "image": "Eravana - Hauling Rathtars",
-      "name": "Eravana",
-      "subtitle": "Hauling Rathtars",
-      "type": "Unit",
-      "aspects": [
-        "Command",
-        "Cunning"
-      ],
-      "cost": 5,
-      "traits": [
-        "Underworld",
-        "Vehicle",
-        "Transport"
-      ],
-      "text": "on attack: create a beast token and ready it.",
-      "set": "HMW",
-      "number": "047",
-      "arena": "Space",
-      "setName": "Homeworlds",
-      "released": "2026-10-09",
-      "block": "B",
-      "premier": true,
       "arts": [
         {
           "set": "HMW",
@@ -5027,7 +5004,30 @@
           "released": "2026-10-09",
           "image": "art/HMWP-1.webp"
         }
-      ]
+      ],
+      "id": "swu-HMW-047",
+      "image": "Eravana - Hauling Rathtars",
+      "name": "Eravana",
+      "subtitle": "Hauling Rathtars",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "on attack: create a beast token and ready it.",
+      "set": "HMW",
+      "number": "047",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-048",
@@ -5078,6 +5078,300 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-049",
+      "image": "Greater Sarlacc",
+      "name": "Greater Sarlacc",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 9,
+      "traits": [
+        "Creature"
+      ],
+      "text": "overwhelm\nwhile playing this unit, you may defeat any number of ready resources you control. for each resource defeated this way, this unit costs 3 less to play.",
+      "set": "HMW",
+      "number": "049",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "049",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-049.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "321",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Greater Sarlacc.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "823",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-823.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-050",
+      "image": "Low Altitude Combat",
+      "name": "Low Altitude Combat",
+      "type": "Event",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "move a space unit to the ground arena. if you do, you may attack with a ground unit. it gets +2/+0 for this attack.",
+      "set": "HMW",
+      "number": "050",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "050",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-050.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "322",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Low Altitude Combat.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-051",
+      "image": "Third Sister - Cycle of Vengeance",
+      "name": "Third Sister",
+      "subtitle": "Cycle of Vengeance",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        " Imperial",
+        " Inquisitor"
+      ],
+      "text": "when played: you may deal 2 damage to a unit. if you do, that unit's controller may deal 3 damage to a unit. if they do, that unit's controller may deal 4 damage to a unit.",
+      "set": "HMW",
+      "number": "051",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "051",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-051.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "323",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Third Sister - Cycle of Vengeance.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "834",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-834.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-052",
+      "image": "A'Koba - Restless Raider",
+      "name": "A'Koba",
+      "subtitle": "Restless Raider",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tusken"
+      ],
+      "text": "raid 1\nwhen played: give a unit +2/+0 for this phase.",
+      "set": "HMW",
+      "number": "052",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "052",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-052.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "324",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "A'Koba - Restless Raider.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "803",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-803.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-053",
+      "image": "Fett's Firespray - Settling the Score",
+      "name": "Fett's Firespray",
+      "subtitle": "Settling the Score",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "friendly units can attack bases while using ambush.",
+      "set": "HMW",
+      "number": "053",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "053",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-053.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "325",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Fett's Firespray - Settling the Score.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "843",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-843.webp"
+        },
+        {
+          "set": "P26",
+          "number": "32",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-32.webp"
+        },
+        {
+          "set": "P26",
+          "number": "241",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-241.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-054",
+      "image": "Seismic Detonation",
+      "name": "Seismic Detonation",
+      "type": "Event",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "choose an arena. at the start of the next regroup phase, deal 3 damage to each enemy unit in that arena.",
+      "set": "HMW",
+      "number": "054",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "054",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-054.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "326",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Seismic Detonation.jpg"
+        }
+      ]
     },
     {
       "id": "swu-HMW-055",
@@ -5183,6 +5477,213 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-057",
+      "image": "Boss Lyonie - Hypnotized",
+      "name": "Boss Lyonie",
+      "subtitle": "Hypnotized",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance"
+      ],
+      "cost": 5,
+      "traits": [
+        "Gungan",
+        "Official"
+      ],
+      "text": "when played/on attack: you may choose a token upgrade attached to another unit. give another one of those tokens to that unit.",
+      "set": "HMW",
+      "number": "057",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "057",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-057.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "329",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Boss Lyonie - Hypnotized.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-058",
+      "image": "Mysterious Disappearance",
+      "name": "Mysterious Disappearance",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Trick"
+      ],
+      "text": "a player chooses a non-leader unit they control. you may defeat that unit. if you do, that player creates a beast token.",
+      "set": "HMW",
+      "number": "058",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "058",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-058.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "330",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Mysterious Disappearance.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-059",
+      "image": "Clone X Assassin",
+      "name": "Clone X Assassin",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "when defeated: you may give a weakness token to a unit.",
+      "set": "HMW",
+      "number": "059",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "059",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-059.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "331",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Clone X Assassin.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-060",
+      "image": "Vice Admiral Rampart - A New Era of Safety",
+      "name": "Vice Admiral Rampart",
+      "subtitle": "A New Era of Safety",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "if an upgrade on your base would be defeated, you may defeat this unit instead.",
+      "set": "HMW",
+      "number": "060",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "060",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-060.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "332",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Vice Admiral Rampart - A New Era of Safety.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-061",
+      "image": "Director Krennic - The Work Has Stalled",
+      "name": "Director Krennic",
+      "subtitle": "The Work Has Stalled",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "on attack: if your base is upgraded, draw a card.",
+      "set": "HMW",
+      "number": "061",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "061",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-061.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "333",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Director Krennic - The Work Has Stalled.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-HMW-062",
       "image": "Nuvo Vindi - Blue Shadow Perfected",
       "name": "Nuvo Vindi",
@@ -5230,6 +5731,48 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-063",
+      "image": "Rho Medical Shuttle",
+      "name": "Rho Medical Shuttle",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played/on attack: you may heal 1 damage from another unit or base.",
+      "set": "HMW",
+      "number": "063",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "063",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-063.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "335",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Rho Medical Shuttle.jpg"
+        }
+      ]
     },
     {
       "id": "swu-HMW-064",
@@ -5289,6 +5832,352 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-065",
+      "image": "Clone of the Zillo Beast - Emperor's Experiment",
+      "name": "Clone of the Zillo Beast",
+      "subtitle": "Emperor's Experiment",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Clone",
+        "Creature"
+      ],
+      "text": "other friendly units get -2/-2.\non attack: you may give a weakness token to a unit.",
+      "set": "HMW",
+      "number": "065",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "065",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-065.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "337",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Clone of the Zillo Beast - Emperor's Experiment.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "824",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-824.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-066",
+      "image": "Carrion Spike - Harbinger of Tyranny",
+      "name": "Carrion Spike",
+      "subtitle": "Harbinger of Tyranny",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "shielded\nfor each upgrade on your base, this unit gets +1/+0 and gains restore 1.",
+      "set": "HMW",
+      "number": "066",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "066",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-066.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "338",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Carrion Spike - Harbinger of Tyranny.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-067",
+      "image": "The Great Progenitor - First of the Drengir",
+      "name": "The Great Progenitor",
+      "subtitle": "First of the Drengir",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Creature"
+      ],
+      "text": "when attack ends: you may give a weakness token to this unit. if you do, create a beast token for each weakness token on this unit.",
+      "set": "HMW",
+      "number": "067",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "067",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-067.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "339",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "The Great Progenitor - First of the Drengir.jpg"
+        },
+        {
+          "set": "HMW",
+          "number": "825",
+          "variant": "Prestige",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-825.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-068",
+      "image": "Imperial Commandos",
+      "name": "Imperial Commandos",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "when played: you may defeat a non-leader unit with 4 or less power.",
+      "set": "HMW",
+      "number": "068",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "068",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-068.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "340",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Imperial Commandos.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-069",
+      "image": "Imperial Venator",
+      "name": "Imperial Venator",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "sentinel\ngrit",
+      "set": "HMW",
+      "number": "069",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "069",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-069.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "341",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Imperial Venator.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-070",
+      "image": "Dark Sanctum",
+      "name": "Dark Sanctum",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nattached base gains: \"when the regroup phase starts: draw a card and deal 2 damage to this base.\"",
+      "set": "HMW",
+      "number": "070",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "070",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-070.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "342",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Dark Sanctum.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-071",
+      "image": "Ravage",
+      "name": "Ravage",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Disaster",
+        "Tactic"
+      ],
+      "text": "distribute up to 3 weakness tokens among any number of units.",
+      "set": "HMW",
+      "number": "071",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "071",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-071.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "343",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Ravage.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-HMW-072",
+      "image": "Grand Army Marine",
+      "name": "Grand Army Marine",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Gungan",
+        "Trooper"
+      ],
+      "text": "when played: give a shield token to a friendly gungan unit.",
+      "set": "HMW",
+      "number": "072",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "HMW",
+          "number": "072",
+          "variant": "Normal",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "art/HMW-072.webp"
+        },
+        {
+          "set": "HMW",
+          "number": "344",
+          "variant": "Hyperspace",
+          "setName": "Homeworlds",
+          "released": "2026-10-09",
+          "image": "Grand Army Marine.jpg"
+        }
+      ]
     },
     {
       "id": "swu-HMW-073",

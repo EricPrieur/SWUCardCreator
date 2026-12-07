@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-053",
+  "frameId": "unit-aggression-cunning-space",
+  "name": "Fett's Firespray",
+  "subtitle": "Settling the Score",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "Friendly units can attack bases while using [Ambush].",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "053",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

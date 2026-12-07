@@ -1,4 +1,4 @@
-import { applyAction, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, regroupShortfall, traitsOf, waitingFor } from './game.ts'
+import { applyAction, aspectPenalty, blanked, hpOf, isLeaderUnit, keywordsOf, legalActions, playCost, powerOf, raceTarget, racesBase, regroupShortfall, traitsOf, waitingFor } from './game.ts'
 import type { Action, CardDef, GameState, PlayerId, PlayerState, Prompt, UnitState } from './types.ts'
 
 // The opponent to play against. Before the action phase it follows a few rules of thumb. In it,
@@ -1497,6 +1497,9 @@ function baseTiming(state: GameState, p: PlayerId, move: Action, actions: Action
     const kind = (d.text ?? '').match(TOKEN_ON_KIND)?.[1]
     if (kind && traitsOf(state, unit).includes(kind)) worth += ATTACH_FOR_TOKEN
     if (unit.leader) worth += UPGRADE_ON_LEADER
+    // An upgrade that does its work as its unit hits a base (Whistling Birds) is wasted on one
+    // that can't attack bases (Wicket, Yub Nub!)
+    if (/dealt combat damage to an opponent's base/.test(d.text ?? '') && /can't attack bases/i.test(state.defs[unit.def].text ?? '')) worth -= BASE_UPGRADE_NO_BASE
     if (/can't be defeated by enemy card abilities/.test(d.text ?? '')) worth += PROTECT_PER_COST * (state.defs[unit.def].cost ?? 0)
     const left = hpOf(state, unit) - unit.damage + (d.hp ?? 0)
     worth += UPGRADE_PER_HP * left
@@ -1909,6 +1912,18 @@ const SLOW_DAMAGE = 8
 // Under pressure: this much damage on its base at least, and this much a round
 const PRESSED_DAMAGE = 8
 const PRESSED_PER_ROUND = 3
+const ONE_DROPS_FOR_PINGER = 8
+const PINGS_ONE = /deal 1 damage to an? (?:enemy |ground |space |non-leader )*unit/i
+// How many 1-cost units the opponent's deck has, from its decklist (deck, hand, discard pile and
+// what is in play: as answerOdds, no peek at which are where)
+function foeOneDrops(state: GameState, p: PlayerId) {
+  const foe = state.players[p === 0 ? 1 : 0]
+  const cards = [...foe.deck, ...foe.hand, ...foe.discard, ...foe.units.filter((u) => !u.leader && !state.defs[u.def].token)]
+  return cards.filter((c) => {
+    const d = state.defs[c.def]
+    return d?.type === 'unit' && d.cost === 1
+  }).length
+}
 export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   const player = state.players[p]
   const plan = deckPlan(state, p)
@@ -1946,6 +1961,10 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   const pressed = !OFF.has('pace') && !slow && (underPressure(state, p) || (player.base.damage >= PRESSED_DAMAGE && player.base.damage >= PRESSED_PER_ROUND * state.round))
   if (slow) extraBig.clear()
   const keptDisclose = discloseKept(state, p)
+  // A card that pings 1 damage to a unit (BT-1's On Attack, Emerie Karr) against a deck of
+  // 1-drops (Wicket's 21 1-cost units): one copy kept, a 1-HP unit's answer each turn (the user,
+  // 2026-12-06: the AI resourced BT-1 against Wicket)
+  const keptPinger = OFF.has('pinger') || foeOneDrops(state, p) < ONE_DROPS_FOR_PINGER ? undefined : player.hand.find((c) => PINGS_ONE.test(state.defs[c.def].text ?? '') && price(c.id) <= soon)?.id
   const rank = (id: string) => {
     const cost = price(id)
     // A card that ramps (CHOAM Dividend) once its leader is deployed: a resource and no more
@@ -1975,6 +1994,7 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
     if (!OFF.has("attack") && keptAttackEvent === id) return -1
     // A card to disclose for its Condemn on an enemy unit, while there is one (the user, 2026-11-30)
     if (!OFF.has('condemn') && keptDisclose === id) return -1
+    if (keptPinger === id) return -1
     // Hotshot Maneuver stays in hand while it has a unit it does 4 or more with (see onAttackPlay)
     if (!OFF.has('hotshot') && ON_ATTACK_PLAY.test(d.text ?? '') && onAttackPlayReady(state, p, d)) return -1
     // Big cards past the two it keeps (no second copy of one): one a turn is all it plays, so
@@ -2417,6 +2437,11 @@ function side(state: GameState, p: PlayerId, own = false) {
     kept * SPICE_KEPT_WORTH +
     (player.spice.length - kept) * spiceWorth(state, p) +
     creditWorth(state, p)
+  // The base's "play a card, ignoring 1 aspect penalty" Epic Action, still to use (Imperial Command
+  // Complex): worth what it saves later, while a card it could play is still to come. Spent now,
+  // that is gone, so the lookahead weighs it against paying in full (the user, 2026-12-06: "score
+  // the play with the base to see if its worth it")
+  if (own && !OFF.has('basewait') && penaltyBaseReady(state, p) && penaltyCardsLeft(state, p) > 0) score += BASE_EPIC_WORTH
   // A Fortification keeps giving while its base stands
   score += (player.base.upgrades?.length ?? 0) * 1.5
   // The Force token (SWU): worth keeping for a card in hand that uses it and can soon be paid
@@ -2644,6 +2669,24 @@ function pingAmount(state: GameState, p: PlayerId) {
 // user, 2026-11-26: "his leader should also try to draw 2-3 cards by not dying. Let Talzin deal
 // with Wicket": he twice deployed on round 3 and fell that round or the next)
 const LEADER_THROWN = 4
+const BASE_UPGRADE_NO_BASE = 10
+const BASE_EPIC_WORTH = 1.5
+// The cards still to come (hand and deck) the base's Epic Action would play for less
+function penaltyCardsLeft(state: GameState, p: PlayerId) {
+  const player = state.players[p]
+  return [...player.hand, ...player.deck].filter((c) => {
+    const d = state.defs[c.def]
+    return d && d.type !== 'base' && d.type !== 'leader' && aspectPenalty(state, p, d) > 0
+  }).length
+}
+const PENALTY_BASE = /^\[Epic Action:\] Play a card from your hand, ignoring 1 of its/
+// The base's "play a card, ignoring 1 aspect penalty" Epic Action, still to use
+function penaltyBaseReady(state: GameState, p: PlayerId) {
+  const base = state.players[p].base
+  const d = state.defs[base.def]
+  if (!PENALTY_BASE.test(d.text ?? '')) return false
+  return !(state.usedEver ?? []).some((k) => k.startsWith(`${d.id}|`) && k.split("|")[1] === `base${p}`)
+}
 // A card that answers a unit the moment it comes, by how much: an Ambush unit's power, a sweep's
 // -N/-N on each enemy unit, a unit given -N/-N, damage dealt to a unit
 const SWEEPS = /each enemy (?:ground |space )?unit (?:gets|-)\s*-?(\d+)\/-(\d+)|give each enemy (?:ground |space )?unit -(\d+)\/-(\d+)/i

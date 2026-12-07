@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-050",
+  "frameId": "event-command-cunning",
+  "name": "Low Altitude Combat",
+  "trait": "Tactic",
+  "text": "Move a space unit to the ground arena. If you do, you may attack with a ground unit. It gets +2/+0 for this attack.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "050",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

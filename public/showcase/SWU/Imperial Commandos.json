@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-068",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Imperial Commandos",
+  "trait": "Imperial, Clone, Trooper",
+  "text": "[When Played:] You may defeat a non-leader unit with 4 or less power.",
+  "unique": false,
+  "cost": 6,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "068",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-07"
+}

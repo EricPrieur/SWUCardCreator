@@ -52,6 +52,20 @@ const baseOwner = (id: string): PlayerId | undefined => (id === 'base0' ? 0 : id
 // The Fortifications on a player's base
 export const baseUpgrades = (state: GameState, p: PlayerId) => (state.players[p].base.upgrades ??= [])
 
+// "If an upgrade on your base would be defeated, you may defeat this unit instead." (Vice Admiral
+// Rampart): whether a unit was defeated in its place. The AI does when the upgrade is dearer.
+function baseUpgradeSaved(state: GameState, p: PlayerId, upgrade: Inst) {
+  for (const { self, abilities } of holders(state, p)) {
+    const unit = findUnit(state, self.id)
+    if (!unit || !abilities.savesBaseUpgrade) continue
+    const g = new Game(state, p)
+    if (!g.may(p, `${nameOf(state, unit)}: defeat it instead of ${nameOf(state, upgrade)}?`, { ai: def(state, upgrade).cost >= def(state, unit).cost, source: unit.def })) continue
+    defeatUnit(state, unit)
+    return true
+  }
+  return false
+}
+
 // Damage to a player's base, counted as one more time it was dealt damage this phase. Damage
 // that can be prevented (preventable: combat and abilities, not indirect damage nor an empty
 // deck's) may be, by a Fortification guarding it (Alliance Shield Generator). How much was dealt.
@@ -63,6 +77,7 @@ export function hitBase(state: GameState, p: PlayerId, amount: number, preventab
       const at = scriptOf(state, u).guardsBase
       return at !== undefined && amount >= at
     })
+    if (guard && baseUpgradeSaved(state, p, guard)) return 0
     if (guard) {
       base.upgrades = base.upgrades!.filter((u) => u !== guard)
       if (!def(state, guard).token) state.players[guard.owner].discard.push({ id: guard.id, def: guard.def })
@@ -1535,6 +1550,13 @@ function startRegroup(state: GameState) {
     if (unit) defeatUnit(state, unit)
   }
   state.doomed = []
+  // "At the start of the next regroup phase, deal 3 damage to each enemy unit in that arena."
+  // (Seismic Detonation)
+  for (const blast of state.regroupBlasts ?? []) {
+    log(state, `${state.players[blast.player].name}'s ${blast.name} goes off`, blast.player)
+    for (const unit of [...state.players[other(blast.player)].units].filter((u) => u.arena === blast.arena)) damageUnit(state, unit, blast.amount)
+  }
+  state.regroupBlasts = []
   checkDefeats(state)
   for (const p of [state.active, other(state.active)]) trigger(state, p, 'regroupStart')
   resolveTriggers(state)
@@ -1631,8 +1653,19 @@ export function attachPrices(state: GameState, p: PlayerId, card: CardDef): Reco
 
 // How much less a card may cost for the Spice tokens defeated as it is played (CHOAM Dividend,
 // Guild Heighliner), never below none when they are all needed for its additional cost
-const spiceRoom = (state: GameState, p: PlayerId, card: CardDef) =>
+const spiceOnly = (state: GameState, p: PlayerId, card: CardDef) =>
   Math.max(0, Math.min(state.players[p].spice.length - (card.spiceCost ?? 0), abilitiesOf(card, 'front').spiceReduces ?? 0))
+// "While playing this unit, you may defeat any number of ready resources you control. For each
+// resource defeated this way, this unit costs [3] less to play." (Greater Sarlacc): each one takes
+// N off the price and one ready resource away, so it lets a card cost N - 1 more than is ready
+const readyDefeats = (state: GameState, p: PlayerId, card: CardDef) => {
+  const saves = abilitiesOf(card, 'front').resourceDefeatSaves ?? 0
+  if (!saves) return 0
+  const ready = state.players[p].resources.filter((r) => !r.exhausted).length
+  return (saves - 1) * Math.min(ready, Math.ceil(card.cost / saves))
+}
+// What may pay for a card besides ready resources (Spice tokens, resources defeated)
+const spiceRoom = (state: GameState, p: PlayerId, card: CardDef) => spiceOnly(state, p, card) + readyDefeats(state, p, card)
 
 // A unit a player may play from their discard pile for free this phase (The Sleeper Has Awakened)
 const isAwakened = (state: GameState, p: PlayerId, card: CardDef) =>
@@ -1848,7 +1881,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
 // Paying for a card: the Spice tokens that may make it cheaper defeated first, as many as its
 // controller chooses (the AI as few as it needs)
 function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, creditsFirst: boolean | number = false) {
-  const room = Math.min(spiceRoom(state, p, card), price)
+  const room = Math.min(spiceOnly(state, p, card), price)
   let spent = 0
   if (room > 0) {
     const needed = Math.max(0, price - readyResources(state.players[p]))
@@ -1865,6 +1898,28 @@ function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, cre
             )
           ]
     for (let i = 0; i < spent; i++) defeatSpice(state, p)
+  }
+  // Ready resources defeated to pay less (Greater Sarlacc): as few as it needs, or more
+  const saves = abilitiesOf(card, 'front').resourceDefeatSaves ?? 0
+  const player = state.players[p]
+  const left = price - spent
+  if (saves && left > 0) {
+    const ready = () => player.resources.filter((r) => !r.exhausted)
+    const most = Math.min(ready().length, Math.ceil(left / saves))
+    const fewest = Array.from({ length: most + 1 }, (_, k) => k).find((k) => Math.max(0, left - saves * k) <= readyResources(player) - k) ?? most
+    const counts = Array.from({ length: most - fewest + 1 }, (_, i) => fewest + i)
+    const k =
+      counts.length === 1
+        ? counts[0]
+        : counts[new Game(state).option(p, `${card.name}: defeat how many ready resources (each ${saves} less)?`, counts.map((n) => `${n} (pay ${Math.max(0, left - saves * n)})`), { ai: 0, source: card.id })]
+    for (let i = 0; i < k; i++) {
+      const r = ready().at(-1)
+      if (!r) break
+      player.resources = player.resources.filter((x) => x !== r)
+      player.discard.push(r.card)
+    }
+    if (k) log(state, `${player.name} defeats ${k} ready resource${k > 1 ? 's' : ''} to pay ${saves * k} less`, p)
+    spent += Math.min(left, saves * k)
   }
   pay(state, p, price - spent, creditsFirst, abilitiesOf(card, 'front').paysWith?.(new Game(state), p))
 }
@@ -1904,9 +1959,11 @@ function queueAmbush(state: GameState, p: PlayerId, unit: UnitState) {
     run: () => {
       const still = findUnit(state, unit.id)
       if (!still) return
-      const targets = attackTargets(state, p, still).filter((t) => t !== 'base')
+      // "Friendly units can attack bases while using [Ambush]." (Fett's Firespray)
+      const bases = holders(state, p).some((h) => h.abilities.ambushBases)
+      const targets = attackTargets(state, p, still).filter((t) => bases || t !== 'base')
       const left = (u: UnitState) => hpOf(state, u) - u.damage
-      const units = targets.map((t) => findUnit(state, t) as UnitState)
+      const units = targets.filter((t) => t !== 'base').map((t) => findUnit(state, t) as UnitState)
       let good = units
         .filter((t) => powerOf(state, still, true) >= left(t) || powerOf(state, t) < left(still))
         .sort((a, b) => def(state, b).cost - def(state, a).cost)[0]
@@ -1919,9 +1976,9 @@ function queueAmbush(state: GameState, p: PlayerId, unit: UnitState) {
         const survives = (t: UnitState) => powerOf(state, t) < left(still)
         good = kills.find((t) => t !== strongest && survives(t)) ?? kills.find((t) => t !== strongest) ?? kills[0] ?? good
       }
-      const pick = new Game(state).chooseOne(p, `${nameOf(state, still)}: Ambush, choose an enemy unit to attack`, targets, {
+      const pick = new Game(state).chooseOne(p, `${nameOf(state, still)}: Ambush, choose an enemy ${bases ? 'unit or base' : 'unit'} to attack`, targets, {
         optional: true,
-        ai: good?.id ?? 'none',
+        ai: good?.id ?? (bases && targets.includes('base') ? 'base' : 'none'),
         source: still.def,
       })
       // "While attacking using [Ambush], this unit gets +2/+0." (Heroic Purrgil)
@@ -2102,7 +2159,11 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   for (const upgrade of attacker.upgrades)
     queue(state, p, nameOf(state, attacker), 'On Attack', upgradeScript(state, upgrade).attachedOnAttack, { ...self, attachedTo: attackerId })
   // Saboteur's second ability (7.5.10a): "On Attack: Defeat all Shield tokens attached to the defending unit."
-  if (keywordsOf(state, attacker).saboteur && target !== 'base') queue(state, p, nameOf(state, attacker), 'Saboteur', sabotage, self)
+  // Only with a Shield token there, and by itself: its order against the others changes nothing, so
+  // it isn't asked (the user, 2026-12-06: Wicket asked "Saboteur or the leader's draw?" against a
+  // unit with no Shield)
+  const shieldedTarget = target !== 'base' && !!findUnit(state, target)?.upgrades.some((u) => def(state, u).token && def(state, u).name === 'Shield')
+  if (keywordsOf(state, attacker).saboteur && shieldedTarget) queue(state, p, nameOf(state, attacker), 'Saboteur', sabotage, self, undefined, true)
   trigger(state, p, 'whenFriendlyAttacks', { other: attackerId, attack: self.attack }, attackerId)
   trigger(state, other(p), 'whenEnemyAttacks', { other: attackerId, attack: self.attack })
   const defending = target === 'base' ? undefined : findUnit(state, target)
@@ -2692,6 +2753,7 @@ export class Game {
       const base = this.state.players[p].base
       const upgrade = base.upgrades?.find((u) => u.id === upgradeId)
       if (!upgrade) continue
+      if (baseUpgradeSaved(this.state, p, upgrade)) continue
       base.upgrades = base.upgrades!.filter((u) => u !== upgrade)
       discardUpgrade(this.state, upgrade)
       this.log(`${nameOf(this.state, upgrade)} on ${nameOf(this.state, base)} is defeated`)
@@ -2892,6 +2954,8 @@ export class Game {
   createToken(p: PlayerId, name: string, options: { ready?: boolean } = {}) {
     const unit = createUnitToken(this.state, p, name)
     if (options.ready) unit.exhausted = false
+    // One that enters at 0 HP is defeated (Clone of the Zillo Beast's -2/-2 on a 2/2 token)
+    checkDefeats(this.state)
     return unit.id
   }
   // A token upgrade: Experience, Shield, Weakness
