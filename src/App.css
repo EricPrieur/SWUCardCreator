@@ -694,6 +694,13 @@ input.picker-button::placeholder {
   padding-bottom: 0.6rem;
 }
 
+/* The deploy cost badge and its Show Stats, side by side */
+.badge-row {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
 .toggle input {
   width: 1.05rem;
   height: 1.05rem;

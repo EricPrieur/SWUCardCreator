@@ -250,6 +250,15 @@ const ezraIf = (_g: Game, self: Self) => (self.baseDamage ?? 0) >= 3
 // Damage that defeats nothing pops the Shield token on the strongest shielded enemy unit, unless
 // an unshielded one threatens clearly more (the user, 2026-11-25: a legit use of a ping)
 const SHIELD_POP_EDGE = 2
+// The cost difference of two cards off a deck, on average over its cards (Sabine Wren's damage)
+const OWN_MILL_MARGIN = 0.5
+function costSpread(g: Game, owner: PlayerId) {
+  const costs = g.player(owner).deck.map((c) => g.def(c).cost ?? 0)
+  let sum = 0
+  let pairs = 0
+  for (let i = 0; i < costs.length; i++) for (let j = i + 1; j < costs.length; j++) (sum += Math.abs(costs[i] - costs[j])), pairs++
+  return pairs ? sum / pairs : 0
+}
 function bestHit(g: Game, self: Self, ids: string[], amount: number) {
   const foes = ids.map((id) => g.unit(id)!).filter((u) => u && g.controller(u) !== self.controller)
   const shielded = (u: UnitState) => g.tokens(u.id, 'Shield') > 0
@@ -3424,8 +3433,11 @@ export const swuScripts: (CardScript & { card: string })[] = [
       whenPlayed: (g, self) => {
         const p = self.controller
         const foe = p === 0 ? 1 : 0
-        // The AI mills the opponent's deck: its own is what it will draw
-        const which = g.option(p, 'Sabine Wren: discard 2 cards from a deck', ["Your opponent's deck", 'Your deck'], { ai: 0, source: self.def.id })
+        // The AI mills the deck whose costs spread most (what each deck holds, not its order: the
+        // user, 2026-12-07, "the deck analyzer should have the usual spread of both decks and know
+        // which one to mill"); its own only for clearly more, as it is what it draws
+        const own = costSpread(g, p) > costSpread(g, foe) + OWN_MILL_MARGIN
+        const which = g.option(p, 'Sabine Wren: discard 2 cards from a deck', ["Your opponent's deck", 'Your deck'], { ai: own ? 1 : 0, source: self.def.id })
         const owner = which === 1 ? p : foe
         const cards = g.top(owner, 2)
         for (const card of cards) g.mill(owner, card.id)

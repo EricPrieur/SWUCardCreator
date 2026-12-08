@@ -7,7 +7,10 @@
 //
 // JOBS: how many matchups run at once (4; 3 until 2026-11-27). RESUME=1: keep the pairings already played in full. DECKS: only these Featured Decks, comma separated
 // (any part of each name). VERSUS: one deck against the others only. VARIANT and FEATURED are
-// passed on to matchup.ts.
+// passed on to matchup.ts. TAG: a prefix for the records (TAG-gauntlet-<a>-<b>.jsonl and
+// TAG-gauntlet.json), so two runs on the same seeds sit side by side for ab.ts. AI_ON_SEAT=alt: the
+// AI_ON trials for one deck of each pairing only, the first deck and the second in turn, the other
+// on the usual AI (an AI change against the AI as it is, every deck on both sides of it).
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -52,12 +55,16 @@ function done([a, b]: [string, string], name: string): Result | undefined {
 
 // One matchup in a process of its own; its first line says how it went. RESUME=1 keeps a pairing
 // whose records are complete
+const tag = process.env.TAG ? `${process.env.TAG}-` : ''
+const seat = process.env.AI_ON_SEAT
 function play([a, b]: [string, string]): Promise<Result> {
-  const name = `gauntlet-${slug(a)}-${slug(b)}`
+  const name = `${tag}gauntlet-${slug(a)}-${slug(b)}`
+  // The deck on the trial AI: the first and the second in turn, by the pairing's place
+  const env = seat === 'alt' ? { ...process.env, AI_ON_FOR: pairs.findIndex(([x, y]) => x === a && y === b) % 2 ? b : a } : process.env
   const kept = process.env.RESUME ? done([a, b], name) : undefined
   if (kept) return Promise.resolve(kept)
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [`${tools}matchup.ts`, a, b, String(games), seedArg, name], { env: process.env })
+    const child = spawn(process.execPath, [`${tools}matchup.ts`, a, b, String(games), seedArg, name], { env })
     let out = ''
     child.stdout.on('data', (chunk) => (out += chunk))
     child.stderr.on('data', (chunk) => (out += chunk))
@@ -104,6 +111,6 @@ const totals = decks
   .sort((x, y) => y.rate - x.rate)
 console.log('\nWin rate against the field:')
 for (const t of totals) console.log(`  ${t.name.padEnd(22)} ${String(Math.round(100 * t.rate)).padStart(3)}%  (${t.won}/${t.played})`)
-const summary = `${records}gauntlet${focus ? `-${slug(focus)}` : ''}.json`
+const summary = `${records}${tag}gauntlet${focus ? `-${slug(focus)}` : ''}.json`
 writeFileSync(summary, JSON.stringify({ games, seed: Number(seedArg), when: new Date().toISOString(), decks, results, totals }, null, 1))
 console.log(`\nResults: ${summary}`)

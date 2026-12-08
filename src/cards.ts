@@ -98,6 +98,9 @@ export type Card = {
   // Leader side only: the deploy cost in a big gold badge at the Epic Action box's corner, in
   // place of the small power and HP (as Legacy of Skywalker's leaders print it, 2027)
   deployBadge?: boolean
+  // With the badge: the power and HP printed all the same, left of the badge (the user,
+  // 2026-12-07: "add another tick box to show stats, but we cant show the stats under the badge")
+  badgeStats?: boolean
   // Pilots only: the text of the Piloting box, and the power and HP the card gives
   // the unit it is attached to. pilotCost is how the Piloting cost was once kept.
   pilotCost?: number

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Game, applyAction, createGame, handPrice, keywordsOf, legalActions, powerOf, hpOf } from './game.ts'
-import { chooseAction, resourcePicks } from './ai.ts'
+import { chooseAction, resourcePicks, type Weighed } from './ai.ts'
 import { readText } from './cards.ts'
 import { swuScripts } from './swu.ts'
 import { scriptStatus } from './scripts.ts'
@@ -3884,4 +3884,26 @@ test('Saboteur against a shielded unit: the Shield goes by itself, then the lead
   state = act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' })
   assert.match(state.prompt?.text ?? '', /Wicket: exhaust this leader to draw/)
   assert.equal(tokensOn(state, 'u10', 'Shield'), 0)
+})
+
+test('the AI damages an enemy unit before Red Five attacks, so its ping has a target', () => {
+  const state = table({ units0: ['swu-JTL-151'], units1: ['big'], hand0: ['swu-HMW-046'] })
+  state.players[0].resources = state.players[0].resources.slice(0, 5)
+  const why: Weighed[] = []
+  const first = chooseAction(state, 0, why)
+  const gain = (match: (a: Action) => boolean) => [{ action: first!, gain: Infinity }, ...why].filter((w) => match(w.action)).reduce((m, w) => Math.max(m, w.gain), -Infinity)
+  const krrsantan = gain((a) => a.type === 'play' && a.card === 'h0')
+  const attack = gain((a) => a.type === 'attack' && a.attacker === 'u00')
+  assert.ok(krrsantan > attack, `Krrsantan (${krrsantan}) before Red Five's attack (${attack})`)
+})
+test('Red Five attacks first when it has a trade now: a unit it defeats and survives', () => {
+  // A ready 2/3 space fighter: Red Five (3/4) defeats it and lives, no ping needed
+  const state = table({ units0: ['swu-JTL-151'], units1: ['fighter', 'big'], hand0: ['swu-HMW-046'] })
+  state.players[0].resources = state.players[0].resources.slice(0, 5)
+  const why: Weighed[] = []
+  const first = chooseAction(state, 0, why)
+  const gain = (match: (a: Action) => boolean) => [{ action: first!, gain: Infinity }, ...why].filter((w) => match(w.action)).reduce((m, w) => Math.max(m, w.gain), -Infinity)
+  const krrsantan = gain((a) => a.type === 'play' && a.card === 'h0')
+  const trade = gain((a) => a.type === 'attack' && a.attacker === 'u00' && a.target === 'u10')
+  assert.ok(trade > krrsantan, `Red Five on the fighter (${trade}) before Krrsantan (${krrsantan})`)
 })

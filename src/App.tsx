@@ -207,6 +207,7 @@ function forFrame(card: Draft): Draft {
   }
   if (!front.epicBox) delete kept.epic
   if (!front.epicBox) delete kept.deployBadge
+  if (!front.epicBox || !kept.deployBadge) delete kept.badgeStats
   if (!canBePrescient(front.type)) delete kept.prescient
   if (!front.pilotBox && !back?.pilotBox) {
     delete kept.pilotText
@@ -287,6 +288,7 @@ function CardFace(props: { card: Draft; back?: boolean }) {
       subtitle={subtitle}
       epic={card.epic}
       deployBadge={card.deployBadge}
+      badgeStats={card.badgeStats}
       cost={card.cost}
       power={card.power}
       hp={card.hp}
@@ -7530,18 +7532,27 @@ function CardCreator(props: {
             </label>
           )}
           {frame.epicBox && (
-            <label className="toggle" title="The cost in a big gold badge at the Epic Action box's corner, in place of the small power and HP, as Legacy of Skywalker's leaders print it">
-              <input
-                type="checkbox"
-                checked={!!draft.deployBadge}
-                onChange={(event) => {
-                  // Unticked, kept as false: the card no longer takes the badge by default
-                  onChange({ ...draft, deployBadge: event.target.checked })
-                  rememberBadge(event.target.checked)
-                }}
-              />
-              Deploy cost badge (Legacy of Skywalker)
-            </label>
+            // Both on one line (the user, 2026-12-07)
+            <div className="badge-row">
+              <label className="toggle" title="The cost in a big gold badge at the Epic Action box's corner, in place of the small power and HP, as Legacy of Skywalker's leaders print it">
+                <input
+                  type="checkbox"
+                  checked={!!draft.deployBadge}
+                  onChange={(event) => {
+                    // Unticked, kept as false: the card no longer takes the badge by default
+                    onChange({ ...draft, deployBadge: event.target.checked })
+                    rememberBadge(event.target.checked)
+                  }}
+                />
+                Deploy Badge (LoS)
+              </label>
+              {draft.deployBadge && (
+                <label className="toggle" title="The leader's power and HP printed as well, in the Epic Action box's corner left of the badge (not under it)">
+                  <input type="checkbox" checked={!!draft.badgeStats} onChange={(event) => onChange({ ...draft, badgeStats: event.target.checked })} />
+                  Show Stats
+                </label>
+              )}
+            </div>
           )}
           <h3 className="editor-subhead">Card line</h3>
           <div className="card-line-fields">

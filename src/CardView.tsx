@@ -1200,6 +1200,8 @@ export const CardView = memo(function CardView(props: {
   epic?: string
   // Leader side only: the cost in a gold badge at the Epic Action box's corner, no power and HP
   deployBadge?: boolean
+  // With the badge: the power and HP all the same, left of the badge
+  badgeStats?: boolean
   cost?: number
   power?: number
   hp?: number
@@ -1380,15 +1382,17 @@ export const CardView = memo(function CardView(props: {
             box={props.deployBadge ? { ...laid.epicBox, w: laid.epicBox.w - BADGE.inside - 8 } : laid.epicBox}
             className="card-epic"
             text={props.epic ?? epicText(props.cost, frame.deploysAsUpgrade)}
-            // The last line stops short of the power and HP printed in the box's corner
-            endRoom={props.deployBadge ? undefined : frame.deploysAsUpgrade ? 4.6 : 2.4}
+            // The last line stops short of the power and HP printed in the box's corner (left of
+            // the badge, with it)
+            endRoom={props.deployBadge && !props.badgeStats ? undefined : frame.deploysAsUpgrade ? 4.6 : 2.4}
           />
         )}
         {laid.epicBox && props.deployBadge && !props.thumb && <DeployBadge frame={laid} box={laid.epicBox} cost={props.cost} />}
-        {!props.deployBadge && laid.stats && (props.power !== undefined || props.hp !== undefined) && (
+        {(!props.deployBadge || props.badgeStats) && laid.stats && (props.power !== undefined || props.hp !== undefined) && (
           <CardStats
             frame={laid}
-            spot={laid.stats}
+            // With the badge, they end where the box's text does, left of the badge's fold
+            spot={props.deployBadge && laid.epicBox ? { ...laid.stats, x: laid.epicBox.x + laid.epicBox.w - BADGE.inside - 8 } : laid.stats}
             power={props.power}
             hp={props.hp}
             upgradePower={frame.deploysAsUpgrade ? props.upgradePower : undefined}

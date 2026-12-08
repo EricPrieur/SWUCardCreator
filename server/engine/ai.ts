@@ -115,6 +115,11 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
   // the power for what it has left. What an attack opens up (a unit traded away) the replies
   // below still weigh, so a Sentinel played first to cover it can still come out ahead.
   const racing = lethalNow(state, p)
+  // ON pairs: the order of its moves left to their two-move rank (each move, the opponent's worst
+  // reply, its best next move of any kind), not to the attacks-first and units-wait nudges; the
+  // orders taught for a deck's plan stay (the user, 2026-12-07: "evaluate cards as combos", "more
+  // generic, less specific rules": all of them dropped, Mace Blue lost 17 points, Lando Yellow 13)
+  const pairs = onFor(state, p, 'pairs')
   // The control player makes its trades before it plays its cards
   const r = role(state, p)
   // A card that doesn't help this round's attacks waits for them, while a unit can still hit the
@@ -137,6 +142,8 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
     // the attacks after it better: it goes first (the user's game, 2026-11-26: Lando attacked
     // with Ahsoka Tano and Kanan Jarrus into a full-size Kylo Ren, then played Bo-Katan)
     if (/give each enemy unit -\d+\/-?\d+ for this phase/i.test(text)) return false
+    // Damage to an enemy unit that Red Five's attack then pings (pingOrder): it goes first
+    if (pingOrder(state, p, move, actions) > 0) return false
     // Unless it defeats an enemy unit that can still attack this round: that one hits first
     // otherwise (the user's game 16, 2026-11-24: Nothing Left to Fear waited for two base attacks
     // while Tantive IV, ready, took Han Solo on board and hit for 5)
@@ -210,12 +217,12 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
         : move.type !== 'attack'
       ? forPlots(move)
         ? -2 * AFTER_ATTACKS
-        : waits(move)
+        : waits(move) && !pairs
           ? -(bankFirst ? 2 : 1) * AFTER_ATTACKS
           : deployWaits(move)
             ? -AFTER_ATTACKS
             : 0
-      : ATTACK_FIRST -
+      : (pairs ? 0 : ATTACK_FIRST) -
         (holds(move) ? HOLD_FOR_DEPLOY : 0) +
         (r < 0 && move.target !== 'base' ? CONTROL_FIRST : 0) +
         (racingDeck && move.target === 'base' ? RACE_BASE : 0) +
@@ -509,6 +516,10 @@ const ENABLER = 3
 const OFF = new Set(((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_OFF ?? '').split(',').filter(Boolean))
 // What is on trial, not yet the AI's own (AI_ON=follow)
 const ON = new Set(((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_ON ?? '').split(',').filter(Boolean))
+// AI_ON_FOR: the AI_ON trials for this deck only (its player's name), to measure a trial against
+// the AI as it is: the other deck keeps the usual AI
+const ON_FOR = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_ON_FOR
+const onFor = (state: GameState, p: PlayerId, flag: string) => ON.has(flag) && (!ON_FOR || state.players[p].name === ON_FOR)
 function enablerWorth(state: GameState, p: PlayerId, move: Action) {
   if (move.type !== 'attack' || OFF.has('enabler')) return 0
   const player = state.players[p]
@@ -686,7 +697,8 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
   return (
     baseTiming(state, p, move, actions) +
     leaderSafety(state, p, move) +
-    pingSetsUpTrade(state, p, move, actions) -
+    pingSetsUpTrade(state, p, move, actions) +
+    pingOrder(state, p, move, actions) -
     intoSweeper(state, p, move) -
     holdsRemoval(state, p, move) +
     upgradesForLeader(state, p, move) -
@@ -1352,6 +1364,49 @@ function attacksBeforeRecycling(state: GameState, p: PlayerId, move: Action, act
   const waiting = state.players[p].units.some((u) => attackers.has(u.id) && !u.leader && /When Defeated/.test(state.defs[u.def].text ?? ''))
   return waiting ? -RECYCLE_AFTER_ATTACK : 0
 }
+// A unit whose On Attack deals damage to a damaged unit (Red Five, K-2SO) attacks after the card
+// that damages an enemy unit, while none is damaged: its ping then has a target (the user,
+// 2026-12-07: "red 5 on turn 2, sabine or maybe Krrsantan on 4r, dealing 1 or more damage on a
+// unit, attacking with red 5 after. The ordering matter here"). The card goes up, the attack
+// isn't held: held, it was often lost (defeated first, the round over). Not while the unit has
+// a trade now, a unit it defeats and survives (the user: "The opponent has a ready 3/3 space
+// unit and red 5 eat it without having to use the ping"). Off: AI_OFF=pingorder
+const PINGS_DAMAGED = /\[On Attack:\] You may deal \d+ damage to a damaged (?:ground |space )?unit/
+const DAMAGES_A_UNIT = /\bdeals? (?:\d+ )?damage[^.\n]*? to an? (?:enemy |ground |space |non-leader )*unit/i
+const PING_SETUP = 5
+function damagesOnPlay(state: GameState, p: PlayerId, d: CardDef) {
+  const text = d.type === 'event' ? (d.text ?? '') : ((d.text ?? '').match(/\[When Played:\][^\n]*/)?.[0] ?? '')
+  if (!DAMAGES_A_UNIT.test(text)) return false
+  // Krrsantan: the resources you control minus 3
+  if (/number of resources you control minus (\d)/.test(text)) return state.players[p].resources.length > Number(text.match(/minus (\d)/)![1])
+  return true
+}
+function pingOrder(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
+  if (OFF.has('pingorder') || onFor(state, p, 'pairs')) return 0
+  const player = state.players[p]
+  if (state.players[p === 0 ? 1 : 0].units.some((u) => u.damage > 0)) return 0
+  const pinger = (id: string) => {
+    const u = player.units.find((x) => x.id === id)
+    return !!u && PINGS_DAMAGED.test(state.defs[u.def].text ?? '')
+  }
+  const damager = (a: Action) => {
+    if (a.type !== 'play') return false
+    const card = player.hand.find((c) => c.id === a.card)
+    return !!card && damagesOnPlay(state, p, state.defs[card.def])
+  }
+  if (!damager(move)) return 0
+  const foes = state.players[p === 0 ? 1 : 0].units
+  const shielded = (u: UnitState) => u.upgrades.some((x) => state.defs[x.def].token && state.defs[x.def].name === 'Shield')
+  const trades = (a: Action) => {
+    if (a.type !== 'attack' || a.target === 'base') return false
+    const me = player.units.find((u) => u.id === a.attacker)
+    const it = foes.find((u) => u.id === a.target)
+    return !!me && !!it && !shielded(it) && powerOf(state, me) >= hpOf(state, it) - it.damage && hpOf(state, me) - me.damage > powerOf(state, it)
+  }
+  const pingers = actions.filter((a) => a.type === 'attack' && pinger(a.attacker))
+  if (!pingers.length || pingers.some(trades)) return 0
+  return PING_SETUP
+}
 function baseTiming(state: GameState, p: PlayerId, move: Action, actions: Action[]) {
   const enabling =
     enablerWorth(state, p, move) +
@@ -1573,6 +1628,7 @@ const GAIN_LEAD = 3
 const REPLY_WIDTH = 8
 // How many of its moves, the most promising at first look, it plays out in full
 const DEEPEN = 10
+
 
 // The score for `me` once the opponent has made the reply that is worst for it, among what
 // they can do without the cards in their hand, which the AI doesn't see: attack, use their
@@ -2117,7 +2173,9 @@ function outcome(state: GameState, p: PlayerId, move: Action, me: PlayerId, deep
 // deck, the middle one kept, a gamble worth what it usually finds (the user, 2026-11-26: Kelleran
 // in danger against aggro "if you don't find a Sentinel it's super bad")
 const SEARCH_SAMPLES = 5
-const SEARCHES = /Search the top \d+ cards of your deck/
+// Sabine Wren's discard of 2 cards off a deck, either one, the same way (her damage, their costs'
+// difference: known it would be the real top cards, 2026-12-07)
+const SEARCHES = /Search the top \d+ cards of your deck|Discard \d+ cards from a deck/
 function blindSearch(state: GameState, p: PlayerId, move: Action) {
   if (move.type !== 'play') return false
   const card = state.players[p].hand.find((c) => c.id === move.card)
@@ -2128,13 +2186,17 @@ function searchOutcome(state: GameState, p: PlayerId, move: Action, me: PlayerId
   let seed = (state.round * 7919 + deck.length * 104729 + state.players[p].hand.length) >>> 0
   const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32
   const tries: { after: GameState; score: number }[] = []
-  for (let i = 0; i < SEARCH_SAMPLES; i++) {
-    const shuffled = [...deck]
+  const shuffle = (cards: typeof deck) => {
+    const shuffled = [...cards]
     for (let j = shuffled.length - 1; j > 0; j--) {
       const k = Math.floor(random() * (j + 1))
       ;[shuffled[j], shuffled[k]] = [shuffled[k], shuffled[j]]
     }
-    const players = state.players.map((pl, q) => (q === p ? { ...pl, deck: shuffled } : pl)) as GameState['players']
+    return shuffled
+  }
+  for (let i = 0; i < SEARCH_SAMPLES; i++) {
+    // Both decks: the AI sees neither one's order
+    const players = state.players.map((pl) => ({ ...pl, deck: shuffle(pl.deck) })) as GameState['players']
     const after = settle(applyAction(lean({ ...state, players }), p, move), me, deep)
     tries.push({ after, score: evaluate(after, me) })
   }
