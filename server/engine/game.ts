@@ -349,18 +349,32 @@ export function powerOf(state: GameState, unit: UnitState, attacking = false) {
 }
 
 // What a player can pay now: its ready resources and its Credit tokens
-const readyResources = (player: PlayerState) => player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
+// A player's Credit tokens named by an enemy Galen Erso in play: they lose all abilities, so pay
+// for nothing (the user, 2026-12-08: "against Lando, Galen is a key card ... you can name credit
+// tokens which make them not reduce ressources")
+export function creditsBlanked(state: GameState, player: PlayerState) {
+  if (!state.named?.length || !player.credits?.length) return false
+  const p: PlayerId = state.players[0] === player ? 0 : 1
+  return state.named.some((n) => {
+    if (n.name !== 'Credit') return false
+    const by = findUnit(state, n.unit)
+    return !!by && controllerOf(state, by) !== p
+  })
+}
+const usableCredits = (state: GameState, player: PlayerState) => (creditsBlanked(state, player) ? 0 : (player.credits?.length ?? 0))
+const readyResources = (player: PlayerState, state: GameState) => player.resources.filter((r) => !r.exhausted).length + usableCredits(state, player)
 
 // Resources first, then Credit tokens for what they can't pay; or Credit tokens first
 // (creditsFirst: the player's choice, keeping resources ready: true for all of them, a number for
 // that many, the Credit tokens a player set aside for the card on their coin)
 function pay(state: GameState, p: PlayerId, amount: number, creditsFirst: boolean | number = false, rank?: (card: { id: string; def: string }) => number) {
   const player = state.players[p]
+  const usable = usableCredits(state, player)
   const spend = (n: number) => {
     for (let i = 0; i < n && player.credits?.length; i++) defeatCredit(state, p)
     return n
   }
-  if (creditsFirst) amount -= spend(Math.min(amount, player.credits?.length ?? 0, creditsFirst === true ? Infinity : creditsFirst))
+  if (creditsFirst && usable) amount -= spend(Math.min(amount, usable, creditsFirst === true ? Infinity : creditsFirst))
   const order = rank ? [...player.resources].sort((a, b) => rank(b.card) - rank(a.card)) : player.resources
   for (const resource of order) {
     if (amount <= 0) break
@@ -369,7 +383,7 @@ function pay(state: GameState, p: PlayerId, amount: number, creditsFirst: boolea
       amount--
     }
   }
-  if (amount > 0) spend(amount)
+  if (amount > 0 && usable) spend(Math.min(amount, usable))
 }
 
 function createCredit(state: GameState, p: PlayerId, count = 1) {
@@ -1078,7 +1092,7 @@ function choose<T>(list: T[], count: number): T[][] {
 // A leader's or a unit's Action abilities that can be used now, with what they cost
 function actionAbilities(state: GameState, p: PlayerId) {
   const player = state.players[p]
-  const ready = readyResources(player)
+  const ready = readyResources(player, state)
   const found: { source: string; index: number }[] = []
   const offer = (source: string, abilities: Abilities, exhausted: boolean, self: Self) =>
     abilities.actions?.forEach((ability, index) => {
@@ -1139,7 +1153,7 @@ export function legalActions(state: GameState, p: PlayerId): Action[] {
       return [{ type: 'resource', cards: [] }, ...handIds.map((id) => ({ type: 'resource' as const, cards: [id] }))]
   }
   const actions: Action[] = [{ type: 'pass' }]
-  const ready = readyResources(player)
+  const ready = readyResources(player, state)
   const units = [...state.players[0].units, ...state.players[1].units]
   const g = new Game(state)
   // How: using Smuggle, from the discard pile, for a Spice token instead of its cost. Keys in
@@ -1884,7 +1898,7 @@ function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, cre
   const room = Math.min(spiceOnly(state, p, card), price)
   let spent = 0
   if (room > 0) {
-    const needed = Math.max(0, price - readyResources(state.players[p]))
+    const needed = Math.max(0, price - readyResources(state.players[p], state))
     const counts = Array.from({ length: room - needed + 1 }, (_, i) => needed + i)
     spent =
       counts.length === 1
@@ -1906,7 +1920,7 @@ function payFor(state: GameState, p: PlayerId, card: CardDef, price: number, cre
   if (saves && left > 0) {
     const ready = () => player.resources.filter((r) => !r.exhausted)
     const most = Math.min(ready().length, Math.ceil(left / saves))
-    const fewest = Array.from({ length: most + 1 }, (_, k) => k).find((k) => Math.max(0, left - saves * k) <= readyResources(player) - k) ?? most
+    const fewest = Array.from({ length: most + 1 }, (_, k) => k).find((k) => Math.max(0, left - saves * k) <= readyResources(player, state) - k) ?? most
     const counts = Array.from({ length: most - fewest + 1 }, (_, i) => fewest + i)
     const k =
       counts.length === 1
@@ -2041,7 +2055,7 @@ const BIG_FLIP = 4
 const PLOT_REPLACED = 1
 function plotPlan(state: GameState, p: PlayerId, ids: string[]) {
   const player = state.players[p]
-  const ready = readyResources(player)
+  const ready = readyResources(player, state)
   const card = (id: string) => def(state, player.resources.find((r) => r.card.id === id)!.card)
   const g = new Game(state)
   const price = (id: string) => g.price(p, id)
@@ -2098,7 +2112,7 @@ function swapBaseAttacker(state: GameState, p: PlayerId, attacker: UnitState) {
     if (!swap) continue
     const g = new Game(state, p)
     const cost = swap.cost + aspectPenalty(state, p, d)
-    if (readyResources(player) < cost || !swap.fits(g, p, attacker)) continue
+    if (readyResources(player, state) < cost || !swap.fits(g, p, attacker)) continue
     const hits = d.power > powerOf(state, attacker, true)
     if (!g.may(p, `${d.name}: reveal her and pay ${cost} to return ${nameOf(state, attacker)} to your hand and put her into play as the attacker?`, { yes: 'Reveal and pay', no: 'Skip', ai: hits, source: d.id })) continue
     pay(state, p, cost)
@@ -2796,12 +2810,12 @@ export class Game {
     if (hp < 0) checkDefeats(this.state)
   }
   pay(p: PlayerId, amount: number) {
-    if (readyResources(this.state.players[p]) < amount) return false
+    if (readyResources(this.state.players[p], this.state) < amount) return false
     pay(this.state, p, amount)
     return true
   }
   canPay(p: PlayerId, amount: number) {
-    return readyResources(this.state.players[p]) >= amount
+    return readyResources(this.state.players[p], this.state) >= amount
   }
   draw(p: PlayerId, count: number) {
     draw(this.state, p, count)
@@ -3367,7 +3381,7 @@ export class Game {
     return card ? aspectPenalty(this.state, p, this.def(card), only) : 0
   }
   readyResources(p: PlayerId) {
-    return readyResources(this.state.players[p])
+    return readyResources(this.state.players[p], this.state)
   }
   // What a card costs its player to play now, from where it is
   price(p: PlayerId, cardId: string, options: PlayOptions & { smuggle?: boolean } = {}) {
@@ -3393,7 +3407,7 @@ export class Game {
     if (from === 'smuggle' && d.keywords.smuggle === undefined) return false
     if (isBanned(this.state, p, d)) return false
     const slot = this.state.players[p].resources.find((r) => r.card.id === cardId)
-    const ready = readyResources(this.state.players[p])
+    const ready = readyResources(this.state.players[p], this.state)
     const price =
       (d.type === 'upgrade' && !d.keywords.fortify ? upgradePrice(this.state, p, d, from, options, options.onto) : priceOf(this.state, p, d, from, options)) -
       spiceRoom(this.state, p, d)
@@ -3411,7 +3425,7 @@ export class Game {
     if (d.keywords.fortify) attachTo = baseId(p)
     else if (d.type === 'upgrade') {
       // Onto a unit it can be paid for on (its cost may depend on the unit)
-      const room = readyResources(this.state.players[p]) + spiceRoom(this.state, p, d)
+      const room = readyResources(this.state.players[p], this.state) + spiceRoom(this.state, p, d)
       const units = this.attachable(p, d, options.onto).filter((u) => priceOf(this.state, p, d, from, { ...options, target: u }) <= room)
       const prefer = options.prefer && units.includes(options.prefer) ? options.prefer : undefined
       attachTo = this.chooseOne(p, `Choose a unit for ${d.name}`, units, { ai: prefer ?? 'help', ...(prefer && { firm: true }), source: d.id }) ?? undefined

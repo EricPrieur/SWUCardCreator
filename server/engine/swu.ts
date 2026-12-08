@@ -586,6 +586,21 @@ function galenWorth(g: Game, c: { def: string }) {
   const keywords = Object.keys(d.keywords ?? {}).length
   return 1 + 0.3 * d.cost + 0.5 * keywords + (GIVES_OTHERS.test(text) ? 4 : 0)
 }
+// How much of an opponent's ramp Credit tokens still are, Galen Erso's Credit worth against the
+// other names (the user, 2026-12-08: "its even more useful to prevent the Lando ramp, just not
+// necessarily to always name credits"): those it holds, its leader still to make them (Lando
+// Calrissian, undeployed: one a round or so, then his deploy's 1 into 3; deployed, his side makes
+// none), its cards still to make them. Lando's ramp to come outweighs most cards; once he is
+// deployed and his Credits spent, a key card of its deck is the better name
+const CREDIT_LEADER = 12
+const MAKES_CREDITS = /create (?:a|an|\w+) Credit tokens?/i
+export function creditMaking(g: Game, p: PlayerId) {
+  const pl = g.player(p)
+  const leader = g.def(pl.leader)
+  const leaderMakes = !pl.leader.deployed && (MAKES_CREDITS.test(leader.text ?? '') || MAKES_CREDITS.test(leader.backText ?? ''))
+  const cards = [...pl.hand, ...pl.deck].filter((c) => MAKES_CREDITS.test(g.def(c).text ?? '')).length
+  return (pl.credits?.length ?? 0) * 2 + (leaderMakes ? CREDIT_LEADER : 0) + cards * 1.5
+}
 function galenErso(g: Game, self: Self) {
   const foe = g.other(self.controller)
   const pl = g.player(foe)
@@ -602,8 +617,18 @@ function galenErso(g: Game, self: Self) {
   for (const u of inPlay) add(u, 2)
   for (const c of [...pl.hand, ...pl.deck]) add(c, 1)
   for (const r of pl.resources) if (g.def(r.card).keywords?.plot) add(r.card, 1)
+  // Credit tokens (rules: "each non-leader card ... with that name", tokens included): named, they
+  // pay for nothing. Against a deck that makes them, Lando's, the name that hurts it most (the user,
+  // 2026-12-08: "against Lando, Galen is a key card ... you can name credit tokens")
+  const credits = creditMaking(g, foe)
+  if (credits > 0) {
+    names.push('Credit')
+    names.sort()
+    score.Credit = credits
+  }
   const wanted = [...names].sort((a, b) => (score[b] ?? 0) - (score[a] ?? 0))[0]
-  const pick = g.option(self.controller, 'Galen Erso: name a card', names, { ai: Math.max(0, names.indexOf(wanted)), source: self.def.id })
+  // Credit kept as named: its loss shows on no board a look ahead sees, only in later payments
+  const pick = g.option(self.controller, 'Galen Erso: name a card', names, { ai: Math.max(0, names.indexOf(wanted)), firm: wanted === 'Credit', source: self.def.id })
   g.nameCard(self, names[pick])
 }
 
@@ -3658,12 +3683,13 @@ export const swuScripts: (CardScript & { card: string })[] = [
     },
   },
   {
-    // Credit tokens aren't in the engine yet (no deck here makes them): a 4/4 until they are
     card: 'swu-LAW-221',
     name: 'Lieutenant Gorn',
     subtitle: 'I Deserve Worse',
     text: '[On Attack:] Take control of an enemy Credit token.',
-    front: {},
+    // Scripted 2026-12-08: it had been a vanilla 4/4 since before Credit tokens existed (the user:
+    // "Lieutnant gorn didnt take control of an enemy credit token on attack, bug?")
+    front: { onAttack: (g, self) => void g.takeCredit(self.controller === 0 ? 1 : 0) },
   },
   {
     card: 'swu-HMW-211',

@@ -856,6 +856,19 @@ function spiesHold(state: GameState, p: PlayerId) {
   const space = cards.filter((d) => d.arena === 'space').length
   return (cards.length > 0 && space / cards.length >= SPACE_DECK) || deckPlan(state, foe).ones >= DOUBLE_ONE
 }
+// The share of the opponent's units (deck list, as the deck analyser sees it) in an arena
+function foeArenaShare(state: GameState, p: PlayerId, arena: string) {
+  const fp = state.players[p === 0 ? 1 : 0]
+  const cards = [...fp.deck, ...fp.hand, ...fp.discard, ...fp.resources.map((r) => r.card), ...fp.units].map((c) => state.defs[c.def]).filter((d) => d?.type === 'unit')
+  return cards.length ? cards.filter((d) => (d.arena ?? 'ground') === arena).length / cards.length : 0.5
+}
+// A unit with Ambush in an arena the opponent's deck hardly goes to (Blue Ace, a space Ambush
+// unit, against Lando Yellow's ground deck): its Ambush finds nothing, so in the opening it is the
+// first of its cost to resource, not the one kept (the user's Hot Seat game, 2026-12-08: "against
+// lando (not a space deck, this should be obvious from the deck analyser), we dont keep blue ace")
+const OFF_ARENA = 0.25
+const offArena = (state: GameState, p: PlayerId, d: CardDef) =>
+  !OFF.has('offarena') && d.type === 'unit' && !!d.keywords?.ambush && foeArenaShare(state, p, d.arena ?? 'ground') < OFF_ARENA
 const DISCLOSE_TOKENS = /you may disclose ((?:\[[A-Za-z]+\])+)\. If you do, create \w+ \w+ tokens?/
 const DISCLOSE_FIRST = 6
 // Against another deck it waits, said outright: the Spies' loss to its attacks comes later than
@@ -1953,8 +1966,30 @@ function smuggleWanted(state: GameState, p: PlayerId, card: CardDef) {
 // A unit whose Plot play defeats it (Yueh, Broken Conditioning) is worth more as a unit played
 // from the hand: it keeps it for that, and plays it with Plot only if it is in the resources anyway
 const PLOT_DEFEATS_ITSELF = /\[When Played using Plot:\][^\n]*defeat this unit/i
+// A card that names a card (Galen Erso) against a deck that makes Credit tokens: played on its
+// cost to name Credit, not resourced for its Plot (the user, 2026-12-08: "you play it on 4")
+const NAMES_A_CARD = /\[When Played:\] Name a card/
+const MAKES_CREDITS = /create (?:a|an|\w+) Credit tokens?/i
+const foeMakesCredits = (state: GameState, p: PlayerId) => {
+  const fp = state.players[p === 0 ? 1 : 0]
+  const leader = state.defs[fp.leader.def]
+  // Its ramp still to come: Lando undeployed, or Credits held (once he is deployed and they are
+  // spent, Galen goes back to Plot and a key card's name)
+  return (fp.credits?.length ?? 0) >= 2 || (!fp.leader.deployed && (MAKES_CREDITS.test(leader.text ?? '') || MAKES_CREDITS.test(leader.backText ?? '')))
+}
+const rampsCredits = (state: GameState, p: PlayerId) => {
+  const leader = state.defs[state.players[p].leader.def]
+  return MAKES_CREDITS.test(leader.text ?? '') || MAKES_CREDITS.test(leader.backText ?? '')
+}
+const namesCredits = (state: GameState, p: PlayerId, card: CardDef) => !OFF.has('galencredit') && NAMES_A_CARD.test(card.text ?? '') && foeMakesCredits(state, p)
 function plotWanted(state: GameState, p: PlayerId, card: CardDef) {
   if (!card.keywords.plot) return false
+  if (namesCredits(state, p, card)) return false
+  // Its own leader a Credit ramp (Lando Calrissian): the Plot card, played from the resources on
+  // the deploy turn, takes the resources and Credits meant for the 8-9 drop then (the user,
+  // 2026-12-08: "the idea of lando is to play a 8-9 drop on the 6th ressources turn, if you plot
+  // galen, you cant do that"); resourced as any card, not for its Plot
+  if (!OFF.has('landoplot') && rampsCredits(state, p)) return false
   if (card.type === 'unit' && PLOT_DEFEATS_ITSELF.test(card.text ?? '')) return false
   const leader = state.players[p].leader
   return (!leader.deployed && !leader.epicUsed) || PLOT_FROM_RESOURCES.test(state.defs[leader.def].backText ?? '')
@@ -2154,6 +2189,7 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
     if (!OFF.has('res') && extraBig.has(id)) return 2500 + cost
     if (pressed && cost > soon) return 2400 + cost
     if (cost > plan.target) return 3000 + cost
+    if (offArena(state, p, d)) return 2200 + cost
     if (cost > soon && cost < plan.target - 1) return 2000 + cost
     if (cost <= soon) return 1000 - cost
     return cost
@@ -2163,6 +2199,13 @@ export function resourcePicks(state: GameState, p: PlayerId, count: number) {
   // stays out of the resources while the rest can go, the least needed of it first
   const kept = openingCurve(state, p, count)
   if (!kept.length) return sorted.slice(0, count)
+  // A second copy of the turn-1 unit (two R2-D2s) goes before the rest: a 1-drop is worth little
+  // later, a 4-drop kept for turn 4 is (the user's Hot Seat game, 2026-12-08: "we ressource 1 of
+  // the r2 + blue ace"); not in a deck of many 1-drops (Wicket's), which plays both
+  const nameOf = (id: string) => state.defs[player.hand.find((c) => c.id === id)!.def].name
+  const firstName = kept.length ? nameOf(kept[0]) : undefined
+  const spare = (id: string) => !OFF.has('spareone') && plan.ones < DOUBLE_ONE && !kept.includes(id) && nameOf(id) === firstName && price(id) <= 1
+  sorted.sort((a, b) => Number(spare(b)) - Number(spare(a)) || rank(b) - rank(a))
   const rest = sorted.filter((id) => !kept.includes(id))
   return [...rest, ...[...kept].reverse()].slice(0, count)
 }
@@ -2218,7 +2261,7 @@ function openingCurve(state: GameState, p: PlayerId, count: number): string[] {
     later().filter((c) => unit(c) && c.cost <= budget(1)).sort((a, b) => b.cost - a.cost)[0] ??
     later().filter((c) => c.cost <= budget(2)).sort((a, b) => b.cost - a.cost)[0]
   if (second) kept.push(second.id)
-  const third = later().filter((c) => c.cost <= budget(3)).sort((a, b) => b.cost - a.cost)[0]
+  const third = later().filter((c) => c.cost <= budget(3)).sort((a, b) => b.cost - a.cost || Number(namesCredits(state, p, b.d)) - Number(namesCredits(state, p, a.d)) || Number(offArena(state, p, a.d)) - Number(offArena(state, p, b.d)))[0]
   if (third) kept.push(third.id)
   // Turn 2's play not a unit (an upgrade): a 2-cost unit besides, the backup
   const backup = second && !unit(second) ? later().filter((c) => unit(c) && c.cost <= budget(1))[0] : undefined

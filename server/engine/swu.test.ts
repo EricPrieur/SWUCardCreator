@@ -687,6 +687,15 @@ test("Arvel Skeen defeats an opponent's Credit token too, the AI's first choice"
   assert.equal(unit(state, 'u10')!.damage, 1)
 })
 
+test('Lieutenant Gorn: on attack, takes control of an enemy Credit token; none, nothing', () => {
+  const state = table({ units0: ['swu-LAW-221'] })
+  state.players[1].credits = [{ id: 'c1', def: 'credit' }, { id: 'c2', def: 'credit' }]
+  const after = act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' })
+  assert.equal(after.players[1].credits?.length, 1)
+  assert.equal(after.players[0].credits?.length, 1)
+  const none = act(table({ units0: ['swu-LAW-221'] }), 0, { type: 'attack', attacker: 'u00', target: 'base' })
+  assert.equal(none.players[0].credits?.length ?? 0, 0)
+})
 test('Credit tokens at risk (an enemy Lieutenant Gorn (credit hate) on the board): the AI pays with them first', () => {
   const state = table({ units1: ['swu-LAW-191'], hand0: ['cheap'] })
   state.players[0].credits = [{ id: 'c1', def: 'credit' }, { id: 'c2', def: 'credit' }]
@@ -1925,6 +1934,46 @@ test('Galen Erso: the named card the opponent owns loses all abilities', () => {
   assert.ok(!keywordsOf(state, unit(state, 'u10')!).sentinel)
 })
 
+test('Galen Erso against Lando: the AI names Credit, and the Credit tokens then pay for nothing', () => {
+  let state = table({ hand0: ['swu-SEC-046'], units1: ['guard'] })
+  state.players[1].leader.def = 'swu-LAW-018'
+  // A real deck has 3 copies at most: the test's 20 of one card left out
+  state.players[1].deck = []
+  state.players[1].hand = [{ id: 'h1', def: 'cheap' }]
+  state.players[1].credits = [{ id: 'c1', def: 'credit' }, { id: 'c2', def: 'credit' }]
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  const credit = state.prompt!.options.find((o) => o.label === 'Credit')
+  assert.ok(credit, 'Credit among the names')
+  state = byAI(state)
+  assert.ok(state.named?.some((n) => n.name === 'Credit'), `named ${JSON.stringify(state.named)}`)
+  // Its resources all spent: the 2 Credits can't pay for the 2-cost card in hand
+  for (const r of state.players[1].resources) r.exhausted = true
+  state.active = 1
+  assert.ok(!legalActions(state, 1).some((a) => a.type === 'play' && a.card === 'h1'), 'no play with blanked Credits')
+})
+test('Lando (Credit ramp) holds no Plot card for its Plot: the deploy turn is for the 8-9 drop', () => {
+  const state = table({ leader0: 'swu-LAW-018', hand0: ['swu-SEC-046', 'cheap', 'cheap', 'big', 'big', 'big'] })
+  state.players[0].resources = state.players[0].resources.slice(0, 3)
+  const picks = resourcePicks(state, 0, 1)
+  assert.ok(!picks.includes('h0'), `not resourced first for its Plot: ${picks}`)
+})
+test('Galen Erso against a deployed Lando with no Credit left: the AI names a card, not Credit', () => {
+  let state = table({ hand0: ['swu-SEC-046'], units1: ['guard'] })
+  state.players[1].leader.def = 'swu-LAW-018'
+  state.players[1].leader.deployed = true
+  state.players[1].deck = []
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(state.named?.some((n) => n.name === 'guard'), `named ${JSON.stringify(state.named)}`)
+})
+test('Galen Erso against a Credit deck: kept to play on 4, not resourced for Plot', () => {
+  const state = table({ hand0: ['swu-SEC-046', 'cheap', 'cheap', 'big', 'big', 'big'] })
+  state.players[0].resources = []
+  // Against another deck, resourced for its Plot; against Lando, kept
+  assert.ok(resourcePicks(state, 0, 2).includes('h0'), 'resourced for its Plot against a deck without Credits')
+  state.players[1].leader.def = 'swu-LAW-018'
+  const picks = resourcePicks(state, 0, 2)
+  assert.ok(!picks.includes('h0'), `resourced ${picks}`)
+})
 test('Galen Erso: a named event played does nothing, and is discarded, not resourced', () => {
   // Overgrowth named, played anyway: it dealt its damage and went to the resources (2026-11-27)
   let state = table({ base0: 'kashyyyk', units0: ['big'], units1: ['swu-SEC-046', 'cheap'], hand0: ['swu-HMW-151'] })
