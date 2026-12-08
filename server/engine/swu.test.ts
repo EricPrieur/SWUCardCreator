@@ -506,10 +506,20 @@ test('Hello There: the enemy unit that entered play this phase gets -4/-4, not o
   assert.equal(powerOf(state, unit(state, 'u10')!), 5)
 })
 test('Hello There: the AI plays it on an enemy unit that just entered play, and holds it with none', () => {
-  const fresh = table({ units1: ['cheap'], hand0: ['swu-IC27-044'] })
+  let fresh = table({ units1: ['cheap'], hand0: ['swu-IC27-044'] })
   fresh.players[1].units[0].entered = fresh.phaseCount
-  const pick = chooseAction(fresh, 0)
-  assert.equal(pick?.type === 'play' && pick.card, 'h0')
+  // This phase, first or after another move of its own (its deploy, say), the opponent passing;
+  // or the unit defeated another way (deep3: the deployed leader attacks it, Hello There kept)
+  let played = false
+  for (let i = 0; i < 3 && !played && unit(fresh, 'u10'); i++) {
+    const pick = chooseAction(fresh, 0)!
+    played = pick.type === 'play' && pick.card === 'h0'
+    fresh = act(fresh, 0, pick)
+    while (fresh.prompt) fresh = act(fresh, fresh.prompt.player, chooseAction(fresh, fresh.prompt.player)!)
+    if (fresh.phase !== 'action') break
+    if (fresh.active === 1) fresh = act(fresh, 1, { type: 'pass' })
+  }
+  assert.ok(played || !unit(fresh, 'u10'), 'Hello There played this phase, or the unit defeated')
   const old = table({ units0: ['cheap'], units1: ['cheap'], hand0: ['swu-IC27-044'] })
   old.players[0].units[0].entered = old.phaseCount
   const hold = chooseAction(old, 0)

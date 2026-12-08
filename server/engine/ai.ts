@@ -13,11 +13,15 @@ import type { Action, CardDef, GameState, PlayerId, PlayerState, Prompt, UnitSta
 export type Weighed = { action: Action; gain: number; rank?: number }
 export function chooseAction(state: GameState, p: PlayerId, why?: Weighed[]): Action | undefined {
   let move = chooseMove(state, p, why)
-  // ON flipdeep (on trial, 2026-12-01): on the leader's flip turn (its deploy among the moves), the
-  // move chosen is checked against sequences of its own moves (the user: "give 2-3 more times to
-  // the AI to figure out the best path, and allow it to go deeper"): Lando's ability, deploy, then
-  // the big card, where each move judged alone put a smaller card first
-  if (ON.has('flipdeep') && move && !state.prompt && state.phase === 'action' && legalActions(state, p).some((a) => a.type === 'deploy')) {
+  // deep3 (default since 2026-12-08; AI_OFF=deep3): the move chosen is checked against sequences
+  // of its own moves, three deep, the opponent's most obvious board reply between them (flipPlan;
+  // the user: "give 2-3 more times to the AI to figure out the best path, and allow it to go
+  // deeper"), on every action. With override: +3.2 points across the 16 Featured Decks, 13 of them
+  // up (paired test on seed 2, z 2.2), about 1.5 times the time a move; the user, 2026-12-08: "if
+  // we have to go slower on games but we get better game AI, I think we have to do it". ON
+  // flipdeep: the flip turn only (its deploy among the moves), as first tried on 2026-12-01
+  const flipTurn = onFor(state, p, 'flipdeep') && legalActions(state, p).some((a) => a.type === 'deploy')
+  if ((flipTurn || onFor(state, p, 'deep3')) && move && !state.prompt && state.phase === 'action') {
     const better = flipPlan(state, p, move)
     if (better) {
       why?.push({ action: better.move, gain: better.gain })
@@ -227,6 +231,7 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
         (r < 0 && move.target !== 'base' ? CONTROL_FIRST : 0) +
         (racingDeck && move.target === 'base' ? RACE_BASE : 0) +
         (racing && move.target === 'base' ? LETHAL_RACE + 0.1 * powerOf(state, state.players[p].units.find((u) => u.id === move.attacker)!) : 0)
+  orderNudge = bias
   // Each move at a first look (its own questions answered by rule of thumb), then the most
   // promising again in full (each answer tried), the best first, while its time budget lasts. It
   // went down the list in full until out of time: the moves listed last were judged at a glance,
@@ -309,16 +314,29 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
     // attack put off may be lost, its unit traded away first.
     // Short of time, none is ranked: they go by their gain.
     const worth = weighed.filter((w) => w.gain > MIN_GAIN)
+    const plainRank = new Map<Action, number>()
     for (const w of worth.length > 1 ? worth : []) {
       if (performance.now() - start >= BUDGET * 2) {
         for (const x of worth) delete x.rank
         break
       }
       const t = promising.find((x) => x.move === w.action)!
-      w.rank = afterReply(t.after!, p, (s) => Math.max(evaluate(s, p), followUp(s, p, needed))) + Math.max(0, t.best - t.single) + t.extra + bias(w.action)
+      const plain = afterReply(t.after!, p, (s) => Math.max(evaluate(s, p), followUp(s, p, needed))) + Math.max(0, t.best - t.single) + t.extra
+      w.rank = plain + bias(w.action)
+      plainRank.set(w.action, plain)
     }
     if (claimsFirst(weighed)) return claim!
-    return pick(weighed, done, why)
+    const chosen = pick(weighed, done, why)
+    // override (default since 2026-12-08; AI_OFF=override): attacks first and units after stay the rule; a move breaks it only when its two
+    // moves (it, the opponent's worst reply, its best next move) beat the move chosen's by
+    // OVERRIDE_MARGIN without those nudges (the user, 2026-12-07: "we could still have a default
+    // rule of attacking first. Unless you have a good reason to not attack first")
+    if (onFor(state, p, 'override') && plainRank.has(chosen)) {
+      const mine = plainRank.get(chosen)!
+      const [top, value] = [...plainRank].sort((a, b) => b[1] - a[1])[0]
+      if (top !== chosen && value > mine + OVERRIDE_MARGIN) return top
+    }
+    return chosen
   }
   const now = evaluate(state, p)
   const glance = tried.map((t) => ({ action: t.move, gain: t.best + t.extra - now > MIN_GAIN ? Math.max(MIN_GAIN + 0.01, t.best + t.extra - now + bias(t.move)) : t.best + t.extra - now }))
@@ -342,6 +360,9 @@ const FLIP_BEAM = 4
 const FLIP_BUDGET = 3
 const FLIP_MARGIN = 1.5
 function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
+  // A claim of the initiative stands: who attacks first next round, which its lines don't reach
+  if (chosen.type === 'initiative') return undefined
+  const nudge = orderNudge
   const deadline = performance.now() + BUDGET * FLIP_BUDGET
   const foe: PlayerId = p === 0 ? 1 : 0
   const actions = legalActions(state, p)
@@ -380,11 +401,11 @@ function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
   const line = (m: Action) => {
     if (m.type === 'pass' || m.type === 'initiative') return evaluate(reply({ ...state, active: foe }), p)
     const after = outcome(state, p, m, p, false)
-    return after ? reach(reply(after), FLIP_DEPTH - 1) + timing(state, p, m, actions) : -Infinity
+    return after ? reach(reply(after), FLIP_DEPTH - 1) + timing(state, p, m, actions) + nudge(m) : -Infinity
   }
   const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
   // A move that wins stands
-  const won = chosen.type !== 'pass' && chosen.type !== 'initiative' ? outcome(state, p, chosen, p, false) : undefined
+  const won = chosen.type !== 'pass' ? outcome(state, p, chosen, p, false) : undefined
   if (won?.phase === 'over' && won.winner === p) return undefined
   const glance = next(state)
     .map((m) => ({ m, after: outcome(state, p, m, p, false) }))
@@ -519,7 +540,15 @@ const ON = new Set(((globalThis as { process?: { env: Record<string, string | un
 // AI_ON_FOR: the AI_ON trials for this deck only (its player's name), to measure a trial against
 // the AI as it is: the other deck keeps the usual AI
 const ON_FOR = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_ON_FOR
-const onFor = (state: GameState, p: PlayerId, flag: string) => ON.has(flag) && (!ON_FOR || state.players[p].name === ON_FOR)
+// The order nudges (bias in chooseMove: attacks first, units after, a fragile leader's deploy
+// last, a control deck's trades first...) of the choice just made, for flipPlan to weigh its
+// first moves by them too: the orders taught stand in its lines as in the usual choice
+let orderNudge: (move: Action) => number = () => 0
+// What the AI does by default, each switched off by AI_OFF (an AI_ON trial of it is then for one
+// deck only with AI_ON_FOR); AI_ON trials are off unless named
+const DEFAULT_ON = new Set(['deep3', 'override'])
+const onFor = (state: GameState, p: PlayerId, flag: string) =>
+  DEFAULT_ON.has(flag) && !OFF.has(flag) ? true : ON.has(flag) && (!ON_FOR || state.players[p].name === ON_FOR)
 function enablerWorth(state: GameState, p: PlayerId, move: Action) {
   if (move.type !== 'attack' || OFF.has('enabler')) return 0
   const player = state.players[p]
@@ -829,9 +858,13 @@ function spiesHold(state: GameState, p: PlayerId) {
 }
 const DISCLOSE_TOKENS = /you may disclose ((?:\[[A-Za-z]+\])+)\. If you do, create \w+ \w+ tokens?/
 const DISCLOSE_FIRST = 6
+// Against another deck it waits, said outright: the Spies' loss to its attacks comes later than
+// deep3's three moves reach (2026-12-08: with deep3 it led against a ground deck)
+const DISCLOSE_LATER = 2
 function discloseFirst(state: GameState, p: PlayerId, move: Action) {
   if (move.type !== 'play' || state.round !== 1) return 0
-  if (!ON.has('faithfirst') && (OFF.has('faithmatch') || !spiesHold(state, p))) return 0
+  const holds = ON.has('faithfirst') || (!OFF.has('faithmatch') && spiesHold(state, p))
+  if (!holds && OFF.has('faithmatch')) return 0
   const hand = state.players[p].hand
   const card = hand.find((c) => c.id === move.card)
   const m = card && state.defs[card.def].type === 'event' ? (state.defs[card.def].text ?? '').match(DISCLOSE_TOKENS) : null
@@ -844,7 +877,7 @@ function discloseFirst(state: GameState, p: PlayerId, move: Action) {
       if (i >= 0) need.splice(i, 1)
     }
   }
-  return need.length ? 0 : DISCLOSE_FIRST
+  return need.length ? 0 : holds ? DISCLOSE_FIRST : -DISCLOSE_LATER
 }
 
 // Far Far Away (a friendly unit back to hand, then an enemy one): played to bounce a big unit
@@ -1624,6 +1657,8 @@ function pick(weighed: Weighed[], done: Action, why?: Weighed[]) {
 const RANK_CLOSE = 0.12
 const GAIN_LEAD = 3
 
+// How much better a move's two moves must be, without the order nudges, to break their order
+const OVERRIDE_MARGIN = 2
 // How many of its moves it tries against the opponent's replies
 const REPLY_WIDTH = 8
 // How many of its moves, the most promising at first look, it plays out in full
@@ -1643,7 +1678,67 @@ function afterReply(state: GameState, me: PlayerId, judge = (s: GameState) => ev
     const after = outcome(state, foe, reply, me, false)
     if (after) worst = Math.min(worst, judge(after))
   }
-  return worst === Infinity ? judge(state) : worst
+  const board = worst === Infinity ? judge(state) : worst
+  return onFor(state, me, 'hand') ? handThreat(state, me, judge, board) : board
+}
+
+// ON hand: the opponent's reply from their hand too, as a player plans against what a deck holds
+// (the user, 2026-12-07: "against talzin everyone knows that the drop 4 can either ambush or do
+// the -3/-3 so you plan accordingly"). From their unseen cards (deck and hand together: no peek,
+// the decklist known, as answerOdds), each card they can pay for now that answers something (an
+// event, an Ambush unit, a unit whose When Played deals damage, defeats, shrinks, returns,
+// captures or exhausts) is played out on the board, the worst of its ways for `me`; each is in
+// their hand as likely as its copies make it. Their reply is their best option among those they
+// hold, or their board's worst: the expected value of it.
+const HAND_ANSWER = /\[When Played:\][^\n]*(?:deal|defeat|give [^\n]*-\d|return|capture|exhaust)/i
+const HAND_CARDS = 6
+const HAND_WAYS = 4
+function handThreat(state: GameState, me: PlayerId, judge: (s: GameState) => number, board: number) {
+  const foeId: PlayerId = me === 0 ? 1 : 0
+  const foe = state.players[foeId]
+  const hand = foe.hand.length
+  const unseen = [...foe.deck, ...foe.hand]
+  if (!hand || !unseen.length || foe.passedForPhase) return board
+  const money = foe.resources.filter((r) => !r.exhausted).length + (foe.credits?.length ?? 0)
+  const kinds = new Map<string, { card: (typeof unseen)[number]; copies: number }>()
+  for (const c of unseen) {
+    const d = state.defs[c.def]
+    if (!d || playCost(state, foeId, d) > money) continue
+    if (!(d.type === 'event' || d.keywords.ambush || (d.type === 'unit' && HAND_ANSWER.test(d.text ?? '')))) continue
+    const k = kinds.get(d.name)
+    if (k) k.copies++
+    else kinds.set(d.name, { card: c, copies: 1 })
+  }
+  const options: { value: number; odds: number }[] = []
+  for (const { card, copies } of [...kinds.values()].sort((a, b) => b.copies - a.copies).slice(0, HAND_CARDS)) {
+    // The card in their hand, in place of one of theirs (the hand as big), that one back in the deck
+    let s = state
+    if (!foe.hand.some((c) => c.id === card.id)) {
+      const out = foe.hand[0]
+      const players = state.players.map((pl, q) =>
+        q === foeId ? { ...pl, hand: [card, ...pl.hand.slice(1)], deck: [out, ...pl.deck.filter((c) => c.id !== card.id)] } : pl,
+      ) as GameState['players']
+      s = { ...state, players }
+    }
+    let value = Infinity
+    for (const way of legalActions(s, foeId).filter((a) => a.type === 'play' && a.card === card.id).slice(0, HAND_WAYS)) {
+      const after = outcome(s, foeId, way, me, false)
+      if (after) value = Math.min(value, judge(after))
+    }
+    if (value === Infinity || value >= board) continue
+    // Held: at least one of its copies among the hand's cards
+    let none = 1
+    for (let i = 0; i < hand; i++) none *= Math.max(0, unseen.length - copies - i) / (unseen.length - i)
+    options.push({ value, odds: 1 - none })
+  }
+  // Their best held option, the worse ones first: each counts while none worse is held
+  let expected = 0
+  let left = 1
+  for (const o of options.sort((a, b) => a.value - b.value)) {
+    expected += left * o.odds * o.value
+    left *= 1 - o.odds
+  }
+  return expected + left * board
 }
 
 // The score after its best next move, judged at first look (the Spice tokens it keeps left
