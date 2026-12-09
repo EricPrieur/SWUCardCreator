@@ -592,7 +592,10 @@ function galenWorth(g: Game, c: { def: string }) {
 // Calrissian, undeployed: one a round or so, then his deploy's 1 into 3; deployed, his side makes
 // none), its cards still to make them. Lando's ramp to come outweighs most cards; once he is
 // deployed and his Credits spent, a key card of its deck is the better name
-const CREDIT_LEADER = 12
+// 20: above any Featured Lando deck's best card by its copies (Bo-Katan Kryze 18.3 in Lando7, The
+// Mandalorian 15.9 in Lando Yellow); at 12 Galen named those, Credit 3 times in 30 games against
+// Lando Yellow (the user, 2026-12-09: "its a core play"). A key card in play still counts double
+const CREDIT_LEADER = 20
 const MAKES_CREDITS = /create (?:a|an|\w+) Credit tokens?/i
 export function creditMaking(g: Game, p: PlayerId) {
   const pl = g.player(p)
@@ -620,7 +623,8 @@ function galenErso(g: Game, self: Self) {
   // Credit tokens (rules: "each non-leader card ... with that name", tokens included): named, they
   // pay for nothing. Against a deck that makes them, Lando's, the name that hurts it most (the user,
   // 2026-12-08: "against Lando, Galen is a key card ... you can name credit tokens")
-  const credits = creditMaking(g, foe)
+  // AI_OFF=galencredit: Credit not among the names (the AI test of naming it)
+  const credits = /(^|,)galencredit(,|$)/.test(env.AI_OFF ?? '') ? 0 : creditMaking(g, foe)
   if (credits > 0) {
     names.push('Credit')
     names.sort()

@@ -4,7 +4,9 @@
 import { readFileSync, existsSync } from 'node:fs'
 const [baseTag, trialTag, deck] = process.argv.slice(2)
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const base = JSON.parse(readFileSync(`records/${baseTag}-gauntlet.json`, 'utf8'))
+// The full gauntlet's summary, or a VERSUS run's (gauntlet-<deck>.json)
+const full = `records/${baseTag}-gauntlet.json`
+const base = JSON.parse(readFileSync(existsSync(full) ? full : `records/${baseTag}-gauntlet-${slug(deck)}.json`, 'utf8'))
 const rows: string[] = []
 let tw = 0, bw = 0, turned = 0, thrown = 0, n = 0
 for (const r of base.results) {
