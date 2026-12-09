@@ -44,14 +44,14 @@ export const POOLS = ['DUNE', 'community', 'SWU']
 export const poolOf = (value) => (value === 'community' || value === 'SWU' ? value : 'DUNE')
 // A saved game's pool: the same
 export const gamePoolOf = poolOf
-// The Community pool has the real SWU cards too, and the SWU pool the community's (the user,
-// 2026-12-09): each Simulator offers the other's cards as a set to tick
+// The Community pool has the real SWU cards too, and the SWU pool DUNE's and the community's (the
+// user, 2026-12-09): each Simulator offers the others' cards as sets to tick
 export async function poolDefs(pool) {
   if (pool !== 'community' && pool !== 'SWU') return setDefs()
   const { communityDefs } = await import('./community.js')
   if (pool === 'SWU') {
-    const [swu, community] = await Promise.all([folderDefs('SWU'), communityDefs().catch(() => [])])
-    return [...swu, ...community]
+    const [swu, dune, community] = await Promise.all([folderDefs('SWU'), setDefs().catch(() => []), communityDefs().catch(() => [])])
+    return [...swu, ...dune, ...community]
   }
   const [dune, swu, community] = await Promise.all([setDefs().catch(() => []), folderDefs('SWU').catch(() => []), communityDefs()])
   return [...dune, ...swu, ...community]

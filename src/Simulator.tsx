@@ -181,10 +181,10 @@ export const SWU_SET = 'SWU'
 export const COMMUNITY_SET = 'Community'
 const noCards = () => ({ defs: [], images: {}, cards: {} }) as SetCards
 export async function loadCommunitySet(pool: 'community' | 'SWU' = 'community'): Promise<SetCards> {
-  const [own, swu, { cards }, { backs }] = await Promise.all([
-    // DUNE's alone, should the others not load; the SWU Simulator's SWU cards must
+  const [own, other, { cards }, { backs }] = await Promise.all([
+    // DUNE's alone, should the others not load; the SWU Simulator's SWU cards must, DUNE's with them
     pool === 'community' ? loadSet().catch(noCards) : loadSet(SWU_SET),
-    pool === 'community' ? loadSet(SWU_SET).catch(noCards) : Promise.resolve(noCards()),
+    pool === 'community' ? loadSet(SWU_SET).catch(noCards) : loadSet().catch(noCards),
     // DUNE's alone, should the community's not load
     api<{ cards: CommunityCard[] }>('/api/community/cards').catch(() => ({ cards: [] as CommunityCard[] })),
     api<{ backs: { userId: number; set: string; image: string }[] }>('/api/community/set-backs').catch(() => ({ backs: [] })),
@@ -193,17 +193,20 @@ export async function loadCommunitySet(pool: 'community' | 'SWU' = 'community'):
   const setBacks = new Map(backs.map((back) => [`${back.userId}:${back.set}`, back.image]))
   const set: SetCards = {
     ...own,
-    defs: [...own.defs, ...swu.defs],
-    images: { ...own.images, ...swu.images },
-    cards: { ...own.cards, ...swu.cards },
-    arts: { ...own.arts, ...swu.arts },
+    // The Spice token's art: DUNE's
+    spiceArt: own.spiceArt ?? other.spiceArt,
+    defs: [...own.defs, ...other.defs],
+    images: { ...own.images, ...other.images },
+    cards: { ...own.cards, ...other.cards },
+    arts: { ...own.arts, ...other.arts },
   }
   const backOf: Record<string, string> = {}
   set.backOf = backOf
   const url = (id: string) => `${API_URL}/api/public/images/${id}`
   const setOf: Record<string, string> = Object.fromEntries([
     ...own.defs.map((d) => [d.id, pool === 'community' ? SET : SWU_SET]),
-    ...swu.defs.map((d) => [d.id, SWU_SET]),
+    // The other: SWU's in the Community Simulator, DUNE's in the SWU one
+    ...other.defs.map((d) => [d.id, pool === 'community' ? SWU_SET : SET]),
   ])
   set.setOf = setOf
   for (const card of cards) {
@@ -359,24 +362,24 @@ function resolveChoice(choice: Choice, set: SetCards, decks: SavedDeck[], not?: 
 // new one too. Decks with a card of a set left out aren't offered, and a random deck keeps to the others.
 const SETS_OFF_KEY = 'dune-unlimited.simulator.sets-off.community'
 const setsOffKey = (pool: SimPool) => (pool === 'SWU' ? `${SETS_OFF_KEY}.SWU` : SETS_OFF_KEY)
-// The other pool's set (SWU in the Community Simulator, the community's in the SWU one) is off until
-// ticked: once, as it first appears, kept off then as any choice is
+// The other games' sets (SWU in the Community Simulator; the community's and DUNE's in the SWU one)
+// are off until ticked: each once, as it first appears, kept off then as any choice is
 const OTHER_SET_KEY = 'dune-unlimited.simulator.other-set-seen'
+const otherSets = (pool: SimPool) => (pool === 'SWU' ? [COMMUNITY_SET, SET] : [SWU_SET])
 function rememberedSetsOff(pool: SimPool): string[] {
   try {
     const saved = JSON.parse(localStorage.getItem(setsOffKey(pool)) ?? '[]')
     const off: string[] = Array.isArray(saved) ? saved : []
-    const other = pool === 'SWU' ? COMMUNITY_SET : SWU_SET
-    const seen = `${OTHER_SET_KEY}.${pool}`
-    if (!localStorage.getItem(seen)) {
-      localStorage.setItem(seen, '1')
-      const next = [...new Set([...off, other])]
-      localStorage.setItem(setsOffKey(pool), JSON.stringify(next))
-      return next
-    }
-    return off
+    // The first other set was marked seen under the pool alone
+    const seenKey = (name: string, index: number) => (index === 0 ? `${OTHER_SET_KEY}.${pool}` : `${OTHER_SET_KEY}.${pool}.${name}`)
+    const unseen = otherSets(pool).filter((name, index) => !localStorage.getItem(seenKey(name, index)))
+    if (!unseen.length) return off
+    otherSets(pool).forEach((name, index) => localStorage.setItem(seenKey(name, index), '1'))
+    const next = [...new Set([...off, ...unseen])]
+    localStorage.setItem(setsOffKey(pool), JSON.stringify(next))
+    return next
   } catch {
-    return [pool === 'SWU' ? COMMUNITY_SET : SWU_SET]
+    return otherSets(pool)
   }
 }
 // The cards of the sets played, and the decks that keep to them
@@ -678,7 +681,7 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   // The sets there are, DUNE first; and what the deck menus offer, kept to those ticked
   const setNames = useMemo(() => {
     // The pool's own set first: DUNE in the Community Simulator, then SWU; SWU in the SWU one
-    const first = community ? [SET, SWU_SET] : [SWU_SET]
+    const first = community ? [SET, SWU_SET] : [SWU_SET, SET]
     const names = [...new Set(Object.values(set?.setOf ?? {}))].filter((name) => !first.includes(name)).sort()
     return set?.setOf ? [...first.filter((name) => Object.values(set.setOf!).includes(name)), ...names] : []
   }, [set])
@@ -976,6 +979,9 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
 }
 
 // The Community Simulator's sets, each ticked to be played; at least one stays ticked
+// Each set's colour, as the Deck Builders' set lists have it (the user, 2026-12-09): DUNE's gold,
+// SWU's blue, the community's teal
+const toneOfSet = (name: string) => (name === SET ? 'dune' : name === SWU_SET ? 'swu' : 'community')
 function SetChoice(props: { names: string[]; off: string[]; onToggle: (name: string) => void }) {
   const { names, off } = props
   return (
@@ -985,7 +991,7 @@ function SetChoice(props: { names: string[]; off: string[]; onToggle: (name: str
         const on = !off.includes(name)
         const last = on && names.filter((n) => !off.includes(n)).length === 1
         return (
-          <label key={name} className="sim-toggle" title={last ? 'At least one set is played' : undefined}>
+          <label key={name} className={`sim-toggle set-tone-${toneOfSet(name)}`} title={last ? 'At least one set is played' : undefined}>
             <input type="checkbox" checked={on} disabled={last} onChange={() => props.onToggle(name)} />
             {name}
           </label>

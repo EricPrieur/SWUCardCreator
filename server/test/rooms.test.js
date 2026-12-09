@@ -169,8 +169,8 @@ test('an SWU room is opened, joined and played', async () => {
   const { id } = host.body
   assert.deepEqual((await call('GET', '/rooms?pool=SWU')).body.rooms.map((r) => [r.id, r.pool]), [[id, 'SWU']])
   assert.ok(!(await call('GET', '/rooms')).body.rooms.some((r) => r.id === id), "not in DUNE's list")
-  // A DUNE deck is no deck here
-  assert.equal((await call('POST', `/rooms/${id}/join`, { deck: deckList('rabban', loadDefs()) })).status, 400)
+  // A deck of cards the pool doesn't have is no deck here (DUNE's are, since 2026-12-09)
+  assert.equal((await call('POST', `/rooms/${id}/join`, { deck: { leader: 'no-such-leader', base, deck: [...units, ...units] } })).status, 400)
   const guest = await call('POST', `/rooms/${id}/join`, { deck, deckName: 'Rey too' })
   assert.equal(guest.status, 200)
   const keys = [host.body.key, guest.body.key]

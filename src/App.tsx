@@ -837,13 +837,23 @@ const showcaseFromHash = () => {
 }
 
 // A dropdown of checkboxes: a button that opens a list, any number of which can be ticked
+// A set's colour in a set list, always (the user, 2026-12-09): a community set ("ARH
+// (bluefalcon5433)", its maker named) in the community's, a real Star Wars: Unlimited set in blue,
+// DUNE's in gold
+const isCommunitySet = (code: string) => / \(.+\)$/.test(code)
+const isSwuSet = (code: string) => !!SWU_SETS[code.toUpperCase()]
+const setToneOf = () => (code: string) => (isCommunitySet(code) ? 'community' : isSwuSet(code) ? 'swu' : code.toUpperCase() === 'DUNE' ? 'dune' : undefined)
+
 function CheckDropdown<T extends string | number>(props: {
   label: string
   options: { label: string; value: T }[]
   selected: T[]
   onChange: (selected: T[]) => void
+  // A set list: the community's sets in a colour of their own, SWU's too beside other games' sets
+  setTones?: boolean
 }) {
   const { label, options, selected, onChange } = props
+  const tone = props.setTones ? setToneOf() : undefined
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -880,7 +890,7 @@ function CheckDropdown<T extends string | number>(props: {
       {open && (
         <div className="check-options">
           {options.map((option) => (
-            <label className="toggle" key={option.value}>
+            <label className={`toggle${tone?.(String(option.value)) ? ` set-tone-${tone(String(option.value))}` : ''}`} key={option.value}>
               <input
                 type="checkbox"
                 checked={selected.includes(option.value)}
@@ -1387,9 +1397,9 @@ function useCardFilters<T>(
             Premier
           </button>
         )}
-        <CheckDropdown label="Set" options={setOptions} selected={sets.filter((v) => !promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => promoValues.has(v)), ...next])} />
+        <CheckDropdown label="Set" setTones options={setOptions} selected={sets.filter((v) => !promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => promoValues.has(v)), ...next])} />
         {promoOptions.length > 0 && (
-          <CheckDropdown label="Promos" options={promoOptions} selected={sets.filter((v) => promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => !promoValues.has(v)), ...next])} />
+          <CheckDropdown label="Promos" setTones options={promoOptions} selected={sets.filter((v) => promoValues.has(v))} onChange={(next) => setSets([...sets.filter((v) => !promoValues.has(v)), ...next])} />
         )}
         {artKindOptions.length > 0 && <CheckDropdown label="Art" options={artKindOptions} selected={artKinds} onChange={setArtKinds} />}
         {creatorOptions.length > 0 && <CheckDropdown label="Creator" options={creatorOptions} selected={creators} onChange={setCreators} />}
@@ -3712,39 +3722,58 @@ function CommunityDecks(props: { session: Session | null }) {
         storageKey="dune-unlimited.decks.community"
         offByDefault={['DUNE']}
         community
-        group={swuSets.length ? { label: 'SWU', title: 'The real Star Wars: Unlimited cards, their sets in Sets: in the cards to pick while this is on', sets: swuSets } : undefined}
+        groups={[
+          { label: 'DUNE', title: "DUNE's cards, in the cards to pick while this is on", sets: ['DUNE'], tone: 'dune', sealed: true },
+          ...(swuSets.length
+            ? [{ label: 'SWU', title: 'The real Star Wars: Unlimited cards, their sets in Sets: in the cards to pick while this is on', sets: swuSets, tone: 'swu' as const }]
+            : []),
+        ]}
       />
     </>
   )
 }
 
-// The SWU tab's Deck Builder: the real SWU cards, and the community's playable ones behind a
-// Community toggle (the user, 2026-12-09), each maker's set its own. Shown once the community's
-// cards are in (or failed to load), so a deck with some doesn't find them missing meanwhile.
+// The SWU tab's Deck Builder: the real SWU cards, and DUNE's and the community's playable ones
+// each behind a pill (the user, 2026-12-09), each maker's set its own. Shown once those are in
+// (or failed to load), so a deck with some doesn't find them missing meanwhile.
 function SwuDecks(props: DeckBuilderProps) {
-  const [community, setCommunity] = useState<DeckCard[] | null>(null)
+  const [others, setOthers] = useState<{ dune: DeckCard[]; community: DeckCard[] } | null>(null)
   useEffect(() => {
     let live = true
-    api<{ cards: CommunityCard[] }>('/api/community/cards')
-      .then(({ cards }) => live && setCommunity(cards.filter((card) => showable({ entry: card.entry } as PublicCard)).flatMap(deckCardOfCommunity)))
-      .catch(() => live && setCommunity([]))
+    Promise.all([
+      fetch(asset('/showcase/DUNE/showcase.json'), { cache: 'no-cache' })
+        .then((response) => (response.ok ? (response.json() as Promise<ShowcaseList>) : null))
+        .catch(() => null),
+      api<{ cards: CommunityCard[] }>('/api/community/cards').catch(() => ({ cards: [] as CommunityCard[] })),
+    ]).then(([dune, community]) => {
+      if (!live) return
+      setOthers({
+        dune: (dune?.cards ?? []).flatMap((card) => deckCardOfShowcase('/showcase/DUNE', card)),
+        community: community.cards.filter((card) => showable({ entry: card.entry } as PublicCard)).flatMap(deckCardOfCommunity),
+      })
+    })
     return () => {
       live = false
     }
   }, [])
-  if (!community) return <p className="empty-note">Loading the community's cards…</p>
+  if (!others) return <p className="empty-note">Loading DUNE's and the community's cards…</p>
+  const { dune, community } = others
   return (
     <DeckFormats
       {...props}
-      cards={[...props.cards, ...community]}
-      // Shown even with none playable yet, so it is found (the user, 2026-12-09)
-      group={{
-        label: 'Community',
-        title: community.length
-          ? "The community's cards made playable, each maker's set its own: in the cards to pick while this is on"
-          : 'No community card is playable yet',
-        sets: [...new Set(community.map((card) => card.set))],
-      }}
+      cards={[...props.cards, ...dune, ...community]}
+      groups={[
+        ...(dune.length ? [{ label: 'DUNE', title: "DUNE's cards, in the cards to pick while this is on", sets: [...new Set(dune.map((card) => card.set))], tone: 'dune' as const }] : []),
+        // Shown even with none playable yet, so it is found (the user, 2026-12-09)
+        {
+          label: 'Community',
+          title: community.length
+            ? "The community's cards made playable, each maker's set its own: in the cards to pick while this is on"
+            : 'No community card is playable yet',
+          sets: [...new Set(community.map((card) => card.set))],
+          tone: 'community' as const,
+        },
+      ]}
     />
   )
 }
@@ -5451,6 +5480,10 @@ function CommunityFeatureButton(props: { deck: Deck; onNote: (note: string) => v
   )
 }
 
+// Another game's cards in a Deck Builder, behind a pill of their own (the user, 2026-12-09): DUNE's,
+// the real SWU cards, the community's. tone: their colour; sealed: kept in Sealed pools (DUNE has packs)
+type CardGroup = { label: string; title: string; sets: string[]; tone: 'dune' | 'swu' | 'community'; sealed?: boolean }
+
 function DeckBuilder(props: {
   cards: DeckCard[]
   // Where its choices are remembered, and its decks kept
@@ -5477,7 +5510,7 @@ function DeckBuilder(props: {
   // Another game's cards, behind a toggle of their own, off until it is on (the user, 2026-12-09):
   // the real SWU cards in the Community Deck Builder, the community's in the SWU tab's. Off, they
   // are out of the cards to pick and of the Sets menu; a deck keeps those it has. No Sealed.
-  group?: { label: string; title: string; sets: string[] }
+  groups?: CardGroup[]
 }) {
   const { cards, prefix = 'decks', storageKey, source = 'Showroom', sealed = false, offByDefault = [] } = props
   const fixedSet = source === 'set' || sealed
@@ -5743,24 +5776,35 @@ function DeckBuilder(props: {
       sideboard: [],
     })
 
-  // The other game's cards, while their toggle is on
-  const group = props.group
-  const [groupOn, setGroupOn] = useRemembered<boolean>(`${prefix}.with.${group?.label ?? ''}`, false)
-  const inGroup = (card: DeckCard) => !group || groupOn || !group.sets.includes(card.set)
-  // Every set some card is in, for the deck to keep to; the other game's only while its toggle is
-  // on, after the others
-  const groupSets = new Set(props.group?.sets ?? [])
-  const setOptions = [
-    ...setChoices(cards.filter((card) => card.set !== NO_SET && !groupSets.has(card.set)).map((card) => ({ ...card.facts, set: card.set }))),
-    // Its base sets: SWU's token and promo sets left out (the user, 2026-12-09)
-    ...(groupOn
+  // The other games' cards, each behind its pill: off, on, or only (double clicked, ringed). With
+  // any pill on "only", the cards of those alone
+  const groups = props.groups ?? []
+  const [groupModes, setGroupModes] = useRemembered<Record<string, 'on' | 'only'>>(`${prefix}.groups`, {})
+  const modeOf = (group: CardGroup) => groupModes[group.label]
+  const setMode = (group: CardGroup, mode: 'on' | 'only' | undefined) => {
+    const next = { ...groupModes }
+    if (mode) next[group.label] = mode
+    else delete next[group.label]
+    setGroupModes(next)
+  }
+  const groupOf = (set: string) => groups.find((group) => group.sets.includes(set))
+  const anyOnly = groups.some((group) => modeOf(group) === 'only')
+  const groupShown = (group: CardGroup | undefined) => (anyOnly ? !!group && modeOf(group) === 'only' : !group || !!modeOf(group))
+  const inGroup = (card: DeckCard) => groupShown(groupOf(card.set))
+  // Every set some card is in, for the deck to keep to: those of the groups shown, theirs after the
+  // others, SWU's token and promo sets left out (the user, 2026-12-09)
+  const optionsOf = (group: CardGroup | undefined) =>
+    groupShown(group)
       ? setChoices(
           cards
-            .filter((card) => groupSets.has(card.set) && !['token', 'promo'].includes(SWU_SETS[card.set]?.kind ?? ''))
+            .filter((card) => card.set !== NO_SET && groupOf(card.set) === group && !['token', 'promo'].includes(SWU_SETS[card.set]?.kind ?? ''))
             .map((card) => ({ ...card.facts, set: card.set })),
         )
-      : []),
-    ...(cards.some((card) => card.set === NO_SET) ? [{ value: NO_SET, label: 'No set' }] : []),
+      : []
+  const setOptions = [
+    ...optionsOf(undefined),
+    ...groups.flatMap(optionsOf),
+    ...(!anyOnly && cards.some((card) => card.set === NO_SET) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
 
   const leader = deck?.leader ? byId.get(deck.leader) : undefined
@@ -5768,8 +5812,17 @@ function DeckBuilder(props: {
   // What the leader and base cover; until both are chosen there is no penalty to show
   const covered = leader && base ? [...leader.icons, ...base.icons] : undefined
   const penaltyOf = (card: DeckCard) => (covered ? missingAspects(card, covered) * ASPECT_PENALTY : 0)
-  const inSets = (card: DeckCard) =>
-    fixedSet || !deck || (deck.sets.length === 0 ? !offByDefault.includes(card.set) : deck.sets.includes(card.set))
+  // A set left out by default that a pill decides instead (DUNE on the Community tab)
+  const offSets = offByDefault.filter((set) => !groupOf(set))
+  // Sets ticked keep to those among the cards of their own origin (the user, 2026-12-09): ticking a
+  // community set doesn't leave out DUNE's or SWU's cards their pill shows, nor ticking SOR the
+  // community's. An origin with none ticked: all its sets, but those left out by default
+  const inSets = (card: DeckCard) => {
+    if (fixedSet || !deck) return true
+    const origin = groupOf(card.set)
+    const ticked = deck.sets.filter((set) => groupOf(set) === origin)
+    return ticked.length === 0 ? !offSets.includes(card.set) : ticked.includes(card.set)
+  }
 
   // A deck starts with its leader, then its base, then the cards
   const step: DeckStep | null = changing ?? (!leader ? 'Leader' : !base ? 'Base' : null)
@@ -6083,10 +6136,9 @@ function DeckBuilder(props: {
             }}
           />
           {props.featured && (
-            <label className="toggle deck-toggle" title="Show only the Featured Decks in the Deck list">
-              <input type="checkbox" checked={featuredOnly} onChange={(event) => showFeaturedOnly(event.target.checked)} />
+            <button className="chip deck-chip" type="button" aria-pressed={featuredOnly} title="Show only the Featured Decks in the Deck list" onClick={() => showFeaturedOnly(!featuredOnly)}>
               Featured only
-            </label>
+            </button>
           )}
           <input
             className="deck-name"
@@ -6104,32 +6156,32 @@ function DeckBuilder(props: {
               setLastAuthor(event.target.value)
             }}
           />
-          {!fixedSet && (
-            <>
-              <CheckDropdown label="Sets" options={setOptions} selected={deck.sets} onChange={(sets) => changeDeck({ ...deck, sets })} />
-              <span className="filter-label">
-                {deck.sets.length
-                  ? deck.sets.map((set) => (set === NO_SET ? 'No set' : set)).join(', ')
-                  : offByDefault.length
-                    ? `All sets but ${offByDefault.join(', ')}`
-                    : 'All sets'}
-              </span>
-            </>
-          )}
-          {group && (
-            <label className="toggle deck-toggle" title={group.title}>
-              <input type="checkbox" checked={groupOn} onChange={(event) => setGroupOn(event.target.checked)} />
+          {/* Its count on the button, the pills for what else shows: no line of the sets ticked (the user, 2026-12-09) */}
+          {!fixedSet && <CheckDropdown label="Sets" setTones options={setOptions} selected={deck.sets} onChange={(sets) => changeDeck({ ...deck, sets })} />}
+          {groups.map((group) => (
+            // Click: on or off. Double click: only its cards, ringed; again, back to on
+            <button
+              key={group.label}
+              className={`chip deck-chip set-tone-${group.tone}-chip${modeOf(group) === 'only' ? ' chip-only' : ''}`}
+              type="button"
+              aria-pressed={!!modeOf(group)}
+              title={`${group.title}. Double click for only these cards.`}
+              onClick={(event) => {
+                // A double click's second click: the double click decides
+                if (event.detail > 1) return
+                setMode(group, modeOf(group) ? undefined : 'on')
+              }}
+              onDoubleClick={() => setMode(group, modeOf(group) === 'only' ? 'on' : 'only')}
+            >
               {group.label}
-            </label>
-          )}
-          <label className="toggle deck-toggle" title="Leave out the cards that would cost more with this leader and base">
-            <input type="checkbox" checked={onAspect} onChange={(event) => setOnAspect(event.target.checked)} />
+            </button>
+          ))}
+          <button className="chip deck-chip" type="button" aria-pressed={onAspect} title="Leave out the cards that would cost more with this leader and base" onClick={() => setOnAspect(!onAspect)}>
             In aspect
-          </label>
-          <label className="toggle deck-toggle" title="Show only the cards in this deck, its sideboard included">
-            <input type="checkbox" checked={inDeckOnly} onChange={(event) => setInDeckOnly(event.target.checked)} />
+          </button>
+          <button className="chip deck-chip" type="button" aria-pressed={inDeckOnly} title="Show only the cards in this deck, its sideboard included" onClick={() => setInDeckOnly(!inDeckOnly)}>
             In deck
-          </label>
+          </button>
           {note && <p className="saved-note">{note}</p>}
         </div>
 
@@ -6446,7 +6498,11 @@ function DeckFormats(props: DeckBuilderProps) {
       {format === 'premier' ? (
         <DeckBuilder {...props} />
       ) : (
-        <SealedPools {...props} group={undefined} cards={props.group ? props.cards.filter((card) => !props.group!.sets.includes(card.set)) : props.cards} />
+        <SealedPools
+          {...props}
+          groups={undefined}
+          cards={props.cards.filter((card) => !props.groups?.some((group) => !group.sealed && group.sets.includes(card.set)))}
+        />
       )}
     </div>
   )

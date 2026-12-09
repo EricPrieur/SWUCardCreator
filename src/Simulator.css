@@ -2640,3 +2640,28 @@
   font: inherit;
   resize: vertical;
 }
+
+/* The Sets row in each set's colour (the user, 2026-12-09): DUNE gold, SWU blue, the community's teal */
+.sim-sets .sim-toggle.set-tone-dune {
+  --tone: 226, 189, 110;
+}
+.sim-sets .sim-toggle.set-tone-swu {
+  --tone: 143, 182, 255;
+}
+.sim-sets .sim-toggle.set-tone-community {
+  --tone: 127, 214, 194;
+}
+.sim-sets .sim-toggle {
+  color: rgba(var(--tone), 0.55);
+  border-color: rgba(var(--tone), 0.25);
+}
+.sim-sets .sim-toggle:has(input:checked) {
+  border-color: rgb(var(--tone));
+  background: rgba(var(--tone), 0.1);
+  color: rgb(var(--tone));
+  box-shadow: 0 0 7px rgba(var(--tone), 0.35);
+}
+.sim-sets .sim-toggle:has(input:checked)::before {
+  background: rgb(var(--tone));
+  box-shadow: 0 0 6px rgb(var(--tone));
+}

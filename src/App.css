@@ -4672,3 +4672,74 @@ input.picker-button::placeholder {
   font-size: 0.85rem;
   text-align: center;
 }
+
+/* The Deck Builder's switches (Featured only, Community or SWU, In aspect, In deck): chips */
+.deck-chip {
+  white-space: nowrap;
+}
+
+/* Double clicked: only that group's cards, ringed as an aspect is for "only these" */
+.chip.chip-only {
+  outline: 2px solid var(--spice);
+  outline-offset: 2px;
+}
+
+/* A set list's sets of another origin (the user, 2026-12-09): the community's, SWU's */
+.set-tone-community,
+.check-options label.set-tone-community {
+  color: #7fd6c2;
+}
+
+.set-tone-swu,
+.check-options label.set-tone-swu {
+  color: #8fb6ff;
+}
+
+.chip.set-tone-community-chip:not([aria-pressed='true']) {
+  color: #7fd6c2;
+  border-color: rgb(127 214 194 / 0.45);
+}
+
+.set-tone-dune,
+.check-options label.set-tone-dune {
+  color: #e2bd6e;
+}
+
+.chip.set-tone-dune-chip:not([aria-pressed='true']) {
+  color: #e2bd6e;
+  border-color: rgb(226 189 110 / 0.45);
+}
+
+.chip.set-tone-swu-chip:not([aria-pressed='true']) {
+  color: #8fb6ff;
+  border-color: rgb(143 182 255 / 0.45);
+}
+
+/* On, the set pills keep their colour (the user, 2026-12-09): lit in it, not in spice */
+.chip.set-tone-community-chip[aria-pressed='true'] {
+  border-color: #7fd6c2;
+  background: #7fd6c2;
+}
+
+.chip.set-tone-dune-chip[aria-pressed='true'] {
+  border-color: #e2bd6e;
+  background: #e2bd6e;
+}
+
+.chip.set-tone-swu-chip[aria-pressed='true'] {
+  border-color: #8fb6ff;
+  background: #8fb6ff;
+}
+
+/* Only these cards: the ring in the pill's own colour too */
+.chip.set-tone-community-chip.chip-only {
+  outline-color: #7fd6c2;
+}
+
+.chip.set-tone-dune-chip.chip-only {
+  outline-color: #e2bd6e;
+}
+
+.chip.set-tone-swu-chip.chip-only {
+  outline-color: #8fb6ff;
+}
