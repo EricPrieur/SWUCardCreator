@@ -162,7 +162,10 @@ function chooseMove(state: GameState, p: PlayerId, why?: Weighed[]): Action | un
   // A deck led by a beatdown leader (Luke Skywalker) races: all its units go for the base, a
   // trade only when it is clearly better (the user, 2026-11-24)
   const leaderDef = state.defs[player.leader.def]
-  const racingDeck = /\[Overwhelm\]/.test(leaderDef.backText ?? '') && /this unit gets \+\d+\/\+0 for this attack/.test(leaderDef.backText ?? '')
+  // ON race (trial, AI_ON_FOR=<deck>): a deck that races by its build, not its leader (Lando
+  // Yellow: cheap units and Cunning Ploy into an 8-9 drop on 6 resources; the user, 2026-12-08:
+  // "Lando yellow is basically an aggro deck ... not really a control deck like the others")
+  const racingDeck = onFor(state, p, 'race') || (/\[Overwhelm\]/.test(leaderDef.backText ?? '') && /this unit gets \+\d+\/\+0 for this attack/.test(leaderDef.backText ?? ''))
   const othersAttack = actions.some((a) => a.type === 'attack' && !player.units.find((u) => u.id === a.attacker)?.leader)
   // A fragile leader (Kylo Ren, 3 HP), or one with Plot cards to play, waits it out: its units'
   // attacks, then it deploys, the opponent left fewer actions to answer it (the user,
@@ -547,8 +550,13 @@ let orderNudge: (move: Action) => number = () => 0
 // What the AI does by default, each switched off by AI_OFF (an AI_ON trial of it is then for one
 // deck only with AI_ON_FOR); AI_ON trials are off unless named
 const DEFAULT_ON = new Set(['deep3', 'override'])
-const onFor = (state: GameState, p: PlayerId, flag: string) =>
-  DEFAULT_ON.has(flag) && !OFF.has(flag) ? true : ON.has(flag) && (!ON_FOR || state.players[p].name === ON_FOR)
+// AI_OFF_FOR=<deck name>: a default switched off by AI_OFF for that deck only (Lando Yellow without
+// deep3, against the field with it)
+const OFF_FOR = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_OFF_FOR
+const onFor = (state: GameState, p: PlayerId, flag: string) => {
+  if (DEFAULT_ON.has(flag) && !(OFF.has(flag) && (!OFF_FOR || state.players[p].name === OFF_FOR))) return true
+  return ON.has(flag) && (!ON_FOR || state.players[p].name === ON_FOR)
+}
 function enablerWorth(state: GameState, p: PlayerId, move: Action) {
   if (move.type !== 'attack' || OFF.has('enabler')) return 0
   const player = state.players[p]
@@ -2595,6 +2603,8 @@ const SENTINEL_CONTROL = 2
 // One AI for DUNE and SWU: the same game. On DUNE the new AI won 345 of 720 against the one before
 // (2026-11-23), even within noise.
 export function role(state: GameState, p: PlayerId) {
+  // A racing deck (ON race) is never the control side
+  if (onFor(state, p, 'race')) return 0
   const by = Math.sign(deckPlan(state, p === 0 ? 1 : 0).leader - deckPlan(state, p).leader)
   // Leaders that cost the same: a deck that doubles its When Defeated (Thrawn) is the control
   // one, its units' worth in dying (it raced Mace and Lando, both 6s, and lost: 2026-11-27)

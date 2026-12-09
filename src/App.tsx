@@ -1086,7 +1086,9 @@ function cardFacts(card: Card): Facts {
     traitLabels,
     // A back's text stays saved when a card moves to a one-sided frame, but is not on the card
     text: plainText(card.text, back && card.backText, card.pilotText, card.epic),
-    aspects: [...frame.aspects, ...(back?.frame.aspects ?? [])],
+    // Both sides' aspects, each as many times as the side with the most of it: a leader's two sides
+    // share theirs, counted once (a Heroism leader is one Heroism for the filters; the user, 2026-12-08)
+    aspects: sidesAspects(frame.aspects, back?.frame.aspects ?? []),
     cost: card.cost,
     set: card.setCode?.trim() ?? '',
     number: card.number?.trim() ?? '',
@@ -2193,7 +2195,7 @@ function showcaseFacts(card: ShowcaseCard): Facts {
     traits: card.traits.map((trait) => trait.toLowerCase()),
     traitLabels: card.traits,
     text: card.text ?? '',
-    aspects: [...card.aspects, ...(card.backAspects ?? [])],
+    aspects: sidesAspects(card.aspects, card.backAspects ?? []),
     cost: card.cost,
     set: card.set ?? '',
     ...(card.setName && { setName: card.setName }),
@@ -7893,6 +7895,7 @@ function BoxDrag(props: { frame: Frame; layout?: Layout; onChange: (layout: Layo
 // A themed replacement for a <select> of numbers: a button that opens a small grid
 const allegiances: Aspect[] = ['Heroism', 'Villainy']
 const countOf = (list: Aspect[], aspect: Aspect) => list.filter((other) => other === aspect).length
+const sidesAspects = (front: Aspect[], back: Aspect[]) => [...front, ...back.filter((aspect, i) => countOf(back.slice(0, i + 1), aspect) > countOf(front, aspect))]
 
 // A card has up to two colour aspects, which can be the same one twice, and
 // may add Heroism or Villainy. Clicking a colour goes once, twice, off.
