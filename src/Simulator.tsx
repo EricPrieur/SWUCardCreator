@@ -106,10 +106,27 @@ export async function loadSet(folder = SET): Promise<SetCards> {
   // A comma left as it is: Vite's dev server doesn't decode %2C and answers with the page
   // (No Glory, Only Results, the user, 2026-12-05), as App's fileUrl does
   const artPath = (file: string) => asset(`/showcase/${folder}/${file.split('/').map((part) => encodeURIComponent(part).replace(/%2C/gi, ',')).join('/')}`)
-  const cards = await Promise.all(
-    entries.map(async (entry) => {
-      const saved = await fetch(asset(`/showcase/${folder}/${entry.image}.json`), { cache: 'no-cache' })
-      return { entry, card: saved.ok ? ((await saved.json()) as SavedCard) : undefined }
+  // A few at a time, each tried twice: hundreds at once (SWU's 600, with DUNE's in the Community
+  // Simulator) can fail to fetch, and one card failing left the whole set out (2026-12-09)
+  const one = async (entry: (typeof entries)[number]) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const saved = await fetch(asset(`/showcase/${folder}/${entry.image}.json`), { cache: 'no-cache' })
+        return { entry, card: saved.ok ? ((await saved.json()) as SavedCard) : undefined }
+      } catch {
+        // Once more, then without it
+      }
+    }
+    return { entry, card: undefined }
+  }
+  const cards: Awaited<ReturnType<typeof one>>[] = new Array(entries.length)
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(24, entries.length) }, async () => {
+      while (next < entries.length) {
+        const index = next++
+        cards[index] = await one(entries[index])
+      }
     }),
   )
   const set: SetCards = { defs: [], images: {}, cards: {} }
@@ -158,25 +175,42 @@ type CommunityCard = {
 }
 // A community card's set, as the Community Deck Builder names it: two makers' sets of a code stay apart
 const communitySetName = (card: CommunityCard) => `${card.entry.set?.toUpperCase() || 'NO SET'} (${card.owner})`
-export async function loadCommunitySet(): Promise<SetCards> {
-  const [set, { cards }, { backs }] = await Promise.all([
-    loadSet().catch(() => ({ defs: [], images: {}, cards: {} }) as SetCards),
+// The real SWU cards as one set in the Community Simulator, and the community's cards as one in
+// the SWU Simulator (the user, 2026-12-09): each pool's own first, the other's off until ticked
+export const SWU_SET = 'SWU'
+export const COMMUNITY_SET = 'Community'
+const noCards = () => ({ defs: [], images: {}, cards: {} }) as SetCards
+export async function loadCommunitySet(pool: 'community' | 'SWU' = 'community'): Promise<SetCards> {
+  const [own, swu, { cards }, { backs }] = await Promise.all([
+    // DUNE's alone, should the others not load; the SWU Simulator's SWU cards must
+    pool === 'community' ? loadSet().catch(noCards) : loadSet(SWU_SET),
+    pool === 'community' ? loadSet(SWU_SET).catch(noCards) : Promise.resolve(noCards()),
     // DUNE's alone, should the community's not load
     api<{ cards: CommunityCard[] }>('/api/community/cards').catch(() => ({ cards: [] as CommunityCard[] })),
     api<{ backs: { userId: number; set: string; image: string }[] }>('/api/community/set-backs').catch(() => ({ backs: [] })),
   ])
   // The sets' card backs, by maker and set code
   const setBacks = new Map(backs.map((back) => [`${back.userId}:${back.set}`, back.image]))
+  const set: SetCards = {
+    ...own,
+    defs: [...own.defs, ...swu.defs],
+    images: { ...own.images, ...swu.images },
+    cards: { ...own.cards, ...swu.cards },
+    arts: { ...own.arts, ...swu.arts },
+  }
   const backOf: Record<string, string> = {}
   set.backOf = backOf
   const url = (id: string) => `${API_URL}/api/public/images/${id}`
-  const setOf: Record<string, string> = Object.fromEntries(set.defs.map((d) => [d.id, SET]))
+  const setOf: Record<string, string> = Object.fromEntries([
+    ...own.defs.map((d) => [d.id, pool === 'community' ? SET : SWU_SET]),
+    ...swu.defs.map((d) => [d.id, SWU_SET]),
+  ])
   set.setOf = setOf
   for (const card of cards) {
     const id = `community:${card.key}`
     const d = cardDef({ ...card.data, id })
     if (!d) continue
-    setOf[id] = setOf[id + BACK_SIDE] = communitySetName(card)
+    setOf[id] = setOf[id + BACK_SIDE] = pool === 'community' ? communitySetName(card) : COMMUNITY_SET
     const back = setBacks.get(`${card.key.split('/')[0]}:${setCode(card.entry.set)}`)
     if (back) backOf[id] = backOf[id + BACK_SIDE] = back
     set.defs.push({ ...d, community: card.key })
@@ -271,7 +305,7 @@ async function loadSavedDecks(account: Session | null, set: SetCards, pool: SimP
     .flat()
     .filter((deck) => deck.leader && deck.base && known.has(deck.leader) && known.has(deck.base))
     .filter((deck) => deckList(deck, set).deck.length)
-    .map((deck) => (deck.from === FEATURED && set.setOf ? { ...deck, name: `${deck.name} (${setsOfDeck(deck, set)})` } : deck))
+    .map((deck) => (deck.from === FEATURED && set.setOf && pool === 'community' ? { ...deck, name: `${deck.name} (${setsOfDeck(deck, set)})` } : deck))
 }
 
 // The Community Simulator's Featured Decks say which set they are of: one set's name, or Multi
@@ -324,12 +358,25 @@ function resolveChoice(choice: Choice, set: SetCards, decks: SavedDeck[], not?: 
 // The Community Simulator's sets left out, remembered: each set is played until it is unticked, a
 // new one too. Decks with a card of a set left out aren't offered, and a random deck keeps to the others.
 const SETS_OFF_KEY = 'dune-unlimited.simulator.sets-off.community'
-function rememberedSetsOff(): string[] {
+const setsOffKey = (pool: SimPool) => (pool === 'SWU' ? `${SETS_OFF_KEY}.SWU` : SETS_OFF_KEY)
+// The other pool's set (SWU in the Community Simulator, the community's in the SWU one) is off until
+// ticked: once, as it first appears, kept off then as any choice is
+const OTHER_SET_KEY = 'dune-unlimited.simulator.other-set-seen'
+function rememberedSetsOff(pool: SimPool): string[] {
   try {
-    const saved = JSON.parse(localStorage.getItem(SETS_OFF_KEY) ?? '[]')
-    return Array.isArray(saved) ? saved : []
+    const saved = JSON.parse(localStorage.getItem(setsOffKey(pool)) ?? '[]')
+    const off: string[] = Array.isArray(saved) ? saved : []
+    const other = pool === 'SWU' ? COMMUNITY_SET : SWU_SET
+    const seen = `${OTHER_SET_KEY}.${pool}`
+    if (!localStorage.getItem(seen)) {
+      localStorage.setItem(seen, '1')
+      const next = [...new Set([...off, other])]
+      localStorage.setItem(setsOffKey(pool), JSON.stringify(next))
+      return next
+    }
+    return off
   } catch {
-    return []
+    return [pool === 'SWU' ? COMMUNITY_SET : SWU_SET]
   }
 }
 // The cards of the sets played, and the decks that keep to them
@@ -618,20 +665,22 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   const [failed, setFailed] = useState('')
   const [decks, setDecks] = useState<SavedDeck[]>([])
   const [choices, setChoices] = useState<[Choice, Choice]>(() => rememberedChoices(pool))
-  const [setsOff, setSetsOff] = useState<string[]>(rememberedSetsOff)
+  const [setsOff, setSetsOff] = useState<string[]>(() => rememberedSetsOff(pool))
   const toggleSet = (name: string) => {
     const next = setsOff.includes(name) ? setsOff.filter((s) => s !== name) : [...setsOff, name]
     setSetsOff(next)
     try {
-      localStorage.setItem(SETS_OFF_KEY, JSON.stringify(next))
+      localStorage.setItem(setsOffKey(pool), JSON.stringify(next))
     } catch {
       // Not remembered, then
     }
   }
   // The sets there are, DUNE first; and what the deck menus offer, kept to those ticked
   const setNames = useMemo(() => {
-    const names = [...new Set(Object.values(set?.setOf ?? {}))].filter((name) => name !== SET).sort()
-    return set?.setOf ? [SET, ...names] : []
+    // The pool's own set first: DUNE in the Community Simulator, then SWU; SWU in the SWU one
+    const first = community ? [SET, SWU_SET] : [SWU_SET]
+    const names = [...new Set(Object.values(set?.setOf ?? {}))].filter((name) => !first.includes(name)).sort()
+    return set?.setOf ? [...first.filter((name) => Object.values(set.setOf!).includes(name)), ...names] : []
   }, [set])
   const playing = useMemo(() => (set ? keepToSets(set, decks, setsOff) : null), [set, decks, setsOff])
   // Others may watch your games against the AI: they are in the Online Game tab's In Progress
@@ -679,7 +728,7 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   }, [gameNumber, set])
 
   useEffect(() => {
-    ;(community ? loadCommunitySet() : loadSet(pool === 'SWU' ? 'SWU' : SET))
+    ;(community ? loadCommunitySet() : pool === 'SWU' ? loadCommunitySet('SWU') : loadSet(SET))
       .then(setSet)
       .catch((error: Error) => setFailed(error.message))
   }, [])

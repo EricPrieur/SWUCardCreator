@@ -35,6 +35,7 @@ export const SETS: Record<string, SwuSet> = {
   SKY: { name: 'Legacy of Skywalker', kind: 'core', block: 'C' },
   TSOR: { name: 'Spark of Rebellion Tokens', kind: 'token' },
   TSHD: { name: 'Shadows of the Galaxy Tokens', kind: 'token' },
+  TTWI: { name: 'Twilight of the Republic Tokens', kind: 'token' },
   TJTL: { name: 'Jump to Lightspeed Tokens', kind: 'token', block: 'A' },
   TLOF: { name: 'Legends of the Force Tokens', kind: 'token', block: 'A' },
   TSEC: { name: 'Secrets of Power Tokens', kind: 'token', block: 'A' },

@@ -3424,13 +3424,24 @@ function Showcase(props: { folder: string; promos?: Card[] }) {
     return (
       <>
         {views}
-        <DeckFormats
-          cards={list.cards.flatMap((card) => deckCardOfShowcase(folder, card))}
-          prefix={`showcase.${props.folder}.decks`}
-          storageKey={`dune-unlimited.decks.${props.folder}`}
-          source="set"
-          {...(props.folder === 'SWU' && { featured: `${folder}/featured-decks.json`, noSealed: true, noPrintings: true })}
-        />
+        {props.folder === 'SWU' ? (
+          <SwuDecks
+            cards={list.cards.flatMap((card) => deckCardOfShowcase(folder, card))}
+            prefix={`showcase.${props.folder}.decks`}
+            storageKey={`dune-unlimited.decks.${props.folder}`}
+            source="set"
+            featured={`${folder}/featured-decks.json`}
+            noSealed
+            noPrintings
+          />
+        ) : (
+          <DeckFormats
+            cards={list.cards.flatMap((card) => deckCardOfShowcase(folder, card))}
+            prefix={`showcase.${props.folder}.decks`}
+            storageKey={`dune-unlimited.decks.${props.folder}`}
+            source="set"
+          />
+        )}
       </>
     )
   }
@@ -3659,8 +3670,12 @@ function CommunityDecks(props: { session: Session | null }) {
         .then((response) => (response.ok ? (response.json() as Promise<ShowcaseList>) : null))
         .catch(() => null),
       api<{ cards: PublicCard[] }>('/api/public/cards', { token: props.session?.token }).catch(() => ({ cards: [] as PublicCard[] })),
+      // The real SWU cards, behind the SWU toggle (the user, 2026-12-09)
+      fetch(asset('/showcase/SWU/showcase.json'), { cache: 'no-cache' })
+        .then((response) => (response.ok ? (response.json() as Promise<ShowcaseList>) : null))
+        .catch(() => null),
     ])
-      .then(([community, dune, everyone]) => {
+      .then(([community, dune, everyone, swu]) => {
         if (!live) return
         // A public card not in play, as the Deck Builder shows it: its public images
         const inPlay = new Set(community.cards.map((card) => card.key))
@@ -3671,6 +3686,7 @@ function CommunityDecks(props: { session: Session | null }) {
           ...community.cards.filter((card) => showable({ entry: card.entry } as PublicCard)).flatMap(deckCardOfCommunity),
           ...others.flatMap(deckCardOfCommunity).map((card) => ({ ...card, notInPlay: true })),
           ...(dune?.cards ?? []).flatMap((card) => deckCardOfShowcase('/showcase/DUNE', card)),
+          ...(swu?.cards ?? []).flatMap((card) => deckCardOfShowcase('/showcase/SWU', card)),
         ])
       })
       .catch((err) => live && setError(err.message))
@@ -3680,6 +3696,7 @@ function CommunityDecks(props: { session: Session | null }) {
   }, [props.session?.token])
   if (!cards) return <p className="empty-note">{error ?? "Loading the community's cards…"}</p>
   const anyCommunity = cards.some((card) => card.id.startsWith('community:'))
+  const swuSets = [...new Set(cards.filter((card) => card.id.startsWith('swu-')).map((card) => card.set))]
   return (
     <>
       {error && <p className="account-note community-intro">Could not load the community's cards ({error}): DUNE's are here.</p>}
@@ -3695,8 +3712,40 @@ function CommunityDecks(props: { session: Session | null }) {
         storageKey="dune-unlimited.decks.community"
         offByDefault={['DUNE']}
         community
+        group={swuSets.length ? { label: 'SWU', title: 'The real Star Wars: Unlimited cards, their sets in Sets: in the cards to pick while this is on', sets: swuSets } : undefined}
       />
     </>
+  )
+}
+
+// The SWU tab's Deck Builder: the real SWU cards, and the community's playable ones behind a
+// Community toggle (the user, 2026-12-09), each maker's set its own. Shown once the community's
+// cards are in (or failed to load), so a deck with some doesn't find them missing meanwhile.
+function SwuDecks(props: DeckBuilderProps) {
+  const [community, setCommunity] = useState<DeckCard[] | null>(null)
+  useEffect(() => {
+    let live = true
+    api<{ cards: CommunityCard[] }>('/api/community/cards')
+      .then(({ cards }) => live && setCommunity(cards.filter((card) => showable({ entry: card.entry } as PublicCard)).flatMap(deckCardOfCommunity)))
+      .catch(() => live && setCommunity([]))
+    return () => {
+      live = false
+    }
+  }, [])
+  if (!community) return <p className="empty-note">Loading the community's cards…</p>
+  return (
+    <DeckFormats
+      {...props}
+      cards={[...props.cards, ...community]}
+      // Shown even with none playable yet, so it is found (the user, 2026-12-09)
+      group={{
+        label: 'Community',
+        title: community.length
+          ? "The community's cards made playable, each maker's set its own: in the cards to pick while this is on"
+          : 'No community card is playable yet',
+        sets: [...new Set(community.map((card) => card.set))],
+      }}
+    />
   )
 }
 
@@ -5425,6 +5474,10 @@ function DeckBuilder(props: {
   // No Prescient or foil copies (the SWU tab, until it shows the real printings: normal,
   // Hyperspace and the others; the user, 2026-12-03)
   noPrintings?: boolean
+  // Another game's cards, behind a toggle of their own, off until it is on (the user, 2026-12-09):
+  // the real SWU cards in the Community Deck Builder, the community's in the SWU tab's. Off, they
+  // are out of the cards to pick and of the Sets menu; a deck keeps those it has. No Sealed.
+  group?: { label: string; title: string; sets: string[] }
 }) {
   const { cards, prefix = 'decks', storageKey, source = 'Showroom', sealed = false, offByDefault = [] } = props
   const fixedSet = source === 'set' || sealed
@@ -5690,9 +5743,23 @@ function DeckBuilder(props: {
       sideboard: [],
     })
 
-  // Every set some card is in, for the deck to keep to
+  // The other game's cards, while their toggle is on
+  const group = props.group
+  const [groupOn, setGroupOn] = useRemembered<boolean>(`${prefix}.with.${group?.label ?? ''}`, false)
+  const inGroup = (card: DeckCard) => !group || groupOn || !group.sets.includes(card.set)
+  // Every set some card is in, for the deck to keep to; the other game's only while its toggle is
+  // on, after the others
+  const groupSets = new Set(props.group?.sets ?? [])
   const setOptions = [
-    ...setChoices(cards.filter((card) => card.set !== NO_SET).map((card) => ({ ...card.facts, set: card.set }))),
+    ...setChoices(cards.filter((card) => card.set !== NO_SET && !groupSets.has(card.set)).map((card) => ({ ...card.facts, set: card.set }))),
+    // Its base sets: SWU's token and promo sets left out (the user, 2026-12-09)
+    ...(groupOn
+      ? setChoices(
+          cards
+            .filter((card) => groupSets.has(card.set) && !['token', 'promo'].includes(SWU_SETS[card.set]?.kind ?? ''))
+            .map((card) => ({ ...card.facts, set: card.set })),
+        )
+      : []),
     ...(cards.some((card) => card.set === NO_SET) ? [{ value: NO_SET, label: 'No set' }] : []),
   ]
 
@@ -5725,7 +5792,7 @@ function DeckBuilder(props: {
     </div>
   )
   const inPlayable = (card: DeckCard) => !playableOn || playable === 'all' || !!card.notInPlay === (playable === 'unsupported')
-  const inPool = (card: DeckCard) => card.type !== 'Token' && inSets(card) && inPlayable(card)
+  const inPool = (card: DeckCard) => card.type !== 'Token' && inSets(card) && inPlayable(card) && inGroup(card)
   // Each list keeps its own filters: a Type filter for the cards is no use for leaders
   const choosing = useCardFilters(
     `${prefix}.choose`,
@@ -6049,6 +6116,12 @@ function DeckBuilder(props: {
               </span>
             </>
           )}
+          {group && (
+            <label className="toggle deck-toggle" title={group.title}>
+              <input type="checkbox" checked={groupOn} onChange={(event) => setGroupOn(event.target.checked)} />
+              {group.label}
+            </label>
+          )}
           <label className="toggle deck-toggle" title="Leave out the cards that would cost more with this leader and base">
             <input type="checkbox" checked={onAspect} onChange={(event) => setOnAspect(event.target.checked)} />
             In aspect
@@ -6370,7 +6443,11 @@ function DeckFormats(props: DeckBuilderProps) {
           </button>
         ))}
       </div>
-      {format === 'premier' ? <DeckBuilder {...props} /> : <SealedPools {...props} />}
+      {format === 'premier' ? (
+        <DeckBuilder {...props} />
+      ) : (
+        <SealedPools {...props} group={undefined} cards={props.group ? props.cards.filter((card) => !props.group!.sets.includes(card.set)) : props.cards} />
+      )}
     </div>
   )
 }
