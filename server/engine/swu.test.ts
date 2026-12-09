@@ -68,6 +68,9 @@ const defs: CardDef[] = [
   swu('swu-IC27-042', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Republic'] }),
   swu('swu-SKY-215', { cost: 5, power: 3, hp: 3, traits: ['Force'] }),
   swu('swu-SKY-097', { cost: 3, power: 3, hp: 4, traits: ['First Order'] }),
+  swu('swu-SKY-194', { cost: 2, power: 2, hp: 4, traits: ['Separatist', 'Official'] }),
+  swu('swu-SKY-257', { cost: 4, power: 4, hp: 3, traits: ['Force'] }),
+  card('separatist', { cost: 3, power: 3, hp: 3, traits: ['Separatist'] }),
   swu('swu-SKY-115', { cost: 5, power: 4, hp: 6, traits: ['Resistance'] }),
   swu('swu-SKY-162', { cost: 5, power: 3, hp: 6, traits: jedi }),
   swu('swu-SKY-195', { cost: 3, power: 4, hp: 3, traits: ['Imperial', 'Official'] }),
@@ -4014,4 +4017,19 @@ test("Leia's Lightsaber (SKY): on Leia, she attacks dealing her combat damage fi
   let other = table({ units0: ['cheap'], hand0: ['swu-SKY-219'] })
   other = byAI(act(other, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
   assert.ok(!unit(other, 'u00')!.exhausted, 'no attack')
+})
+test('Shu Mai (SKY): on attack, a resource readied for each Separatist card inherited', () => {
+  let state = table({ units0: ['swu-SKY-194'] })
+  state.players[0].discard = [{ id: 'd1', def: 'separatist' }, { id: 'd2', def: 'separatist' }, { id: 'd3', def: 'cheap' }]
+  for (const r of state.players[0].resources.slice(0, 3)) r.exhausted = true
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(state.players[0].resources.filter((r) => r.exhausted).length, 1, '2 of 3 readied')
+  assert.deepEqual(state.players[0].discard.map((c) => c.id), ['d3'], 'both Separatist cards purged')
+})
+test("Osha (SKY): after attacking, purges the opponent's card for an Experience token", () => {
+  let state = table({ units0: ['swu-SKY-257'] })
+  state.players[1].discard = [{ id: 'e1', def: 'big' }]
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(state.players[1].discard.length, 0)
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
 })

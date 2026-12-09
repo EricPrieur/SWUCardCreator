@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-194",
+  "frameId": "unit-cunning-villainy",
+  "name": "Shu Mai",
+  "subtitle": "Commerce Guild Presidente",
+  "trait": "Separatist, Official",
+  "text": "[On Attack:] You may inherit [{Separatist}] any number of times. For each card inherited this way, ready a resource.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "SKY",
+  "number": "194",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

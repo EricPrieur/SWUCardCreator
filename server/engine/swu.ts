@@ -7969,6 +7969,34 @@ export const swuScripts: (CardScript & { card: string })[] = [
   },
   // --- Legacy of Skywalker: previewed 2026-12-09 ---
   {
+    card: 'swu-SKY-194',
+    name: 'Shu Mai',
+    subtitle: 'Commerce Guild Presidente',
+    text: '[On Attack:] You may inherit [{Separatist}] any number of times. For each card inherited this way, ready a resource.',
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        // The AI: one card for each exhausted resource, the least worth keeping first
+        for (let n = 1; ; n++) {
+          const exhausted = g.player(p).resources.filter((r) => r.exhausted).length
+          const text = `Shu Mai: you may inherit Separatist (purge a Separatist card from your discard pile) to ready a resource${n > 1 ? ' (again)' : ''}`
+          if (!inherit(g, self, 'Separatist', text, exhausted > 0)) return
+          g.readyResource(p)
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-257',
+    name: 'Osha',
+    subtitle: 'Reluctant Detective',
+    text: '[Ambush]\n[When Attack or Defense Ends:] You may purge a card from a discard pile. If you do, give an Experience token to this unit.',
+    front: {
+      whenAttackEnds: (g, self) => oshaPurge(g, self),
+      afterDefending: (g, self) => oshaPurge(g, self),
+    },
+  },
+  {
     card: 'swu-SKY-097',
     name: 'Trudgen',
     subtitle: 'Trophy Collector',
@@ -9166,6 +9194,22 @@ function inherit(g: Game, self: Self, trait: string, text: string, wanted: boole
   const def = g.def(g.card(pick)!)
   g.purge(p, pick)
   return def
+}
+
+// Osha, Reluctant Detective: "You may purge a card from a discard pile. If you do, give an
+// Experience token to this unit." The AI: the opponent's card most worth to them, else its own
+// least worth to it; none when she is gone (no token for the purge)
+function oshaPurge(g: Game, self: Self) {
+  const p = self.controller
+  const foe = g.other(p)
+  const theirs = g.player(foe).discard.map((c) => c.id)
+  const mine = g.player(p).discard.map((c) => c.id)
+  if (!theirs.length && !mine.length) return
+  const best = [...theirs].sort((a, b) => discardWorth(g, foe, b) - discardWorth(g, foe, a))[0] ?? [...mine].sort((a, b) => discardWorth(g, p, a) - discardWorth(g, p, b))[0]
+  const pick = g.chooseOne(p, 'Osha: you may purge a card from a discard pile for an Experience token', [...theirs, ...mine], { optional: true, ai: g.unit(self.id) ? best : 'none', source: self.def.id })
+  if (!pick) return
+  g.purge(theirs.includes(pick) ? foe : p, pick)
+  if (g.unit(self.id)) g.giveToken(self.id, 'Experience')
 }
 
 // A unit about to be defeated: 2 HP left or less

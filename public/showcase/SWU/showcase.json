@@ -28778,6 +28778,30 @@
       ]
     },
     {
+      "id": "swu-SKY-194",
+      "image": "Shu Mai - Commerce Guild Presidente",
+      "name": "Shu Mai",
+      "subtitle": "Commerce Guild Presidente",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "on attack: you may inherit separatist any number of times. for each card inherited this way, ready a resource.",
+      "set": "SKY",
+      "number": "194",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
+    },
+    {
       "id": "swu-SKY-195",
       "image": "Admiral Ozzel - In The Hot Seat",
       "name": "Admiral Ozzel",
@@ -29015,6 +29039,28 @@
           "image": "Kylo Ren's Helmet - Reforged.jpg"
         }
       ]
+    },
+    {
+      "id": "swu-SKY-257",
+      "image": "Osha - Reluctant Detective",
+      "name": "Osha",
+      "subtitle": "Reluctant Detective",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force"
+      ],
+      "text": "ambush\nwhen attack or defense ends: you may purge a card from a discard pile. if you do, give an experience token to this unit.",
+      "set": "SKY",
+      "number": "257",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false
     },
     {
       "id": "swu-SOR-170",
