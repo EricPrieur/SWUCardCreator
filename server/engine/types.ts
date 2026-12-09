@@ -219,6 +219,9 @@ export type GameState = {
   named?: { unit: string; name: string }[]
   // Units that lose all abilities for a phase (The Tree Remembers): phase is the phaseCount
   blankUnits?: { unit: string; phase: number }[]
+  // "The next event played by each opponent this round loses all abilities." (Rose Tico, SKY): the
+  // player whose next event it is, the round
+  blankNextEvent?: { player: PlayerId; round: number }[]
   // Units whose combat damage, dealt and taken, is prevented for a phase (Yoda, A Disturbing Puzzle)
   noCombat?: { unit: string; phase: number }[]
   // Units that can't deal combat damage this phase (Betrayed Trust)

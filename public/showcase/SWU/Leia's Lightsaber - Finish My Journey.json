@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-219",
+  "frameId": "upgrade-cunning-heroism",
+  "name": "Leia's Lightsaber",
+  "subtitle": "Finish My Journey",
+  "trait": "Item, Weapon, Lightsaber",
+  "text": "Attach to a non-[{Vehicle}] unit.\n[When Played:] If attached unit is Rey or Leia Organa, you may attack with her. During this attack, she deals combat damage before the defending unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 1,
+  "setCode": "SKY",
+  "number": "219",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

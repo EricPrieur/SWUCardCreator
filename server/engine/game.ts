@@ -1876,8 +1876,15 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
   } else {
     // An event resolves its text, then goes to the discard pile
     log(state, `${player.name} plays ${d.name}${using}`, p, d.id)
+    // The next event this player plays this round loses all abilities (Rose Tico)
+    const blanking = (state.blankNextEvent ?? []).filter((b) => b.player === p && b.round === state.round)
+    if (blanking.length) {
+      state.blankNextEvent = state.blankNextEvent!.filter((b) => !blanking.includes(b))
+      state.blankUnits = [...(state.blankUnits ?? []), { unit: card.id, phase: state.phaseCount }]
+    }
     const abilities = scriptOf(state, card, 'front', p)
     if (abilities.play) abilities.play(new Game(state, p), self)
+    else if (blanking.length) log(state, `${d.name} has no abilities: the next event played this round loses them`, p, d.id)
     else if (blanked(state, card, p)) log(state, `${d.name} has no abilities: an enemy Galen Erso named it`, p, d.id)
     else log(state, `(${d.name}'s text doesn't do anything yet)`)
     // "Put this event into play as a resource." (exhausted, 2.4.1b)
@@ -3456,6 +3463,11 @@ export class Game {
 
   // Attack with a unit, its controller choosing what it attacks. The unit may be exhausted
   // when the ability says so.
+  // "The next event played by each opponent this round loses all abilities." (Rose Tico)
+  blankNextEvent(p: PlayerId) {
+    this.state.blankNextEvent = [...(this.state.blankNextEvent ?? []), { player: p, round: this.state.round }]
+    this.log(`The next event ${this.state.players[p].name} plays this round loses all abilities`)
+  }
   attackWith(unitId: string, options: AttackOptions & { exhausted?: boolean; noBases?: boolean } = {}) {
     const unit = this.unit(unitId)
     if (!unit) return false

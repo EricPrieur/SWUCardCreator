@@ -28438,6 +28438,39 @@
       ]
     },
     {
+      "id": "swu-SKY-097",
+      "image": "Trudgen - Trophy Collector",
+      "name": "Trudgen",
+      "subtitle": "Trophy Collector",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "First Order"
+      ],
+      "text": "when an enemy unit is defeated: give an experience token to a friendly unit.",
+      "set": "SKY",
+      "number": "097",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "097",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Trudgen - Trophy Collector.jpg"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "SKY",
@@ -28470,6 +28503,74 @@
       "released": "2027-02-12",
       "block": "C",
       "premier": false
+    },
+    {
+      "id": "swu-SKY-103",
+      "image": "Night Buzzard - Floating Dungeon",
+      "name": "Night Buzzard",
+      "subtitle": "Floating Dungeon",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "First Order",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "sentinel\noverwhelm",
+      "set": "SKY",
+      "number": "103",
+      "arena": "Space",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "103",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Night Buzzard - Floating Dungeon.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-115",
+      "image": "Rose Tico - I Saved You, Dummy",
+      "name": "Rose Tico",
+      "subtitle": "I Saved You, Dummy",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Resistance"
+      ],
+      "text": "bolster 2\nwhen played/when defeated: the next event played by each opponent this round loses all abilities.",
+      "set": "SKY",
+      "number": "115",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "115",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Rose Tico - I Saved You, Dummy.jpg"
+        }
+      ]
     },
     {
       "id": "swu-SKY-139",
@@ -28572,6 +28673,41 @@
       ]
     },
     {
+      "id": "swu-SKY-162",
+      "image": "Adi Gallia - Rise",
+      "name": "Adi Gallia",
+      "subtitle": "Rise",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Jedi",
+        "Republic"
+      ],
+      "text": "raid 3\noverwhelm\nwhen played: give a friendly unit raid 3 or overwhelm for this phase.",
+      "set": "SKY",
+      "number": "162",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "162",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Adi Gallia - Rise.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SKY-165",
       "image": "Mace Windu - Double Whammy",
       "name": "Mace Windu",
@@ -28638,6 +28774,40 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "The Skywalker Lightsaber - Legacy Ignited.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-195",
+      "image": "Admiral Ozzel - In The Hot Seat",
+      "name": "Admiral Ozzel",
+      "subtitle": "In The Hot Seat",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "bolster 1\nwhen defeated: exhaust an enemy unit.",
+      "set": "SKY",
+      "number": "195",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "195",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Admiral Ozzel - In The Hot Seat.jpg"
         }
       ]
     },
@@ -28777,6 +28947,40 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Leia Organa - Strong In the Force.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-219",
+      "image": "Leia's Lightsaber - Finish My Journey",
+      "name": "Leia's Lightsaber",
+      "subtitle": "Finish My Journey",
+      "type": "Upgrade",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Item",
+        "Weapon",
+        "Lightsaber"
+      ],
+      "text": "attach to a non-vehicle unit.\nwhen played: if attached unit is rey or leia organa, you may attack with her. during this attack, she deals combat damage before the defending unit.",
+      "set": "SKY",
+      "number": "219",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "219",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Leia's Lightsaber - Finish My Journey.jpg"
         }
       ]
     },

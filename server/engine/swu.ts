@@ -7967,6 +7967,87 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Legacy of Skywalker: previewed 2026-12-09 ---
+  {
+    card: 'swu-SKY-097',
+    name: 'Trudgen',
+    subtitle: 'Trophy Collector',
+    text: '[When an enemy unit is defeated:] Give an Experience token to a friendly unit.',
+    front: {
+      whenEnemyDefeated: (g, self) => {
+        const pick = g.chooseOne(self.controller, 'Trudgen: give an Experience token to a friendly unit', friendly(g, self), { ai: 'help', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-115',
+    name: 'Rose Tico',
+    subtitle: 'I Saved You, Dummy',
+    text: '[Bolster 2]\n[When Played/When Defeated:] The next event played by each opponent this round loses all abilities.',
+    front: {
+      // The AI: a 5-cost 4/6, bolstered only when about to be defeated anyway
+      ...bolster(2, (g, self) => nearlyDefeated(g, self.id)),
+      whenPlayed: (g, self) => g.blankNextEvent(g.other(self.controller)),
+      whenDefeated: (g, self) => g.blankNextEvent(g.other(self.controller)),
+    },
+  },
+  {
+    card: 'swu-SKY-162',
+    name: 'Adi Gallia',
+    subtitle: 'Rise',
+    text: '[Raid 3]\n[Overwhelm]\n[When Played:] Give a friendly unit Raid 3 or Overwhelm for this phase.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        // The AI: a ready unit other than her (she enters exhausted), the strongest; Raid 3 for one
+        // that attacks the base, Overwhelm for a strong one with Raid already
+        const ready = friendly(g, self, (u) => !u.exhausted && u.id !== self.id)
+        const best = mostThreat(g, ready) ?? self.id
+        const pick = g.chooseOne(p, 'Adi Gallia: give a friendly unit Raid 3 or Overwhelm for this phase', friendly(g, self), { ai: best, source: self.def.id })
+        if (!pick) return
+        const unit = g.unit(pick)!
+        const keywords = g.keywords(unit)
+        const ai = keywords.raid && !keywords.overwhelm ? 1 : keywords.overwhelm ? 0 : g.power(unit) >= 5 ? 1 : 0
+        const which = g.option(p, `Adi Gallia: give ${g.name(pick)}`, ['Raid 3', 'Overwhelm'], { ai, source: self.def.id })
+        g.grant(pick, which === 1 ? { overwhelm: true } : { raid: 3 }, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-195',
+    name: 'Admiral Ozzel',
+    subtitle: 'In The Hot Seat',
+    text: '[Bolster 1]\n[When Defeated:] Exhaust an enemy unit.',
+    front: {
+      // The AI: when an enemy unit is worth exhausting and he is about to be defeated, or the unit
+      // entering costs 5 or more (the Experience and the exhaust worth a 3-cost 4/3)
+      ...bolster(1, (g, self) => {
+        const target = mostThreat(g, enemy(g, self))
+        const entering = self.other ? g.unit(self.other) : undefined
+        return !!target && threat(g, target) >= 3 && (nearlyDefeated(g, self.id) || (!!entering && g.cost(entering) >= 5))
+      }),
+      whenDefeated: (g, self) => {
+        const ids = enemy(g, self, (u) => !u.exhausted)
+        const pick = g.chooseOne(self.controller, 'Admiral Ozzel: exhaust an enemy unit', enemy(g, self), { ai: mostThreat(g, ids) ?? 'harm', source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-219',
+    name: "Leia's Lightsaber",
+    subtitle: 'Finish My Journey',
+    text: 'Attach to a non-[{Vehicle}] unit.\n[When Played:] If attached unit is Rey or Leia Organa, you may attack with her. During this attack, she deals combat damage before the defending unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host || host.exhausted || !['Rey', 'Leia Organa'].includes(g.def(host).name)) return
+        if (!g.may(self.controller, `Leia's Lightsaber: attack with ${g.name(host.id)}? She deals combat damage first`, { yes: 'Attack', no: 'Skip', ai: true, source: self.def.id })) return
+        g.attackWith(host.id, { firstStrike: true })
+      },
+    },
+  },
   {
     card: 'swu-SKY-003',
     name: 'Kylo Ren',
@@ -9085,6 +9166,12 @@ function inherit(g: Game, self: Self, trait: string, text: string, wanted: boole
   const def = g.def(g.card(pick)!)
   g.purge(p, pick)
   return def
+}
+
+// A unit about to be defeated: 2 HP left or less
+function nearlyDefeated(g: Game, id: string) {
+  const unit = g.unit(id)
+  return !!unit && g.hp(unit) - unit.damage <= 2
 }
 
 // Bolster N (SKY): "When a friendly unit enters play, you may defeat this unit to give N

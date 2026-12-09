@@ -67,6 +67,11 @@ const defs: CardDef[] = [
   swu('swu-SKY-212', { cost: 3, power: 1, hp: 3, traits: ['Force', 'Jedi'] }),
   swu('swu-IC27-042', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Republic'] }),
   swu('swu-SKY-215', { cost: 5, power: 3, hp: 3, traits: ['Force'] }),
+  swu('swu-SKY-097', { cost: 3, power: 3, hp: 4, traits: ['First Order'] }),
+  swu('swu-SKY-115', { cost: 5, power: 4, hp: 6, traits: ['Resistance'] }),
+  swu('swu-SKY-162', { cost: 5, power: 3, hp: 6, traits: jedi }),
+  swu('swu-SKY-195', { cost: 3, power: 4, hp: 3, traits: ['Imperial', 'Official'] }),
+  swu('swu-SKY-219', { type: 'upgrade', cost: 2, power: 2, hp: 1, arena: undefined, traits: ['Item', 'Weapon', 'Lightsaber'], upgrade: { power: 2, hp: 1 } }),
   card('vehicle', { cost: 2, power: 2, hp: 2, traits: ['Vehicle'] }),
   swu('swu-SKY-003', { type: 'leader', cost: 6, traits: ['Force', 'First Order', 'Official'], unit: { power: 3, hp: 7, arena: 'ground', keywords: {} } }),
   swu('swu-SKY-044', { cost: 2, power: 3, hp: 2, unique: false, traits: ['Imperial', 'Night', 'Undead', 'Trooper'] }),
@@ -3965,4 +3970,48 @@ test('Red Five attacks first when it has a trade now: a unit it defeats and surv
   const krrsantan = gain((a) => a.type === 'play' && a.card === 'h0')
   const trade = gain((a) => a.type === 'attack' && a.attacker === 'u00' && a.target === 'u10')
   assert.ok(trade > krrsantan, `Red Five on the fighter (${trade}) before Krrsantan (${krrsantan})`)
+})
+
+// --- Legacy of Skywalker, previewed 2026-12-09 ---
+test('Trudgen (SKY): an Experience token to a friendly unit when an enemy unit is defeated', () => {
+  let state = table({ units0: ['swu-SKY-097', 'big'], units1: ['cheap'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u01', target: 'u10' }))
+  assert.ok(!unit(state, 'u10'))
+  assert.equal(tokensOn(state, 'u00', 'Experience') + tokensOn(state, 'u01', 'Experience'), 1)
+})
+test("Rose Tico (SKY): the opponent's next event this round loses all abilities, only that one", () => {
+  let state = table({ hand0: ['swu-SKY-115'] })
+  state.players[1].hand = [{ id: 'h10', def: 'command' }, { id: 'h11', def: 'command' }]
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  state = act(state, 1, { type: 'play', card: 'h10' })
+  assert.ok(state.blankUnits?.some((b) => b.unit === 'h10'), 'the first event blanked')
+  state = byAI(act(state, 0, { type: 'pass' }))
+  state = act(state, 1, { type: 'play', card: 'h11' })
+  assert.ok(!state.blankUnits?.some((b) => b.unit === 'h11'), 'the second one not')
+})
+test('Adi Gallia (SKY): gives a friendly unit Raid 3 or Overwhelm for the phase', () => {
+  let state = table({ units0: ['cheap'], hand0: ['swu-SKY-162'] })
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  state = answer(state, 'u00')
+  state = answer(state, '0')
+  assert.equal(keywordsOf(state, unit(state, 'u00')!).raid, 3)
+})
+test('Admiral Ozzel (SKY): exhausts an enemy unit when defeated', () => {
+  let state = table({ units0: ['swu-SKY-195'], units1: ['big'] })
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(state, 'u00'), 'Ozzel defeated')
+  assert.ok(unit(state, 'u10')!.exhausted)
+})
+test("Leia's Lightsaber (SKY): on Leia, she attacks dealing her combat damage first; on another unit, nothing", () => {
+  let state = table({ units0: ['swu-SKY-215'], units1: ['big'], hand0: ['swu-SKY-219'] })
+  state.players[0].units[0].exhausted = false
+  state = act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' })
+  state = yes(state)
+  state = answer(state, 'u10')
+  state = byAI(state)
+  assert.ok(unit(state, 'u00'), 'Leia (5/4) defeats the 5/5 first and takes no damage back')
+  assert.ok(!unit(state, 'u10'))
+  let other = table({ units0: ['cheap'], hand0: ['swu-SKY-219'] })
+  other = byAI(act(other, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  assert.ok(!unit(other, 'u00')!.exhausted, 'no attack')
 })

@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-103",
+  "frameId": "unit-command-villainy-space",
+  "name": "Night Buzzard",
+  "subtitle": "Floating Dungeon",
+  "trait": "First Order, Vehicle, Transport",
+  "text": "[Sentinel]\n[Overwhelm]",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 8,
+  "setCode": "SKY",
+  "number": "103",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

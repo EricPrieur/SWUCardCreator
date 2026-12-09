@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-097",
+  "frameId": "unit-command-villainy",
+  "name": "Trudgen",
+  "subtitle": "Trophy Collector",
+  "trait": "First Order",
+  "text": "[When an enemy unit is defeated:] Give an Experience token to a friendly unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "SKY",
+  "number": "097",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

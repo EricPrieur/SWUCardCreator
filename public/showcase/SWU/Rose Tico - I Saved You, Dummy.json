@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-115",
+  "frameId": "unit-command-heroism",
+  "name": "Rose Tico",
+  "subtitle": "I Saved You, Dummy",
+  "trait": "Resistance",
+  "text": "[Bolster 2]\n[When Played/When Defeated:] The next event played by each opponent this round loses all abilities.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "SKY",
+  "number": "115",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

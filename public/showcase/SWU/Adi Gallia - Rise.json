@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-162",
+  "frameId": "unit-aggression-heroism",
+  "name": "Adi Gallia",
+  "subtitle": "Rise",
+  "trait": "Force, Jedi, Republic",
+  "text": "[Raid 3]\n[Overwhelm]\n[When Played:] Give a friendly unit Raid 3 or Overwhelm for this phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "SKY",
+  "number": "162",
+  "rarity": "S",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}

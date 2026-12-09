@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-195",
+  "frameId": "unit-cunning-villainy",
+  "name": "Admiral Ozzel",
+  "subtitle": "In The Hot Seat",
+  "trait": "Imperial, Official",
+  "text": "[Bolster 1]\n[When Defeated:] Exhaust an enemy unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 3,
+  "setCode": "SKY",
+  "number": "195",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-09"
+}
