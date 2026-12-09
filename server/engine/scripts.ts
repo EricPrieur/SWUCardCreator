@@ -190,6 +190,8 @@ export type Abilities = {
   strikesSecond?: (g: Game, self: Self, defender: UnitState) => boolean
   // "This unit can't be defeated by enemy card abilities." (Rey, Skywalker), on the unit itself
   cantBeDefeatedByEnemyAbilities?: boolean
+  // "During the action phase, this unit isn't defeated by having no remaining HP."
+  survivesNoHp?: boolean
   // "Each unit loses all "When Defeated" abilities." (Razor Crest, Stay Off the Ice), while in play
   noWhenDefeated?: boolean
   // A unit's: "When you play an upgrade on this unit:" (Kylo Ren, I Know Your Story)

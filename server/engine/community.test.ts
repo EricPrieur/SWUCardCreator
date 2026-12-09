@@ -674,3 +674,140 @@ test('Octoling: +1 power for each other friendly Octarian unit, Trooper or not',
   const state = table({ units0: ['octoling', 'maw', 'octotrooper'] })
   assert.equal(powerOf(state, unit(state, 'u00')!), 4)
 })
+
+// --- bluefalcon5433's Clone Wars cards (account 12) ---
+const K = {
+  cody: '12/d9f8d271-7450-498e-8b7c-ada4b127b4f4',
+  livingForce: '12/1c42ba36-579c-4a9c-acdb-73edfd2ad5c4',
+  kanan: '12/f9a10514-0a57-4660-98f9-05b17c2e8aba',
+  ahsoka: '12/096c467f-8ec8-42fa-8c49-ea56b472b9f2',
+  delta: '12/cdf24042-9815-4b8c-8370-15f184ab3a0d',
+  padawan: '12/33097f94-98b4-4dfd-b318-c787f20ca75a',
+  library: '12/096d5438-886e-4ec1-b2b4-fafa1a563e39',
+  atollon: '12/1e6e8f6c-5375-4c2f-8d60-92231ea60e37',
+  bly: '12/a2ce4028-9f3e-45c7-8324-23d961b9d23e',
+}
+defs.push(
+  card('cloneToken', { name: 'Clone Trooper', token: true, cost: 0, power: 2, hp: 2, traits: ['Republic', 'Clone', 'Trooper'] }),
+  card('weakToken', { name: 'Weakness', type: 'upgrade', token: true, power: -1, hp: -1, arena: undefined }),
+  card('shieldToken', { name: 'Shield', type: 'upgrade', token: true, power: 0, hp: 0, arena: undefined }),
+  card('codyLeader', { ...communityKey(K.cody), type: 'leader', cost: 5, traits: ['Republic', 'Clone', 'Trooper'], unit: { power: 3, hp: 8, arena: 'ground', keywords: {} } }),
+  card('livingForce', { ...communityKey(K.livingForce), type: 'event', cost: 9, arena: undefined }),
+  card('kanan', { ...communityKey(K.kanan), cost: 6, power: 4, hp: 4, traits: ['Force', 'Jedi'] }),
+  card('ahsoka', { ...communityKey(K.ahsoka), cost: 4, power: 3, hp: 5, traits: ['Force', 'Jedi', 'Republic'] }),
+  card('delta', { ...communityKey(K.delta), cost: 9, power: 7, hp: 8, traits: ['Republic', 'Clone', 'Trooper'] }),
+  card('padawan', { ...communityKey(K.padawan), cost: 5, power: 4, hp: 5, traits: ['Force', 'Jedi', 'Republic'], piloting: 4, pilotsOnto: 'Force', upgrade: { power: 2, hp: 3 } }),
+  card('jedi', { cost: 3, power: 3, hp: 3, traits: ['Force', 'Jedi'] }),
+  card('library', { ...communityKey(K.library), type: 'base', hp: 27 }),
+  card('atollon', { ...communityKey(K.atollon), type: 'base', hp: 26 }),
+  card('bly', { ...communityKey(K.bly), cost: 5, power: 4, hp: 5, traits: ['Republic', 'Clone', 'Trooper'] }),
+)
+
+test('Kanan Jarrus: at 0 HP in the action phase he stays, defeated at the regroup phase', () => {
+  let state = table({ units0: ['kanan'], units1: ['big'] })
+  state.players[0].units[0].damage = 2
+  state.active = 1
+  // A 5/5 attacks him (Sentinel): 7 damage on a 4/4
+  state = act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' })
+  const kanan = state.players[0].units.find((u) => u.def === 'kanan')
+  assert.ok(kanan, 'still in play in the action phase')
+  assert.ok(kanan!.damage >= hpOf(state, kanan!))
+  // Not a Kanan: the same attack defeats it
+  let plain = table({ units0: ['small'], units1: ['big'] })
+  plain.active = 1
+  plain = act(plain, 1, { type: 'attack', attacker: 'u10', target: 'u00' })
+  assert.ok(!plain.players[0].units.length)
+})
+
+test('Commander Cody (leader): a Clone Trooper token, with a Weakness token while fewer than 2 non-token units', () => {
+  let state = table({ leader0: 'codyLeader', units0: ['small'] })
+  const ability = legalActions(state, 0).find((a) => a.type === 'ability' && a.source === 'leader')!
+  state = act(state, 0, ability)
+  const token = state.players[0].units.find((u) => u.def === 'cloneToken')!
+  assert.ok(token, 'a Clone Trooper token')
+  assert.equal(powerOf(state, token), 1, 'a Weakness token on it')
+})
+
+test('The Living Force: -5/-5 to each enemy unit only once an opponent dealt combat damage to the base this phase, 2 healed for each defeated', () => {
+  let state = table({ hand0: ['livingForce'], units1: ['small', 'big', 'whirl'] })
+  state.players[0].base.damage = 10
+  // 9 resources for it
+  state.players[0].resources.push({ card: { id: 'r9', def: 'big' }, exhausted: false })
+  const none = act(structuredClone(state), 0, { type: 'play', card: 'h0' })
+  assert.equal(none.players[1].units.length, 3, 'no base hit: nothing')
+  state.players[0].base.hits = 1
+  state.players[0].base.hitPhase = state.phaseCount
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  assert.equal(state.players[1].units.length, 1, 'the 1/4 and the 5/5 defeated, the 5/6 left')
+  assert.equal(state.players[0].base.damage, 6, '4 healed')
+})
+
+test('Coordinate: Ahsoka Tano gets Sentinel with 3 units; Atollon Command Center gives Shielded then', () => {
+  const two = table({ units0: ['ahsoka', 'small'] })
+  assert.ok(!keywordsOf(two, two.players[0].units[0]).sentinel)
+  const three = table({ units0: ['ahsoka', 'small', 'small'] })
+  assert.ok(keywordsOf(three, three.players[0].units[0]).sentinel)
+  assert.equal(hpOf(three, three.players[0].units[0]), 7, '+0/+2 to herself, a Republic unit')
+  const base = table({ units0: ['small', 'small'], hand0: ['big'] })
+  base.players[0].base.def = 'atollon'
+  const played = act(base, 0, { type: 'play', card: 'h0' })
+  const big = played.players[0].units.find((u) => u.def === 'big')!
+  assert.ok(big.upgrades.some((u) => u.def === 'shieldToken'), 'the third unit comes with a Shield')
+})
+
+test('Delta Squad: defeated, it may come back from the discard pile for free this phase, with 2 more Weakness tokens', () => {
+  let state = table({ units0: ['delta'], units1: ['big'] })
+  state.players[0].units[0].damage = 4
+  state.players[0].units[0].upgrades = [{ id: 'w1', def: 'weakToken', owner: 0 }]
+  // A 5/5 attacks it: 9 damage on a 7/7 (its Weakness token)
+  state.active = 1
+  state = act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' })
+  while (state.prompt) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.ok(!state.players[0].units.some((u) => u.def === 'delta'), 'defeated')
+  state.active = 0
+  const replay = legalActions(state, 0).find((a) => a.type === 'play' && a.card === 'u00')
+  assert.ok(replay, 'playable from the discard pile')
+  state = act(state, 0, replay!)
+  const delta = state.players[0].units.find((u) => u.def === 'delta')!
+  assert.equal(delta.upgrades.filter((u) => u.def === 'weakToken').length, 3, '1 + 2 Weakness tokens')
+})
+
+test('Delta Squad: not offered again when its Weakness tokens would defeat it as it comes back', () => {
+  let state = table({ units0: ['delta'], units1: ['big'] })
+  state.players[0].units[0].upgrades = Array.from({ length: 6 }, (_, i) => ({ id: `w${i}`, def: 'weakToken', owner: 0 as const }))
+  state.active = 1
+  state = act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' })
+  while (state.prompt) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  state.active = 0
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'play' && a.card === 'u00'))
+})
+
+test('Obi-Wan Kenobi (Padawan): played as an upgrade onto a friendly Force unit, not another', () => {
+  const state = table({ units0: ['jedi', 'small'], hand0: ['padawan'] })
+  const onto = legalActions(state, 0).filter((a) => a.type === 'play' && a.card === 'h0' && a.pilot).map((a) => (a as { attachTo?: string }).attachTo)
+  assert.deepEqual(onto, ['u00'])
+  const after = act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00', pilot: true })
+  assert.equal(hpOf(after, after.players[0].units[0]), 6, '+2/+3 on the 3/3')
+})
+
+test('Temple Library: inherit Jedi or Force from the discard pile, and the Force is with you', () => {
+  let state = table()
+  state.players[0].base.def = 'library'
+  state.players[0].discard = [{ id: 'd1', def: 'jedi' }]
+  const use = legalActions(state, 0).find((a) => a.type === 'ability' && a.source === 'base0')!
+  state = act(state, 0, use)
+  while (state.prompt) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.ok(state.force?.[0], 'the Force is with them')
+  assert.equal(state.players[0].discard.length, 0, 'the Jedi card purged')
+})
+
+test('Commander Bly: defeats a friendly Force unit and resources it, ready', () => {
+  let state = table({ units0: ['jedi'], hand0: ['bly'] })
+  const resources = state.players[0].resources.length
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  while (state.prompt) state = act(state, state.prompt.player, chooseAction(state, state.prompt.player)!)
+  assert.ok(!state.players[0].units.some((u) => u.def === 'jedi'))
+  const slot = state.players[0].resources.find((r) => r.card.def === 'jedi')
+  assert.ok(slot && !slot.exhausted, 'a ready resource')
+  assert.equal(state.players[0].resources.length, resources + 1)
+})

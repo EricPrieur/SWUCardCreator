@@ -62,6 +62,8 @@ export type CardDef = {
   // Piloting [Y] (7.5.17): it may be played as an upgrade on a friendly Vehicle unit without a
   // Pilot on it, for this cost
   piloting?: number
+  // A pilot that goes on a unit of this trait, not a Vehicle (Padawan: a friendly Force unit)
+  pilotsOnto?: string
   // A pilot's (or pilot leader's) Piloting box: what it does attached as an upgrade
   pilotText?: string
   // "Attached unit is a leader unit." (3.4.7): attached, it makes its unit a leader unit
@@ -261,6 +263,8 @@ export type GameState = {
   awakened?: { player: PlayerId; name: string }[]
   // "For this phase, you may play those cards from your discard pile for free." (Sifo-Dyas): the cards
   freeDiscard?: { player: PlayerId; id: string }[]
+  // Weakness tokens a card played from the discard pile this phase gets (Delta Squad)
+  weaknessOnReplay?: { player: PlayerId; id: string; count: number }[]
   // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
   // (Obi-Wan Kenobi, Finding What Doesn't Exist): the cards, in the opponent's discard pile
   foreignDiscard?: { player: PlayerId; id: string }[]

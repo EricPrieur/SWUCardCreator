@@ -296,8 +296,8 @@ const upgradeScript = (state: GameState, upgrade: Inst) => scriptOf(state, upgra
 const pilotsOn = (state: GameState, unit: UnitState) =>
   unit.upgrades.filter((u) => isCardAsUpgrade(def(state, u)) || def(state, u).traits.includes('Pilot')).length
 // Where a pilot may go: a friendly Vehicle unit with room for one more Pilot (1, or what it says)
-export const canPilot = (state: GameState, p: PlayerId, unit: UnitState) =>
-  controllerOf(state, unit) === p && traitsOf(state, unit).includes('Vehicle') && pilotsOn(state, unit) < (unitScript(state, unit).pilots ?? 1)
+export const canPilot = (state: GameState, p: PlayerId, unit: UnitState, card?: CardDef) =>
+  controllerOf(state, unit) === p && traitsOf(state, unit).includes(card?.pilotsOnto ?? 'Vehicle') && pilotsOn(state, unit) < (unitScript(state, unit).pilots ?? 1)
 // A leader unit for every "leader" and "non-leader" (3.4.7): the leader's own, or one a pilot
 // leader is attached to ("Attached unit is a leader unit.")
 export const isLeaderUnit = (state: GameState, unit: UnitState) => !!unit.leader || unit.upgrades.some((u) => !!def(state, u).makesLeader)
@@ -882,7 +882,10 @@ function checkDefeats(state: GameState) {
   for (let again = true; again; ) {
     again = false
     // Those at 0 HP now are defeated together (7.6.4), one after another here
-    const batch = ([0, 1] as const).flatMap((p) => state.players[p].units.filter((u) => u.damage >= hpOf(state, u)).map((unit) => ({ p, unit })))
+    // A unit that isn't defeated by having no remaining HP during the action phase (Kanan Jarrus,
+    // a community card) stays until the regroup phase's check
+    const holds = (u: UnitState) => state.phase === 'action' && !!unitScript(state, u).survivesNoHp
+    const batch = ([0, 1] as const).flatMap((p) => state.players[p].units.filter((u) => u.damage >= hpOf(state, u) && !holds(u)).map((unit) => ({ p, unit })))
     leaving = batch
     try {
       for (const { p, unit } of batch)
@@ -1203,7 +1206,7 @@ export function legalActions(state: GameState, p: PlayerId): Action[] {
     if (d.type === 'unit' && d.piloting !== undefined && !spice && from !== 'smuggle' && !fromDiscard) {
       const affordable = priceOf(state, p, d, from, { free: awakened, pilot: true }) - spiceRoom(state, p, d) <= ready && canPayAdditional(state, p, d)
       if (affordable)
-        for (const unit of player.units) if (canPilot(state, p, unit)) actions.push({ type: 'play', card: card.id, attachTo: unit.id, pilot: true, ...extra })
+        for (const unit of player.units) if (canPilot(state, p, unit, d)) actions.push({ type: 'play', card: card.id, attachTo: unit.id, pilot: true, ...extra })
     }
   }
   for (const card of player.hand) {
@@ -1505,6 +1508,7 @@ function endPhase(state: GameState) {
   state.banned = state.banned.filter((b) => b.unit && findUnit(state, b.unit))
   state.awakened = []
   state.freeDiscard = []
+  state.weaknessOnReplay = []
   state.foreignDiscard = []
   state.whenPlayedAgain = []
   state.defeatedThisPhase = []

@@ -13,6 +13,41 @@ import type { CardDef, PlayerId, UnitState } from './types.ts'
 //
 // To see what waits for a script in production: node tools/prod-queue.ts (from server/).
 
+// --- bluefalcon5433's Clone Wars cards (account 12): Republic, Clones, Jedi, Coordinate ---
+
+// Coordinate: while its player controls 3 or more units
+const coordinated = (g: Game, p: PlayerId) => g.units((u) => g.controller(u) === p).length >= 3
+const isRepublic = (g: Game, u: UnitState) => g.hasTrait(u, 'Republic')
+const baseOf = (p: PlayerId) => `base${p}`
+// Inherit [{A}] or [{B}]: purge a card with either trait from the discard pile (the AI: the
+// cheapest); undefined when none or declined
+function inheritEither(g: Game, self: Self, traits: string[], text: string, wanted: boolean) {
+  const p = self.controller
+  const ids = g.player(p).discard.filter((c) => c.id !== self.id && traits.some((t) => g.def(c).traits.includes(t))).map((c) => c.id)
+  if (!ids.length) return undefined
+  const cheapest = [...ids].sort((a, b) => g.def(g.card(a)!).cost - g.def(g.card(b)!).cost)[0]
+  const pick = g.chooseOne(p, text, ids, { optional: true, ai: wanted ? cheapest : 'none', source: self.def.id })
+  if (!pick) return undefined
+  const def = g.def(g.card(pick)!)
+  g.purge(p, pick)
+  return def
+}
+// "Heal 1 damage from a unit or base": the AI heals its own most damaged first, its base under pressure
+function healOne(g: Game, self: Self, amount: number, text: string, baseAmount = amount) {
+  const p = self.controller
+  const units = g.units((u) => u.damage > 0)
+  const bases = ([0, 1] as PlayerId[]).filter((q) => g.player(q).base.damage > 0).map(baseOf)
+  const ids = [...units.map((u) => u.id), ...bases]
+  if (!ids.length) return
+  const mine = units.filter((u) => g.controller(u) === p).sort((a, b) => b.damage - a.damage)[0]
+  const ai = mine && mine.damage >= amount ? mine.id : g.player(p).base.damage > 0 ? baseOf(p) : (mine?.id ?? 'none')
+  const pick = g.chooseOne(p, text, ids, { optional: true, ai, source: self.def.id })
+  if (!pick) return
+  g.heal(pick, pick.startsWith('base') ? baseAmount : amount, self)
+}
+const cloneToken = (g: Game, p: PlayerId) => g.createToken(p, 'Clone Trooper')
+const DELTA_SQUAD = '12/cdf24042-9815-4b8c-8370-15f184ab3a0d'
+
 // --- zverev20's Splatoon cards (account 5): the Ink token and the cards that give it ---
 
 // A trait, whatever its case ("[{OCTOWEAPON}]" for the Octoweapon trait)
@@ -723,5 +758,304 @@ export const communityScripts: (CardScript & { card: string })[] = [
     text: 'If you would create any number of Ink tokens, you may defeat this unit, if you do, double that number.',
     // Played from ink(), where Ink tokens are given
     front: {},
+  },
+  // --- bluefalcon5433 (account 12) ---
+  {
+    card: '12/d9f8d271-7450-498e-8b7c-ada4b127b4f4',
+    name: 'Commander Cody',
+    subtitle: 'Taking Utapau',
+    text: '[Action [[1, Arrow]]:] Create a Clone Trooper token. If you do not control two or more non-token units, give a Weakness token to it. ',
+    backText: '[Coordinate] -- This unit gets [+2/+0].\n\n[When Deployed/On Attack:] Create a Clone Trooper Token',
+    front: {
+      actions: [
+        {
+          label: 'create a Clone Trooper token',
+          resources: 1,
+          exhaust: true,
+          run: (g, self) => {
+            const p = self.controller
+            const token = cloneToken(g, p)
+            if (g.units((u) => g.controller(u) === p && !g.def(u).token).length < 2) g.giveToken(token, 'Weakness')
+          },
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) => (unit.id === self.id && coordinated(g, self.controller) ? { power: 2 } : undefined),
+      whenDeployed: (g, self) => void cloneToken(g, self.controller),
+      onAttack: (g, self) => void cloneToken(g, self.controller),
+    },
+  },
+  {
+    card: '12/1c42ba36-579c-4a9c-acdb-73edfd2ad5c4',
+    name: 'The Living Force',
+    text: 'If an opponent dealt combat damage to your base this phase, give each enemy unit [-5/-5] for this phase. Heal 2 damage from your base for each unit defeated this way. ',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        if (!g.baseHits(p)) return
+        const enemies = enemyUnits(g, self).map((u) => u.id)
+        for (const id of enemies) g.buff(id, -5, -5, 'phase')
+        const defeated = enemies.filter((id) => !g.unit(id)).length
+        if (defeated) g.heal(baseOf(p), 2 * defeated, self)
+      },
+    },
+  },
+  {
+    card: '12/ab2a5b2b-0e5e-4016-a5a1-3140f9c6494b',
+    name: 'Obi-Wan Kenobi',
+    subtitle: 'Touring Utapau',
+    text: 'Friendly [{REPUBLIC}] units get [+0/+2] while defending.\n\n[Action [[Arrow]]:] Heal 1 damage from a unit or base. ',
+    backText: '[sentinel]\nOther friendly [{REPUBLIC}] units get [+1/+1].\n\n[On Attack:] Heal 2 damage from a unit, or 1 damage from a base. ',
+    front: {
+      gives: (g, self, unit) => (g.controller(unit) === self.controller && isRepublic(g, unit) && g.state.attack?.target === unit.id ? { hp: 2 } : undefined),
+      actions: [
+        {
+          label: 'heal 1 damage from a unit or base',
+          exhaust: true,
+          can: (g) => g.units((u) => u.damage > 0).length > 0 || g.player(0).base.damage > 0 || g.player(1).base.damage > 0,
+          run: (g, self) => healOne(g, self, 1, 'Obi-Wan Kenobi: heal 1 damage from a unit or base'),
+        },
+      ],
+    },
+    back: {
+      gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller && isRepublic(g, unit) ? { power: 1, hp: 1 } : undefined),
+      onAttack: (g, self) => healOne(g, self, 2, 'Obi-Wan Kenobi: heal 2 damage from a unit, or 1 damage from a base', 1),
+    },
+  },
+  {
+    card: '12/9dcf7140-4b50-4ee9-95e3-e5acd61bded2',
+    name: 'Ki-Adi Mundi',
+    subtitle: 'We Cannot Interfere',
+    text: '[When Played:] If the Force is with you, \nyou may exhaust a friendly leader and deal \n3 indirect damage to a player.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.hasForce(p) || !g.leaderReady(p)) return
+        // The AI: when its leader has nothing better this turn, at the opponent
+        if (!g.may(p, 'Ki-Adi Mundi: exhaust your leader to deal 3 indirect damage to a player?', { yes: 'Exhaust it', no: 'Skip', ai: true, source: self.def.id })) return
+        g.exhaustLeader(p)
+        const foe = g.other(p)
+        const pick = g.option(p, 'Ki-Adi Mundi: deal 3 indirect damage to which player?', [g.player(foe).name, g.player(p).name], { ai: 0, source: self.def.id })
+        g.indirect(pick === 0 ? foe : p, 3, self)
+      },
+    },
+  },
+  {
+    card: '12/f9a10514-0a57-4660-98f9-05b17c2e8aba',
+    name: 'Kanan Jarrus',
+    subtitle: 'Nothing Left to Fear',
+    text: '[sentinel]\n\nDuring the action phase, this unit isn’t defeated by having no remaining HP. ',
+    front: { survivesNoHp: true },
+  },
+  {
+    card: '12/096c467f-8ec8-42fa-8c49-ea56b472b9f2',
+    name: 'Ahsoka Tano',
+    subtitle: 'Clone Commander',
+    text: '<[Coordinate] -- [Sentinel]>\n[Shielded]\nFriendly [{CLONE}] and [{REPUBLIC}] units get [+0/+2].',
+    front: {
+      gives: (g, self, unit) => {
+        if (g.controller(unit) !== self.controller) return undefined
+        const grant: { keywords?: { sentinel: true }; hp?: number } = {}
+        if (unit.id === self.id && coordinated(g, self.controller)) grant.keywords = { sentinel: true }
+        if (g.hasTrait(unit, 'Clone') || isRepublic(g, unit)) grant.hp = 2
+        return grant.keywords || grant.hp ? grant : undefined
+      },
+    },
+  },
+  {
+    card: '12/55ac04b2-4127-4290-8cde-9819fc499bce',
+    name: "Obi-Wan's Lightsaber",
+    subtitle: 'MUch more civilized',
+    text: '[When Played:] If attached unit is Obi-Wan Kenobi or Ben Kenobi, you may inherit [{JEDI}] or [{REPUBLIC}]. If you do, resource the top 2 cards of your deck. ',
+    front: {
+      whenPlayed: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host || !['Obi-Wan Kenobi', 'Ben Kenobi'].includes(g.def(host).name)) return
+        if (!inheritEither(g, self, ['Jedi', 'Republic'], "Obi-Wan's Lightsaber: you may inherit Jedi or Republic (purge one from your discard pile) to resource the top 2 cards of your deck", true)) return
+        g.resourceFromDeck(self.controller)
+        g.resourceFromDeck(self.controller)
+      },
+    },
+  },
+  {
+    card: DELTA_SQUAD,
+    name: 'Delta Squad',
+    subtitle: 'Elite Commandos',
+    text: '[sentinel]\n[When Defeated:] For this phase, you may play this unit from your discard pile for free. If you do, give Weakness tokens to it equal to the number of Weakness tokens on it when it was defeated plus 2.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        if (!g.player(p).discard.some((c) => c.id === self.id)) return
+        const weakness = (self.defeatedWith ?? []).filter((d) => g.def({ def: d }).name === 'Weakness').length
+        // Not when its Weakness tokens would defeat it as it comes back: that play does nothing,
+        // and offered again it would never end (each a -1/-1)
+        if (weakness + 2 >= self.def.hp) return
+        g.freeFromDiscardThisPhase(p, [self.id])
+        g.state.weaknessOnReplay = [...(g.state.weaknessOnReplay ?? []), { player: p, id: self.id, count: weakness + 2 }]
+      },
+      // Played again from the discard pile this phase: its Weakness tokens
+      whenPlayed: (g, self) => {
+        const due = g.state.weaknessOnReplay?.find((w) => w.player === self.controller && w.id === self.id)
+        if (!due) return
+        g.state.weaknessOnReplay = g.state.weaknessOnReplay!.filter((w) => w !== due)
+        if (g.unit(self.id)) g.giveToken(self.id, 'Weakness', due.count)
+      },
+    },
+  },
+  {
+    card: '12/33097f94-98b4-4dfd-b318-c787f20ca75a',
+    name: 'Obi-Wan Kenobi',
+    subtitle: 'I will train the boy',
+    text: '<[When Played:] If you control a unit named Qui-Gon Jinn, give this unit [Sentinel] for the phase. >\n',
+    pilotText: '[#Padawan] [[4 Command Heroism]] {(Attach this unit as an upgrade to a friendly force unit. If this upgrade would be defeated, you may pay} [2] {and play this card as a unit for free.)}',
+    front: {
+      whenPlayed: (g, self) => {
+        if (!g.unit(self.id)) return
+        if (g.units((u) => g.controller(u) === self.controller && g.def(u).name === 'Qui-Gon Jinn').length) g.grant(self.id, { sentinel: true }, 'phase')
+      },
+    },
+    pilot: {
+      // Its unit defeated, the upgrade goes with it: paid 2, it comes back as a unit
+      attachedWhenDefeated: (g, self) => {
+        const p = self.controller
+        if (!g.player(p).discard.some((c) => c.id === self.id) || !g.canPay(p, 2)) return
+        if (!g.may(p, 'Obi-Wan Kenobi (Padawan): pay 2 to play him as a unit for free?', { yes: 'Pay 2', no: 'Let him go', ai: true, source: self.def.id })) return
+        g.pay(p, 2)
+        g.playCard(p, self.id, { free: true })
+      },
+    },
+  },
+  {
+    card: '12/dd8b0b99-b641-41bb-9f08-b57d4ddb56e1',
+    name: 'Qui-Gon Jinn',
+    subtitle: 'Grounded in the Force',
+    text: '[Action [[Arrow]]:] You may exhaust an enemy unit, and give an Advantage token to a friendly unit. ',
+    front: {
+      actions: [
+        {
+          label: 'exhaust an enemy unit, an Advantage token to a friendly unit',
+          exhaust: true,
+          run: (g, self) => {
+            const p = self.controller
+            const ready = enemyUnits(g, self).filter((u) => !u.exhausted)
+            const foe = g.chooseOne(p, 'Qui-Gon Jinn: you may exhaust an enemy unit', ready.map((u) => u.id), { optional: true, ai: strongest(g, ready) ?? 'none', source: self.def.id })
+            if (foe) g.exhaust(foe)
+            const mine = friendlyUnits(g, self)
+            const readyMine = mine.filter((u) => !u.exhausted)
+            const pick = g.chooseOne(p, 'Qui-Gon Jinn: give an Advantage token to a friendly unit', mine.map((u) => u.id), { ai: strongest(g, readyMine) ?? strongest(g, mine) ?? 'help', source: self.def.id })
+            if (pick) g.giveToken(pick, 'Advantage')
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: '12/66887add-dc39-4284-ae34-117d88d2daf2',
+    name: 'Commander Cody',
+    subtitle: "i think you'll be needing this",
+    text: "\n[When Played:] You may return a [{WEAPON}] card from your discard pile or resources to your hand. If the returned card is named Obi-Wan's Lightsaber, you may play it for free on an exhausted friendly [{FORCE}] unit. \n",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const pl = g.player(p)
+        const weapon = (c: { def: string }) => g.def(c).traits.includes('Weapon')
+        const ids = [...pl.discard.filter(weapon).map((c) => c.id), ...pl.resources.filter((r) => weapon(r.card)).map((r) => r.card.id)]
+        if (!ids.length) return
+        // The AI: Obi-Wan's Lightsaber first, from the discard pile (a resource kept)
+        const saber = ids.find((id) => g.def(g.card(id)!).name === "Obi-Wan's Lightsaber")
+        const pick = g.chooseOne(p, 'Commander Cody: you may return a Weapon card from your discard pile or resources to your hand', ids, { optional: true, ai: saber ?? ids.find((id) => pl.discard.some((c) => c.id === id)) ?? 'none', source: self.def.id })
+        if (!pick) return
+        const slot = pl.resources.find((r) => r.card.id === pick)
+        if (slot) {
+          pl.resources = pl.resources.filter((r) => r !== slot)
+          pl.hand.push(slot.card)
+          g.log(`${pl.name} returns ${g.def(slot.card).name} from their resources to their hand`, p)
+        } else g.fromDiscard(p, pick)
+        if (g.def(g.card(pick)!).name !== "Obi-Wan's Lightsaber") return
+        const onto = friendlyUnits(g, self).filter((u) => u.exhausted && g.hasTrait(u, 'Force')).map((u) => u.id)
+        if (onto.length) g.mayPlay(p, pick, "Commander Cody: play Obi-Wan's Lightsaber for free on an exhausted friendly Force unit?", { free: true, onto, source: self.def.id } as never)
+      },
+    },
+  },
+  {
+    card: '12/a2ce4028-9f3e-45c7-8324-23d961b9d23e',
+    name: 'Commander Bly',
+    subtitle: 'Forced to betray',
+    text: '[restore 2]\n\n[When Played:] Defeat a friendly non-leader\n[{FORCE}] unit, then you may resource it from your discard pile and ready it. ',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const force = friendlyUnits(g, self).filter((u) => !g.isLeader(u) && g.hasTrait(u, 'Force'))
+        if (!force.length) return
+        // The AI: the cheapest, the least worth on the board
+        const cheapest = [...force].sort((a, b) => g.cost(a) - g.cost(b))[0]
+        const pick = g.chooseOne(p, 'Commander Bly: defeat a friendly non-leader Force unit', force.map((u) => u.id), { ai: cheapest.id, firm: true, source: self.def.id })
+        if (!pick) return
+        const card = g.unit(pick)
+        const tokenUnit = card ? g.def(card).token : false
+        g.defeat(pick, self)
+        if (tokenUnit || !g.player(p).discard.some((c) => c.id === pick)) return
+        if (!g.may(p, 'Commander Bly: resource it from your discard pile and ready it?', { yes: 'Resource it', no: 'Leave it', ai: true, source: self.def.id })) return
+        g.resourceFromDiscard(p, pick)
+        const slot = g.player(p).resources.find((r) => r.card.id === pick)
+        if (slot) slot.exhausted = false
+      },
+    },
+  },
+  {
+    card: '12/4f9a5796-7d2b-4905-8b71-fba1d92f4ce0',
+    name: 'Obi-Wan Kenobi',
+    subtitle: 'Hello There!',
+    text: '[sentinel]\n[When Played:] You may choose one:\n- Give a Weakness token to this unit. If you do, defeat an enemy non-leader unit with [Saboteur]. \n- Inherit [{JEDI}] or [{FORCE}]. If you do, play a [{LIGHTSABER}] \n     upgrade from your hand, discard pile, or resources onto \n     this unit. It costs [3] less.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.unit(self.id)) return
+        const saboteurs = enemyUnits(g, self).filter((u) => !g.isLeader(u) && !!g.keywords(u).saboteur)
+        const pl = g.player(p)
+        const saber = (c: { def: string }) => g.def(c).type === 'upgrade' && g.def(c).traits.includes('Lightsaber')
+        const sabers = [...pl.hand.filter(saber), ...pl.discard.filter(saber), ...pl.resources.filter((r) => saber(r.card)).map((r) => r.card)]
+        const canInherit = pl.discard.some((c) => ['Jedi', 'Force'].some((t) => g.def(c).traits.includes(t)))
+        const options = ['Weakness token, defeat a Saboteur unit', 'Inherit, play a Lightsaber upgrade on him', 'Neither']
+        const ai = saboteurs.length ? 0 : sabers.length && canInherit ? 1 : 2
+        const pick = g.option(p, 'Obi-Wan Kenobi: you may choose one', options, { ai, source: self.def.id })
+        if (pick === 0) {
+          g.giveToken(self.id, 'Weakness')
+          const target = g.chooseOne(p, 'Obi-Wan Kenobi: defeat an enemy non-leader unit with Saboteur', saboteurs.map((u) => u.id), { ai: strongest(g, saboteurs) ?? 'harm', source: self.def.id })
+          if (target) g.defeat(target, self)
+        } else if (pick === 1) {
+          if (!inheritEither(g, self, ['Jedi', 'Force'], 'Obi-Wan Kenobi: inherit Jedi or Force (purge one from your discard pile)', true)) return
+          const ids = sabers.map((c) => c.id).filter((id) => g.canPlay(p, id, { discount: 3, onto: [self.id] } as never))
+          if (!ids.length) return
+          const card = g.chooseOne(p, 'Obi-Wan Kenobi: play a Lightsaber upgrade onto him; it costs 3 less', ids, { optional: true, ai: ids[0], source: self.def.id })
+          if (card) g.playCard(p, card, { discount: 3, onto: [self.id] } as never)
+        }
+      },
+    },
+  },
+  {
+    card: '12/096d5438-886e-4ec1-b2b4-fafa1a563e39',
+    name: 'Temple Library',
+    text: '[Action]: Inherit [{JEDI}] or [{FORCE}]. If you do, the Force is with you.',
+    front: {
+      actions: [
+        {
+          label: 'inherit Jedi or Force: the Force is with you',
+          can: (g, self) => !g.hasForce(self.controller) && g.player(self.controller).discard.some((c) => ['Jedi', 'Force'].some((t) => g.def(c).traits.includes(t))),
+          run: (g, self) => {
+            if (inheritEither(g, self, ['Jedi', 'Force'], 'Temple Library: inherit Jedi or Force (purge one from your discard pile)', true)) g.forceIsWith(self.controller)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: '12/1e6e8f6c-5375-4c2f-8d60-92231ea60e37',
+    name: 'Atollon Command Center',
+    text: '[Coordinate] -- Friendly units gain [Shielded].',
+    front: {
+      gives: (g, self, unit) => (g.controller(unit) === self.controller && coordinated(g, self.controller) ? { keywords: { shielded: true } } : undefined),
+    },
   },
 ]

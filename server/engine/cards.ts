@@ -92,9 +92,13 @@ const pilotingLine = /^\[Piloting\]\s*\[\[(\d+)[^\]]*\]\]$/i
 // (Luke Skywalker, Hero of Yavin's goes on: "If it's a Fighter, it gains: …")
 const makesLeaderLine = /^Attached unit is a leader unit\.(?: If it's a .*)?$/i
 const cannotPilotLine = /^Can only be played as a unit\.$/i
+// A community keyword: "[#Padawan] [[4 Command Heroism]] {(Attach this unit as an upgrade to a
+// friendly force unit. ...)}": Piloting onto a friendly Force unit
+const padawanLine = /^\[#?Padawan\]\s*\[\[(\d+)[^\]]*\]\](?:\s.*)?$/i
+export const isPadawan = (pilotText = '') => pilotText.split('\n').some((line) => padawanLine.test(unboxed(line)))
 export function pilotingCost(pilotText = '') {
   for (const line of pilotText.split('\n')) {
-    const found = unboxed(line).match(pilotingLine)
+    const found = unboxed(line).match(pilotingLine) ?? unboxed(line).match(padawanLine)
     if (found) return Number(found[1])
   }
   return undefined
@@ -170,10 +174,17 @@ const num = (value: unknown) => {
 export function cardDef(card: SavedCard): CardDef | undefined {
   const front = frameFacts(card.frameId)
   if (!front.type) return undefined
-  const traits = (card.trait ?? '')
-    .split(',')
-    .map((t) => t.trim())
-    .filter(Boolean)
+  // A trait typed in lowercase ("republic", a community card's) is capitalised as the printed
+  // cards' are ("Republic"), so the cards that look for that trait find it; others kept as typed
+  const traits = [
+    ...new Set(
+      (card.trait ?? '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((t) => (t === t.toLowerCase() ? t.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()) : t)),
+    ),
+  ]
   const def: CardDef = {
     id: card.id,
     name: card.name,
@@ -199,6 +210,7 @@ export function cardDef(card: SavedCard): CardDef | undefined {
     def.upgrade = { power: num(card.upgradePower), hp: num(card.upgradeHp) }
     const piloting = pilotingCost(card.pilotText)
     if (piloting !== undefined) def.piloting = piloting
+    if (isPadawan(card.pilotText)) def.pilotsOnto = 'Force'
   }
   // A pilot, or a pilot leader: what its Piloting box does attached
   const pilot = card.frameId.startsWith('pilot-') || /^leader-.*-pilot$/.test(card.frameId)
