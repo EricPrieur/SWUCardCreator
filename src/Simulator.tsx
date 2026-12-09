@@ -213,7 +213,8 @@ export async function loadCommunitySet(pool: 'community' | 'SWU' = 'community'):
     const id = `community:${card.key}`
     const d = cardDef({ ...card.data, id })
     if (!d) continue
-    setOf[id] = setOf[id + BACK_SIDE] = pool === 'community' ? communitySetName(card) : COMMUNITY_SET
+    // Each maker's set its own in both Simulators, behind the one Community pill
+    setOf[id] = setOf[id + BACK_SIDE] = communitySetName(card)
     const back = setBacks.get(`${card.key.split('/')[0]}:${setCode(card.entry.set)}`)
     if (back) backOf[id] = backOf[id + BACK_SIDE] = back
     set.defs.push({ ...d, community: card.key })
@@ -382,11 +383,15 @@ function rememberedSetsOff(pool: SimPool): string[] {
     return otherSets(pool)
   }
 }
+// A community set: any but DUNE and SWU
+const isCommunityName = (name: string) => name !== SET && name !== SWU_SET && name !== COMMUNITY_SET
+// A set is played unless off, or a community set with the Community pill off (COMMUNITY_SET in the list)
+const setPlayed = (name: string, off: string[]) => !off.includes(name) && !(isCommunityName(name) && off.includes(COMMUNITY_SET))
 // The cards of the sets played, and the decks that keep to them
 function keepToSets(set: SetCards, decks: SavedDeck[], off: string[]) {
   const setOf = set.setOf
   if (!setOf || !off.length) return { set, decks }
-  const played = (id: string) => !off.includes(setOf[id] ?? SET)
+  const played = (id: string) => setPlayed(setOf[id] ?? SET, off)
   return {
     set: { ...set, defs: set.defs.filter((d) => played(d.id)) },
     decks: decks.filter((deck) => [deck.leader, deck.base, ...deck.cards.map((c) => c.id)].every((id) => !id || played(id))),
@@ -978,25 +983,73 @@ export function Simulator(props: { drawCard?: (card: Card) => Promise<string>; p
   )
 }
 
-// The Community Simulator's sets, each ticked to be played; at least one stays ticked
-// Each set's colour, as the Deck Builders' set lists have it (the user, 2026-12-09): DUNE's gold,
-// SWU's blue, the community's teal
+// The sets played: a pill each for DUNE and SWU, and one Community pill (the user, 2026-12-09) that
+// opens on its makers' sets, all of them or some; at least one set stays played
+// Each set's colour, as the Deck Builders' set lists have it: DUNE's gold, SWU's blue, the community's teal
 const toneOfSet = (name: string) => (name === SET ? 'dune' : name === SWU_SET ? 'swu' : 'community')
 function SetChoice(props: { names: string[]; off: string[]; onToggle: (name: string) => void }) {
   const { names, off } = props
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (event: MouseEvent) => !box.current?.contains(event.target as Node) && setOpen(false)
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [open])
+  const community = names.filter(isCommunityName)
+  const played = (list: string[]) => names.filter((name) => setPlayed(name, list)).length
+  // A toggle that would leave no set played is not offered
+  const allowed = (name: string) => {
+    const next = off.includes(name) ? off.filter((s) => s !== name) : [...off, name]
+    return played(next) > 0
+  }
+  const groupOn = !off.includes(COMMUNITY_SET)
+  const communityPlayed = community.filter((name) => setPlayed(name, off)).length
   return (
     <div className="sim-sets" role="group" aria-label="Sets played">
       <span className="sim-sets-label">Sets</span>
-      {names.map((name) => {
-        const on = !off.includes(name)
-        const last = on && names.filter((n) => !off.includes(n)).length === 1
-        return (
-          <label key={name} className={`sim-toggle set-tone-${toneOfSet(name)}`} title={last ? 'At least one set is played' : undefined}>
-            <input type="checkbox" checked={on} disabled={last} onChange={() => props.onToggle(name)} />
+      {names
+        .filter((name) => !isCommunityName(name))
+        .map((name) => (
+          <label key={name} className={`sim-toggle set-tone-${toneOfSet(name)}`} title={allowed(name) ? undefined : 'At least one set is played'}>
+            <input type="checkbox" checked={!off.includes(name)} disabled={!allowed(name)} onChange={() => props.onToggle(name)} />
             {name}
           </label>
-        )
-      })}
+        ))}
+      {/* Shown with none playable yet, so it is found (the user, 2026-12-09) */}
+      {community.length === 0 && (
+        <span className="sim-toggle set-tone-community sim-toggle-none" title="No community card is playable yet: one shows here once an admin supports it">
+          {COMMUNITY_SET}
+        </span>
+      )}
+      {community.length > 0 && (
+        <div className="sim-set-group" ref={box}>
+          <button
+            type="button"
+            className={`sim-toggle set-tone-community${communityPlayed ? ' sim-toggle-on' : ''}`}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {COMMUNITY_SET}
+            {communityPlayed > 0 && communityPlayed < community.length && ` ${communityPlayed}/${community.length}`} ▾
+          </button>
+          {open && (
+            <div className="sim-set-menu">
+              <label className="sim-set-option sim-set-all" title={allowed(COMMUNITY_SET) ? undefined : 'At least one set is played'}>
+                <input type="checkbox" checked={groupOn} disabled={!allowed(COMMUNITY_SET)} onChange={() => props.onToggle(COMMUNITY_SET)} />
+                All community sets
+              </label>
+              {community.map((name) => (
+                <label key={name} className={`sim-set-option${groupOn ? '' : ' sim-set-muted'}`}>
+                  <input type="checkbox" checked={!off.includes(name)} disabled={!groupOn || !allowed(name)} onChange={() => props.onToggle(name)} />
+                  {name}
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
