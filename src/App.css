@@ -959,6 +959,21 @@ input.picker-button::placeholder {
   margin: 0;
 }
 
+/* A colour picked twice: its second icon stacked on the first, a little to the side */
+.aspect-stack {
+  display: inline-flex;
+}
+
+.aspect-stack img + img {
+  margin-left: -0.75rem;
+}
+
+/* Only these aspects (a double click): ringed, as the default version is elsewhere */
+.chip.aspect-chip.aspect-exact {
+  outline: 2px solid var(--spice);
+  outline-offset: 2px;
+}
+
 .aspect-chip:not([aria-pressed='true']) img,
 .aspect-chip:not([aria-pressed='true']) .aspect-none {
   opacity: 0.55;

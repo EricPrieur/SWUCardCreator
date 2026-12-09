@@ -1220,7 +1220,11 @@ function useCardFilters<T>(
   }, [kindsKey])
   // Makers ticked, in the Community's cards
   const [creators, setCreators] = useRemembered<string[]>(`${name}.creators`, [])
+  // The aspects picked, a colour twice for a card with it twice (two Vigilance icons)
   const [picked, setPicked] = useRemembered<Aspect[]>(`${name}.aspects`, [])
+  // Exactly those (a double click, ringed): the cards with these aspects and no other, a single
+  // Vigilance card and not a Vigilance Heroism one (the user, 2026-12-08)
+  const [exactAspects, setExactAspects] = useRemembered(`${name}.exactAspects`, false)
   // Only the cards with no aspect at all; picking an aspect turns it off, and the other way round
   const [neutral, setNeutral] = useRemembered(`${name}.neutral`, false)
   const [arenas, setArenas] = useRemembered<Arena[]>(`${name}.arenas`, [])
@@ -1309,7 +1313,8 @@ function useCardFilters<T>(
       (rarityPicks.length === 0 || rarityPicks.includes(facts.rarity || NO_RARITY)) &&
       (!neutral || facts.aspects.length === 0) &&
       (!onlyNoImage || !noImage || noImage(item)) &&
-      picked.every((aspect) => facts.aspects.includes(aspect)),
+      picked.every((aspect) => countOf(facts.aspects, aspect) >= countOf(picked, aspect)) &&
+      (!exactAspects || facts.aspects.length === picked.length),
   )
   const typeOrder = typeFilters.map(({ value }) => value)
   const setDatesOf = setDates(found.map(({ facts }) => facts))
@@ -1389,22 +1394,46 @@ function useCardFilters<T>(
         {arenaOptions.length > 0 && <CheckDropdown label="Arena" options={arenaOptions} selected={arenas} onChange={setArenas} />}
       </div>
       <div className="filter-group">
-        {aspects.map((aspect) => (
-          <button
-            className="chip aspect-chip"
-            type="button"
-            key={aspect}
-            title={aspect}
-            aria-label={aspect}
-            aria-pressed={picked.includes(aspect)}
-            onClick={() => {
-              setPicked(picked.includes(aspect) ? picked.filter((other) => other !== aspect) : [...picked, aspect])
-              setNeutral(false)
-            }}
-          >
-            <img src={aspectIcon(aspect)} alt="" />
-          </button>
-        ))}
+        {aspects.map((aspect) => {
+          // Click: once, twice (a colour), off. Right click: off. Double click: exactly these
+          // aspects, ringed (the user, 2026-12-08)
+          const count = countOf(picked, aspect)
+          const most = allegiances.includes(aspect) ? 1 : 2
+          const others = picked.filter((other) => other !== aspect)
+          return (
+            <button
+              className={`chip aspect-chip${exactAspects && count > 0 ? ' aspect-exact' : ''}`}
+              type="button"
+              key={aspect}
+              title={`${aspect}: click to add (twice for two icons), right click to remove, double click for only these aspects`}
+              aria-label={count === 2 ? `${aspect} ×2` : aspect}
+              aria-pressed={count > 0}
+              onClick={(event) => {
+                // A double click's second click: the double click decides
+                if (event.detail > 1) return
+                setPicked(count >= most ? others : [...picked, aspect])
+                if (count >= most && !others.length) setExactAspects(false)
+                setNeutral(false)
+              }}
+              onDoubleClick={() => {
+                const on = !(exactAspects && count > 0)
+                setExactAspects(on)
+                if (on && count === 0) setPicked([...picked, aspect])
+                setNeutral(false)
+              }}
+              onContextMenu={(event) => {
+                event.preventDefault()
+                setPicked(others)
+                if (!others.length) setExactAspects(false)
+              }}
+            >
+              <span className="aspect-stack">
+                <img src={aspectIcon(aspect)} alt="" />
+                {count === 2 && <img src={aspectIcon(aspect)} alt="" />}
+              </span>
+            </button>
+          )
+        })}
         <button
           className="chip aspect-chip"
           type="button"
@@ -1414,6 +1443,7 @@ function useCardFilters<T>(
           onClick={() => {
             setNeutral(!neutral)
             setPicked([])
+            setExactAspects(false)
           }}
         >
           <span className="aspect-none" />
@@ -1475,6 +1505,7 @@ function useCardFilters<T>(
               setRarityPicks([])
               setNeutral(false)
               setPicked([])
+              setExactAspects(false)
               setOnlyNoImage(false)
             }}
           >
