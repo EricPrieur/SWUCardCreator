@@ -1229,6 +1229,8 @@ const HOT_SEAT_KEY = 'dune-unlimited.simulator.hot-seat'
 const KEYBOARD_KEY = 'dune-unlimited.simulator.keyboard'
 // Hot Seat: the AI's move suggested, framed gold, Space playing it (for this browser)
 const SUGGEST_KEY = 'dune-unlimited.simulator.suggest'
+// Against the AI: the same hints for your moves, their own switch, off until turned on (the user, 2026-12-09)
+const SUGGEST_VS_AI_KEY = 'dune-unlimited.simulator.suggest-vs-ai'
 // A game with no AI in it: Hot Seat, one person playing both decks
 const isHotSeat = (record: GameRecord | null | undefined) => !!record && record.players.every((p) => p.kind === 'human')
 function useFlag(key: string, first: boolean) {
@@ -1779,7 +1781,12 @@ function Table(props: {
   const [keys, setKeys] = useState<{ key: string; row: string; at: number; moved?: boolean }>({ key: '', row: '', at: 0 })
   const onKey = useRef<(event: KeyboardEvent) => void>(() => {})
   const [keyboard, setKeyboard] = useFlag(KEYBOARD_KEY, true)
-  const [suggest, setSuggest] = useFlag(SUGGEST_KEY, true)
+  const [suggestHotSeat, setSuggestHotSeat] = useFlag(SUGGEST_KEY, true)
+  const [suggestVsAi, setSuggestVsAi] = useFlag(SUGGEST_VS_AI_KEY, false)
+  // Hints: in Hot Seat (on by default) and against the AI (off by default), never online
+  const hinting = !!game && !online
+  const suggest = hotSeat ? suggestHotSeat : suggestVsAi
+  const setSuggest = hotSeat ? setSuggestHotSeat : setSuggestVsAi
   // The AI's move for the seat waited on (Hot Seat), worked out for this game state
   const [suggestion, setSuggestion] = useState<{ for: GameState; action: Action; why: Weighed[] } | null>(null)
   // A move being flagged: the comment typed
@@ -2056,14 +2063,14 @@ function Table(props: {
 
   // Hot Seat: the AI works out the move it would make for the seat waited on
   useEffect(() => {
-    if (!game || !hotSeat || !suggest || !keyboard || game.phase === 'over' || !view.waitingFor.includes(ME) || suggestion?.for === game) return
+    if (!game || !hinting || !suggest || !keyboard || game.phase === 'over' || !view.waitingFor.includes(ME) || suggestion?.for === game) return
     const timer = setTimeout(() => {
       const why: Weighed[] = []
       const action = chooseAction(game, ME, why)
       if (action) setSuggestion({ for: game, action, why: why.slice(0, 3) })
     }, 60)
     return () => clearTimeout(timer)
-  }, [game, hotSeat, suggest, keyboard])
+  }, [game, hinting, suggest, keyboard])
 
   const look = (image: string | undefined, landscape = false, foil = false) => (event: React.MouseEvent) =>
     image && setHover({ image, landscape, right: event.clientX < window.innerWidth / 2, foil })
@@ -2160,9 +2167,13 @@ function Table(props: {
     buttons = [{ label: 'Confirm', kind: 'go', disabled: !match, onClick: confirm }]
   } else if (asked?.kind === 'option') {
     prompt = askText(asked)
+    // The one lit, that Space picks: the option the card's script names as the sensible one (Lando:
+    // your own deck, the one you know; the user, 2026-12-09), else the last
+    const named = asked.options.findIndex((o) => o.id === asked.ai)
+    const lit = named >= 0 ? named : asked.options.length - 1
     buttons = asked.options.map((o, i) => ({
       label: o.label ?? o.id,
-      kind: i === asked.options.length - 1 ? 'go' : undefined,
+      kind: i === lit ? 'go' : undefined,
       onClick: () => answer([o.id]),
     }))
   } else if (asked) {
@@ -2428,7 +2439,7 @@ function Table(props: {
     }
   }
   const aiPick =
-    hotSeat && suggest && keyboard && mine && !watching && suggestion?.for === game && !mode && !menu && !pileOpen && !picked.length && !placed.length && flagText === null
+    hinting && suggest && keyboard && mine && !watching && suggestion?.for === game && !mode && !menu && !pileOpen && !picked.length && !placed.length && flagText === null
       ? suggestion
       : null
   // What it touches: the cards framed gold
@@ -3410,11 +3421,15 @@ function Table(props: {
           >
             ⌨
           </button>
-          {hotSeat && (
+          {hinting && (
             <button
               type="button"
               className="sim-sound sim-suggest"
-              title={suggest ? "AI suggestions on: the AI's move for each player framed gold, Space plays it. Click to turn them off" : 'AI suggestions off. Click to turn them on'}
+              title={
+                suggest
+                  ? `AI suggestions on: the AI's move for ${hotSeat ? 'each player' : 'you'} framed gold, Space plays it. Click to turn them off`
+                  : `AI suggestions off. Click to turn them on: the AI's move for ${hotSeat ? 'each player' : 'you'} framed gold${keyboard ? '' : ' (with keyboard play on)'}`
+              }
               aria-label={suggest ? 'Turn AI suggestions off' : 'Turn AI suggestions on'}
               aria-pressed={!suggest}
               onClick={() => setSuggest(!suggest)}
@@ -3592,7 +3607,7 @@ function Table(props: {
         <Modal title="Flag this move" onClose={() => setFlagText(null)}>
           <p className="account-note">
             Round {view.round}, {me.name} to {view.phase === 'action' && !view.prompt ? 'act' : 'answer'}.
-            {suggestion && suggestion.for === game && hotSeat ? ` The AI suggests: ${describe(suggestion.action)}.` : ''}
+            {suggestion && suggestion.for === game && hinting && suggest ? ` The AI suggests: ${describe(suggestion.action)}.` : ''}
             {view.log.length ? ` Last: ${view.log[view.log.length - 1].text}.` : ''}
           </p>
           <textarea
@@ -3612,7 +3627,7 @@ function Table(props: {
               type="button"
               disabled={!flagText.trim()}
               onClick={() => {
-                const suggested = suggestion && suggestion.for === game && hotSeat ? { action: suggestion.action, text: describe(suggestion.action) } : undefined
+                const suggested = suggestion && suggestion.for === game && hinting && suggest ? { action: suggestion.action, text: describe(suggestion.action) } : undefined
                 props.onFlag?.(ME, flagText.trim(), suggested)
                 setFlagText(null)
                 setFlagNotice(true)
