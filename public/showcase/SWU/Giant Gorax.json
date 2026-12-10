@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-188",
+  "frameId": "unit-aggression",
+  "name": "Giant Gorax",
+  "trait": "Creature",
+  "text": "[Overwhelm]\n[On Attack/When Defeated:] If you control an [{Endor}] base, each opponent chooses one:\n• You deal 3 damage to a unit or base they control.\n• They discard a card from their hand and defeat a resource they control.",
+  "unique": false,
+  "cost": 7,
+  "power": 7,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "188",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

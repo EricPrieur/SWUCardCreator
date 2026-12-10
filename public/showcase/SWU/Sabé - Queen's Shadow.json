@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-017",
+  "frameId": "leader-cunning-heroism",
+  "name": "Sabé",
+  "subtitle": "Queen's Shadow",
+  "trait": "Naboo",
+  "text": "[When a friendly unit deals combat damage to a base:] You may exhaust this leader. If you do, look at the top 2 cards of the defending player's deck. Discard 1 of those cards.",
+  "backText": "[Raid 1]\n[When this unit deals combat damage to a base:] Look at the defending player's hand. You may discard a card from it. If you do, that player draws a card.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "017",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

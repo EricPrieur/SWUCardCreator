@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-119",
+  "frameId": "unit-command-heroism",
+  "name": "Saw Gerrera",
+  "subtitle": "Shadowlands Insurgent",
+  "trait": "Rebel",
+  "text": "[When an opponent plays an event:] Resource the top card of your deck.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "119",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

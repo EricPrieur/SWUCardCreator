@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-121",
+  "frameId": "unit-command-heroism",
+  "name": "Hijacked AT-ST",
+  "trait": "Rebel, Vehicle, Walker",
+  "text": "[Overwhelm]\n[When Played:] This unit doesn't ready during the next regroup phase.",
+  "unique": false,
+  "cost": 5,
+  "power": 7,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "121",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

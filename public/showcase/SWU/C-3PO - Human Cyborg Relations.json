@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-015",
+  "frameId": "leader-cunning-heroism",
+  "name": "C-3PO",
+  "subtitle": "Human Cyborg Relations",
+  "trait": "Rebel, Droid",
+  "text": "[Action [[1], Arrow]:] If you control an exhausted unit, exhaust a unit.",
+  "backText": "[On Attack:] If you control another exhausted unit, you may exhaust a unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 1,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "015",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

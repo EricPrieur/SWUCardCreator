@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-123",
+  "frameId": "unit-command-heroism",
+  "name": "King Grakchawwaa",
+  "subtitle": "King of Kashyyyk",
+  "trait": "Wookiee, Official",
+  "text": "[When Played:] For each other friendly [{Wookiee}] unit, resource the top card of your deck. Ready each card resourced this way.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "123",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

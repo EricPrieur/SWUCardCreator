@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-007",
+  "frameId": "leader-command-villainy",
+  "name": "Dryden Vos",
+  "subtitle": "I Never Ask Twice",
+  "trait": "Underworld",
+  "text": "[Action [Arrow, discard a card that costs 6 or more from your hand]:] Play a unit that costs 5 or less from your hand. It gains [Ambush] for this phase.",
+  "backText": "[Overwhelm]\n[Action [discard a card from your hand]:] Play a unit from your hand. It gains [Ambush] for this phase.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "SEC",
+  "number": "007",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

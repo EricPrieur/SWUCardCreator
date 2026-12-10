@@ -367,6 +367,9 @@ function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
   if (chosen.type === 'initiative') return undefined
   const nudge = orderNudge
   const deadline = performance.now() + BUDGET * FLIP_BUDGET
+  // deep4 (default since 2026-12-10; AI_OFF=deep4): four of its own moves in its lines, not three
+  // (+2.3 over 300 paired games; twice the time to think added nothing, at either depth)
+  const depth = FLIP_DEPTH + (onFor(state, p, 'deep4') ? 1 : 0)
   const foe: PlayerId = p === 0 ? 1 : 0
   const actions = legalActions(state, p)
   const ownTurn = (s: GameState) => s.phase === 'action' && !s.prompt && !s.players[p].passedForPhase
@@ -404,7 +407,7 @@ function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
   const line = (m: Action) => {
     if (m.type === 'pass' || m.type === 'initiative') return evaluate(reply({ ...state, active: foe }), p)
     const after = outcome(state, p, m, p, false)
-    return after ? reach(reply(after), FLIP_DEPTH - 1) + timing(state, p, m, actions) + nudge(m) : -Infinity
+    return after ? reach(reply(after), depth - 1) + timing(state, p, m, actions) + nudge(m) : -Infinity
   }
   const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
   // A move that wins stands
@@ -549,7 +552,7 @@ const ON_FOR = (globalThis as { process?: { env: Record<string, string | undefin
 let orderNudge: (move: Action) => number = () => 0
 // What the AI does by default, each switched off by AI_OFF (an AI_ON trial of it is then for one
 // deck only with AI_ON_FOR); AI_ON trials are off unless named
-const DEFAULT_ON = new Set(['deep3', 'override'])
+const DEFAULT_ON = new Set(['deep3', 'override', 'deep4'])
 // AI_OFF_FOR=<deck name>: a default switched off by AI_OFF for that deck only (Lando Yellow without
 // deep3, against the field with it)
 const OFF_FOR = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_OFF_FOR

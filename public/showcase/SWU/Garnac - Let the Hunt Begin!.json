@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-104",
+  "frameId": "unit-command-villainy",
+  "name": "Garnac",
+  "subtitle": "Let the Hunt Begin!",
+  "trait": "Underworld",
+  "text": "While an opponent controls a [{Unique}] unit, this unit gains [Hidden].\n[When Attack Ends:] You may attack with another unit.",
+  "unique": true,
+  "cost": 1,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "104",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

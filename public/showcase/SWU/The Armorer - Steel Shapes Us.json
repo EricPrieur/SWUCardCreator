@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-001",
+  "frameId": "leader-command-vigilance",
+  "name": "The Armorer",
+  "subtitle": "Steel Shapes Us",
+  "trait": "Mandalorian",
+  "text": "[Action [Arrow]:] Play an upgrade from your resources on a unit that entered play this phase. If you do, resource the top card of your deck.",
+  "backText": "[When Attack Ends:] You may play an upgrade from your resources on a friendly unit. If you do, resource the top card of your deck.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "001",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

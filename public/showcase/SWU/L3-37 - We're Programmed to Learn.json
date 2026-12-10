@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-215",
+  "frameId": "unit-cunning-heroism",
+  "name": "L3-37",
+  "subtitle": "We're Programmed to Learn",
+  "trait": "Underworld, Droid",
+  "text": "[When you play an event that costs 3 or less:] You may play it again from your discard pile for free. Use this ability only once each phase.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "215",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

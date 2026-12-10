@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-016",
+  "frameId": "leader-cunning-villainy",
+  "name": "Shin Hati",
+  "subtitle": "Eager Adversary",
+  "trait": "Force",
+  "text": "[When a friendly unit's attack ends:] You may exhaust this leader. If you do, exhaust a unit that costs less than the amount of combat damage dealt to a base this attack.",
+  "backText": "[When a friendly unit's attack ends:] You may exhaust a unit that costs less than the amount of combat damage dealt to a base this attack. Use this ability only once each round.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "016",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

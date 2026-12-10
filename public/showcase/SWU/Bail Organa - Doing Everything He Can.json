@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-008",
+  "frameId": "leader-command-heroism",
+  "name": "Bail Organa",
+  "subtitle": "Doing Everything He Can",
+  "trait": "Republic, Official",
+  "text": "[Action [[1], Arrow]:] If a friendly unit was defeated this phase, return a friendly resource to its owner's hand. If you do, put the top card of your deck into play as a resource.",
+  "backText": "[When you play a card from your resources:] Heal 1 damage from your base.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 3,
+  "setCode": "SEC",
+  "number": "008",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

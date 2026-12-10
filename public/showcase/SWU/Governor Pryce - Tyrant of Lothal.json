@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-011",
+  "frameId": "leader-aggression-villainy",
+  "name": "Governor Pryce",
+  "subtitle": "Tyrant of Lothal",
+  "trait": "Imperial, Official",
+  "text": "[Action [[1], Arrow]:] Ready a token unit.",
+  "backText": "This unit gets [+1/+0] for each ready friendly token unit.\n[On Attack:] Create a Spy token.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "011",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

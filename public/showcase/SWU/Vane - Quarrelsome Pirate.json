@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-012",
+  "frameId": "leader-aggression-villainy",
+  "name": "Vane",
+  "subtitle": "Quarrelsome Pirate",
+  "trait": "Underworld",
+  "text": "[Action [Arrow, defeat a friendly upgrade]:] Deal 2 damage to a base.",
+  "backText": "[On Attack:] You may defeat a friendly upgrade. If you do, deal 2 damage to the defending unit or a base.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "012",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

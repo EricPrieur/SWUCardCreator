@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-099",
+  "frameId": "event-vigilance",
+  "name": "Always a Bigger Fish",
+  "trait": "Innate",
+  "text": "Defeat a friendly [{Creature}] unit. If you do, play a [{Creature}] unit that costs up to 3 more than the defeated unit from your hand for free.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "099",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

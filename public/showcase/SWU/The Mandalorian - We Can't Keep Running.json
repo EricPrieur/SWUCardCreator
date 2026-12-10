@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-014",
+  "frameId": "leader-aggression-heroism",
+  "name": "The Mandalorian",
+  "subtitle": "We Can't Keep Running",
+  "trait": "Mandalorian",
+  "text": "[When you take the initiative:] You may pay [1]. If you do, draw a card.",
+  "backText": "[Support]\n[On Attack:] If you have the initiative, you may draw a card.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "014",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

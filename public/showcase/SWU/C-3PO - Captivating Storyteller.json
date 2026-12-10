@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-255",
+  "frameId": "unit-heroism",
+  "name": "C-3PO",
+  "subtitle": "Captivating Storyteller",
+  "trait": "Rebel, Droid",
+  "text": "[When Played:] You may give an [{Ewok}] unit +2/+2 for this phase. You may give a [{Rebel}] unit +2/+2 for this phase.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "255",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

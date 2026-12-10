@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-010",
+  "frameId": "leader-command-heroism",
+  "name": "Bo-Katan Kryze",
+  "subtitle": "Reclaiming Mandalore",
+  "trait": "Mandalorian",
+  "text": "[Action [[2], Arrow]:] If you control a unit in each arena, create a Mandalorian token.",
+  "backText": "Other friendly [{Mandalorian}] units gets +1/+0.\n[On Attack:] If you control a unit in each arena, create a Mandalorian token.",
+  "unique": true,
+  "cost": 10,
+  "power": 4,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "010",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

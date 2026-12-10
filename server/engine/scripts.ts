@@ -141,6 +141,15 @@ export type Abilities = {
   afterAttack?: Ability
   // "[When you use the Force:]" (Yoda, My Ally is the Force)
   whenYouUseForce?: Ability
+  // "[When you take the initiative:]" (The Mandalorian, We Can't Keep Running)
+  whenYouTakeInitiative?: Ability
+  // "Friendly units that are rescued enter play ready." (DJ, Need a Lift?)
+  rescuedReady?: boolean
+  // Isn't defeated by having no remaining HP and can't be defeated by enemy card abilities while
+  // this holds (Cassian Andor, Climb!)
+  guardedIf?: (g: Game, self: Self) => boolean
+  // In play (a leader too): ignore the aspect penalties of these cards you play (Mon Mothma)
+  leaderWaives?: (card: CardDef) => boolean
   // "When non-combat damage is dealt to a friendly unit or base:" (Cham Syndulla): self.other is
   // the unit, or base0 / base1
   whenFriendlyNonCombat?: Ability
@@ -263,6 +272,12 @@ export type Abilities = {
   replacesBaseAttacker?: { fits: (g: Game, p: PlayerId, attacker: UnitState) => boolean; cost: number }
   // When another friendly unit enters play (played, created, deployed, rescued); self.other is it
   whenFriendlyEnters?: Ability
+  // When an enemy unit enters play (Trap Field's "a non-leader ground unit"); self.other is it
+  whenEnemyEnters?: Ability
+  // When an opponent draws 1 or more cards during the action phase (Crosshair); self.dealt how many
+  whenOpponentDraws?: Ability
+  // While in play: bases can't be healed (General Grievous, Scourge of Dathomir)
+  basesCantHeal?: boolean
   // When a friendly unit deals damage to an enemy base, in combat or by its ability; self.other
   // is that unit, self.dealt how much
   whenFriendlyDamagesBase?: Ability

@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-002",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Jabba the Hutt",
+  "subtitle": "Wonderful Human Being",
+  "trait": "Underworld, Hutt",
+  "text": "[Action [[1], Arrow]:] A friendly damaged unit deals 1 damage to an enemy unit. If the friendly unit has 3 or more damage on it, it deals 2 damage instead.",
+  "backText": "[When another friendly unit is dealt damage and survives:] You may have that unit deal that much damage to an enemy unit. Use this ability only once each round.",
+  "unique": true,
+  "cost": 5,
+  "power": 2,
+  "hp": 8,
+  "setCode": "SEC",
+  "number": "002",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

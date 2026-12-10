@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-014",
+  "frameId": "leader-cunning-villainy",
+  "name": "Sly Moore",
+  "subtitle": "Cipher in the Dark",
+  "trait": "Force, Imperial, Official",
+  "text": "[Action [[1], Arrow]:] If there are 4 or more exhausted units in play, create a Spy token.",
+  "backText": "[On Attack:] You may deal 2 damage to an exhausted unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "014",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

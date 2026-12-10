@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-011",
+  "frameId": "leader-aggression-villainy",
+  "name": "Cad Bane",
+  "subtitle": "Still Faster than You",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Action [Arrow]:] Deal 1 damage to a unit with 2 or more remaining HP.",
+  "backText": "[Overwhelm]\n[On Attack:] You may deal 1 damage to a unit with 2 or more remaining HP.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "011",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-10"
+}

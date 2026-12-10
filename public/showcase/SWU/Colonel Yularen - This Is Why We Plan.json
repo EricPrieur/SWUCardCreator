@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-006",
+  "frameId": "leader-command-villainy",
+  "name": "Colonel Yularen",
+  "subtitle": "This Is Why We Plan",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow]:] Attack with a unit. Then, you may attack with another unit that costs less than it.",
+  "backText": "[When this unit completes an attack:] You may attack with another unit that costs 4 or less.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "006",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

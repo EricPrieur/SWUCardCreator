@@ -1,0 +1,24 @@
+{
+  "id": "swu-HMW-206",
+  "frameId": "upgrade-cunning-villainy",
+  "name": "The Tarkin Doctrine",
+  "subtitle": "Protect and Punish",
+  "trait": "Law",
+  "text": "[Fortify]\nAttached base gains: \"[When you play a [{Fortification}] upgrade:] Exhaust an enemy unit.\"\n[When Played:] If you control Grand Moff Tarkin, give an enemy unit -3/-0 for this phase.",
+  "unique": true,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "206",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

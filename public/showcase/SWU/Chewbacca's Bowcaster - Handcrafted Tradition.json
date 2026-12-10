@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-127",
+  "frameId": "upgrade-command-heroism",
+  "name": "Chewbacca's Bowcaster",
+  "subtitle": "Handcrafted Tradition",
+  "trait": "Item, Weapon",
+  "text": "Attach to a non-[{Vehicle}] unit.\n[When Played:] if attached unit is Chewbacca, resource the top card of your deck.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "127",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

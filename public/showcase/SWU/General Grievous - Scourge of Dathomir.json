@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-159",
+  "frameId": "unit-aggression-villainy",
+  "name": "General Grievous",
+  "subtitle": "Scourge of Dathomir",
+  "trait": "Separatist, Official",
+  "text": "Bases can't be healed.\n[When Played:] Deal 4 damage to a base.",
+  "unique": true,
+  "cost": 7,
+  "power": 8,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "159",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

@@ -473,6 +473,37 @@ const defs: CardDef[] = [
   card('villain', { cost: 3, power: 3, hp: 3, aspects: ['Villainy'] }),
   card('hero', { cost: 2, power: 2, hp: 2, aspects: ['Heroism'] }),
   card('fortAggro', { type: 'upgrade', cost: 2, power: 0, hp: 0, arena: undefined, keywords: { fortify: true }, aspects: ['Aggression'] }),
+  // Ashes of the Empire leaders (2026-12-09 batch)
+  swu('swu-ASH-001', { type: 'leader', cost: 5, traits: ['Mandalorian'], unit: { power: 4, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-002', { type: 'leader', cost: 4, traits: ['Underworld'], unit: { power: 3, hp: 4, arena: 'ground', keywords: { saboteur: true } } }),
+  swu('swu-ASH-004', { type: 'leader', cost: 8, traits: ['Imperial', 'Official'], unit: { power: 5, hp: 8, arena: 'ground', keywords: { restore: 2 } } }),
+  swu('swu-ASH-014', { type: 'leader', cost: 6, traits: ['Mandalorian'], unit: { power: 4, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-015', { type: 'leader', cost: 7, traits: ['Force', 'Imperial', 'Sith', 'Official'], unit: { power: 4, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-016', { type: 'leader', cost: 6, traits: ['Force'], unit: { power: 4, hp: 6, arena: 'ground', keywords: {} } }),
+  swu('swu-ASH-018', { type: 'leader', cost: 4, traits: ['Force'], unit: { power: 0, hp: 3, arena: 'ground', keywords: {} } }),
+  card('plainUpgrade', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined }),
+  // Secrets of Power leaders (2026-12-09 batch)
+  swu('swu-SEC-001', { type: 'leader', cost: 6, traits: ['Republic', 'Official'], aspects: ['Vigilance', 'Villainy'], unit: { power: 6, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-SEC-002', { type: 'leader', cost: 5, traits: ['Underworld', 'Hutt'], unit: { power: 2, hp: 8, arena: 'ground', keywords: {} } }),
+  swu('swu-SEC-009', { type: 'leader', cost: 5, traits: ['Republic', 'Official'], aspects: ['Command', 'Heroism'], unit: { power: 3, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-SEC-010', { type: 'leader', cost: 4, traits: ['Imperial', 'Official'], unit: { power: 2, hp: 5, arena: 'ground', keywords: {} } }),
+  swu('swu-SEC-012', { type: 'leader', cost: 4, traits: ['Rebel'], unit: { power: 6, hp: 2, arena: 'ground', keywords: { overwhelm: true } } }),
+  swu('swu-SEC-013', { type: 'leader', cost: 5, traits: ['Rebel'], unit: { power: 2, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
+  card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
+  // HMW batch (2026-12-09)
+  swu('swu-HMW-159', { cost: 7, power: 8, hp: 5, traits: ['Separatist', 'Official'], aspects: [] }),
+  swu('swu-HMW-169', { cost: 5, power: 5, hp: 6, traits: ['Clone'], aspects: [] }),
+  swu('swu-HMW-171', { type: 'upgrade', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
+  swu('swu-HMW-077', { cost: 4, power: 4, hp: 6, traits: ['Gungan', 'Official'] }),
+  swu('swu-HMW-099', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Innate'] }),
+  swu('swu-HMW-110', { cost: 5, power: 3, hp: 2, traits: ['Force', 'Imperial', 'Sith', 'Official'] }),
+  swu('swu-HMW-145', { cost: 6, power: 4, hp: 8, unique: false, traits: ['Creature'], keywords: { restore: 1 } }),
+  swu('swu-HMW-215', { cost: 6, power: 5, hp: 7, traits: ['Underworld', 'Droid'] }),
+  card('gungan', { cost: 2, power: 2, hp: 3, traits: ['Gungan'] }),
+  card('creature2', { cost: 2, power: 2, hp: 2, traits: ['Creature'] }),
+  card('creature5', { cost: 5, power: 5, hp: 5, traits: ['Creature'] }),
+  card('ping', { type: 'event', cost: 1, arena: undefined, text: 'Draw a card.' }),
 ]
 
 const act = (state: GameState, p: PlayerId, action: Action) => applyAction(state, p, action)
@@ -4032,4 +4063,194 @@ test("Osha (SKY): after attacking, purges the opponent's card for an Experience 
   state = byAI(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
   assert.equal(state.players[1].discard.length, 0)
   assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+})
+
+// --- Ashes of the Empire leaders (2026-12-09 batch) ---
+test('The Mandalorian (ASH): taking the initiative, he pays 1 to draw a card', () => {
+  let state = table({ leader0: 'swu-ASH-014' })
+  const hand = state.players[0].hand.length
+  state = act(state, 0, { type: 'initiative' })
+  state = settle(state, 'yes')
+  assert.equal(state.players[0].hand.length, hand + 1)
+  assert.equal(ready(state, 0), 9)
+})
+test('Emperor Palpatine (ASH): an exhausted friendly unit gets an Advantage token for each other friendly unit', () => {
+  let state = table({ leader0: 'swu-ASH-015', units0: ['small', 'small', 'big'] })
+  unit(state, 'u02')!.exhausted = true
+  state = settle(act(state, 0, { type: 'ability', source: 'leader', index: 0 }), 'u02')
+  assert.equal(tokensOn(state, 'u02', 'Advantage'), 2)
+})
+test('Fennec Shand (ASH): a friendly unit exhausted, a unit played from hand enters play ready', () => {
+  let state = table({ leader0: 'swu-ASH-002', units0: ['small'], hand0: ['cheap'] })
+  state = settle(act(state, 0, { type: 'ability', source: 'leader', index: 0 }), 'u00', 'h0')
+  assert.ok(unit(state, 'u00')!.exhausted)
+  const cheap = played(state, 'cheap')
+  assert.ok(cheap && !cheap.exhausted, 'played ready')
+})
+test('The Armorer (ASH): after attacking, an upgrade from the resources onto a friendly unit, the top card resourced', () => {
+  let state = table({ leader0: 'swu-ASH-001', units0: ['small'] })
+  state.players[0].resources[9] = { card: { id: 'rUp', def: 'plainUpgrade' }, exhausted: false }
+  state = act(state, 0, { type: 'deploy' })
+  state.active = 0
+  unit(state, 'L0')!.exhausted = false
+  const resources = state.players[0].resources.length
+  state = settle(act(state, 0, { type: 'attack', attacker: 'L0', target: 'base' }), 'rUp', 'u00')
+  assert.equal(unit(state, 'u00')!.upgrades.length, 1, 'the upgrade on the unit')
+  assert.equal(state.players[0].resources.length, resources, 'one resource out, the top card in')
+})
+test('Shin Hati (ASH): exhausted, her leader side exhausts a unit cheaper than the damage dealt to the base', () => {
+  let state = table({ leader0: 'swu-ASH-016', units0: ['big'], units1: ['cheap'] })
+  state = settle(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }), 'yes', 'u10')
+  assert.ok(unit(state, 'u10')!.exhausted)
+  assert.ok(state.players[0].leader.exhausted)
+})
+test('Grand Admiral Thrawn (ASH): attacking with more units, he defeats a non-leader enemy unit', () => {
+  let state = table({ leader0: 'swu-ASH-004', units0: ['small', 'small'], units1: ['big'] })
+  state = act(state, 0, { type: 'deploy' })
+  state.active = 0
+  unit(state, 'L0')!.exhausted = false
+  state = settle(act(state, 0, { type: 'attack', attacker: 'L0', target: 'base' }), 'u10')
+  assert.ok(!unit(state, 'u10'), 'defeated')
+})
+test('Grogu (ASH): another friendly unit defending gets +1/+0', () => {
+  let state = table({ leader0: 'swu-ASH-018', units0: ['small'], units1: ['cheap'] })
+  state = act(state, 0, { type: 'deploy' })
+  state.active = 1
+  state = settle(act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' }))
+  assert.ok(!unit(state, 'u10'), 'the 2/2 attacker takes 2 back and is defeated')
+})
+
+// --- Secrets of Power leaders (2026-12-09 batch) ---
+test('Chancellor Palpatine (SEC): deployed, the next card played using Plot costs 3 less', () => {
+  let state = table({ leader0: 'swu-SEC-001' })
+  state.players[0].resources[0] = { card: { id: 'rPlot', def: 'swu-SEC-172' }, exhausted: false }
+  state = act(state, 0, { type: 'deploy' })
+  const first = state.prompt!.options.find((o) => /When Deployed/i.test(o.label ?? ''))!
+  assert.equal(chooseAction(state, 0)!.type === 'answer' && (chooseAction(state, 0) as { picks: string[] }).picks[0], first.id, 'the AI takes the discount first')
+  state = answer(state, first.id)
+  assert.equal(new Game(state, 0).price(0, 'rPlot'), 3, 'its 6 less 3')
+})
+test('Jabba the Hutt (SEC): another friendly unit dealt damage and surviving deals as much to an enemy unit, once a round', () => {
+  let state = table({ leader0: 'swu-SEC-002', units0: ['small'], units1: ['cheap'] })
+  state = act(state, 0, { type: 'deploy' })
+  state.active = 1
+  state = settle(act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' }), 'u10')
+  assert.ok(!unit(state, 'u10'), 'the 2/2 took its 1 back and 2 more: defeated')
+})
+test('Mon Mothma (SEC): a non-Villainy Official unit costs no aspect penalty', () => {
+  const state = table({ leader0: 'swu-SEC-009', hand0: ['vigilanceOfficial'] })
+  assert.equal(new Game(state, 0).price(0, 'h0'), 2)
+})
+test('Dedra Meero (SEC): the opponent lets you draw rather than lose the unit', () => {
+  let state = table({ leader0: 'swu-SEC-010', units1: ['cheap'] })
+  const hand = state.players[0].hand.length
+  state = byAI(act(state, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.equal(state.players[0].hand.length, hand + 1)
+  assert.ok(unit(state, 'u10'))
+})
+test('Cassian Andor (SEC): with the initiative, damage past his HP leaves him in play', () => {
+  let state = table({ leader0: 'swu-SEC-012' })
+  state = act(state, 0, { type: 'deploy' })
+  state.initiative = 0
+  const g = new Game(state, 1)
+  g.damage('L0', 5)
+  assert.ok(unit(g.state, 'L0'), 'not defeated with no HP left')
+})
+test('Luthen Rael (SEC): a friendly unit defeated attacking, he exhausts to deal 1 damage', () => {
+  let state = table({ leader0: 'swu-SEC-013', units0: ['cheap'], units1: ['big', 'small'] })
+  state = settle(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }), 'yes', 'base1')
+  assert.ok(state.players[0].leader.exhausted)
+  assert.equal(state.players[1].base.damage, 1)
+})
+test('DJ (SEC): the unit played is captured by a friendly unit, and comes back ready once DJ is deployed', () => {
+  let state = table({ leader0: 'swu-SEC-018', units0: ['small'], hand0: ['cheap'], units1: ['big'] })
+  state = settle(act(state, 0, { type: 'ability', source: 'leader', index: 0 }), 'u00', 'h0')
+  assert.equal(unit(state, 'u00')!.captured?.length, 1, 'captured by the small unit')
+  state.players[0].leader.exhausted = false
+  state.active = 0
+  state = act(state, 0, { type: 'deploy' })
+  new Game(state, 1).defeat('u00')
+  const back = played(state, 'cheap')
+  assert.ok(back && !back.exhausted, 'rescued, ready')
+})
+
+// --- HMW batch (2026-12-09) ---
+test('Boss Nass (HMW): a Shield token on a friendly Gungan traded for a Beast token with a Shield', () => {
+  let state = table({ units0: ['gungan'], hand0: ['swu-HMW-077'] })
+  unit(state, 'u00')!.upgrades.push({ id: 's1', def: 'shield', owner: 0 })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 's1')
+  const beast = state.players[0].units.find((u) => state.defs[u.def].name === 'Beast')
+  assert.ok(beast && beast.upgrades.some((x) => state.defs[x.def].name === 'Shield'))
+  assert.equal(unit(state, 'u00')!.upgrades.length, 0)
+})
+test('Always a Bigger Fish (HMW): a 2-cost Creature defeated, a 5-cost one played for free', () => {
+  let state = table({ units0: ['creature2'], hand0: ['swu-HMW-099', 'creature5'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'u00', 'h1')
+  assert.ok(!unit(state, 'u00'))
+  assert.ok(played(state, 'creature5'))
+  assert.equal(ready(state, 0), 8, 'only the event paid for')
+})
+test('Emperor Palpatine (HMW): takes an enemy unit that costs 3 or less, with 2 Weakness tokens', () => {
+  let state = table({ units1: ['small'], hand0: ['swu-HMW-110'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'u10')
+  const taken = state.players[0].units.find((u) => u.id === 'u10')
+  assert.ok(taken, 'now on his side')
+  assert.equal(taken!.upgrades.filter((x) => state.defs[x.def].name === 'Weakness').length, 2)
+})
+test('L3-37 (HMW): an event that costs 3 or less played again from the discard pile, once a phase', () => {
+  let state = table({ units0: ['swu-HMW-215'], hand0: ['ping', 'ping'] })
+  const plays = (s: GameState) => s.log.filter((l) => /plays ping/.test(typeof l === 'string' ? l : (l as { text: string }).text)).length
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'yes')
+  assert.equal(plays(state), 2, 'played, then again from the discard pile')
+  assert.equal(ready(state, 0), 9, 'the second time for free')
+  state.active = 0
+  state = settle(act(state, 0, { type: 'play', card: 'h1' }), 'yes')
+  assert.equal(plays(state), 3, 'the second event this phase: once')
+})
+test('Origin Tree Shyyyo (HMW): with a Kashyyyk base, played as the first unit, the next two cost 2 and 3 less', () => {
+  let state = table({ base0: 'kashyyyk', hand0: ['swu-HMW-145', 'big', 'big', 'big'] })
+  for (const i of [10, 11]) state.players[0].resources.push({ card: { id: `rx${i}`, def: 'big' }, exhausted: false })
+  assert.equal(new Game(state, 0).price(0, 'h0'), 6, 'no discount for itself')
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  const prices: number[] = []
+  for (const card of ['h1', 'h2']) {
+    prices.push(new Game(state, 0).price(0, card))
+    state.active = 0
+    state = settle(act(state, 0, { type: 'play', card }))
+  }
+  prices.push(new Game(state, 0).price(0, 'h3'))
+  assert.deepEqual(prices, [3, 2, 5], 'the 2nd unit -2, the 3rd -3, the 4th full price')
+})
+test('Origin Tree Shyyyo (HMW): units played before it this round count', () => {
+  let state = table({ base0: 'kashyyyk', hand0: ['cheap', 'swu-HMW-145', 'big'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  state.active = 0
+  state = settle(act(state, 0, { type: 'play', card: 'h1' }))
+  assert.equal(new Game(state, 0).price(0, 'h2'), 2, 'the third unit of the round: -3')
+})
+test('General Grievous (HMW): 4 damage to the enemy base, and no base heals while he is in play', () => {
+  let state = table({ hand0: ['swu-HMW-159'] })
+  state.players[0].base.damage = 5
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'base1')
+  assert.equal(state.players[1].base.damage, 4)
+  new Game(state, 0).heal('base0', 3)
+  assert.equal(state.players[0].base.damage, 5, 'not healed')
+})
+test('Crosshair (HMW): an opponent drawing in the action phase takes 2 damage to their base', () => {
+  let state = table({ units0: ['swu-HMW-169'], units1: ['cheap'] })
+  const hands = [state.players[0].hand.length, state.players[1].hand.length]
+  state.active = 1
+  state = settle(act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' }))
+  assert.deepEqual([state.players[0].hand.length, state.players[1].hand.length], [hands[0] + 1, hands[1] + 1], 'damaged and survived: each player draws')
+  assert.equal(state.players[1].base.damage, 2, 'the opponent drew: 2 damage to their base')
+})
+test('Trap Field (HMW): sprung on an enemy ground unit entering play, 3 damage to it', () => {
+  let state = table({})
+  state.players[0].base.upgrades = [{ id: 't1', def: 'swu-HMW-171', owner: 0 }]
+  state.players[1].hand = [{ id: 'e0', def: 'cheap' }]
+  state.players[1].resources.forEach((r) => (r.exhausted = false))
+  state.active = 1
+  state = settle(act(state, 1, { type: 'play', card: 'e0' }), 'yes')
+  assert.ok(!state.players[1].units.length, 'the unit defeated')
+  assert.equal(state.players[0].base.upgrades!.length, 0, 'the trap gone')
 })

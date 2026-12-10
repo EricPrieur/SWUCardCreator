@@ -1,0 +1,31 @@
+{
+  "id": "swu-SEC-018",
+  "frameId": "leader-cunning",
+  "name": "DJ",
+  "subtitle": "Need a Lift?",
+  "trait": "Underworld",
+  "text": "[Action [Arrow]:] Choose a friendly unit. If you do, play a unit from your hand. It costs [1] less. The chosen unit captures it.",
+  "backText": "[Saboteur]\nFriendly units that are rescued enter play ready.",
+  "unique": true,
+  "aspects": [
+    "Cunning",
+    "Cunning"
+  ],
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "SEC",
+  "number": "018",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

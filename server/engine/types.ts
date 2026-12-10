@@ -276,7 +276,8 @@ export type GameState = {
   whenPlayedAgain?: PlayerId[]
   defeatedThisPhase: string[]
   // What each player did this phase (game.ts notePhase): cards played, a token upgrade given
-  thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean] }
+  // units: the units each played (Origin Tree Shyyyo's first, second and third of the round)
+  thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean]; units?: [number, number] }
   // The next unit a player plays gains these keywords for this phase (The Warrior)
   grantNext?: { player: PlayerId; keywords: Keywords }[]
   // Damage to each enemy unit in an arena at the start of the next regroup phase (Seismic Detonation)

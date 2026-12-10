@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-012",
+  "frameId": "leader-aggression-heroism",
+  "name": "Cassian Andor",
+  "subtitle": "Climb!",
+  "trait": "Rebel",
+  "text": "Friendly units that have damaged an opponent's base this phase can't be attacked.",
+  "backText": "[Overwhelm]\nWhile you have the initiative, this unit isn't defeated by having no remaining HP and can't be defeated by enemy card abilities.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 2,
+  "setCode": "SEC",
+  "number": "012",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

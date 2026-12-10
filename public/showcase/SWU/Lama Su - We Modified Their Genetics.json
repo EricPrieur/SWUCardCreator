@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-003",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Lama Su",
+  "subtitle": "We Modified Their Genetics",
+  "trait": "Kaminoan, Official",
+  "text": "[Action [Arrow]:] Play an upgrade from your hand on a friendly non-[{Vehicle}] unit. It costs [1] less. If you do, deal 1 damage to that unit.",
+  "backText": "[When this unit completes an attack:] You may play an upgrade from your discard pile on a friendly non-[{Vehicle}] unit. It costs [1] less.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 7,
+  "setCode": "SEC",
+  "number": "003",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

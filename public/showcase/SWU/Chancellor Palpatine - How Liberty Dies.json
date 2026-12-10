@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-001",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Chancellor Palpatine",
+  "subtitle": "How Liberty Dies",
+  "trait": "Republic, Official",
+  "text": "[Action [[1], Arrow]:] Search the top 5 cards of your deck for a card with [Plot], reveal it, and draw it.",
+  "backText": "[When Deployed:] The next card you play using [Plot] this phase costs [3] less.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 8,
+  "setCode": "SEC",
+  "number": "001",
+  "rarity": "S",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

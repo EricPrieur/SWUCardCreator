@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-171",
+  "frameId": "upgrade-aggression-heroism",
+  "name": "Trap Field",
+  "trait": "Fortification",
+  "text": "[Fortify]\n[When a non-leader ground unit enters play:] You may defeat this upgrade. If you do, deal 3 damage to that unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "171",
+  "rarity": "S",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

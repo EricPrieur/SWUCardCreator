@@ -2,6 +2,103 @@
   "title": "Star Wars: Unlimited",
   "cards": [
     {
+      "id": "swu-ASH-001",
+      "image": "The Armorer - Steel Shapes Us",
+      "back": "The Armorer - Steel Shapes Us (unit)",
+      "name": "The Armorer",
+      "subtitle": "Steel Shapes Us",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Vigilance"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "action arrow: play an upgrade from your resources on a unit that entered play this phase. if you do, resource the top card of your deck.",
+      "set": "ASH",
+      "number": "001",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-002",
+      "image": "Fennec Shand - Ready for War",
+      "back": "Fennec Shand - Ready for War (unit)",
+      "name": "Fennec Shand",
+      "subtitle": "Ready for War",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action 1, arrow, exhaust a friendly unit: play a unit from your hand. it enters play ready.",
+      "set": "ASH",
+      "number": "002",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-003",
+      "image": "Baylan Skoll - Power Beyond Dream",
+      "back": "Baylan Skoll - Power Beyond Dream (unit)",
+      "name": "Baylan Skoll",
+      "subtitle": "Power Beyond Dream",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force"
+      ],
+      "text": "action 1, arrow: give a friendly unit +2/+2 for this phase if it's the only unit you control in its arena.",
+      "set": "ASH",
+      "number": "003",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-004",
+      "image": "Grand Admiral Thrawn - Victory is Mine",
+      "back": "Grand Admiral Thrawn - Victory is Mine (unit)",
+      "name": "Grand Admiral Thrawn",
+      "subtitle": "Victory is Mine",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: attack with a unit. it gains restore 2 for this attack if you control the same number of units as the defending player.",
+      "set": "ASH",
+      "number": "004",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-005",
       "image": "Luke Skywalker - I Can Save Him",
       "back": "Luke Skywalker - I Can Save Him (unit)",
@@ -121,6 +218,56 @@
       ]
     },
     {
+      "id": "swu-ASH-007",
+      "image": "Grand Admiral Sloane - Holding the Empire Together",
+      "back": "Grand Admiral Sloane - Holding the Empire Together (unit)",
+      "name": "Grand Admiral Sloane",
+      "subtitle": "Holding the Empire Together",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: choose one:\n• give each ground unit sentinel and overwhelm for this phase.\n• give each space unit sentinel and overwhelm for this phase.",
+      "set": "ASH",
+      "number": "007",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-008",
+      "image": "Moff Gideon - Indomitable Warlord",
+      "back": "Moff Gideon - Indomitable Warlord (unit)",
+      "name": "Moff Gideon",
+      "subtitle": "Indomitable Warlord",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: if a friendly imperial unit was defeated this phase, play a unit from your hand. it costs 1 less.",
+      "set": "ASH",
+      "number": "008",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-009",
       "image": "Ahsoka Tano - Trust in the Force",
       "back": "Ahsoka Tano - Trust in the Force (unit)",
@@ -173,6 +320,79 @@
           "back": "art/ASH-775 back.webp"
         }
       ]
+    },
+    {
+      "id": "swu-ASH-010",
+      "image": "Bo-Katan Kryze - Reclaiming Mandalore",
+      "back": "Bo-Katan Kryze - Reclaiming Mandalore (unit)",
+      "name": "Bo-Katan Kryze",
+      "subtitle": "Reclaiming Mandalore",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 10,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "action 2, arrow: if you control a unit in each arena, create a mandalorian token.",
+      "set": "ASH",
+      "number": "010",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-011",
+      "image": "Cad Bane - Still Faster than You",
+      "back": "Cad Bane - Still Faster than You (unit)",
+      "name": "Cad Bane",
+      "subtitle": "Still Faster than You",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "action arrow: deal 1 damage to a unit with 2 or more remaining hp.",
+      "set": "ASH",
+      "number": "011",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-012",
+      "image": "Vane - Quarrelsome Pirate",
+      "back": "Vane - Quarrelsome Pirate (unit)",
+      "name": "Vane",
+      "subtitle": "Quarrelsome Pirate",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow, defeat a friendly upgrade: deal 2 damage to a base.",
+      "set": "ASH",
+      "number": "012",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-013",
@@ -231,6 +451,81 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-014",
+      "image": "The Mandalorian - We Can't Keep Running",
+      "back": "The Mandalorian - We Can't Keep Running (unit)",
+      "name": "The Mandalorian",
+      "subtitle": "We Can't Keep Running",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "when you take the initiative: you may pay 1. if you do, draw a card.",
+      "set": "ASH",
+      "number": "014",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-015",
+      "image": "Emperor Palpatine - According to My Design",
+      "back": "Emperor Palpatine - According to My Design (unit)",
+      "name": "Emperor Palpatine",
+      "subtitle": "According to My Design",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith",
+        "Official"
+      ],
+      "text": "action arrow: choose an exhausted friendly unit. give an advantage token to it for each other friendly unit.",
+      "set": "ASH",
+      "number": "015",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-016",
+      "image": "Shin Hati - Eager Adversary",
+      "back": "Shin Hati - Eager Adversary (unit)",
+      "name": "Shin Hati",
+      "subtitle": "Eager Adversary",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force"
+      ],
+      "text": "when a friendly unit's attack ends: you may exhaust this leader. if you do, exhaust a unit that costs less than the amount of combat damage dealt to a base this attack.",
+      "set": "ASH",
+      "number": "016",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-017",
       "image": "Greef Karga - Gracious Magistrate",
       "back": "Greef Karga - Gracious Magistrate (unit)",
@@ -282,6 +577,30 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-018",
+      "image": "Grogu - Charming Companion",
+      "back": "Grogu - Charming Companion (unit)",
+      "name": "Grogu",
+      "subtitle": "Charming Companion",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "018",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-025",
@@ -6279,6 +6598,30 @@
       ]
     },
     {
+      "id": "swu-HMW-077",
+      "image": "Boss Nass - Otoh Gunga Boss",
+      "name": "Boss Nass",
+      "subtitle": "Otoh Gunga Boss",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Gungan",
+        "Official"
+      ],
+      "text": "when played/on attack: you may defeat a shield token on a friendly gungan unit. if you do, create a beast token and give a shield token to it.",
+      "set": "HMW",
+      "number": "077",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "HMW",
@@ -6401,6 +6744,29 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-082",
+      "image": "Nala Se - Silent Survivor",
+      "name": "Nala Se",
+      "subtitle": "Silent Survivor",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Kaminoan"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "082",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-094",
       "image": "Sando Aqua Monster",
       "name": "Sando Aqua Monster",
@@ -6446,6 +6812,49 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-099",
+      "image": "Always a Bigger Fish",
+      "name": "Always a Bigger Fish",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "defeat a friendly creature unit. if you do, play a creature unit that costs up to 3 more than the defeated unit from your hand for free.",
+      "set": "HMW",
+      "number": "099",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-104",
+      "image": "Garnac - Let the Hunt Begin!",
+      "name": "Garnac",
+      "subtitle": "Let the Hunt Begin!",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "while an opponent controls a unique unit, this unit gains hidden.\nwhen attack ends: you may attack with another unit.",
+      "set": "HMW",
+      "number": "104",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-108",
@@ -6496,6 +6905,53 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-110",
+      "image": "Emperor Palpatine - Consolidating Power",
+      "name": "Emperor Palpatine",
+      "subtitle": "Consolidating Power",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith",
+        "Official"
+      ],
+      "text": "when played: you may take control of an enemy non-leader unit that costs 3 or less. if you do, give 2 weakness tokens to it.",
+      "set": "HMW",
+      "number": "110",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-113",
+      "image": "Sinister War Memorial",
+      "name": "Sinister War Memorial",
+      "type": "Upgrade",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nattached base gains \"when a friendly unit is defeated: heal 1 damage from this base.\"",
+      "set": "HMW",
+      "number": "113",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-114",
@@ -6579,6 +7035,29 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-117",
+      "image": "Chewbacca - Resourceful Wookiee",
+      "name": "Chewbacca",
+      "subtitle": "Resourceful Wookiee",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Wookiee"
+      ],
+      "text": "this unit gains raid 1 for each exhausted resource you control.\nwhile each resource you control is exhausted, this unit gains overwhelm.",
+      "set": "HMW",
+      "number": "117",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-118",
       "image": "Ryyk Blademaster",
       "name": "Ryyk Blademaster",
@@ -6617,6 +7096,77 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-119",
+      "image": "Saw Gerrera - Shadowlands Insurgent",
+      "name": "Saw Gerrera",
+      "subtitle": "Shadowlands Insurgent",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "when an opponent plays an event: resource the top card of your deck.",
+      "set": "HMW",
+      "number": "119",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-121",
+      "image": "Hijacked AT-ST",
+      "name": "Hijacked AT-ST",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "overwhelm\nwhen played: this unit doesn't ready during the next regroup phase.",
+      "set": "HMW",
+      "number": "121",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-123",
+      "image": "King Grakchawwaa - King of Kashyyyk",
+      "name": "King Grakchawwaa",
+      "subtitle": "King of Kashyyyk",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Wookiee",
+        "Official"
+      ],
+      "text": "when played: for each other friendly wookiee unit, resource the top card of your deck. ready each card resourced this way.",
+      "set": "HMW",
+      "number": "123",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-124",
@@ -6719,6 +7269,29 @@
       "text": "fortify\nattached base gains: \"friendly units gain raid 1 \"",
       "set": "HMW",
       "number": "126",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-127",
+      "image": "Chewbacca's Bowcaster - Handcrafted Tradition",
+      "name": "Chewbacca's Bowcaster",
+      "subtitle": "Handcrafted Tradition",
+      "type": "Upgrade",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Item",
+        "Weapon"
+      ],
+      "text": "attach to a non-vehicle unit.\nwhen played: if attached unit is chewbacca, resource the top card of your deck.",
+      "set": "HMW",
+      "number": "127",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -6951,6 +7524,51 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-138",
+      "image": "Commander Gree - Of the 41st Elite Corps",
+      "name": "Commander Gree",
+      "subtitle": "Of the 41st Elite Corps",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Republic",
+        "Clone",
+        "Trooper"
+      ],
+      "text": "while there are 3 or more command aspect icons among friendly units and upgrades, this unit gains raid 4.",
+      "set": "HMW",
+      "number": "138",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-145",
+      "image": "Origin Tree Shyyyo",
+      "name": "Origin Tree Shyyyo",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Creature"
+      ],
+      "text": "restore 1\nwhile you control a kashyyyk base, the first, second, and third units you play each round cost 1 less, 2 less, and 3 less, respectively.",
+      "set": "HMW",
+      "number": "145",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-151",
       "image": "Overgrowth",
       "name": "Overgrowth",
@@ -6987,6 +7605,30 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-159",
+      "image": "General Grievous - Scourge of Dathomir",
+      "name": "General Grievous",
+      "subtitle": "Scourge of Dathomir",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Separatist",
+        "Official"
+      ],
+      "text": "bases can't be healed.\nwhen played: deal 4 damage to a base.",
+      "set": "HMW",
+      "number": "159",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-163",
@@ -7078,6 +7720,50 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-169",
+      "image": "Crosshair - I've Changed",
+      "name": "Crosshair",
+      "subtitle": "I've Changed",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Clone"
+      ],
+      "text": "when this unit is dealt damage and survives: each player draws a card.\nwhen an opponent draws 1 or more cards during the action phase: deal 2 damage to their base.",
+      "set": "HMW",
+      "number": "169",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-171",
+      "image": "Trap Field",
+      "name": "Trap Field",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nwhen a non-leader ground unit enters play: you may defeat this upgrade. if you do, deal 3 damage to that unit.",
+      "set": "HMW",
+      "number": "171",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-172",
@@ -7344,6 +8030,27 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-188",
+      "image": "Giant Gorax",
+      "name": "Giant Gorax",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 7,
+      "traits": [
+        "Creature"
+      ],
+      "text": "overwhelm\non attack/when defeated: if you control an endor base, each opponent chooses one:\n• you deal 3 damage to a unit or base they control.\n• they discard a card from their hand and defeat a resource they control.",
+      "set": "HMW",
+      "number": "188",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-193",
       "image": "Nightfall",
       "name": "Nightfall",
@@ -7525,6 +8232,28 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-206",
+      "image": "The Tarkin Doctrine - Protect and Punish",
+      "name": "The Tarkin Doctrine",
+      "subtitle": "Protect and Punish",
+      "type": "Upgrade",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Law"
+      ],
+      "text": "fortify\nattached base gains: \"when you play a fortification upgrade: exhaust an enemy unit.\"\nwhen played: if you control grand moff tarkin, give an enemy unit -3/-0 for this phase.",
+      "set": "HMW",
+      "number": "206",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-208",
       "image": "Luke Skywalker - Dreaming Farmboy",
       "name": "Luke Skywalker",
@@ -7667,6 +8396,30 @@
       "text": "when this unit is dealt damage and survives: you may exhaust a unit.",
       "set": "HMW",
       "number": "211",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-215",
+      "image": "L3-37 - We're Programmed to Learn",
+      "name": "L3-37",
+      "subtitle": "We're Programmed to Learn",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "when you play an event that costs 3 or less: you may play it again from your discard pile for free. use this ability only once each phase.",
+      "set": "HMW",
+      "number": "215",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -8049,6 +8802,29 @@
       "text": "shielded\nraid 2",
       "set": "HMW",
       "number": "254",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-255",
+      "image": "C-3PO - Captivating Storyteller",
+      "name": "C-3PO",
+      "subtitle": "Captivating Storyteller",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Droid"
+      ],
+      "text": "when played: you may give an ewok unit +2/+2 for this phase. you may give a rebel unit +2/+2 for this phase.",
+      "set": "HMW",
+      "number": "255",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -25934,6 +26710,379 @@
       ]
     },
     {
+      "id": "swu-SEC-001",
+      "image": "Chancellor Palpatine - How Liberty Dies",
+      "back": "Chancellor Palpatine - How Liberty Dies (unit)",
+      "name": "Chancellor Palpatine",
+      "subtitle": "How Liberty Dies",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Republic",
+        "Official"
+      ],
+      "text": "action 1, arrow: search the top 5 cards of your deck for a card with plot, reveal it, and draw it.",
+      "set": "SEC",
+      "number": "001",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-002",
+      "image": "Jabba the Hutt - Wonderful Human Being",
+      "back": "Jabba the Hutt - Wonderful Human Being (unit)",
+      "name": "Jabba the Hutt",
+      "subtitle": "Wonderful Human Being",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Hutt"
+      ],
+      "text": "action 1, arrow: a friendly damaged unit deals 1 damage to an enemy unit. if the friendly unit has 3 or more damage on it, it deals 2 damage instead.",
+      "set": "SEC",
+      "number": "002",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-003",
+      "image": "Lama Su - We Modified Their Genetics",
+      "back": "Lama Su - We Modified Their Genetics (unit)",
+      "name": "Lama Su",
+      "subtitle": "We Modified Their Genetics",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Kaminoan",
+        "Official"
+      ],
+      "text": "action arrow: play an upgrade from your hand on a friendly non-vehicle unit. it costs 1 less. if you do, deal 1 damage to that unit.",
+      "set": "SEC",
+      "number": "003",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-004",
+      "image": "Leia Organa - Of A Secret Bloodline",
+      "back": "Leia Organa - Of A Secret Bloodline (unit)",
+      "name": "Leia Organa",
+      "subtitle": "Of A Secret Bloodline",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "New Republic",
+        "Official"
+      ],
+      "text": "action 1, arrow: disclose vigilance, command, aggression, cunning, or heroism. if you do, give an experience token to a unit that doesn't share an aspect with the disclosed card.",
+      "set": "SEC",
+      "number": "004",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-005",
+      "image": "Satine Kryze - Standing on Principles",
+      "back": "Satine Kryze - Standing on Principles (unit)",
+      "name": "Satine Kryze",
+      "subtitle": "Standing on Principles",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian",
+        "Official"
+      ],
+      "text": "action arrow: heal up to 2 damage from a unit. if you do, deal that much damage to your base.",
+      "set": "SEC",
+      "number": "005",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-006",
+      "image": "Colonel Yularen - This Is Why We Plan",
+      "back": "Colonel Yularen - This Is Why We Plan (unit)",
+      "name": "Colonel Yularen",
+      "subtitle": "This Is Why We Plan",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: attack with a unit. then, you may attack with another unit that costs less than it.",
+      "set": "SEC",
+      "number": "006",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-007",
+      "image": "Dryden Vos - I Never Ask Twice",
+      "back": "Dryden Vos - I Never Ask Twice (unit)",
+      "name": "Dryden Vos",
+      "subtitle": "I Never Ask Twice",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow, discard a card that costs 6 or more from your hand: play a unit that costs 5 or less from your hand. it gains ambush for this phase.",
+      "set": "SEC",
+      "number": "007",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-008",
+      "image": "Bail Organa - Doing Everything He Can",
+      "back": "Bail Organa - Doing Everything He Can (unit)",
+      "name": "Bail Organa",
+      "subtitle": "Doing Everything He Can",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Republic",
+        "Official"
+      ],
+      "text": "action 1, arrow: if a friendly unit was defeated this phase, return a friendly resource to its owner's hand. if you do, put the top card of your deck into play as a resource.",
+      "set": "SEC",
+      "number": "008",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-009",
+      "image": "Mon Mothma - Forming a Coalition",
+      "back": "Mon Mothma - Forming a Coalition (unit)",
+      "name": "Mon Mothma",
+      "subtitle": "Forming a Coalition",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Republic",
+        "Official"
+      ],
+      "text": "ignore the aspect penalties on non-villainy official units you play.",
+      "set": "SEC",
+      "number": "009",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-010",
+      "image": "Dedra Meero - Not Wasting Time",
+      "back": "Dedra Meero - Not Wasting Time (unit)",
+      "name": "Dedra Meero",
+      "subtitle": "Not Wasting Time",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action 1, arrow: choose an enemy unit. its controller may deal 2 damage to it. if they don't, draw a card.",
+      "set": "SEC",
+      "number": "010",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-011",
+      "image": "Governor Pryce - Tyrant of Lothal",
+      "back": "Governor Pryce - Tyrant of Lothal (unit)",
+      "name": "Governor Pryce",
+      "subtitle": "Tyrant of Lothal",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action 1, arrow: ready a token unit.",
+      "set": "SEC",
+      "number": "011",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-012",
+      "image": "Cassian Andor - Climb!",
+      "back": "Cassian Andor - Climb! (unit)",
+      "name": "Cassian Andor",
+      "subtitle": "Climb!",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "friendly units that have damaged an opponent's base this phase can't be attacked.",
+      "set": "SEC",
+      "number": "012",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-013",
+      "image": "Luthen Rael - Don't You Want To Fight For Real",
+      "back": "Luthen Rael - Don't You Want To Fight For Real (unit)",
+      "name": "Luthen Rael",
+      "subtitle": "Don't You Want To Fight For Real?",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "when a friendly unit is defeated while attacking: you may exhaust this leader. if you do, deal 1 damage to a unit or base.",
+      "set": "SEC",
+      "number": "013",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-014",
+      "image": "Sly Moore - Cipher in the Dark",
+      "back": "Sly Moore - Cipher in the Dark (unit)",
+      "name": "Sly Moore",
+      "subtitle": "Cipher in the Dark",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Official"
+      ],
+      "text": "action 1, arrow: if there are 4 or more exhausted units in play, create a spy token.",
+      "set": "SEC",
+      "number": "014",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-015",
+      "image": "C-3PO - Human Cyborg Relations",
+      "back": "C-3PO - Human Cyborg Relations (unit)",
+      "name": "C-3PO",
+      "subtitle": "Human Cyborg Relations",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Droid"
+      ],
+      "text": "action 1, arrow: if you control an exhausted unit, exhaust a unit.",
+      "set": "SEC",
+      "number": "015",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
       "id": "swu-SEC-016",
       "image": "Padmé Amidala - What Do You Have To Hide",
       "back": "Padmé Amidala - What Do You Have To Hide (unit)",
@@ -25987,6 +27136,54 @@
       "setName": "Secrets of Power",
       "released": "2025-11-07",
       "block": "A"
+    },
+    {
+      "id": "swu-SEC-017",
+      "image": "Sabé - Queen's Shadow",
+      "back": "Sabé - Queen's Shadow (unit)",
+      "name": "Sabé",
+      "subtitle": "Queen's Shadow",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Naboo"
+      ],
+      "text": "when a friendly unit deals combat damage to a base: you may exhaust this leader. if you do, look at the top 2 cards of the defending player's deck. discard 1 of those cards.",
+      "set": "SEC",
+      "number": "017",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
+    },
+    {
+      "id": "swu-SEC-018",
+      "image": "DJ - Need a Lift",
+      "back": "DJ - Need a Lift (unit)",
+      "name": "DJ",
+      "subtitle": "Need a Lift?",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow: choose a friendly unit. if you do, play a unit from your hand. it costs 1 less. the chosen unit captures it.",
+      "set": "SEC",
+      "number": "018",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-028",
@@ -29211,19 +30408,6 @@
       "premier": true
     },
     {
-      "id": "swu-TASH-T02",
-      "image": "Advantage",
-      "name": "Advantage",
-      "type": "Token",
-      "aspects": [],
-      "cost": 0,
-      "traits": [
-        "Innate"
-      ],
-      "text": "when attached unit's attack or defense ends: defeat this upgrade.",
-      "set": "TASH",
-      "number": "T02",
-      "premier": true,
       "arts": [
         {
           "set": "TASH",
@@ -29250,9 +30434,22 @@
           "image": "art/P26-127.webp"
         }
       ],
+      "id": "swu-TASH-T02",
+      "image": "Advantage",
+      "name": "Advantage",
+      "type": "Token",
+      "aspects": [],
+      "cost": 0,
+      "traits": [
+        "Innate"
+      ],
+      "text": "when attached unit's attack or defense ends: defeat this upgrade.",
+      "set": "TASH",
+      "number": "T02",
       "setName": "Ashes of the Empire Tokens",
       "released": "2026-07-17",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-THMW-T01",

@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-008",
+  "frameId": "leader-command-villainy",
+  "name": "Moff Gideon",
+  "subtitle": "Indomitable Warlord",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow]:] If a friendly [{Imperial}] unit was defeated this phase, play a unit from your hand. It costs [1] less.",
+  "backText": "This unit gains each of the following [Keywords] if it is on an [{Imperial}] unit in your discard pile: [Ambush], [Grit], [Hidden], [Overwhelm], [Saboteur], [Sentinel], [Shielded], [Support].",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 8,
+  "setCode": "ASH",
+  "number": "008",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

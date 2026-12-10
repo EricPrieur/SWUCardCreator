@@ -210,6 +210,9 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef, only
   // "While this unit is in your discard pile, ignore the aspect penalties on cards you play named
   // Darth Vader." (Anakin Skywalker, Destined for Darkness)
   if (player.discard.some((c) => scriptOf(state, c).waivesPenalty?.(card))) return 0
+  // "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play." (Mon Mothma, Forming a Coalition)
+  // A leader's only: its side in play (cheap: this runs for each price the AI weighs)
+  if (abilitiesOf(def(state, player.leader), player.leader.deployed ? 'back' : 'front').leaderWaives?.(card)) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
   const count = (list: Aspect[], aspect: Aspect) => list.filter((a) => a === aspect).length
   const missing = [...new Set(card.aspects)].filter((aspect) => !only || only.includes(aspect)).reduce(
@@ -421,6 +424,8 @@ const tokenDef = (state: GameState, name: string) =>
 
 // "Until the end of the round, Spice tokens can't be created and bases can't be healed."
 export const spiceLocked = (state: GameState) => state.spiceLock === state.round
+// Bases can't be healed: this round (Spice lock) or while a unit says so (General Grievous)
+const basesUnhealable = (state: GameState) => spiceLocked(state) || ([0, 1] as PlayerId[]).some((p) => holders(state, p).some(({ abilities }) => abilities.basesCantHeal))
 
 function createSpice(state: GameState, p: PlayerId, count = 1) {
   if (spiceLocked(state)) {
@@ -464,6 +469,7 @@ function createUnitToken(state: GameState, p: PlayerId, name: string) {
   queueAmbush(state, p, unit)
   trigger(state, p, 'whenYouCreate', { other: unit.id, otherDef: token }, unit.id)
   trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: token }, unit.id)
+  trigger(state, other(p), 'whenEnemyEnters', { other: unit.id, otherDef: token })
   return unit
 }
 
@@ -471,7 +477,7 @@ function createUnitToken(state: GameState, p: PlayerId, name: string) {
 // What each player did this phase, as later cards ask: the cards they played (Talzin's Shuttle),
 // whether they gave a token upgrade to a unit (Jar Jar Binks, Bombad General)
 export function notePhase(state: GameState) {
-  if (state.thisPhase?.phase !== state.phaseCount) state.thisPhase = { phase: state.phaseCount, played: [0, 0], gaveToken: [false, false] }
+  if (state.thisPhase?.phase !== state.phaseCount) state.thisPhase = { phase: state.phaseCount, played: [0, 0], gaveToken: [false, false], units: [0, 0] }
   return state.thisPhase
 }
 function giveToken(state: GameState, unit: UnitState, name: string, attached = true, by?: PlayerId) {
@@ -529,7 +535,7 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
   if (unpreventable) {
     unit.damage += amount
     const p = controllerOf(state, unit)
-    trigger(state, p, 'whenFriendlyDamaged', { other: unit.id }, unit.id)
+    trigger(state, p, 'whenFriendlyDamaged', { other: unit.id, dealt: amount }, unit.id)
     trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
     queue(state, p, nameOf(state, unit), 'when dealt damage', unitScript(state, unit).whenDealtDamage, { id: unit.id, controller: p, def: def(state, unit) })
     return amount
@@ -572,7 +578,7 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
     }
   unit.damage += amount
   // "When another friendly unit … is dealt damage:" (Logray)
-  if (amount > 0) trigger(state, p, 'whenFriendlyDamaged', { other: unit.id }, unit.id)
+  if (amount > 0) trigger(state, p, 'whenFriendlyDamaged', { other: unit.id, dealt: amount }, unit.id)
   if (amount > 0 && !combat) trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
   // "When this unit is dealt damage and survives:": the script checks it survived as it resolves
   if (amount > 0) queue(state, p, nameOf(state, unit), 'when dealt damage', unitScript(state, unit).whenDealtDamage, { id: unit.id, controller: p, def: def(state, unit) })
@@ -744,6 +750,12 @@ const whenDefeatedOf = (state: GameState, unit: UnitState) =>
 // What has abilities on a player's side: their base, their leader's leader side until it
 // deploys, their units and the upgrades on them, the Fortifications on their base
 type Holder = { self: Self; abilities: Abilities }
+// "While …, this unit isn't defeated by having no remaining HP and can't be defeated by enemy card
+// abilities." (Cassian Andor, Climb!: while you have the initiative)
+function guarded(state: GameState, unit: UnitState) {
+  const test = unitScript(state, unit).guardedIf
+  return !!test && test(new Game(state), { id: unit.id, controller: controllerOf(state, unit), def: def(state, unit) })
+}
 function holders(state: GameState, p: PlayerId): Holder[] {
   const player = state.players[p]
   const list: Holder[] = [{ self: { id: baseId(p), controller: p, def: def(state, player.base) }, abilities: scriptOf(state, player.base) }]
@@ -777,10 +789,13 @@ type Hook =
   | 'regroupStart'
   | 'actionStart'
   | 'whenFriendlyEnters'
+  | 'whenEnemyEnters'
+  | 'whenOpponentDraws'
   | 'whenFriendlyDamagesBase'
   | 'whenYouResource'
   | 'whenYouUseForce'
   | 'whenFriendlyNonCombat'
+  | 'whenYouTakeInitiative'
 
 // The trigger as the card words it, "[When you play a [{Bene Gesserit}] card:]" read as "when you
 // play a Bene Gesserit card"; a deployed leader's from its unit side
@@ -807,10 +822,13 @@ const hookNames: Record<Hook, string> = {
   regroupStart: 'start of the regroup phase',
   actionStart: 'start of the action phase',
   whenFriendlyEnters: 'when another friendly unit enters play',
+  whenEnemyEnters: 'when an enemy unit enters play',
+  whenOpponentDraws: 'when an opponent draws',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
   whenYouResource: 'when you resource a card',
   whenFriendlyNonCombat: 'when non-combat damage is dealt to a friendly unit or base',
   whenYouUseForce: 'when you use the Force',
+  whenYouTakeInitiative: 'when you take the initiative',
 }
 
 // An event on a player's side, which the abilities there that wait for it resolve after
@@ -884,7 +902,7 @@ function checkDefeats(state: GameState) {
     // Those at 0 HP now are defeated together (7.6.4), one after another here
     // A unit that isn't defeated by having no remaining HP during the action phase (Kanan Jarrus,
     // a community card) stays until the regroup phase's check
-    const holds = (u: UnitState) => state.phase === 'action' && !!unitScript(state, u).survivesNoHp
+    const holds = (u: UnitState) => state.phase === 'action' && (!!unitScript(state, u).survivesNoHp || guarded(state, u))
     const batch = ([0, 1] as const).flatMap((p) => state.players[p].units.filter((u) => u.damage >= hpOf(state, u) && !holds(u)).map((unit) => ({ p, unit })))
     leaving = batch
     try {
@@ -974,7 +992,9 @@ const leaderUnit = (u: UnitState) => !!u.leader
 function rescueAll(state: GameState, unit: UnitState) {
   for (const card of unit.captured ?? []) {
     const d = def(state, card)
-    state.players[card.owner].units.push({ id: card.id, def: card.def, owner: card.owner, arena: d.arena ?? 'ground', damage: 0, exhausted: true, upgrades: [], entered: state.phaseCount })
+    // "Friendly units that are rescued enter play ready." (DJ, Need a Lift?)
+    const ready = holders(state, card.owner).some(({ abilities }) => abilities.rescuedReady)
+    state.players[card.owner].units.push({ id: card.id, def: card.def, owner: card.owner, arena: d.arena ?? 'ground', damage: 0, exhausted: !ready, upgrades: [], entered: state.phaseCount })
     log(state, `${state.players[card.owner].name} rescues ${nameOf(state, card)}`, card.owner)
   }
   unit.captured = []
@@ -1015,12 +1035,12 @@ function defeatUnit(state: GameState, unit: UnitState) {
     defeatedWith: unit.upgrades.map((u) => u.def),
     ...(inAttack && { attack: { ...inAttack } }),
   })
-  trigger(state, p, 'whenFriendlyDefeated', { other: unit.id, otherDef: def(state, unit) })
+  trigger(state, p, 'whenFriendlyDefeated', { other: unit.id, otherDef: def(state, unit), ...(inAttack && { attack: { ...inAttack } }) })
   trigger(state, other(p), 'whenEnemyDefeated', { other: unit.id, otherDef: def(state, unit), otherUpgrades: unit.upgrades.map((u) => u.def) })
 }
 
 function heal(state: GameState, p: PlayerId, amount: number) {
-  if (spiceLocked(state)) return
+  if (basesUnhealable(state)) return
   const base = state.players[p].base
   const before = base.damage
   base.damage = Math.max(0, base.damage - amount)
@@ -1038,6 +1058,7 @@ function draw(state: GameState, p: PlayerId, count: number) {
       drawnTrigger(state, p, card)
     } else hitBase(state, p, EMPTY_DECK_DAMAGE)
   }
+  if (count > 0 && state.phase === 'action') trigger(state, other(p), 'whenOpponentDraws', { dealt: count })
 }
 
 // "[When you draw this card during the action phase:]" (Rey, With Palpatine's Power)
@@ -1367,6 +1388,9 @@ function perform(state: GameState, p: PlayerId, action: Action) {
       player.passedForPhase = true
       log(state, `${player.name} takes the initiative`, p)
       state.passes++
+      // "When you take the initiative:" (The Mandalorian, We Can't Keep Running)
+      trigger(state, p, 'whenYouTakeInitiative')
+      resolveTriggers(state)
       break
     case 'play': {
       if (action.foreign) {
@@ -1599,18 +1623,21 @@ export type PlayedFrom = 'hand' | 'discard' | 'smuggle' | 'plot' | 'deck'
 // pilot: using Piloting, its Piloting cost
 // target: the unit an upgrade goes on, which may change its cost
 // prefer: for an upgrade, the unit the AI puts it on (a Plot upgrade on the leader just deployed)
-type PlayOptions = { prefer?: string; creditsFirst?: boolean | number; discount?: number; free?: boolean; ignoreAdditional?: boolean; spiceInstead?: boolean; awakened?: boolean; pilot?: boolean; target?: string }
+// noReplace: a card an ability plays from the resources leaves its slot empty: only Smuggle and Plot
+// put the deck's top card in its place (7.5.14g, 7.5.19c; Osha and The Armorer say what follows)
+type PlayOptions = { noReplace?: boolean; prefer?: string; creditsFirst?: boolean | number; discount?: number; free?: boolean; ignoreAdditional?: boolean; spiceInstead?: boolean; awakened?: boolean; pilot?: boolean; target?: string }
 
 // The next card of a trait a player plays this phase costs less (Bene Gesserit Sister); each
 // such discount waiting applies to that card
-const discountsFor = (state: GameState, p: PlayerId, card: CardDef) =>
+const discountsFor = (state: GameState, p: PlayerId, card: CardDef, from?: PlayedFrom) =>
+  // ':plot': the next card played using Plot (Chancellor Palpatine, How Liberty Dies)
   // trait ':unit': the next unit, whatever its traits (Emerie Karr)
   // ':card': the next card, whatever it is (The Invisible Hand, Poggle the Lesser)
   state.discounts.filter(
     (d) =>
       d.player === p &&
       // 'name:X': the next copy of a card (Albrekh)
-      (d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
+      (d.trait === ':plot' ? from === 'plot' : d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
   )
 
 // "[Creature] cards you play cost [1] less.": what the cards on a player's side take off, and
@@ -1646,7 +1673,7 @@ function priceOf(state: GameState, p: PlayerId, card: CardDef, from: PlayedFrom,
     cost +
       taxes(state, p, card) -
       (options.discount ?? 0) -
-      discountsFor(state, p, card).reduce((sum, d) => sum + d.amount, 0) -
+      discountsFor(state, p, card, from).reduce((sum, d) => sum + d.amount, 0) -
       costsLess(state, p, card, from, options.target),
   )
 }
@@ -1791,13 +1818,13 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
       cost--
     }
     payFor(state, p, def(state, card), cost, options.creditsFirst)
-    const top = player.deck.shift()
+    const top = options.noReplace ? undefined : player.deck.shift()
     if (top) player.resources[player.resources.indexOf(slot)] = { card: top, exhausted: true }
     else player.resources = player.resources.filter((r) => r !== slot)
   }
   const d = def(state, card)
   for (const { self: by, abilities } of cheaper) abilities.costedLess?.(new Game(state, p), by)
-  const used = discountsFor(state, p, d)
+  const used = discountsFor(state, p, d, from)
   if (!options.free && !options.spiceInstead) state.discounts = state.discounts.filter((x) => !used.includes(x))
   if (options.spiceInstead) defeatSpice(state, p)
   // An additional cost: Spice tokens to defeat, unless a card lets it be ignored. With the Spice
@@ -1860,6 +1887,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
     if (options.awakened) queueWakeUp(state, p, unit.id)
     queueAmbush(state, p, unit)
     trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: d }, unit.id)
+    trigger(state, other(p), 'whenEnemyEnters', { other: unit.id, otherDef: d })
   } else if (d.keywords.fortify) {
     // 7.5.21: onto its player's own base
     baseUpgrades(state, p).push({ ...card, owner: p })
@@ -1896,8 +1924,13 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
   // A second copy of a unique card: one is defeated before its When Played resolves
   if (d.type !== 'event') checkUnique(state, p)
   // Abilities that trigger on another card being played
-  notePhase(state).played[p]++
-  trigger(state, p, 'whenYouPlay', { other: card.id, otherDef: d }, card.id)
+  const noted = notePhase(state)
+  noted.played[p]++
+  if (d.type === 'unit') {
+    noted.units ??= [0, 0]
+    noted.units[p]++
+  }
+  trigger(state, p, 'whenYouPlay', { other: card.id, otherDef: d, smuggled: from === 'smuggle', plot: from === 'plot' }, card.id)
   trigger(state, other(p), 'whenOpponentPlays', { other: card.id, otherDef: d })
   checkDefeats(state)
   resolveTriggers(state)
@@ -2136,6 +2169,7 @@ function swapBaseAttacker(state: GameState, p: PlayerId, attacker: UnitState) {
     state.attackers?.units.push(unit.id)
     queueShielded(state, p, unit)
     trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: d }, unit.id)
+    trigger(state, other(p), 'whenEnemyEnters', { other: unit.id, otherDef: d })
     checkUnique(state, p)
     resolveTriggers(state)
     return findUnit(state, unit.id)
@@ -2421,6 +2455,7 @@ function deploy(state: GameState, p: PlayerId, attachTo?: string) {
   checkUnique(state, p)
   queueAmbush(state, p, unit)
   trigger(state, p, 'whenFriendlyEnters', { other: unit.id, otherDef: def(state, unit) }, unit.id)
+  trigger(state, other(p), 'whenEnemyEnters', { other: unit.id, otherDef: def(state, unit) })
   queuePlots(state, p)
   resolveTriggers(state)
 }
@@ -2745,8 +2780,8 @@ export class Game {
     const owner = baseOwner(target)
     const damaged = owner !== undefined ? this.state.players[owner].base : this.unit(target)
     if (!damaged || amount <= 0) return
-    if (owner !== undefined && spiceLocked(this.state)) {
-      this.log(`${this.name(target)} can't be healed this round`, from?.controller)
+    if (owner !== undefined && basesUnhealable(this.state)) {
+      this.log(`${this.name(target)} can't be healed`, from?.controller)
       return
     }
     const healed = Math.min(amount, damaged.damage)
@@ -2760,7 +2795,7 @@ export class Game {
     const unit = this.unit(unitId)
     if (!unit) return
     const p = controllerOf(this.state, unit)
-    const safe = unit.upgrades.some((u) => scriptOf(this.state, u).cantBeDefeatedByEnemies) || !!unitScript(this.state, unit).cantBeDefeatedByEnemyAbilities
+    const safe = unit.upgrades.some((u) => scriptOf(this.state, u).cantBeDefeatedByEnemies) || !!unitScript(this.state, unit).cantBeDefeatedByEnemyAbilities || guarded(this.state, unit)
     if (safe && this.by !== undefined && this.by !== p) {
       this.log(`${nameOf(this.state, unit)} can't be defeated by enemy card abilities`)
       return
@@ -2811,6 +2846,10 @@ export class Game {
     if (unit && !cantReady(this.state, unit)) unit.exhausted = false
   }
   // "It can't ready this round (including during the regroup phase)."
+  // The units a player played this phase (one action phase a round)
+  unitsPlayed(p: PlayerId) {
+    return notePhase(this.state).units?.[p] ?? 0
+  }
   hold(unitId: string) {
     this.state.held = [...(this.state.held ?? []), unitId]
   }

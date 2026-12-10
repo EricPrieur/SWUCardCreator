@@ -1936,8 +1936,18 @@ test('the AI holds A Web of Spies until it makes 2 Spy tokens', () => {
   assert.ok(!(move.type === 'play' && move.card === 'h0'), 'one Spy: it waits')
   state = table({ hand0: ['webOfSpies', 'trooper'], units0: ['informant', 'imperialSpy', 'doubleAgent'] })
   state.players[0].resources.forEach((r) => (r.exhausted = false))
-  const later = chooseAction(state, 0)!
-  assert.ok(later.type === 'play' && later.card === 'h0', 'three Spies: it plays it')
+  // Three Spies: it plays it this turn (with deep4, after attacking the empty board's base)
+  let played = false
+  for (let i = 0; i < 5 && !played; i++) {
+    const later = chooseAction(state, 0)!
+    if (later.type === 'play' && later.card === 'h0') played = true
+    else if (later.type === 'pass' || later.type === 'play') break
+    else {
+      state = settle(act(state, 0, later))
+      state.active = 0
+    }
+  }
+  assert.ok(played, 'three Spies: it plays it')
 })
 
 test("Tleilaxu Face Dancer: Experience tokens for half the copied unit's power and HP, and its traits", () => {

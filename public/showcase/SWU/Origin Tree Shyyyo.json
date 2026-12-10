@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-145",
+  "frameId": "unit-command",
+  "name": "Origin Tree Shyyyo",
+  "trait": "Creature",
+  "text": "[Restore 1]\nWhile you control a [{Kashyyyk}] base, the first, second, and third units you play each round cost [1] less, [2] less, and [3] less, respectively.",
+  "unique": false,
+  "cost": 6,
+  "power": 4,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "145",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

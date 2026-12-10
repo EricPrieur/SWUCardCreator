@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-138",
+  "frameId": "unit-command",
+  "name": "Commander Gree",
+  "subtitle": "Of the 41st Elite Corps",
+  "trait": "Republic, Clone, Trooper",
+  "text": "While there are 3 or more [Command] aspect icons among friendly units and upgrades, this unit gains [Raid 4].",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "138",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

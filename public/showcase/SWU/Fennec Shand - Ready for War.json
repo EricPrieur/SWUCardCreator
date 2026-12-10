@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-002",
+  "frameId": "leader-aggression-cunning",
+  "name": "Fennec Shand",
+  "subtitle": "Ready for War",
+  "trait": "Underworld",
+  "text": "[Action [[1], Arrow, exhaust a friendly unit]:] Play a unit from your hand. It enters play ready.",
+  "backText": "[Saboteur]\n[Action [[1], exhaust a friendly unit]:] Play a unit from your hand. It enters play ready.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "002",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-009",
+  "frameId": "leader-command-heroism",
+  "name": "Mon Mothma",
+  "subtitle": "Forming a Coalition",
+  "trait": "Republic, Official",
+  "text": "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play.",
+  "backText": "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play.\nEach other friendly [{Official}] unit gets +0/+1.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 7,
+  "setCode": "SEC",
+  "number": "009",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

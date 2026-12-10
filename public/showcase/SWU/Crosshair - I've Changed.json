@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-169",
+  "frameId": "unit-aggression-heroism",
+  "name": "Crosshair",
+  "subtitle": "I've Changed",
+  "trait": "Clone",
+  "text": "[When this unit is dealt damage and survives:] Each player draws a card.\n[When an opponent draws 1 or more cards during the action phase:] Deal 2 damage to their base.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "169",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

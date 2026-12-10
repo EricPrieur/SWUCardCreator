@@ -1,0 +1,30 @@
+{
+  "id": "swu-HMW-082",
+  "frameId": "unit-vigilance",
+  "name": "Nala Se",
+  "subtitle": "Silent Survivor",
+  "trait": "Kaminoan",
+  "text": "",
+  "unique": true,
+  "aspects": [
+    "Vigilance",
+    "Vigilance"
+  ],
+  "cost": 2,
+  "power": 1,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "082",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-003",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Baylan Skoll",
+  "subtitle": "Power Beyond Dream",
+  "trait": "Force",
+  "text": "[Action [[1], Arrow]:] Give a friendly unit +2/+2 for this phase if it's the only unit you control in its arena.",
+  "backText": "[On Attack:] You may give a friendly unit +2/+2 and [Sentinel] for this phase if it's the only non-leader unit you control in its arena.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "003",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

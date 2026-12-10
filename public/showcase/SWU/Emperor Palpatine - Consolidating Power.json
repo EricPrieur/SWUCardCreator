@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-110",
+  "frameId": "unit-command-villainy",
+  "name": "Emperor Palpatine",
+  "subtitle": "Consolidating Power",
+  "trait": "Force, Imperial, Sith, Official",
+  "text": "[When Played:] You may take control of an enemy non-leader unit that costs 3 or less. If you do, give 2 Weakness tokens to it.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "110",
+  "rarity": "L",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

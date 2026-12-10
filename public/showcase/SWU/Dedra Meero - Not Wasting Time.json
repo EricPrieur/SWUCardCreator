@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-010",
+  "frameId": "leader-aggression-villainy",
+  "name": "Dedra Meero",
+  "subtitle": "Not Wasting Time",
+  "trait": "Imperial, Official",
+  "text": "[Action [[1], Arrow]:] Choose an enemy unit. Its controller may deal 2 damage to it. If they don't, draw a card.",
+  "backText": "While you have more cards in hand than an opponent, this unit gains [Raid 2].",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 5,
+  "setCode": "SEC",
+  "number": "010",
+  "rarity": "C",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

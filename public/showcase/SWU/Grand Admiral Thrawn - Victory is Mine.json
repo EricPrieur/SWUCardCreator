@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-004",
+  "frameId": "leader-vigilance-villainy",
+  "name": "Grand Admiral Thrawn",
+  "subtitle": "Victory is Mine",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow]:] Attack with a unit. It gains [Restore 2] for this attack if you control the same number of units as the defending player.",
+  "backText": "[Restore 2]\n[On Attack:] If you control more units than the defending player, you may defeat a non-leader unit they control.",
+  "unique": true,
+  "cost": 8,
+  "power": 5,
+  "hp": 8,
+  "setCode": "ASH",
+  "number": "004",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-015",
+  "frameId": "leader-cunning-villainy",
+  "name": "Emperor Palpatine",
+  "subtitle": "According to My Design",
+  "trait": "Force, Imperial, Sith, Official",
+  "text": "[Action [Arrow]:] Choose an exhausted friendly unit. Give an Advantage token to it for each other friendly unit.",
+  "backText": "[On Attack:] You may choose another exhausted friendly unit. If you do, give an Advantage token to it for each other friendly unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 4,
+  "hp": 8,
+  "setCode": "ASH",
+  "number": "015",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

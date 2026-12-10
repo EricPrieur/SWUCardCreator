@@ -1,0 +1,27 @@
+{
+  "id": "swu-ASH-018",
+  "frameId": "leader-cunning-heroism",
+  "name": "Grogu",
+  "subtitle": "Charming Companion",
+  "trait": "Force",
+  "text": "",
+  "backText": "While another friendly unit is defending, it gets +1/+0.\nWhile another friendly unit is attacking, the defending unit gets -1/-0.",
+  "unique": true,
+  "cost": 4,
+  "power": 0,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "018",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

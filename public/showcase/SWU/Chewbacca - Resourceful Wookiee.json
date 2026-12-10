@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-117",
+  "frameId": "unit-command-heroism",
+  "name": "Chewbacca",
+  "subtitle": "Resourceful Wookiee",
+  "trait": "Wookiee",
+  "text": "This unit gains [Raid 1] for each exhausted resource you control.\nWhile each resource you control is exhausted, this unit gains [Overwhelm].",
+  "unique": true,
+  "cost": 3,
+  "power": 0,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "117",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

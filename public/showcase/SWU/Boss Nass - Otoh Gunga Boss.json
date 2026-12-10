@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-077",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Boss Nass",
+  "subtitle": "Otoh Gunga Boss",
+  "trait": "Gungan, Official",
+  "text": "[When Played/On Attack:] You may defeat a Shield token on a friendly [{Gungan}] unit. If you do, create a Beast token and give a Shield token to it.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "077",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}

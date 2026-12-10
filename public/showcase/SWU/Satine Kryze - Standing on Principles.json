@@ -1,0 +1,27 @@
+{
+  "id": "swu-SEC-005",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Satine Kryze",
+  "subtitle": "Standing on Principles",
+  "trait": "Mandalorian, Official",
+  "text": "[Action [Arrow]:] Heal up to 2 damage from a unit. If you do, deal that much damage to your base.",
+  "backText": "[Restore 4]",
+  "unique": true,
+  "cost": 5,
+  "power": 0,
+  "hp": 8,
+  "setCode": "SEC",
+  "number": "005",
+  "rarity": "R",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-10"
+}
