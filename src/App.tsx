@@ -4549,12 +4549,36 @@ const fileCard = (card: DeckCard) => ({
 
 // The saved card a deck file means: the same id, or else the same set and number, or
 // else the same name and subtitle, on the same side for a two-sided base
+// A swudb.com deck export (François's import, 2026-12-10, named "[object Object],…" as its
+// `deck` is the card list): { metadata: { name, author }, leader: { id: 'SOR_005', count },
+// base, deck: [{ id, count }], sideboard }. Its ids are our SWU cards' set and number.
+type SwudbCard = { id: string; count?: number }
+type SwudbFile = { metadata?: { name?: string; author?: string }; leader?: SwudbCard; base?: SwudbCard; deck?: SwudbCard[]; sideboard?: SwudbCard[] }
+const isSwudb = (data: DeckFile | SwudbFile): data is SwudbFile => Array.isArray(data.deck) || 'metadata' in data
+function swudbDeck(data: SwudbFile): DeckFile {
+  const card = ({ id, count }: SwudbCard): DeckFileCard => {
+    const [set = '', number = ''] = String(id).split('_')
+    return { id: `swu-${set}-${number}`, set, number, name: '', count: count ?? 1 }
+  }
+  return {
+    deck: data.metadata?.name ?? '',
+    author: data.metadata?.author,
+    sets: [],
+    leader: data.leader && card(data.leader),
+    base: data.base && card(data.base),
+    cards: (data.deck ?? []).filter((c) => c?.id).map(card),
+    sideboard: (data.sideboard ?? []).filter((c) => c?.id).map(card),
+  }
+}
+
 function findDeckCard(cards: DeckCard[], wanted: Omit<DeckFileCard, 'count'>) {
   const same = (a?: string, b?: string) => (a ?? '').trim().toLowerCase() === (b ?? '').trim().toLowerCase()
   const sameSide = cards.filter((card) => (card.back ?? false) === (wanted.back ?? false))
   return (
     cards.find((card) => card.id === wanted.id) ??
     sameSide.find((card) => wanted.number && same(card.set, wanted.set) && same(card.number, wanted.number)) ??
+    // A reprint's number in another set (a swudb deck made with the newer printing)
+    sameSide.find((card) => wanted.number && wanted.set && card.facts.numbers?.[wanted.set.toUpperCase()] === wanted.number) ??
     sameSide.find((card) => same(card.name, wanted.name) && same(card.subtitle, wanted.subtitle))
   )
 }
@@ -6059,7 +6083,8 @@ function DeckBuilder(props: {
     event.target.value = ''
     if (!file) return
     try {
-      const data = JSON.parse(await file.text()) as DeckFile
+      const read = JSON.parse(await file.text()) as DeckFile | SwudbFile
+      const data = isSwudb(read) ? swudbDeck(read) : read
       let missing = 0
       const entries = (list: DeckFileCard[] = []) =>
         list.flatMap((wanted) => {
@@ -6074,7 +6099,7 @@ function DeckBuilder(props: {
       }
       addDeck({
         id: crypto.randomUUID(),
-        name: data.deck || file.name.replace(/\.json$/i, ''),
+        name: (typeof data.deck === 'string' && data.deck.trim()) || file.name.replace(/\.json$/i, ''),
         author: typeof data.author === 'string' ? data.author : undefined,
         sets: !fixedSet && Array.isArray(data.sets) ? data.sets : [],
         leader: found(data.leader),
