@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-236",
+  "frameId": "upgrade-cunning",
+  "name": "Booma Ball",
+  "trait": "Item, Weapon",
+  "text": "[When Played:] You may return an upgrade that costs 3 or less to its owner's hand.",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "236",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

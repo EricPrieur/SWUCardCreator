@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-150",
+  "frameId": "event-command",
+  "name": "Migrate",
+  "trait": "Innate",
+  "text": "For every 3 resources you control, create a Beast token.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "150",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

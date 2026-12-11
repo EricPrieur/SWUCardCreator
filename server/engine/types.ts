@@ -269,6 +269,8 @@ export type GameState = {
   freeDiscard?: { player: PlayerId; id: string; weakness?: number }[]
   // Cards a player may play from their discard pile this phase, paying for them (Boga)
   discardPlays?: { player: PlayerId; id: string }[]
+  // Token upgrades created with no unit, waiting to attach to the player's leader as it deploys (Foresight)
+  waitingTokens?: { player: PlayerId; name: string }[]
   // Weakness tokens a card played from the discard pile this phase gets (Delta Squad)
   weaknessOnReplay?: { player: PlayerId; id: string; count: number }[]
   // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."

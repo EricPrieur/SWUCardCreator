@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-240",
+  "frameId": "event-cunning",
+  "name": "Sandstorm",
+  "trait": "Disaster",
+  "text": "While you control a [{Tatooine}] base, this event costs [1] less to play.\nChoose an arena, Give a Weakness token to each exhausted enemy unit in that arena.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "240",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

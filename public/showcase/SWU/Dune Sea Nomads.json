@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-167",
+  "frameId": "unit-aggression-heroism",
+  "name": "Dune Sea Nomads",
+  "trait": "Tusken",
+  "text": "[Raid 3]",
+  "unique": false,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "167",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-271",
+  "frameId": "upgrade-neutral",
+  "name": "Landing Pad",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"Friendly space units get +1/+0.\"",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "271",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

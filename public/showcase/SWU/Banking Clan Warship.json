@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-143",
+  "frameId": "unit-command-space",
+  "name": "Banking Clan Warship",
+  "trait": "Separatist, Vehicle, Capital Ship",
+  "text": "[Ambush]",
+  "unique": false,
+  "cost": 6,
+  "power": 6,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "143",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

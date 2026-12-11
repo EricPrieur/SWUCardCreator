@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-157",
+  "frameId": "unit-aggression-villainy",
+  "name": "Corpo Thugs",
+  "trait": "Trooper",
+  "text": "[Raid 2]\n[Saboteur]",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "157",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

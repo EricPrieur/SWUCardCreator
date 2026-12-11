@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-209",
+  "frameId": "unit-cunning-heroism-space",
+  "name": "Corona Squadron X-Wing",
+  "trait": "New Republic, Vehicle, Fighter",
+  "text": "[On Attack:] You may ready a resource.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "209",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

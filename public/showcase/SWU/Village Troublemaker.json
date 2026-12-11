@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-176",
+  "frameId": "unit-aggression",
+  "name": "Village Troublemaker",
+  "trait": "Ewok",
+  "text": "While you control and [{Endor}] base, this unit gains [Hidden] and [Saboteur].",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "176",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

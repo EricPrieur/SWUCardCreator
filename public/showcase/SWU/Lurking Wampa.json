@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-229",
+  "frameId": "unit-cunning",
+  "name": "Lurking Wampa",
+  "trait": "Creature",
+  "text": "[Hidden]",
+  "unique": false,
+  "cost": 5,
+  "power": 6,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "229",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

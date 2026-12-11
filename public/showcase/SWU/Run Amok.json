@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-194",
+  "frameId": "event-aggression",
+  "name": "Run Amok",
+  "trait": "Disaster",
+  "text": "Create a Beast token.\nDeal 1 damage to a friendly ground unit and 1 damage to an enemy ground unit.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "HMW",
+  "number": "194",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

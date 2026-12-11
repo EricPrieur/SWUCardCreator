@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-153",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Poacher's Starfighter",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[When Played:] You may defeat this unit. If you do, create a Beast token and deal 1 damage to it.",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "153",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-207",
+  "frameId": "event-cunning-villainy",
+  "name": "Maim",
+  "trait": "Tactic",
+  "text": "Deal 1 damage to a unit and exhaust it.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "207",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

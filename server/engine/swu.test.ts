@@ -492,6 +492,12 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-HMW-239', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
+  swu('swu-HMW-240', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Disaster'], aspects: [] }),
+  swu('swu-HMW-244', { cost: 3, power: 1, hp: 4, arena: 'space', unique: false, traits: ['Separatist', 'Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-HMW-236', { type: 'upgrade', cost: 3, power: 2, hp: 2, arena: undefined, unique: false, traits: ['Item', 'Weapon'], aspects: [] }),
+  swu('swu-HMW-150', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Innate'], aspects: [] }),
+  swu('swu-HMW-184', { cost: 5, power: 6, hp: 4, unique: false, traits: ['Creature'], aspects: [] }),
   swu('swu-HMW-102', { type: 'event', cost: 4, arena: undefined, unique: false, traits: ['Innate'], aspects: [] }),
   swu('swu-HMW-103', { cost: 1, power: 2, hp: 1, unique: false, traits: ['Separatist', 'Droid', 'Trooper'], aspects: [] }),
   swu('swu-HMW-133', { cost: 2, power: 0, hp: 4, unique: false, traits: ['Rebel', 'Wookiee'], aspects: [] }),
@@ -4453,4 +4459,46 @@ test('Wroshyr Rebel (HMW): +1/+0 for every 2 resources', () => {
   const state = table({ units0: ['swu-HMW-133'] })
   const n = state.players[0].resources.length
   assert.equal(new Game(state, 0).power(unit(state, 'u00')!), Math.floor(n / 2))
+})
+
+// --- HMW batch 6 (2026-12-11) ---
+test('Migrate (HMW): a Beast token for every 3 resources', () => {
+  let state = table({ hand0: ['swu-HMW-150'] })
+  const n = Math.floor(state.players[0].resources.length / 3)
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[0].units.filter((u) => state.defs[u.def].name === 'Beast').length, n)
+})
+test('Aggrocrab (HMW): 1 less while you have the initiative', () => {
+  const state = table({ hand0: ['swu-HMW-184'] })
+  state.initiative = 0
+  assert.equal(new Game(state, 0).price(0, 'h0'), 4)
+  state.initiative = 1
+  assert.equal(new Game(state, 0).price(0, 'h0'), 5)
+})
+
+// --- HMW batch 7 (2026-12-11) ---
+test('Pounce (HMW): a Creature attacks with +4/+0', () => {
+  let state = table({ units0: ['creature2'], hand0: ['swu-HMW-239'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'u00', 'base1')
+  assert.equal(state.players[1].base.damage, 6)
+})
+test('Sandstorm (HMW): a Weakness token on each exhausted enemy unit in the arena chosen', () => {
+  let state = table({ units1: ['big', 'cheap', 'small'], hand0: ['swu-HMW-240'] })
+  unit(state, 'u10')!.exhausted = true
+  unit(state, 'u11')!.exhausted = true
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  const weak = (id: string) => unit(state, id)?.upgrades.filter((x) => state.defs[x.def].name === 'Weakness').length ?? -1
+  assert.deepEqual([weak('u10'), weak('u12')], [1, 0], 'the exhausted 5/5, not the ready unit')
+})
+test('Separatist Harbinger (HMW): the opponent chooses; 2 damage to it', () => {
+  let state = table({ units1: ['big'], hand0: ['swu-HMW-244'] })
+  state = resolve(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.equal(state.players[1].base.damage + unit(state, 'u10')!.damage, 2)
+})
+test("Booma Ball (HMW): an enemy upgrade that costs 3 or less back to its owner's hand", () => {
+  let state = table({ units0: ['cheap'], units1: ['big'], hand0: ['swu-HMW-236'] })
+  unit(state, 'u10')!.upgrades.push({ id: 'x1', def: 'swu-HMW-236', owner: 1 })
+  state = resolve(act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  assert.equal(unit(state, 'u10')!.upgrades.length, 0)
+  assert.ok(state.players[1].hand.some((c) => c.id === 'x1'))
 })

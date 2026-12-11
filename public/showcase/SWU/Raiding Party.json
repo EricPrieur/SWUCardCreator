@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-230",
+  "frameId": "unit-cunning",
+  "name": "Raiding Party",
+  "trait": "Tusken",
+  "text": "[Raid 6]\n[When Played:] If you control another [{Tusken}] unit or a [{Tatooine}] base, you may exhaust a ground unit.",
+  "unique": false,
+  "cost": 5,
+  "power": 0,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "230",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

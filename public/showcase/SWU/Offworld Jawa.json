@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-268",
+  "frameId": "unit-neutral",
+  "name": "Offworld Jawa",
+  "trait": "Jawa",
+  "text": "",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "268",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

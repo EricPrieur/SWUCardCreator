@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-191",
+  "frameId": "upgrade-aggression",
+  "name": "Hunter's Instinct",
+  "trait": "Innate",
+  "text": "If attached unit is a [{Creature}], it gains [Grit].",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "191",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

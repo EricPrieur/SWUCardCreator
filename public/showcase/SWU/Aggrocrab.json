@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-184",
+  "frameId": "unit-aggression",
+  "name": "Aggrocrab",
+  "trait": "Creature",
+  "text": "While you have the initiative, this unit costs [1] less to play.",
+  "unique": false,
+  "cost": 5,
+  "power": 6,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "184",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

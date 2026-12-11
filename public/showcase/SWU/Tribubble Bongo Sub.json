@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-213",
+  "frameId": "unit-cunning-heroism",
+  "name": "Tribubble Bongo Sub",
+  "trait": "Vehicle",
+  "text": "[Shielded]\n[Raid 3]",
+  "unique": false,
+  "cost": 3,
+  "power": 1,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "213",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

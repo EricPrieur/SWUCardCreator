@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-258",
+  "frameId": "unit-heroism",
+  "name": "Ryloth Revolutionary Rider",
+  "trait": "Creature, Twi'lek, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "258",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

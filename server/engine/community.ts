@@ -805,10 +805,10 @@ export const communityScripts: (CardScript & { card: string })[] = [
     card: '12/ab2a5b2b-0e5e-4016-a5a1-3140f9c6494b',
     name: 'Obi-Wan Kenobi',
     subtitle: 'Touring Utapau',
-    text: 'Friendly [{REPUBLIC}] units get [+0/+2] while defending.\n\n[Action [[Arrow]]:] Heal 1 damage from a unit or base. ',
+    text: 'Friendly [{REPUBLIC}] units get [+0/+2].\n\n[Action [[Arrow]]:] Heal 1 damage from a unit or base. ',
     backText: '[sentinel]\nOther friendly [{REPUBLIC}] units get [+1/+1].\n\n[On Attack:] Heal 2 damage from a unit, or 1 damage from a base. ',
     front: {
-      gives: (g, self, unit) => (g.controller(unit) === self.controller && isRepublic(g, unit) && g.state.attack?.target === unit.id ? { hp: 2 } : undefined),
+      gives: (g, self, unit) => (g.controller(unit) === self.controller && isRepublic(g, unit) ? { hp: 2 } : undefined),
       actions: [
         {
           label: 'heal 1 damage from a unit or base',
@@ -852,16 +852,48 @@ export const communityScripts: (CardScript & { card: string })[] = [
     card: '12/096c467f-8ec8-42fa-8c49-ea56b472b9f2',
     name: 'Ahsoka Tano',
     subtitle: 'Clone Commander',
-    text: '<[Coordinate] -- [Sentinel]>\n[Shielded]\nFriendly [{CLONE}] and [{REPUBLIC}] units get [+0/+2].',
+    text: '<[Coordinate] -- [Sentinel]>\n[Shielded]\nOther friendly [{CLONE}] and [{REPUBLIC}] units \nget [+0/+2].',
     front: {
       gives: (g, self, unit) => {
         if (g.controller(unit) !== self.controller) return undefined
         const grant: { keywords?: { sentinel: true }; hp?: number } = {}
         if (unit.id === self.id && coordinated(g, self.controller)) grant.keywords = { sentinel: true }
-        if (g.hasTrait(unit, 'Clone') || isRepublic(g, unit)) grant.hp = 2
+        if (unit.id !== self.id && (g.hasTrait(unit, 'Clone') || isRepublic(g, unit))) grant.hp = 2
         return grant.keywords || grant.hp ? grant : undefined
       },
     },
+  },
+  {
+    card: '12/fc3162fd-096a-44ee-9854-38fad78a4c9e',
+    name: 'Foresight',
+    text: '[When a friendly leader deploys:] Attach any number of friendly Foresight tokens to it.\n\nIf attached unit is [villainy] or [heroism], it gains [restore 1].\nIf attached unit is not [villainy] or [heroism], it gains [+1/+2]',
+    front: {
+      // Created with no unit, it waits (the engine's holdToken) and attaches as the leader deploys;
+      // on it, by the leader's aspects
+      gives: (g, self, unit) => {
+        if (unit.id !== self.attachedTo) return undefined
+        const aspects = g.def(unit).aspects
+        return aspects.includes('Villainy') || aspects.includes('Heroism') ? { keywords: { restore: 1 } } : { power: 1, hp: 2 }
+      },
+    },
+  },
+  {
+    card: '12/a66612e3-7c4a-40ea-b723-3e6b38175ced',
+    name: 'Yaddle',
+    subtitle: "I'm On Your Side",
+    text: '[When Played:] If the Force is with you, create a Foresight token.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.hasForce(self.controller)) g.holdToken(self.controller, 'Foresight')
+      },
+    },
+  },
+  {
+    card: '12/ba01db3b-bebc-441b-a24d-e78c41589989',
+    name: 'Ahsoka Tano',
+    subtitle: 'If you stop, you die.',
+    text: '[When Played:] The Force is with you. ',
+    front: { whenPlayed: (g, self) => g.forceIsWith(self.controller) },
   },
   {
     card: '12/55ac04b2-4127-4290-8cde-9819fc499bce',

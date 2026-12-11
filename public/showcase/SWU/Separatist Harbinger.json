@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-244",
+  "frameId": "unit-villainy-space",
+  "name": "Separatist Harbinger",
+  "trait": "Separatist, Vehicle, Transport",
+  "text": "[When Played/On Attack:] An opponent chooses a unit or base they control. You may deal 2 damage to it.",
+  "unique": false,
+  "cost": 3,
+  "power": 1,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "244",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

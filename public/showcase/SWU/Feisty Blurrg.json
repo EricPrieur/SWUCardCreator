@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-179",
+  "frameId": "unit-aggression",
+  "name": "Feisty Blurrg",
+  "trait": "Creature",
+  "text": "[Grit]",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "179",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

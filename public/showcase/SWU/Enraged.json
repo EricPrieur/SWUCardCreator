@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-190",
+  "frameId": "upgrade-aggression",
+  "name": "Enraged",
+  "trait": "Innate",
+  "text": "Attached unit gains [Raid 2].",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "190",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

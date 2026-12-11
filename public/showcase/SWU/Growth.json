@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-272",
+  "frameId": "event-neutral",
+  "name": "Growth",
+  "trait": "Innate",
+  "text": "Create a Beast token.\nHeal 3 damage from your base.\nDraw a card.",
+  "unique": false,
+  "cost": 5,
+  "setCode": "HMW",
+  "number": "272",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

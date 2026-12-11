@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-245",
+  "frameId": "unit-villainy",
+  "name": "Trandoshan Collaborator",
+  "trait": "Imperial",
+  "text": "[Raid 3]\n[Saboteur]",
+  "unique": false,
+  "cost": 3,
+  "power": 1,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "245",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

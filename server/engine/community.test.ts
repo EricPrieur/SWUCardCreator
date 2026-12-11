@@ -681,6 +681,9 @@ const K = {
   livingForce: '12/1c42ba36-579c-4a9c-acdb-73edfd2ad5c4',
   kanan: '12/f9a10514-0a57-4660-98f9-05b17c2e8aba',
   ahsoka: '12/096c467f-8ec8-42fa-8c49-ea56b472b9f2',
+  foresight: '12/fc3162fd-096a-44ee-9854-38fad78a4c9e',
+  yaddle: '12/a66612e3-7c4a-40ea-b723-3e6b38175ced',
+  ahsokaForce: '12/ba01db3b-bebc-441b-a24d-e78c41589989',
   delta: '12/cdf24042-9815-4b8c-8370-15f184ab3a0d',
   padawan: '12/33097f94-98b4-4dfd-b318-c787f20ca75a',
   library: '12/096d5438-886e-4ec1-b2b4-fafa1a563e39',
@@ -695,6 +698,10 @@ defs.push(
   card('livingForce', { ...communityKey(K.livingForce), type: 'event', cost: 9, arena: undefined }),
   card('kanan', { ...communityKey(K.kanan), cost: 6, power: 4, hp: 4, traits: ['Force', 'Jedi'] }),
   card('ahsoka', { ...communityKey(K.ahsoka), cost: 4, power: 3, hp: 5, traits: ['Force', 'Jedi', 'Republic'] }),
+  card('foresight', { ...communityKey(K.foresight), type: 'upgrade', token: true, power: 1, hp: 0, arena: undefined, traits: ['Plan', 'Tactic'] }),
+  card('yaddle', { ...communityKey(K.yaddle), cost: 3, power: 4, hp: 3, traits: ['Force', 'Jedi', 'Republic'] }),
+  card('ahsokaForce', { ...communityKey(K.ahsokaForce), cost: 2, power: 3, hp: 3, traits: ['Force', 'Jedi', 'Republic'] }),
+  card('heroLeader', { type: 'leader', cost: 4, aspects: ['Heroism'], unit: { power: 3, hp: 6, arena: 'ground', keywords: {} } }),
   card('delta', { ...communityKey(K.delta), cost: 9, power: 7, hp: 8, traits: ['Republic', 'Clone', 'Trooper'] }),
   card('padawan', { ...communityKey(K.padawan), cost: 5, power: 4, hp: 5, traits: ['Force', 'Jedi', 'Republic'], piloting: 4, pilotsOnto: 'Force', upgrade: { power: 2, hp: 3 } }),
   card('jedi', { cost: 3, power: 3, hp: 3, traits: ['Force', 'Jedi'] }),
@@ -747,7 +754,7 @@ test('Coordinate: Ahsoka Tano gets Sentinel with 3 units; Atollon Command Center
   assert.ok(!keywordsOf(two, two.players[0].units[0]).sentinel)
   const three = table({ units0: ['ahsoka', 'small', 'small'] })
   assert.ok(keywordsOf(three, three.players[0].units[0]).sentinel)
-  assert.equal(hpOf(three, three.players[0].units[0]), 7, '+0/+2 to herself, a Republic unit')
+  assert.equal(hpOf(three, three.players[0].units[0]), 5, "'Other' Clone and Republic units: not herself")
   const base = table({ units0: ['small', 'small'], hand0: ['big'] })
   base.players[0].base.def = 'atollon'
   const played = act(base, 0, { type: 'play', card: 'h0' })
@@ -810,4 +817,23 @@ test('Commander Bly: defeats a friendly Force unit and resources it, ready', () 
   const slot = state.players[0].resources.find((r) => r.card.def === 'jedi')
   assert.ok(slot && !slot.exhausted, 'a ready resource')
   assert.equal(state.players[0].resources.length, resources + 1)
+})
+
+test('Ahsoka Tano (If you stop, you die) gives the Force; Yaddle with it waits a Foresight token for the leader', () => {
+  let state = table({ hand0: ['ahsokaForce', 'yaddle'] })
+  state = act(state, 0, { type: 'play', card: 'h0' })
+  assert.ok(state.force?.[0], 'the Force is with you')
+  state.active = 0
+  state = act(state, 0, { type: 'play', card: 'h1' })
+  assert.deepEqual(state.waitingTokens, [{ player: 0, name: 'Foresight' }])
+})
+test('Foresight: attaches to the leader as it deploys; on a Heroism leader, Restore 1 (and its +1/+0)', () => {
+  let state = table({})
+  state.players[0].leader = { ...state.players[0].leader, def: 'heroLeader' }
+  state.waitingTokens = [{ player: 0, name: 'Foresight' }, { player: 0, name: 'Foresight' }]
+  state = act(state, 0, { type: 'deploy' })
+  const leader = state.players[0].units.find((u) => u.leader)!
+  assert.equal(leader.upgrades.filter((u) => u.def === 'foresight').length, 2)
+  assert.equal(keywordsOf(state, leader).restore, 2, 'Restore 1 from each')
+  assert.equal(state.waitingTokens?.length ?? 0, 0)
 })

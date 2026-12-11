@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-142",
+  "frameId": "unit-command",
+  "name": "Wookiee Rangers",
+  "trait": "Wookiee",
+  "text": "While you control another [{Wookiee}] unit or a [{Kashyyyk}] base, this unit gains [Sentinel].",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "142",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-187",
+  "frameId": "unit-aggression",
+  "name": "Dathomiri Rancor",
+  "trait": "Creature",
+  "text": "[Hidden]",
+  "unique": false,
+  "cost": 7,
+  "power": 9,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "187",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

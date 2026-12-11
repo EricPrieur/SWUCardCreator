@@ -2463,6 +2463,13 @@ function deploy(state: GameState, p: PlayerId, attachTo?: string) {
   }
   player.units.push(unit)
   log(state, `${player.name} deploys ${nameOf(state, player.leader)}`, p)
+  // Token upgrades waiting for the leader to deploy attach to it (Foresight: "Attach any number of
+  // friendly Foresight tokens to it"; all of them, never worse)
+  const waiting = (state.waitingTokens ?? []).filter((w) => w.player === p)
+  if (waiting.length) {
+    state.waitingTokens = (state.waitingTokens ?? []).filter((w) => w.player !== p)
+    for (const w of waiting) giveToken(state, unit, w.name, true, p)
+  }
   queueShielded(state, p, unit)
   queue(state, p, nameOf(state, unit), 'When Deployed', scriptOf(state, unit, 'back').whenDeployed, {
     id: unit.id,
@@ -2925,6 +2932,12 @@ export class Game {
     this.log(`${this.state.players[owner].name}'s cards lose the ${trait} trait for this phase`)
   }
   // "That player discards a random card from their hand", by the game's seeded randomness
+  // A token upgrade created with no unit: it waits for the player's leader to deploy (Foresight)
+  holdToken(p: PlayerId, name: string) {
+    this.state.waitingTokens = [...(this.state.waitingTokens ?? []), { player: p, name }]
+    const waiting = this.state.waitingTokens.filter((w) => w.player === p && w.name === name).length
+    this.log(`${this.player(p).name} creates a ${name} token (${waiting} waiting for their leader to deploy)`, p)
+  }
   // One of these at random (Don't Touch Anything: "a random enemy unit")
   randomOf<T>(items: T[]) {
     return items.length ? items[Math.floor(random(this.state) * items.length)] : undefined

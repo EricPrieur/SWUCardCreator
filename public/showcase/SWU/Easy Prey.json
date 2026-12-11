@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-237",
+  "frameId": "event-cunning",
+  "name": "Easy Prey",
+  "trait": "Innate",
+  "text": "Create a Beast token.\nAn opponent creates a Beast token. Give a Weakness token to it.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "237",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

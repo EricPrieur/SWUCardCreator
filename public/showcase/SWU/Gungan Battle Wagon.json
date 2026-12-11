@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-226",
+  "frameId": "unit-cunning",
+  "name": "Gungan Battle Wagon",
+  "trait": "Creature, Gungan",
+  "text": "[Sentinel]",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "226",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

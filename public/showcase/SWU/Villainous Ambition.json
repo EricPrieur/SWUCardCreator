@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-252",
+  "frameId": "upgrade-villainy",
+  "name": "Villainous Ambition",
+  "trait": "Innate",
+  "text": "[When Played:] If attached unit is a [Villainy] unit, you may deal 2 damage to a unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 0,
+  "setCode": "HMW",
+  "number": "252",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -8451,6 +8451,71 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-142",
+      "image": "Wookiee Rangers",
+      "name": "Wookiee Rangers",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 5,
+      "traits": [
+        "Wookiee"
+      ],
+      "text": "while you control another wookiee unit or a kashyyyk base, this unit gains sentinel.",
+      "set": "HMW",
+      "number": "142",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-143",
+      "image": "Banking Clan Warship",
+      "name": "Banking Clan Warship",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "ambush",
+      "set": "HMW",
+      "number": "143",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-144",
+      "image": "Howler Pack",
+      "name": "Howler Pack",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Creature"
+      ],
+      "text": "when played/when defeated: create a beast token.",
+      "set": "HMW",
+      "number": "144",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-145",
       "image": "Origin Tree Shyyyo",
       "name": "Origin Tree Shyyyo",
@@ -8465,6 +8530,30 @@
       "text": "restore 1\nwhile you control a kashyyyk base, the first, second, and third units you play each round cost 1 less, 2 less, and 3 less, respectively.",
       "set": "HMW",
       "number": "145",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-146",
+      "image": "Outer Rim Garrison",
+      "name": "Outer Rim Garrison",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 7,
+      "traits": [
+        "Republic",
+        "Clone",
+        "Twi'lek",
+        "Trooper"
+      ],
+      "text": "ambush\noverwhelm",
+      "set": "HMW",
+      "number": "146",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -8532,6 +8621,26 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-150",
+      "image": "Migrate",
+      "name": "Migrate",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Innate"
+      ],
+      "text": "for every 3 resources you control, create a beast token.",
+      "set": "HMW",
+      "number": "150",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-151",
       "image": "Overgrowth",
       "name": "Overgrowth",
@@ -8593,6 +8702,30 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-153",
+      "image": "Poacher's Starfighter",
+      "name": "Poacher's Starfighter",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: you may defeat this unit. if you do, create a beast token and deal 1 damage to it.",
+      "set": "HMW",
+      "number": "153",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-154",
       "image": "Dooku's Solar Sailer - Droid Army Portent",
       "name": "Dooku's Solar Sailer",
@@ -8618,6 +8751,28 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-155",
+      "image": "Filthy Dianoga",
+      "name": "Filthy Dianoga",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Creature"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "155",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-156",
       "image": "Arena Acklay - Screaming Predator",
       "name": "Arena Acklay",
@@ -8634,6 +8789,28 @@
       "text": "when this unit is dealt damage and survives: deal 2 damage to each enemy base.",
       "set": "HMW",
       "number": "156",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-157",
+      "image": "Corpo Thugs",
+      "name": "Corpo Thugs",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Trooper"
+      ],
+      "text": "raid 2\nsaboteur",
+      "set": "HMW",
+      "number": "157",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -8818,6 +8995,30 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-165",
+      "image": "Commandeered Tour Shuttle",
+      "name": "Commandeered Tour Shuttle",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may ready another unit with 3 or less power.",
+      "set": "HMW",
+      "number": "165",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-166",
       "image": "Gungi - Fighting for Kashyyyk",
       "name": "Gungi",
@@ -8867,6 +9068,28 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-167",
+      "image": "Dune Sea Nomads",
+      "name": "Dune Sea Nomads",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tusken"
+      ],
+      "text": "raid 3",
+      "set": "HMW",
+      "number": "167",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-168",
@@ -9131,6 +9354,27 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-176",
+      "image": "Village Troublemaker",
+      "name": "Village Troublemaker",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "while you control and endor base, this unit gains hidden and saboteur.",
+      "set": "HMW",
+      "number": "176",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-177",
       "image": "Adamant Ewoks",
       "name": "Adamant Ewoks",
@@ -9186,6 +9430,50 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-178",
+      "image": "Desperate Nantex",
+      "name": "Desperate Nantex",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "178",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-179",
+      "image": "Feisty Blurrg",
+      "name": "Feisty Blurrg",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Creature"
+      ],
+      "text": "grit",
+      "set": "HMW",
+      "number": "179",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-180",
       "image": "Stormchaser",
       "name": "Stormchaser",
@@ -9200,6 +9488,28 @@
       "text": "when played: you may reveal a disaster card from your hand. if you do or if there's a disaster card in your discard pile, draw a card.",
       "set": "HMW",
       "number": "180",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-181",
+      "image": "Tusken Bantha Rider",
+      "name": "Tusken Bantha Rider",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Creature",
+        "Tusken"
+      ],
+      "text": "raid 4",
+      "set": "HMW",
+      "number": "181",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -9222,6 +9532,49 @@
       "text": "grit\non attack: you may deal 3 damage to a friendly creature unit and ready this unit. use this ability only once each round.",
       "set": "HMW",
       "number": "182",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-183",
+      "image": "Nightsister Prodigy",
+      "name": "Nightsister Prodigy",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Night"
+      ],
+      "text": "hidden\noverwhelm",
+      "set": "HMW",
+      "number": "183",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-184",
+      "image": "Aggrocrab",
+      "name": "Aggrocrab",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Creature"
+      ],
+      "text": "while you have the initiative, this unit costs 1 less to play.",
+      "set": "HMW",
+      "number": "184",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -9292,6 +9645,27 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-187",
+      "image": "Dathomiri Rancor",
+      "name": "Dathomiri Rancor",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 7,
+      "traits": [
+        "Creature"
+      ],
+      "text": "hidden",
+      "set": "HMW",
+      "number": "187",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-188",
       "image": "Giant Gorax",
       "name": "Giant Gorax",
@@ -9328,6 +9702,46 @@
       "set": "HMW",
       "number": "189",
       "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-190",
+      "image": "Enraged",
+      "name": "Enraged",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "attached unit gains raid 2.",
+      "set": "HMW",
+      "number": "190",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-191",
+      "image": "Hunter's Instinct",
+      "name": "Hunter's Instinct",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Innate"
+      ],
+      "text": "if attached unit is a creature, it gains grit.",
+      "set": "HMW",
+      "number": "191",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -9390,6 +9804,46 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-194",
+      "image": "Run Amok",
+      "name": "Run Amok",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Disaster"
+      ],
+      "text": "create a beast token.\ndeal 1 damage to a friendly ground unit and 1 damage to an enemy ground unit.",
+      "set": "HMW",
+      "number": "194",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-195",
+      "image": "Catch the Scent",
+      "name": "Catch the Scent",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Innate"
+      ],
+      "text": "create 2 beast tokens and ready 1 of them.",
+      "set": "HMW",
+      "number": "195",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-196",
@@ -9460,6 +9914,28 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-199",
+      "image": "Geonosian Picador",
+      "name": "Geonosian Picador",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Separatist"
+      ],
+      "text": "when played: create a beast token. then, give a weakness token to a friendly unit.",
+      "set": "HMW",
+      "number": "199",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-200",
       "image": "Rish Loo - Traitorous Minister",
       "name": "Rish Loo",
@@ -9478,6 +9954,29 @@
       "text": "hidden\nwhen played: take control of an enemy non-leader unit with a weakness token on it. at the start of the next regroup phase, its owner takes control of it.",
       "set": "HMW",
       "number": "200",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-201",
+      "image": "Sandtrooper Squad",
+      "name": "Sandtrooper Squad",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "ambush\nraid 1",
+      "set": "HMW",
+      "number": "201",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -9671,6 +10170,27 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-207",
+      "image": "Maim",
+      "name": "Maim",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "deal 1 damage to a unit and exhaust it.",
+      "set": "HMW",
+      "number": "207",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-208",
       "image": "Luke Skywalker - Dreaming Farmboy",
       "name": "Luke Skywalker",
@@ -9727,6 +10247,30 @@
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B"
+    },
+    {
+      "id": "swu-HMW-209",
+      "image": "Corona Squadron X-Wing",
+      "name": "Corona Squadron X-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "New Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "on attack: you may ready a resource.",
+      "set": "HMW",
+      "number": "209",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-HMW-210",
@@ -9836,6 +10380,28 @@
       "text": "this unit gains raid 1 for each other friendly tusken unit.\nwhile a friendly tusken unit is defending, it gets +1/+0 for each raid it has.",
       "set": "HMW",
       "number": "212",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-213",
+      "image": "Tribubble Bongo Sub",
+      "name": "Tribubble Bongo Sub",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Vehicle"
+      ],
+      "text": "shielded\nraid 3",
+      "set": "HMW",
+      "number": "213",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -10021,6 +10587,27 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-220",
+      "image": "Clever Trapper",
+      "name": "Clever Trapper",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 1,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "ambush",
+      "set": "HMW",
+      "number": "220",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-221",
       "image": "Teeka - You're in Luck",
       "name": "Teeka",
@@ -10036,6 +10623,27 @@
       "text": "when played: choose one:\n• give a unit sentinel for this phase.\n• a unit loses sentinel for this phase.",
       "set": "HMW",
       "number": "221",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-222",
+      "image": "Sandcrawler Sales Team",
+      "name": "Sandcrawler Sales Team",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Jawa"
+      ],
+      "text": "saboteur\nwhen played: if you control a tatooine base, you may return an upgrade that costs 3 or less to its owner's hand.",
+      "set": "HMW",
+      "number": "222",
       "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
@@ -10065,6 +10673,27 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-224",
+      "image": "Tusken Raider",
+      "name": "Tusken Raider",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tusken"
+      ],
+      "text": "raid 3",
+      "set": "HMW",
+      "number": "224",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-225",
       "image": "Boba Fett - Family Found",
       "name": "Boba Fett",
@@ -10081,6 +10710,137 @@
       "set": "HMW",
       "number": "225",
       "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-226",
+      "image": "Gungan Battle Wagon",
+      "name": "Gungan Battle Wagon",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Creature",
+        "Gungan"
+      ],
+      "text": "sentinel",
+      "set": "HMW",
+      "number": "226",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-227",
+      "image": "Horizon Chaser",
+      "name": "Horizon Chaser",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Fringe",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "raid 2",
+      "set": "HMW",
+      "number": "227",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-228",
+      "image": "Lakeside Shaaks",
+      "name": "Lakeside Shaaks",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 4,
+      "traits": [
+        "Creature"
+      ],
+      "text": "when played: ready a friendly resource.",
+      "set": "HMW",
+      "number": "228",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-229",
+      "image": "Lurking Wampa",
+      "name": "Lurking Wampa",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 5,
+      "traits": [
+        "Creature"
+      ],
+      "text": "hidden",
+      "set": "HMW",
+      "number": "229",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-230",
+      "image": "Raiding Party",
+      "name": "Raiding Party",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 5,
+      "traits": [
+        "Tusken"
+      ],
+      "text": "raid 6\nwhen played: if you control another tusken unit or a tatooine base, you may exhaust a ground unit.",
+      "set": "HMW",
+      "number": "230",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-231",
+      "image": "Dragonboat Freighter",
+      "name": "Dragonboat Freighter",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may give a weakness token to a unit. if it's a unique unit, exhaust it.",
+      "set": "HMW",
+      "number": "231",
+      "arena": "Space",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -10235,6 +10995,47 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-236",
+      "image": "Booma Ball",
+      "name": "Booma Ball",
+      "type": "Upgrade",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Item",
+        "Weapon"
+      ],
+      "text": "when played: you may return an upgrade that costs 3 or less to its owner's hand.",
+      "set": "HMW",
+      "number": "236",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-237",
+      "image": "Easy Prey",
+      "name": "Easy Prey",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 1,
+      "traits": [
+        "Innate"
+      ],
+      "text": "create a beast token.\nan opponent creates a beast token. give a weakness token to it.",
+      "set": "HMW",
+      "number": "237",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-238",
       "image": "Exploit Confidence",
       "name": "Exploit Confidence",
@@ -10273,6 +11074,46 @@
       "block": "B"
     },
     {
+      "id": "swu-HMW-239",
+      "image": "Pounce",
+      "name": "Pounce",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Trick"
+      ],
+      "text": "attack with a creature unit. it gets +4/+0 for this attack.",
+      "set": "HMW",
+      "number": "239",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-240",
+      "image": "Sandstorm",
+      "name": "Sandstorm",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Disaster"
+      ],
+      "text": "while you control a tatooine base, this event costs 1 less to play.\nchoose an arena, give a weakness token to each exhausted enemy unit in that arena.",
+      "set": "HMW",
+      "number": "240",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-241",
       "image": "Howl",
       "name": "Howl",
@@ -10287,6 +11128,27 @@
       "text": "create a beast token.\nyou may return a non-leader unit to its owner's hand.",
       "set": "HMW",
       "number": "241",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-242",
+      "image": "Occupation Officer",
+      "name": "Occupation Officer",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial"
+      ],
+      "text": "when played: if you control 6 or more resources, you may give a weakness token to a unit.",
+      "set": "HMW",
+      "number": "242",
+      "arena": "Ground",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -10309,6 +11171,73 @@
       "set": "HMW",
       "number": "243",
       "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-244",
+      "image": "Separatist Harbinger",
+      "name": "Separatist Harbinger",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Separatist",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played/on attack: an opponent chooses a unit or base they control. you may deal 2 damage to it.",
+      "set": "HMW",
+      "number": "244",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-245",
+      "image": "Trandoshan Collaborator",
+      "name": "Trandoshan Collaborator",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial"
+      ],
+      "text": "raid 3\nsaboteur",
+      "set": "HMW",
+      "number": "245",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-246",
+      "image": "Pyke Sarisa",
+      "name": "Pyke Sarisa",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: give a unit sentinel for this phase.",
+      "set": "HMW",
+      "number": "246",
+      "arena": "Space",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -10379,6 +11308,52 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-249",
+      "image": "Frenzied Tri-Fighters",
+      "name": "Frenzied Tri-Fighters",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Separatist",
+        "Droid",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: you may defeat an upgrade that costs 3 or less.",
+      "set": "HMW",
+      "number": "249",
+      "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-250",
+      "image": "Imperial Cavalry",
+      "name": "Imperial Cavalry",
+      "type": "Unit",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "when played: create a beast token and deal 1 damage to an enemy unit.",
+      "set": "HMW",
+      "number": "250",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-251",
       "image": "Blockade Ship",
       "name": "Blockade Ship",
@@ -10396,6 +11371,26 @@
       "set": "HMW",
       "number": "251",
       "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-252",
+      "image": "Villainous Ambition",
+      "name": "Villainous Ambition",
+      "type": "Upgrade",
+      "aspects": [
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "when played: if attached unit is a villainy unit, you may deal 2 damage to a unit.",
+      "set": "HMW",
+      "number": "252",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -10554,6 +11549,71 @@
       ]
     },
     {
+      "id": "swu-HMW-257",
+      "image": "Ewok Archers",
+      "name": "Ewok Archers",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "while you control another unit that costs 3 or less, this unit gains ambush.",
+      "set": "HMW",
+      "number": "257",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-258",
+      "image": "Ryloth Revolutionary Rider",
+      "name": "Ryloth Revolutionary Rider",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Creature",
+        "Twi'lek",
+        "Trooper"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "258",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-259",
+      "image": "Pack Guardian",
+      "name": "Pack Guardian",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Creature"
+      ],
+      "text": "while this unit is ready, it gains sentinel.",
+      "set": "HMW",
+      "number": "259",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-260",
       "image": "Queen Amidala - Retaking Theed",
       "name": "Queen Amidala",
@@ -10619,6 +11679,28 @@
       ]
     },
     {
+      "id": "swu-HMW-262",
+      "image": "Mylaya Rider",
+      "name": "Mylaya Rider",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Creature",
+        "Wookiee"
+      ],
+      "text": "when played: create a beast token and heal 2 damage from your base.",
+      "set": "HMW",
+      "number": "262",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-263",
       "image": "Wrecker - Wrecking the Empire",
       "name": "Wrecker",
@@ -10635,6 +11717,26 @@
       "set": "HMW",
       "number": "263",
       "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-264",
+      "image": "Heroic Bravery",
+      "name": "Heroic Bravery",
+      "type": "Upgrade",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "when played: if attached unit is a heroism unit, give a shield token to it.",
+      "set": "HMW",
+      "number": "264",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",
@@ -10661,6 +11763,84 @@
       "premier": true
     },
     {
+      "id": "swu-HMW-266",
+      "image": "Familiar Strategem",
+      "name": "Familiar Strategem",
+      "type": "Event",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "attack with a unit. if it shares a trait with another friendly unit, it gets +2/+0 for this attack.",
+      "set": "HMW",
+      "number": "266",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-267",
+      "image": "Renew",
+      "name": "Renew",
+      "type": "Event",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "you may defeat a condition upgrade.\nheal 3 damage from your base.",
+      "set": "HMW",
+      "number": "267",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-268",
+      "image": "Offworld Jawa",
+      "name": "Offworld Jawa",
+      "type": "Unit",
+      "aspects": [],
+      "cost": 1,
+      "traits": [
+        "Jawa"
+      ],
+      "text": "",
+      "set": "HMW",
+      "number": "268",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-269",
+      "image": "Friendly Eopie",
+      "name": "Friendly Eopie",
+      "type": "Unit",
+      "aspects": [],
+      "cost": 2,
+      "traits": [
+        "Creature"
+      ],
+      "text": "restore 2",
+      "set": "HMW",
+      "number": "269",
+      "arena": "Ground",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-HMW-270",
       "image": "Wild Space Wanderer",
       "name": "Wild Space Wanderer",
@@ -10676,6 +11856,42 @@
       "set": "HMW",
       "number": "270",
       "arena": "Space",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-271",
+      "image": "Landing Pad",
+      "name": "Landing Pad",
+      "type": "Upgrade",
+      "aspects": [],
+      "cost": 3,
+      "traits": [
+        "Fortification"
+      ],
+      "text": "fortify\nattached base gains: \"friendly space units get +1/+0.\"",
+      "set": "HMW",
+      "number": "271",
+      "setName": "Homeworlds",
+      "released": "2026-10-09",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-HMW-272",
+      "image": "Growth",
+      "name": "Growth",
+      "type": "Event",
+      "aspects": [],
+      "cost": 5,
+      "traits": [
+        "Innate"
+      ],
+      "text": "create a beast token.\nheal 3 damage from your base.\ndraw a card.",
+      "set": "HMW",
+      "number": "272",
       "setName": "Homeworlds",
       "released": "2026-10-09",
       "block": "B",

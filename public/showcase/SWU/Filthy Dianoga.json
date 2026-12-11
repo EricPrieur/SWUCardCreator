@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-155",
+  "frameId": "unit-aggression-villainy",
+  "name": "Filthy Dianoga",
+  "trait": "Creature",
+  "text": "",
+  "unique": false,
+  "cost": 4,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "155",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

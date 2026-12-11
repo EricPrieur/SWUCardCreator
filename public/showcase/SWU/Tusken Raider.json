@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-224",
+  "frameId": "unit-cunning",
+  "name": "Tusken Raider",
+  "trait": "Tusken",
+  "text": "[Raid 3]",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "224",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

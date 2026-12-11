@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-165",
+  "frameId": "unit-aggression-heroism-space",
+  "name": "Commandeered Tour Shuttle",
+  "trait": "Rebel, Vehicle, Transport",
+  "text": "[When Played:] You may ready another unit with 3 or less power.",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "165",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

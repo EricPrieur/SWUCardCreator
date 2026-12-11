@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-239",
+  "frameId": "event-cunning",
+  "name": "Pounce",
+  "trait": "Trick",
+  "text": "Attack with a [{Creature}] unit. It gets [+4/+0] for this attack.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "239",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11",
+  "printings": [
+    "LOF-224"
+  ]
+}

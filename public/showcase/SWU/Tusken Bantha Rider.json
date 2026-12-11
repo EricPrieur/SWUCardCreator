@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-181",
+  "frameId": "unit-aggression",
+  "name": "Tusken Bantha Rider",
+  "trait": "Creature, Tusken",
+  "text": "[Raid 4]",
+  "unique": false,
+  "cost": 3,
+  "power": 0,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "181",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-178",
+  "frameId": "unit-aggression-space",
+  "name": "Desperate Nantex",
+  "trait": "Separatist, Vehicle, Fighter",
+  "text": "",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "178",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

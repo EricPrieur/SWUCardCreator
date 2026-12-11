@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-222",
+  "frameId": "unit-cunning",
+  "name": "Sandcrawler Sales Team",
+  "trait": "Jawa",
+  "text": "[Saboteur]\n[When Played:] If you control a [{Tatooine}] base, you may return an upgrade that costs 3 or less to its owner's hand.",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "222",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

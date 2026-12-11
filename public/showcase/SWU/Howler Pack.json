@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-144",
+  "frameId": "unit-command",
+  "name": "Howler Pack",
+  "trait": "Creature",
+  "text": "[When Played/When Defeated:] Create a Beast token.",
+  "unique": false,
+  "cost": 6,
+  "power": 3,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "144",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

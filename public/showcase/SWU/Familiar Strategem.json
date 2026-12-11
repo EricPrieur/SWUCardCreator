@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-266",
+  "frameId": "event-heroism",
+  "name": "Familiar Strategem",
+  "trait": "Tactic",
+  "text": "Attack with a unit. If it shares a [{Trait}] with another friendly unit, it gets +2/+0 for this attack.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "266",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}
