@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-233",
+  "frameId": "unit-cunning-space",
+  "name": "Awakened Exogorth",
+  "trait": "Creature",
+  "text": "[Hidden]\nWhile this unit is attacking, the defending unit gets -3/-0.",
+  "unique": false,
+  "cost": 7,
+  "power": 7,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "233",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

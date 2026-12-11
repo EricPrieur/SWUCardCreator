@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-090",
+  "frameId": "unit-vigilance",
+  "name": "Opee Sea Killer",
+  "trait": "Creature",
+  "text": "While you control a [{Naboo}] base, this unit gains [Grit].",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "090",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

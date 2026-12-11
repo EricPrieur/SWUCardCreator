@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-132",
+  "frameId": "unit-command-space",
+  "name": "Tibidee Mate",
+  "trait": "Creature",
+  "text": "[Restore 1]",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "132",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-205",
+  "frameId": "upgrade-cunning-villainy",
+  "name": "Intelligence Agency",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"You may look at the top card of your deck at any time.\"\n[When Played:] Look at an opponent's hand. You may discard a card from it. If you do, they draw a card.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "205",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "swu-HMW-096",
+  "frameId": "upgrade-vigilance",
+  "name": "Devotion",
+  "trait": "Innate",
+  "text": "Attached unit gains [Restore 2].",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "096",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11",
+  "printings": [
+    "SOR-070"
+  ]
+}

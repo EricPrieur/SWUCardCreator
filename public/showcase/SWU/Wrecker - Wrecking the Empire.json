@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-263",
+  "frameId": "unit-heroism",
+  "name": "Wrecker",
+  "subtitle": "Wrecking the Empire",
+  "trait": "Clone",
+  "text": "[When Played:] Each player chooses a unit they control. Deal 3 damage to each chosen unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "263",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

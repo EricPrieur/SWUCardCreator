@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-198",
+  "frameId": "unit-cunning-villainy",
+  "name": "Treacherous Pyke",
+  "trait": "Underworld",
+  "text": "[Ambush]\n[Saboteur]",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "198",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

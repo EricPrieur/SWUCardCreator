@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-106",
+  "frameId": "unit-command-villainy",
+  "name": "Secessionist Convert",
+  "trait": "Separatist, Official",
+  "text": "[Raid 1]\n[Restore 1]",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "106",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

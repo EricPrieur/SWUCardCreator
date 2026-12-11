@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-085",
+  "frameId": "unit-vigilance",
+  "name": "Remote Scout",
+  "trait": "Imperial, Trooper",
+  "text": "[When Played:] Search the top 8 cards of your deck for an upgrade, reveal it, and draw it.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "085",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

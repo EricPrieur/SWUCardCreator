@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-092",
+  "frameId": "unit-vigilance-space",
+  "name": "Starlit Purrgil",
+  "trait": "Creature",
+  "text": "[Restore 2]\n[When Played:] You may exhaust a unit.",
+  "unique": false,
+  "cost": 6,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "092",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

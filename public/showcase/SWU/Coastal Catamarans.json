@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-093",
+  "frameId": "unit-vigilance",
+  "name": "Coastal Catamarans",
+  "trait": "Vehicle, Transport",
+  "text": "",
+  "unique": false,
+  "cost": 7,
+  "power": 8,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "093",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

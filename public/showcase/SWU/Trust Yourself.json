@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-101",
+  "frameId": "event-vigilance",
+  "name": "Trust Yourself",
+  "trait": "Innate",
+  "text": "Give a Shield token to a unit.\nSearch the top 3 cards of your deck for a card and draw it.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "101",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

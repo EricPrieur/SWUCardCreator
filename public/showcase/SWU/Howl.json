@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-241",
+  "frameId": "event-cunning",
+  "name": "Howl",
+  "trait": "Innate",
+  "text": "Create a Beast token.\nYou may return a non-leader unit to its owner's hand.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "HMW",
+  "number": "241",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

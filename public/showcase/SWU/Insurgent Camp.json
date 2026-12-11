@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-216",
+  "frameId": "upgrade-cunning-heroism",
+  "name": "Insurgent Camp",
+  "trait": "Fortification",
+  "text": "[Fortify]\n[When you play a unit with 3 or less power:] You may defeat this upgrade. If you do, ready that unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "216",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

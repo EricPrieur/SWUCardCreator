@@ -2925,6 +2925,10 @@ export class Game {
     this.log(`${this.state.players[owner].name}'s cards lose the ${trait} trait for this phase`)
   }
   // "That player discards a random card from their hand", by the game's seeded randomness
+  // One of these at random (Don't Touch Anything: "a random enemy unit")
+  randomOf<T>(items: T[]) {
+    return items.length ? items[Math.floor(random(this.state) * items.length)] : undefined
+  }
   discardRandom(p: PlayerId) {
     const hand = this.state.players[p].hand
     if (!hand.length) return undefined

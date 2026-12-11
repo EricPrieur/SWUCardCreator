@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-087",
+  "frameId": "unit-vigilance",
+  "name": "Venomous Wyyyshokk",
+  "trait": "Creature",
+  "text": "[When Defeated:] You may give a Weakness token to a damaged unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "087",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

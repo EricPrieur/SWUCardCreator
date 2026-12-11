@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-251",
+  "frameId": "unit-villainy-space",
+  "name": "Blockade Ship",
+  "trait": "Separatist, Vehicle, Capital Ship",
+  "text": "[Sentinel]\nEnemy ground units get -1/-0 while attacking.",
+  "unique": false,
+  "cost": 8,
+  "power": 5,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "251",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-111",
+  "frameId": "unit-command-villainy-space",
+  "name": "Invasion Lander",
+  "trait": "Separatist, Vehicle, Transport",
+  "text": "[When Played:] Give each other friendly unit +2/+2 for this phase.",
+  "unique": false,
+  "cost": 6,
+  "power": 3,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "111",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

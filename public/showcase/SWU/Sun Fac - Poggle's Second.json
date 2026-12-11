@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-243",
+  "frameId": "unit-villainy",
+  "name": "Sun Fac",
+  "subtitle": "Poggle's Second",
+  "trait": "Separatist",
+  "text": "[When Played:] Give a unit [Grit] for this phase.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "243",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-120",
+  "frameId": "unit-command-heroism-space",
+  "name": "Auzituck Avenger",
+  "trait": "Vehicle, Fighter",
+  "text": "[Raid 2]\n[Restore 2]",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "120",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

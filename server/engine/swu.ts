@@ -9929,6 +9929,360 @@ export const swuScripts: (CardScript & { card: string })[] = [
     text: '[When Played/When Defeated:] Choose a non-[{Vehicle}] unit in your discard pile not named Boga. For this phase, you may play that unit from your discard pile. It costs [1] less.',
     front: { whenPlayed: (g, self) => bogaChoice(g, self), whenDefeated: (g, self) => bogaChoice(g, self) },
   },
+  // --- HMW batch 4 (2026-12-11): the last Uncommons and the first Commons ---
+  {
+    card: 'swu-HMW-080',
+    name: 'Fambaa Shield Team',
+    text: '[When Played:] Give a Shield token to each friendly ground unit without a Shield token on it.',
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => u.arena === 'ground' && !u.upgrades.some((x) => g.def(x).name === 'Shield'))) g.giveToken(id, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-084',
+    name: 'Gunga City Guard',
+    text: '[Restore 1]\nWhile you control another [{Gungan}] unit or [{Naboo}] base, this unit gains [Shielded].',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const ok = friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Gungan')).length > 0 || g.def(g.player(self.controller).base).traits.includes('Naboo')
+        return ok ? { keywords: { shielded: true } } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-085',
+    name: 'Remote Scout',
+    text: '[When Played:] Search the top 8 cards of your deck for an upgrade, reveal it, and draw it.',
+    front: { whenPlayed: (g, self) => void searchDeck(g, self, 8, (d) => d.type === 'upgrade', 'an upgrade') },
+  },
+  {
+    card: 'swu-HMW-086',
+    name: 'N-1 Patroller',
+    text: '[When Played:] You may defeat a non-leader unit with 1 or less remaining HP.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.hp(u) - u.damage <= 1 && u.id !== self.id)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && g.hp(u) - u.damage <= 1)
+        const pick = g.chooseOne(self.controller, 'N-1 Patroller: you may defeat a non-leader unit with 1 or less remaining HP', ids, { optional: true, ai: mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-087',
+    name: 'Venomous Wyyyshokk',
+    text: '[When Defeated:] You may give a Weakness token to a damaged unit.',
+    front: {
+      whenDefeated: (g, self) => {
+        const ids = all(g, (u) => u.damage > 0)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => u.damage > 0)
+        const pick = g.chooseOne(self.controller, 'Venomous Wyyyshokk: you may give a Weakness token to a damaged unit', ids, { optional: true, ai: bestHit(g, self, foes, 1) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Weakness')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-189',
+    name: 'Neebray Manta',
+    text: '[When Played:] Draw 3 cards.',
+    front: { whenPlayed: (g, self) => g.draw(self.controller, 3) },
+  },
+  {
+    card: 'swu-HMW-192',
+    name: 'Volley Fire',
+    text: 'A friendly unit deals damage equal to its [Raid] to an enemy unit.',
+    front: {
+      play: (g, self) => {
+        const shooters = friendly(g, self, (u) => (g.keywords(u).raid ?? 0) > 0)
+        const targets = enemy(g, self)
+        if (!shooters.length || !targets.length) return
+        const best = [...shooters].sort((a, b) => (g.keywords(g.unit(b)!).raid ?? 0) - (g.keywords(g.unit(a)!).raid ?? 0))[0]
+        const shooter = g.chooseOne(self.controller, 'Volley Fire: a friendly unit deals damage equal to its Raid', shooters, { ai: best, firm: true, source: self.def.id })
+        if (!shooter) return
+        const amount = g.keywords(g.unit(shooter)!).raid ?? 0
+        const pick = g.chooseOne(self.controller, `Volley Fire: deal ${amount} damage to an enemy unit`, targets, { ai: bestHit(g, self, targets, amount) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.damage(pick, amount, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-205',
+    name: 'Intelligence Agency',
+    text: "[Fortify]\nAttached base gains: \"You may look at the top card of your deck at any time.\"\n[When Played:] Look at an opponent's hand. You may discard a card from it. If you do, they draw a card.",
+    front: { seesTopCard: true, whenPlayed: (g, self) => stripHand(g, self, 'Intelligence Agency') },
+  },
+  {
+    card: 'swu-HMW-216',
+    name: 'Insurgent Camp',
+    text: '[Fortify]\n[When you play a unit with 3 or less power:] You may defeat this upgrade. If you do, ready that unit.',
+    front: {
+      triggersIf: { whenYouPlay: (g, self) => self.otherDef?.type === 'unit' && !!self.other && !!g.unit(self.other) && g.power(g.unit(self.other)!) <= 3 },
+      // The AI: on a unit that can attack something worth it as it readies (power 3)
+      whenYouPlay: (g, self) => {
+        const unit = self.other ? g.unit(self.other) : undefined
+        if (!unit || !g.upgrades().some((u) => u.id === self.id)) return
+        if (!g.may(self.controller, `Insurgent Camp: defeat it to ready ${g.name(unit.id)}?`, { yes: 'Ready it', no: 'Keep it', ai: g.power(unit) >= 3, source: self.def.id })) return
+        g.defeatUpgrade(self.id)
+        g.ready(unit.id)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-217',
+    name: "Don't Touch Anything",
+    text: 'Deal 3 damage to a random enemy unit.',
+    front: {
+      play: (g, self) => {
+        const pick = g.randomOf(enemy(g, self))
+        if (pick) g.damage(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-221',
+    name: 'Teeka',
+    subtitle: "You're in Luck",
+    text: '[When Played:] Choose one:\n• Give a unit [Sentinel] for this phase.\n• A unit loses [Sentinel] for this phase.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const blockers = enemy(g, self, (u) => !!g.keywords(u).sentinel)
+        const choice = g.option(p, 'Teeka: choose one', ['Give a unit Sentinel for this phase', 'A unit loses Sentinel for this phase'], { ai: blockers.length ? 1 : 0, source: self.def.id })
+        if (choice === 1) {
+          const ids = all(g, (u) => !!g.keywords(u).sentinel)
+          const pick = ids.length ? g.chooseOne(p, 'Teeka: a unit loses Sentinel for this phase', ids, { ai: mostThreat(g, blockers) ?? ids[0], source: self.def.id }) : undefined
+          if (pick) g.strip(pick, ['sentinel'], 'phase')
+          return
+        }
+        const ids = all(g)
+        const mine = friendly(g, self).sort((a, b) => g.hp(g.unit(b)!) - g.unit(b)!.damage - (g.hp(g.unit(a)!) - g.unit(a)!.damage))[0]
+        const pick = g.chooseOne(p, 'Teeka: give a unit Sentinel for this phase', ids, { ai: mine ?? 'help', source: self.def.id })
+        if (pick) g.grant(pick, { sentinel: true }, 'phase', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-233',
+    name: 'Awakened Exogorth',
+    text: '[Hidden]\nWhile this unit is attacking, the defending unit gets -3/-0.',
+    front: { gives: (g, self, unit) => (g.state.attack?.attacker === self.id && g.state.attack.target === unit.id ? { power: -3 } : undefined) },
+  },
+  {
+    card: 'swu-HMW-241',
+    name: 'Howl',
+    text: "Create a Beast token.\nYou may return a non-leader unit to its owner's hand.",
+    front: {
+      play: (g, self) => {
+        g.createToken(self.controller, 'Beast')
+        const ids = all(g, (u) => !g.isLeader(u) && !g.def(u).token)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && !g.def(u).token)
+        const pick = g.chooseOne(self.controller, "Howl: you may return a non-leader unit to its owner's hand", ids, { optional: true, ai: mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.returnToHand(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-243',
+    name: 'Sun Fac',
+    subtitle: "Poggle's Second",
+    text: '[When Played:] Give a unit [Grit] for this phase.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g)
+        const mine = friendly(g, self, (u) => u.damage > 0 && !u.exhausted).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)[0]
+        const pick = g.chooseOne(self.controller, 'Sun Fac: give a unit Grit for this phase', ids, { ai: mine ?? self.id, source: self.def.id })
+        if (pick) g.grant(pick, { grit: true }, 'phase', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-251',
+    name: 'Blockade Ship',
+    text: '[Sentinel]\nEnemy ground units get -1/-0 while attacking.',
+    front: {
+      gives: (g, self, unit) => (g.controller(unit) !== self.controller && unit.arena === 'ground' && g.state.attack?.attacker === unit.id ? { power: -1 } : undefined),
+    },
+  },
+  {
+    card: 'swu-HMW-263',
+    name: 'Wrecker',
+    subtitle: 'Wrecking the Empire',
+    text: '[When Played:] Each player chooses a unit they control. Deal 3 damage to each chosen unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const picks: string[] = []
+        for (const p of [self.controller, g.other(self.controller)]) {
+          const ids = g.units((u) => g.controller(u) === p).map((u) => u.id)
+          if (!ids.length) continue
+          // Each AI: the unit 3 damage hurts least (a Shield first, then the most HP left)
+          const shield = ids.find((id) => g.unit(id)!.upgrades.some((x) => g.def(x).name === 'Shield'))
+          const sturdy = [...ids].sort((a, b) => g.hp(g.unit(b)!) - g.unit(b)!.damage - (g.hp(g.unit(a)!) - g.unit(a)!.damage))[0]
+          const pick = g.chooseOne(p, 'Wrecker: choose a unit you control; 3 damage to it', ids, { ai: shield ?? sturdy, firm: true, source: self.def.id })
+          if (pick) picks.push(pick)
+        }
+        for (const id of picks) g.damage(id, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-270',
+    name: 'Wild Space Wanderer',
+    text: '[When Played:] You may defeat an upgrade on a base.',
+    front: {
+      whenPlayed: (g, self) => {
+        const foe = g.other(self.controller)
+        const ids = [0, 1].flatMap((p) => (g.player(p as PlayerId).base.upgrades ?? []).map((u) => u.id))
+        if (!ids.length) return
+        const theirs = (g.player(foe).base.upgrades ?? []).map((u) => u.id)
+        const pick = g.chooseOne(self.controller, 'Wild Space Wanderer: you may defeat an upgrade on a base', ids, { optional: true, ai: theirs[0] ?? 'none', source: self.def.id })
+        if (pick) g.defeatUpgrade(pick)
+      },
+    },
+  },
+  // --- HMW batch 5 (2026-12-11): Commons ---
+  {
+    card: 'swu-HMW-090',
+    name: 'Opee Sea Killer',
+    text: 'While you control a [{Naboo}] base, this unit gains [Grit].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.def(g.player(self.controller).base).traits.includes('Naboo') ? { keywords: { grit: true } } : undefined) },
+  },
+  {
+    card: 'swu-HMW-091',
+    name: 'Pelta Relief Frigate',
+    text: '[When Played:] Heal 2 damage from a friendly base and 2 damage from a friendly unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        g.heal(baseOf(p), 2, self)
+        const ids = friendly(g, self, (u) => u.damage > 0)
+        if (!ids.length) return
+        const most = [...ids].sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)[0]
+        const pick = g.chooseOne(p, 'Pelta Relief Frigate: heal 2 damage from a friendly unit', ids, { ai: most, firm: true, source: self.def.id })
+        if (pick) g.heal(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-092',
+    name: 'Starlit Purrgil',
+    text: '[Restore 2]\n[When Played:] You may exhaust a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ready = enemy(g, self, (u) => !u.exhausted)
+        if (!all(g).length) return
+        const pick = g.chooseOne(self.controller, 'Starlit Purrgil: you may exhaust a unit', all(g), { optional: true, ai: mostThreat(g, ready) ?? 'none', source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-097',
+    name: 'Dire Prowess',
+    text: '[When Played:] You may give a Weakness token to a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g)
+        const foes = enemy(g, self)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Dire Prowess: you may give a Weakness token to a unit', ids, { optional: true, ai: bestHit(g, self, foes, 1) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Weakness')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-100',
+    name: 'Torrent',
+    text: 'Give a Weakness token to a unit. If you control a [{Naboo}] base, give 2 Weakness tokens to that unit instead.',
+    front: {
+      play: (g, self) => {
+        const n = g.def(g.player(self.controller).base).traits.includes('Naboo') ? 2 : 1
+        const ids = all(g)
+        const foes = enemy(g, self)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, `Torrent: give ${n === 2 ? '2 Weakness tokens' : 'a Weakness token'} to a unit`, ids, { ai: bestHit(g, self, foes, n) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.giveToken(pick, 'Weakness', n)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-101',
+    name: 'Trust Yourself',
+    text: 'Give a Shield token to a unit.\nSearch the top 3 cards of your deck for a card and draw it.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g)
+        if (ids.length) {
+          const best = [...friendly(g, self)].sort((a, b) => threat(g, b) - threat(g, a))[0]
+          const pick = g.chooseOne(self.controller, 'Trust Yourself: give a Shield token to a unit', ids, { ai: best ?? 'help', firm: true, source: self.def.id })
+          if (pick) g.giveToken(pick, 'Shield')
+        }
+        searchDeck(g, self, 3, () => true, 'a card')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-102',
+    name: "Dragon's Might",
+    text: 'Defeat a non-leader unit with 4 or less power.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => !g.isLeader(u) && g.power(u) <= 4)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => !g.isLeader(u) && g.power(u) <= 4)
+        const pick = g.chooseOne(self.controller, "Dragon's Might: defeat a non-leader unit with 4 or less power", ids, { ai: mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-103',
+    name: 'Disposable B1',
+    text: '[When Played:] If another friendly unit entered play this phase, draw a card.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.units((u) => g.controller(u) === self.controller && u.id !== self.id && g.enteredThisPhase(u)).length) g.draw(self.controller, 1)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-111',
+    name: 'Invasion Lander',
+    text: '[When Played:] Give each other friendly unit +2/+2 for this phase.',
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => u.id !== self.id)) g.buff(id, 2, 2, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-131',
+    name: 'Soaring Can-Cell',
+    text: '[Raid 1]\nWhile you control a [{Kashyyyk}] base, this unit gains [Ambush].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.def(g.player(self.controller).base).traits.includes('Kashyyyk') ? { keywords: { ambush: true } } : undefined) },
+  },
+  {
+    card: 'swu-HMW-133',
+    name: 'Wroshyr Rebel',
+    text: 'This unit gets +1/+0 for every 2 resources you control.',
+    front: {
+      gives: (g, self, unit) => {
+        const n = unit.id === self.id ? Math.floor(g.player(self.controller).resources.length / 2) : 0
+        return n ? { power: n } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-137',
+    name: 'V-19 Skirmisher',
+    text: 'While you control 3 or more units, this unit gains [Sentinel].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self).length >= 3 ? { keywords: { sentinel: true } } : undefined) },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',

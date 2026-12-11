@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-091",
+  "frameId": "unit-vigilance-space",
+  "name": "Pelta Relief Frigate",
+  "trait": "Republic, Vehicle, Transport",
+  "text": "[When Played:] Heal 2 damage from a friendly base and 2 damage from a friendly unit.",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "091",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

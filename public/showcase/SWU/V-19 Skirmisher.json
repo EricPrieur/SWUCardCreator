@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-137",
+  "frameId": "unit-command-space",
+  "name": "V-19 Skirmisher",
+  "trait": "Republic, Vehicle, Fighter",
+  "text": "While you control 3 or more units, this unit gains [Sentinel].",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "137",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

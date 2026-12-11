@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-116",
+  "frameId": "unit-command-heroism",
+  "name": "Ewok Brigade",
+  "trait": "Ewok",
+  "text": "",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "116",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

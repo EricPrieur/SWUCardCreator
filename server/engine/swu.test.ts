@@ -492,6 +492,15 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-HMW-102', { type: 'event', cost: 4, arena: undefined, unique: false, traits: ['Innate'], aspects: [] }),
+  swu('swu-HMW-103', { cost: 1, power: 2, hp: 1, unique: false, traits: ['Separatist', 'Droid', 'Trooper'], aspects: [] }),
+  swu('swu-HMW-133', { cost: 2, power: 0, hp: 4, unique: false, traits: ['Rebel', 'Wookiee'], aspects: [] }),
+  swu('swu-HMW-080', { cost: 7, power: 4, hp: 7, unique: false, traits: ['Creature', 'Gungan'], aspects: [] }),
+  swu('swu-HMW-084', { cost: 2, power: 2, hp: 1, unique: false, traits: ['Gungan'], aspects: [], keywords: { restore: 1 } }),
+  swu('swu-HMW-192', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
+  swu('swu-HMW-233', { cost: 7, power: 7, hp: 7, arena: 'space', unique: false, traits: ['Creature'], aspects: [], keywords: { hidden: true } }),
+  swu('swu-HMW-263', { cost: 6, power: 6, hp: 6, traits: ['Clone'], aspects: [] }),
+  card('raider2', { cost: 2, power: 2, hp: 3, keywords: { raid: 2 } }),
   swu('swu-HMW-109', { cost: 4, power: 5, hp: 3, unique: false, traits: ['Separatist', 'Droid'], aspects: [] }),
   swu('swu-HMW-122', { cost: 6, power: 6, hp: 6, traits: ['Creature'], aspects: [] }),
   swu('swu-HMW-088', { cost: 4, power: 4, hp: 4, traits: ['Rebel', "Twi'lek"], aspects: [], keywords: { restore: 1 } }),
@@ -4388,4 +4397,60 @@ test('Tireless Magnaguard (HMW): defeated with 5 power, played again for free wi
   assert.ok(back, 'back in play')
   assert.equal(ready(state, 0), before, 'for free')
   assert.equal(back!.upgrades.filter((x) => state.defs[x.def].name === 'Weakness').length, 2)
+})
+
+// --- HMW batch 4 (2026-12-11) ---
+test('Fambaa Shield Team (HMW): a Shield token on each friendly ground unit without one', () => {
+  let state = table({ units0: ['cheap', 'small'], hand0: ['swu-HMW-080'] })
+  unit(state, 'u01')!.upgrades.push({ id: 's1', def: 'shield', owner: 0 })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  const shields = (id: string) => unit(state, id)!.upgrades.filter((x) => state.defs[x.def].name === 'Shield').length
+  assert.deepEqual([shields('u00'), shields('u01'), shields('h0')], [1, 1, 1])
+})
+test('Gunga City Guard (HMW): Shielded while another Gungan is in play', () => {
+  let state = table({ units0: ['gungan'], hand0: ['swu-HMW-084'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'h0')!.upgrades.some((x) => state.defs[x.def].name === 'Shield'))
+  let alone = table({ hand0: ['swu-HMW-084'] })
+  alone = settle(act(alone, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(alone, 'h0')!.upgrades.length, 'alone: no Shield')
+})
+test('Awakened Exogorth (HMW): the defending unit gets -3/-0', () => {
+  let state = table({ units0: ['swu-HMW-233'], units1: ['big'] })
+  unit(state, 'u10')!.arena = 'space'
+  state = settle(act(state, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(state, 'u00')!.damage, 2, 'the 5/5 hits back for 2')
+})
+test('Volley Fire (HMW): a friendly unit deals damage equal to its Raid', () => {
+  let state = table({ units0: ['raider2'], units1: ['big'], hand0: ['swu-HMW-192'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'u00', 'u10')
+  assert.equal(unit(state, 'u10')!.damage, 2)
+})
+test('Wrecker (HMW): each player chooses a unit of theirs; 3 damage to each', () => {
+  let state = table({ units0: ['big'], units1: ['cheap'], hand0: ['swu-HMW-263'] })
+  state = resolve(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(state, 'u10'), 'their only unit, a 2/2, defeated')
+  const mine = [unit(state, 'u00')!.damage, unit(state, 'h0')!.damage]
+  assert.equal(mine[0] + mine[1], 3, 'one of mine took 3')
+})
+
+// --- HMW batch 5 (2026-12-11) ---
+test("Dragon's Might (HMW): defeats a non-leader unit with 4 or less power, not a 5-power one", () => {
+  let state = table({ units1: ['big', 'cheap'], hand0: ['swu-HMW-102'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'u10'), 'the 5/5 stays')
+  assert.ok(!unit(state, 'u11'), 'the 2/2 defeated')
+})
+test('Disposable B1 (HMW): draws when another friendly unit entered play this phase', () => {
+  let state = table({ hand0: ['cheap', 'swu-HMW-103', 'swu-HMW-103'] })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  state.active = 0
+  const before = state.players[0].hand.length
+  state = settle(act(state, 0, { type: 'play', card: 'h1' }))
+  assert.equal(state.players[0].hand.length, before - 1 + 1)
+})
+test('Wroshyr Rebel (HMW): +1/+0 for every 2 resources', () => {
+  const state = table({ units0: ['swu-HMW-133'] })
+  const n = state.players[0].resources.length
+  assert.equal(new Game(state, 0).power(unit(state, 'u00')!), Math.floor(n / 2))
 })

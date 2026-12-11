@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-133",
+  "frameId": "unit-command",
+  "name": "Wroshyr Rebel",
+  "trait": "Rebel, Wookiee",
+  "text": "This unit gets +1/+0 for every 2 resources you control.",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "133",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

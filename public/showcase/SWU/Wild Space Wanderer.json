@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-270",
+  "frameId": "unit-neutral-space",
+  "name": "Wild Space Wanderer",
+  "trait": "Fringe, Vehicle, Fighter",
+  "text": "[When Played:] You may defeat an upgrade on a base.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "270",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

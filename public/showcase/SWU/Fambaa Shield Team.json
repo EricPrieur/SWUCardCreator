@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-080",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Fambaa Shield Team",
+  "trait": "Creature, Gungan",
+  "text": "[When Played:] Give a Shield token to each friendly ground unit without a Shield token on it.",
+  "unique": false,
+  "cost": 7,
+  "power": 4,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "080",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-140",
+  "frameId": "unit-command-space",
+  "name": "Assault Frigate",
+  "trait": "Rebel, Vehicle, Capital Ship",
+  "text": "[Raid 4]",
+  "unique": false,
+  "cost": 5,
+  "power": 2,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "140",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

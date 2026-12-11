@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-221",
+  "frameId": "unit-cunning",
+  "name": "Teeka",
+  "subtitle": "You're in Luck",
+  "trait": "Jawa",
+  "text": "[When Played:] Choose one:\n• Give a unit [Sentinel] for this phase.\n• A unit loses [Sentinel] for this phase.",
+  "unique": true,
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "221",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

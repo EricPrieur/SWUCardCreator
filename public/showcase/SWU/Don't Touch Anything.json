@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-217",
+  "frameId": "event-cunning-heroism",
+  "name": "Don't Touch Anything",
+  "trait": "Trick",
+  "text": "Deal 3 damage to a random enemy unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "217",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

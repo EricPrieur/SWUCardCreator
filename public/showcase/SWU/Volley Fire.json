@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-192",
+  "frameId": "event-aggression",
+  "name": "Volley Fire",
+  "trait": "Tactic",
+  "text": "A friendly unit deals damage equal to its [Raid] to an enemy unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "192",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

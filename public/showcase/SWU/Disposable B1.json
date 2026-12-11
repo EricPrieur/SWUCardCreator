@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-103",
+  "frameId": "unit-command-villainy",
+  "name": "Disposable B1",
+  "trait": "Separatist, Droid, Trooper",
+  "text": "[When Played:] If another friendly unit entered play this phase, draw a card.",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "103",
+  "rarity": "C",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

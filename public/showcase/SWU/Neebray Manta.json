@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-189",
+  "frameId": "unit-aggression-space",
+  "name": "Neebray Manta",
+  "trait": "Creature",
+  "text": "[When Played:] Draw 3 cards.",
+  "unique": false,
+  "cost": 8,
+  "power": 7,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "189",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}
