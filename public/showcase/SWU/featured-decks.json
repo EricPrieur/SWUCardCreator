@@ -775,111 +775,6 @@
     "artVariant": "Hyperspace"
   },
   {
-    "id": "forge-cmx0d9hbr1hrd01pica3uojhf",
-    "name": "Awesome Sidious",
-    "leader": "swu-HMW-011",
-    "base": "swu-JTL-024",
-    "cards": [
-      {
-        "id": "swu-ASH-133",
-        "count": 1
-      },
-      {
-        "id": "swu-ASH-146",
-        "count": 3
-      },
-      {
-        "id": "swu-ASH-147",
-        "count": 3
-      },
-      {
-        "id": "swu-ASH-148",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-108",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-043",
-        "count": 3
-      },
-      {
-        "id": "swu-HMW-046",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-109",
-        "count": 1
-      },
-      {
-        "id": "swu-IC27-136",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-058",
-        "count": 3
-      },
-      {
-        "id": "swu-IC27-065",
-        "count": 1
-      },
-      {
-        "id": "swu-IC27-067",
-        "count": 2
-      },
-      {
-        "id": "swu-IC27-098",
-        "count": 3
-      },
-      {
-        "id": "swu-JTL-140",
-        "count": 3
-      },
-      {
-        "id": "swu-JTL-143",
-        "count": 2
-      },
-      {
-        "id": "swu-JTL-144",
-        "count": 3
-      },
-      {
-        "id": "swu-LAW-135",
-        "count": 2
-      },
-      {
-        "id": "swu-LAW-173",
-        "count": 3
-      },
-      {
-        "id": "swu-LAW-174",
-        "count": 3
-      },
-      {
-        "id": "swu-LAW-053",
-        "count": 3
-      },
-      {
-        "id": "swu-LOF-130",
-        "count": 3
-      },
-      {
-        "id": "swu-LOF-084",
-        "count": 2
-      },
-      {
-        "id": "swu-LOF-091",
-        "count": 3
-      },
-      {
-        "id": "swu-SEC-163",
-        "count": 1
-      }
-    ],
-    "artVariant": "Hyperspace"
-  },
-  {
     "id": "melee-cd665813",
     "name": "Hemlock Bioweapons",
     "leader": "swu-HMW-003",
@@ -1349,7 +1244,7 @@
   },
   {
     "id": "swudb-tpxRhMaKy",
-    "name": "Beige Ashe",
+    "name": "Awesome Sidious",
     "leader": "swu-HMW-011",
     "base": "swu-HMW-024",
     "cards": [
