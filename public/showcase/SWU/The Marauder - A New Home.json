@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-125",
+  "frameId": "unit-command-heroism-space",
+  "name": "The Marauder",
+  "subtitle": "A New Home",
+  "trait": "Vehicle, Transport",
+  "text": "While playing this unit, you may choose any number of friendly units. Deal 1 damage to each of them. For each unit chosen this way, this unit costs [1] less.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "125",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

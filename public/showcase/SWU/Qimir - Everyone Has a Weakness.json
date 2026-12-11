@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-196",
+  "frameId": "unit-cunning-villainy",
+  "name": "Qimir",
+  "subtitle": "Everyone Has a Weakness",
+  "trait": "Force",
+  "text": "[When Defeated:] You may discard the top card of your deck. If it's not [Villainy], give a Weakness token to an enemy unit.",
+  "unique": true,
+  "cost": 1,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "196",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

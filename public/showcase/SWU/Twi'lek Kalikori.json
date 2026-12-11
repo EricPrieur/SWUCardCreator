@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-265",
+  "frameId": "upgrade-heroism",
+  "name": "Twi'lek Kalikori",
+  "trait": "Item",
+  "text": "[When Played:] If attached unit is a [{Twi'lek}], search the top 8 cards of your deck for any number of [{Twi'lek}] units with a combined costs 5 or less and play each of them for free.",
+  "unique": false,
+  "cost": 4,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "265",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-168",
+  "frameId": "unit-aggression-heroism",
+  "name": "Ezra Bridger",
+  "subtitle": "What Are You Afraid Of?",
+  "trait": "Force, Rebel, Spectre",
+  "text": "[When you take the initiative:] You may deal 3 damage to your base. If you do, create a Beast token.",
+  "unique": true,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "168",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

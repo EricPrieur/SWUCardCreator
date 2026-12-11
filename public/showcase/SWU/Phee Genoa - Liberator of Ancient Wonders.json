@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-214",
+  "frameId": "unit-cunning-heroism",
+  "name": "Phee Genoa",
+  "subtitle": "Liberator of Ancient Wonders",
+  "trait": "Underworld",
+  "text": "[Hidden]\n[When an enemy leader deploys:] Its controller may pay [2]. If they don't, exhaust that leader.",
+  "unique": true,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "214",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

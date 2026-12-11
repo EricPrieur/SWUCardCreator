@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-095",
+  "frameId": "upgrade-vigilance",
+  "name": "Carbonite Chamber",
+  "trait": "Fortification",
+  "text": "[Fortify]\n[Action [defeat this upgrade]:] Choose a non-[{Vehicle}] unit. It doesn't ready during the next regroup phase.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "095",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

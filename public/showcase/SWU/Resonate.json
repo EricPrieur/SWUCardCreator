@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-098",
+  "frameId": "event-vigilance",
+  "name": "Resonate",
+  "trait": "Innate",
+  "text": "If a friendly non-leader unit shares a [{Trait}] with a friendly leader, heal 4 damage from a unit or base.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "098",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

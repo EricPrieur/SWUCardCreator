@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-149",
+  "frameId": "event-command",
+  "name": "Log Trap",
+  "trait": "Trick",
+  "text": "Attack with a friendly unit. Then attack with it again, even if it's exhausted. It can't attack bases for the second attack.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "149",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

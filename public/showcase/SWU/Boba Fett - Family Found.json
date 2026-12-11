@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-225",
+  "frameId": "unit-cunning",
+  "name": "Boba Fett",
+  "subtitle": "Family Found",
+  "trait": "Tusken",
+  "text": "[Ambush]\n[When a friendly unit with [Ambush] enters plays:] Give it [Raid 1] and [Saboteur] for this phase.",
+  "unique": true,
+  "cost": 3,
+  "power": 1,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "225",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

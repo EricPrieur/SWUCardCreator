@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-223",
+  "frameId": "unit-cunning",
+  "name": "Therm Scissorpunch",
+  "subtitle": "Boastful Gambler",
+  "trait": "Underworld",
+  "text": "[When the action phase starts:] Reveal the top card of your deck and an opponent's deck. For each card that cost 3 or more revealed this way, this unit gets -2/-2 for this phase.",
+  "unique": true,
+  "cost": 2,
+  "power": 5,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "223",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

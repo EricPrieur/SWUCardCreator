@@ -568,6 +568,11 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
   // "If damage would be dealt to this unit, you may … If you do, prevent that damage." (Queen Amidala)
   const own = unitScript(state, unit).preventsDamage
   if (own && own(new Game(state, p), { id: unit.id, controller: p, def: def(state, unit) }, amount)) return 0
+  const less = unitScript(state, unit).reducesDamage
+  if (less) {
+    amount = Math.max(0, amount - less)
+    if (!amount) return 0
+  }
   // Combat damage an upgrade on it changes (Ink: plus 1, then the token is defeated)
   if (combat)
     for (const upgrade of [...unit.upgrades]) {
@@ -2689,6 +2694,12 @@ export class Game {
   damage(target: string, amount: number, from?: Self) {
     if (amount <= 0) return 0
     const owner = baseOwner(target)
+    // "If a friendly ability would deal damage, you may have it deal that much plus 1" (Ty
+    // Yorrick): taken on enemy units and bases, never on its own side
+    if (from) {
+      const hit = owner !== undefined ? owner : this.unit(target) ? controllerOf(this.state, this.unit(target)!) : undefined
+      if (hit !== undefined && hit !== from.controller && holders(this.state, from.controller).some(({ abilities }) => abilities.abilityDamagePlus)) amount++
+    }
     if (owner !== undefined) {
       if (!hitBase(this.state, owner, amount, true)) return 0
     } else {

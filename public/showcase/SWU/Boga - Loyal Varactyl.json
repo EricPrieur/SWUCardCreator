@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-122",
+  "frameId": "unit-command-heroism",
+  "name": "Boga",
+  "subtitle": "Loyal Varactyl",
+  "trait": "Creature",
+  "text": "[When Played/When Defeated:] Choose a non-[{Vehicle}] unit in your discard pile not named Boga. For this phase, you may play that unit from your discard pile. It costs [1] less.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "122",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

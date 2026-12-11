@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-162",
+  "frameId": "unit-aggression-heroism",
+  "name": "Teebo",
+  "subtitle": "Striped Hunter",
+  "trait": "Ewok",
+  "text": "[Hidden]\nOther friendly [{Ewok}] units gain [Hidden].",
+  "unique": true,
+  "cost": 1,
+  "power": 3,
+  "hp": 1,
+  "setCode": "HMW",
+  "number": "162",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

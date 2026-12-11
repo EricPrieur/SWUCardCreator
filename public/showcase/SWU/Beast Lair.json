@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-147",
+  "frameId": "upgrade-command",
+  "name": "Beast Lair",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"[When the action phase starts:] You discard a card from your hand. If you do, create a Beast token.\"",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "147",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

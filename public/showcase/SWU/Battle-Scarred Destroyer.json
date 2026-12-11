@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-158",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Battle-Scarred Destroyer",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[When Played:] Deal 4 damage to a friendly unit.",
+  "unique": false,
+  "cost": 6,
+  "power": 7,
+  "hp": 8,
+  "setCode": "HMW",
+  "number": "158",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

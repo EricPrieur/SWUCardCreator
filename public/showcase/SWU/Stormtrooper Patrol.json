@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-107",
+  "frameId": "unit-command-villainy",
+  "name": "Stormtrooper Patrol",
+  "trait": "Imperial, Trooper",
+  "text": "[Sentinel]\nWhile you control another unit that costs 3 or more, this unit gets +2/+0.",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "107",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

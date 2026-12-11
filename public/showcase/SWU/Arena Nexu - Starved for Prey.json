@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-182",
+  "frameId": "unit-aggression",
+  "name": "Arena Nexu",
+  "subtitle": "Starved for Prey",
+  "trait": "Creature",
+  "text": "[Grit]\n[On Attack:] You may deal 3 damage to a friendly [{Creature}] unit and ready this unit. Use this ability only once each round.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "182",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

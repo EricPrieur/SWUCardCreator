@@ -278,6 +278,10 @@ export type Abilities = {
   whenOpponentDraws?: Ability
   // While in play: bases can't be healed (General Grievous, Scourge of Dathomir)
   basesCantHeal?: boolean
+  // A friendly ability's damage to an enemy unit or base is 1 more (Ty Yorrick, Monster Hunter)
+  abilityDamagePlus?: boolean
+  // Damage to this unit is so much less (Numa, Still Fighting: "prevent 1 of that damage")
+  reducesDamage?: number
   // When a friendly unit deals damage to an enemy base, in combat or by its ability; self.other
   // is that unit, self.dealt how much
   whenFriendlyDamagesBase?: Ability

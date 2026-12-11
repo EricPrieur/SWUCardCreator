@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-248",
+  "frameId": "unit-villainy",
+  "name": "Defoliator Tank",
+  "trait": "Separatist, Vehicle, Tank",
+  "text": "[Overwhelm]\n[On Attack:] If the defending unit isn't a [{Droid}] or [{Vehicle}], you may pay [2]. If you do, give 2 Weakness tokens to it.",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "248",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-160",
+  "frameId": "upgrade-aggression-villainy",
+  "name": "Noxious Refinery",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"[When the regroup phase starts:] Reveal the top card of your deck. If it's [Aggression], deal 1 damage to an enemy unit.\"",
+  "unique": false,
+  "cost": 4,
+  "setCode": "HMW",
+  "number": "160",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-141",
+  "frameId": "unit-command",
+  "name": "Rex",
+  "subtitle": "Outserved His Purpose",
+  "trait": "Fringe, Clone",
+  "text": "Friendly units with no abilities get +1/+1.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "141",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

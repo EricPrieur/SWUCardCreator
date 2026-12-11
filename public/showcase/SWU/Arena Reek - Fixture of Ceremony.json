@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-135",
+  "frameId": "unit-command",
+  "name": "Arena Reek",
+  "subtitle": "Fixture of Ceremony",
+  "trait": "Creature",
+  "text": "",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "135",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

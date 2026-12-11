@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-161",
+  "frameId": "event-aggression-villainy",
+  "name": "Raze to Ruin",
+  "trait": "Disaster, Plan",
+  "text": "Each player discards all but 3 cards from their hand.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "HMW",
+  "number": "161",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-170",
+  "frameId": "unit-aggression-heroism",
+  "name": "Han Solo",
+  "subtitle": "My Team's Ready",
+  "trait": "Rebel, Official",
+  "text": "[Action [Arrow]:] Ready another unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "HMW",
+  "number": "170",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

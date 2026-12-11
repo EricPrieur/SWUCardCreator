@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-076",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Yanna",
+  "subtitle": "Sanctuary Elder",
+  "trait": "Wookiee",
+  "text": "[Grit]\n[Restore 1]",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "076",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

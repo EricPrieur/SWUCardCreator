@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-156",
+  "frameId": "unit-aggression-villainy",
+  "name": "Arena Acklay",
+  "subtitle": "Screaming Predator",
+  "trait": "Creature",
+  "text": "[When this unit is dealt damage and survives:] Deal 2 damage to each enemy base.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "setCode": "HMW",
+  "number": "156",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-185",
+  "frameId": "unit-aggression",
+  "name": "Ty Yorrick",
+  "subtitle": "Monster Hunter",
+  "trait": "Force, Bounty Hunter",
+  "text": "If a friendly ability would deal damage, you may have that ability deal that much damage plus 1 instead.\n[On Attack:] You may deal 1 damage to a [{Creature}] unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "185",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

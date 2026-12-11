@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-109",
+  "frameId": "unit-command-villainy",
+  "name": "Tireless Magnaguard",
+  "trait": "Separatist, Droid",
+  "text": "[When Defeated:] If this unit had 5 or more power, for this phase you may play this unit from your discard pile for free and give 2 Weakness tokens to it.",
+  "unique": false,
+  "cost": 4,
+  "power": 5,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "109",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

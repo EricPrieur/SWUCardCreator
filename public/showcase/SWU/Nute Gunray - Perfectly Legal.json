@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-105",
+  "frameId": "unit-command-villainy",
+  "name": "Nute Gunray",
+  "subtitle": "Perfectly Legal",
+  "trait": "Separatist, Official",
+  "text": "[When Played:] Each friendly unit deals 1 damage to a different enemy unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "105",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

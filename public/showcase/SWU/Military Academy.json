@@ -1,0 +1,23 @@
+{
+  "id": "swu-HMW-112",
+  "frameId": "upgrade-command-villainy",
+  "name": "Military Academy",
+  "trait": "Fortification",
+  "text": "[Fortify]\nAttached base gains: \"Friendly units gain [Overwhelm]. (When attacking an enemy unit, deal excess damage to the opponent's base.)\"",
+  "unique": false,
+  "cost": 1,
+  "setCode": "HMW",
+  "number": "112",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

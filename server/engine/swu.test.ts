@@ -492,6 +492,20 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-HMW-088', { cost: 4, power: 4, hp: 4, traits: ['Rebel', "Twi'lek"], aspects: [], keywords: { restore: 1 } }),
+  swu('swu-HMW-112', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
+  swu('swu-HMW-125', { cost: 7, power: 5, hp: 7, arena: 'space', traits: ['Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-HMW-141', { cost: 5, power: 5, hp: 6, traits: ['Fringe', 'Clone'], aspects: [] }),
+  swu('swu-HMW-149', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
+  card('vanilla', { cost: 2, power: 2, hp: 3, text: '' }),
+  swu('swu-HMW-161', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Disaster', 'Plan'], aspects: [] }),
+  swu('swu-HMW-164', { cost: 2, power: 1, hp: 5, traits: ['Ewok'], aspects: [] }),
+  swu('swu-HMW-185', { cost: 5, power: 4, hp: 5, traits: ['Force', 'Bounty Hunter'], aspects: [] }),
+  swu('swu-HMW-200', { cost: 4, power: 3, hp: 2, traits: ['Separatist', 'Gungan', 'Official'], aspects: [], keywords: { hidden: true } }),
+  swu('swu-HMW-214', { cost: 4, power: 5, hp: 4, traits: ['Underworld'], aspects: [], keywords: { hidden: true } }),
+  card('ewok', { cost: 1, power: 1, hp: 1, traits: ['Ewok'] }),
+  card('hitter3', { cost: 3, power: 3, hp: 2 }),
+  card('hitter5', { cost: 5, power: 5, hp: 5 }),
   swu('swu-HMW-159', { cost: 7, power: 8, hp: 5, traits: ['Separatist', 'Official'], aspects: [] }),
   swu('swu-HMW-169', { cost: 5, power: 5, hp: 6, traits: ['Clone'], aspects: [] }),
   swu('swu-HMW-171', { type: 'upgrade', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
@@ -3123,6 +3137,28 @@ test('Luke Skywalker (SKY): Bolster 2 defeats him for 2 Experience tokens on the
   assert.ok(!unit(state, 'u00'), 'Luke defeated')
   assert.equal(tokensOn(state, 'h0', 'Experience'), 2)
 })
+test('Bolster on a leader: the AI defeats Rose Tico for Kylo Ren (5/3) unless he dies anyway', () => {
+  const rose = (leader: string, foes: string[]) => {
+    let state = table({ leader0: leader, units0: ['swu-SKY-115'], units1: foes })
+    state = act(state, 0, { type: 'deploy' })
+    for (let i = 0; i < 5 && state.prompt && state.prompt.source !== 'swu-SKY-115'; i++) state = answer(state, state.prompt.options[0].id)
+    assert.equal(state.prompt?.source, 'swu-SKY-115')
+    return state.prompt!.ai
+  }
+  assert.equal(rose('swu-IC27-003', ['hitter3']), 'yes', 'a 3-power attacker: 7/5 is out of its reach')
+  assert.equal(rose('swu-IC27-003', ['hitter5']), 'no', 'a 5-power attacker defeats him anyway')
+  assert.equal(rose('swu-IC27-003', []), 'yes', 'nothing on board: stacking on a leader is safe')
+  assert.equal(rose('swu-IC27-004', ['hitter3']), 'yes', 'Mace (4/7) made 6/9, out of reach of more')
+})
+test('Bolster: a leader deployed is a unit entering play; Luke defeated for 2 Experience tokens on it', () => {
+  let state = table({ leader0: 'swu-IC27-004', units0: ['swu-SKY-212'] })
+  state = act(state, 0, { type: 'deploy' })
+  for (let i = 0; i < 5 && state.prompt && state.prompt.source !== 'swu-SKY-212'; i++) state = answer(state, state.prompt.options[0].id)
+  assert.equal(state.prompt?.source, 'swu-SKY-212')
+  state = yes(state)
+  assert.ok(!unit(state, 'u00'), 'Luke defeated')
+  assert.equal(tokensOn(state, 'L0', 'Experience'), 2)
+})
 test('Luke Skywalker (SKY): exhausts each other unit in the arena chosen, defeated as the regroup phase starts', () => {
   let state = table({ units0: ['cheap'], units1: ['big', 'vehicle'], hand0: ['swu-SKY-212'] })
   state.players[1].units[1].arena = 'space'
@@ -4253,4 +4289,71 @@ test('Trap Field (HMW): sprung on an enemy ground unit entering play, 3 damage t
   state = settle(act(state, 1, { type: 'play', card: 'e0' }), 'yes')
   assert.ok(!state.players[1].units.length, 'the unit defeated')
   assert.equal(state.players[0].base.upgrades!.length, 0, 'the trap gone')
+})
+
+// --- HMW batch 2 (2026-12-11) ---
+test('Ty Yorrick (HMW): his On Attack 1 damage to an enemy Creature is 2', () => {
+  let state = table({ units0: ['swu-HMW-185'], units1: ['creature5'] })
+  state = settle(act(state, 0, { type: 'attack', attacker: 'u00', target: 'base' }), 'u10')
+  assert.equal(unit(state, 'u10')!.damage, 2)
+})
+test('Raze to Ruin (HMW): each player discards down to 3 cards', () => {
+  let state = table({ hand0: ['swu-HMW-161', 'cheap', 'cheap', 'cheap', 'cheap', 'cheap'] })
+  state.players[1].hand = ['e0', 'e1', 'e2', 'e3', 'e4'].map((id) => ({ id, def: 'cheap' }))
+  state = resolve(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.deepEqual([state.players[0].hand.length, state.players[1].hand.length], [3, 3])
+})
+test('Rish Loo (HMW): takes an enemy unit with a Weakness token until the regroup phase', () => {
+  let state = table({ units1: ['big', 'cheap'], hand0: ['swu-HMW-200'] })
+  unit(state, 'u11')!.upgrades.push({ id: 'w1', def: 'weakness', owner: 1 })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(state.players[0].units.some((u) => u.id === 'u11'), 'the weakened one, on his side')
+  assert.ok(state.players[1].units.some((u) => u.id === 'u10'), 'the other stays')
+  assert.ok(state.borrowed.some((b) => b.unit === 'u11'), 'back at the regroup phase')
+})
+test('Phee Genoa (HMW): an enemy leader deploying is exhausted unless its controller pays 2', () => {
+  let state = table({ units0: ['swu-HMW-214'] })
+  state.players[1].leader = { ...state.players[1].leader, def: 'swu-IC27-004' }
+  state.players[1].resources.forEach((r) => (r.exhausted = true))
+  state.players[1].resources.slice(0, 6).forEach((r) => (r.exhausted = false))
+  state.active = 1
+  state = settle(act(state, 1, { type: 'deploy' }))
+  assert.ok(unit(state, 'L1')?.exhausted, 'no 2 left after deploying: exhausted')
+})
+test('Chief Chirpa (HMW): +1/+0 for each other friendly Ewok', () => {
+  const state = table({ units0: ['swu-HMW-164', 'ewok', 'ewok'] })
+  assert.equal(new Game(state, 0).power(unit(state, 'u00')!), 3)
+})
+
+// --- HMW batch 3 (2026-12-11) ---
+test('Numa (HMW): 1 of each damage to him prevented', () => {
+  const state = table({ units0: ['swu-HMW-088'] })
+  new Game(state, 1).damage('u00', 3)
+  assert.equal(unit(state, 'u00')!.damage, 2)
+  new Game(state, 1).damage('u00', 1)
+  assert.equal(unit(state, 'u00')!.damage, 2, '1 damage: none')
+})
+test('Log Trap (HMW): a unit attacks twice, the second time a unit only', () => {
+  let state = table({ units0: ['big'], units1: ['cheap', 'small'], hand0: ['swu-HMW-149'] })
+  state = resolve(act(state, 0, { type: 'play', card: 'h0' }))
+  const attacks = state.log.filter((l) => /attacks/.test(typeof l === 'string' ? l : (l as { text: string }).text)).length
+  assert.ok(attacks >= 2, 'two attacks')
+})
+test('Rex (HMW): friendly units with no abilities get +1/+1', () => {
+  const state = table({ units0: ['swu-HMW-141', 'vanilla', 'swu-HMW-088'] })
+  const g = new Game(state, 0)
+  assert.deepEqual([g.power(unit(state, 'u01')!), g.hp(unit(state, 'u01')!)], [3, 4], 'the vanilla 2/3')
+  assert.equal(g.power(unit(state, 'u02')!), 4, 'Numa has abilities')
+})
+test('The Marauder (HMW): 1 less for each friendly unit, 1 damage to each', () => {
+  let state = table({ units0: ['big', 'small'], hand0: ['swu-HMW-125'] })
+  assert.equal(new Game(state, 0).price(0, 'h0'), 5)
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.deepEqual([unit(state, 'u00')!.damage, unit(state, 'u01')!.damage], [1, 1])
+})
+test('Military Academy (HMW): friendly units gain Overwhelm', () => {
+  const state = table({ units0: ['cheap'], units1: ['cheap'] })
+  state.players[0].base.upgrades = [{ id: 'm1', def: 'swu-HMW-112', owner: 0 }]
+  assert.ok(new Game(state, 0).keywords(unit(state, 'u00')!).overwhelm)
+  assert.ok(!new Game(state, 0).keywords(unit(state, 'u10')!).overwhelm, 'not the enemy')
 })

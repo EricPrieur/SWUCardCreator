@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-212",
+  "frameId": "unit-cunning-heroism",
+  "name": "The Chieftain",
+  "subtitle": "Here Since the Oceans Dried",
+  "trait": "Tusken",
+  "text": "This unit gains [Raid 1] for each other friendly [{Tusken}] unit.\nWhile a friendly [{Tusken}] unit is defending, it gets +1/+0 for each [Raid] it has.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 5,
+  "setCode": "HMW",
+  "number": "212",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

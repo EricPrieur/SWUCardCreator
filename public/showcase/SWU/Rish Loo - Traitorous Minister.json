@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-200",
+  "frameId": "unit-cunning-villainy",
+  "name": "Rish Loo",
+  "subtitle": "Traitorous Minister",
+  "trait": "Separatist, Gungan, Official",
+  "text": "[Hidden]\n[When Played:] Take control of an enemy non-leader unit with a Weakness token on it. At the start of the next regroup phase, its owner takes control of it.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "200",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-148",
+  "frameId": "upgrade-command",
+  "name": "Local Support",
+  "trait": "Supply",
+  "text": "[When Played:] Reveal the top card of your deck. If it shares a [{Trait}] with a friendly unit, draw it.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "148",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

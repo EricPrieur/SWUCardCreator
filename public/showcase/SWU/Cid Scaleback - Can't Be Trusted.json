@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-197",
+  "frameId": "unit-cunning-villainy",
+  "name": "Cid Scaleback",
+  "subtitle": "Can't Be Trusted",
+  "trait": "Underworld",
+  "text": "[When Played:] An opponent chooses a unit they control. Give a Weakness token to it.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "197",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

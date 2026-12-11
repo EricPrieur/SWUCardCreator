@@ -1,0 +1,25 @@
+{
+  "id": "swu-HMW-180",
+  "frameId": "unit-aggression",
+  "name": "Stormchaser",
+  "trait": "Tusken",
+  "text": "[When Played:] You may reveal a [{Disaster}] card from your hand. If you do or if there's a [{Disaster}] card in your discard pile, draw a card.",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "HMW",
+  "number": "180",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

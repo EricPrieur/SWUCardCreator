@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-088",
+  "frameId": "unit-vigilance",
+  "name": "Numa",
+  "subtitle": "Still Fighting",
+  "trait": "Rebel, Twi'lek",
+  "text": "[Restore 1]\nIf this unit would be dealt damage, prevent 1 of that damage",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "088",
+  "rarity": "U",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

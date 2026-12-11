@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-152",
+  "frameId": "unit-aggression-villainy",
+  "name": "Babwa Venomor",
+  "subtitle": "Burning Kashyyyk",
+  "trait": "Imperial",
+  "text": "[Overwhelm]\n[When Played:] An opponent creates a Beast token.",
+  "unique": true,
+  "cost": 2,
+  "power": 4,
+  "hp": 4,
+  "setCode": "HMW",
+  "number": "152",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

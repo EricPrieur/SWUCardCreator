@@ -1,0 +1,26 @@
+{
+  "id": "swu-HMW-154",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Dooku's Solar Sailer",
+  "subtitle": "Droid Army Portent",
+  "trait": "Separatist, Vehicle, Transport",
+  "text": "[When Played:] If you control a unit that costs 1 or less, each opponent discards a card from their hand.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "HMW",
+  "number": "154",
+  "rarity": "R",
+  "setName": "Homeworlds",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-10-09",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}
