@@ -492,6 +492,8 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-HMW-109', { cost: 4, power: 5, hp: 3, unique: false, traits: ['Separatist', 'Droid'], aspects: [] }),
+  swu('swu-HMW-122', { cost: 6, power: 6, hp: 6, traits: ['Creature'], aspects: [] }),
   swu('swu-HMW-088', { cost: 4, power: 4, hp: 4, traits: ['Rebel', "Twi'lek"], aspects: [], keywords: { restore: 1 } }),
   swu('swu-HMW-112', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Fortification'], aspects: [], keywords: { fortify: true } }),
   swu('swu-HMW-125', { cost: 7, power: 5, hp: 7, arena: 'space', traits: ['Vehicle', 'Transport'], aspects: [] }),
@@ -4356,4 +4358,34 @@ test('Military Academy (HMW): friendly units gain Overwhelm', () => {
   state.players[0].base.upgrades = [{ id: 'm1', def: 'swu-HMW-112', owner: 0 }]
   assert.ok(new Game(state, 0).keywords(unit(state, 'u00')!).overwhelm)
   assert.ok(!new Game(state, 0).keywords(unit(state, 'u10')!).overwhelm, 'not the enemy')
+})
+
+test('Boga (HMW): a unit in the discard pile playable from there this phase, 1 less', () => {
+  let state = table({ hand0: ['swu-HMW-122'] })
+  state.players[0].discard.push({ id: 'd1', def: 'big' })
+  state = settle(act(state, 0, { type: 'play', card: 'h0' }), 'd1')
+  state.active = 0
+  const offer = legalActions(state, 0).find((a) => a.type === 'play' && a.card === 'd1')
+  assert.ok(offer, 'offered from the discard pile')
+  const before = ready(state, 0)
+  state = settle(act(state, 0, offer!))
+  assert.ok(played(state, 'big'))
+  assert.equal(before - ready(state, 0), 4, 'big costs 5: 1 less')
+  state.active = 0
+  assert.ok(!legalActions(state, 0).some((a) => a.type === 'play' && a.card === 'd1'), 'once')
+})
+test('Tireless Magnaguard (HMW): defeated with 5 power, played again for free with 2 Weakness tokens', () => {
+  let state = table({ units0: ['swu-HMW-109'], units1: ['big'] })
+  state.active = 1
+  state = settle(act(state, 1, { type: 'attack', attacker: 'u10', target: 'u00' }))
+  assert.ok(!unit(state, 'u00'), 'defeated')
+  state.active = 0
+  const offer = legalActions(state, 0).find((a) => a.type === 'play' && a.card === 'u00')
+  assert.ok(offer, 'offered from the discard pile')
+  const before = ready(state, 0)
+  state = settle(act(state, 0, offer!))
+  const back = unit(state, 'u00')
+  assert.ok(back, 'back in play')
+  assert.equal(ready(state, 0), before, 'for free')
+  assert.equal(back!.upgrades.filter((x) => state.defs[x.def].name === 'Weakness').length, 2)
 })

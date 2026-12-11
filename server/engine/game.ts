@@ -1250,6 +1250,7 @@ export function legalActions(state: GameState, p: PlayerId): Action[] {
     if (abilities.discardPlay) plays(card, 'discard')
     if (abilities.spicePlay) plays(card, 'discard', true)
     if (isAwakened(state, p, def(state, card)) || freedFromDiscard(state, p, card.id)) plays(card, 'discard', false, true)
+    else if (!abilities.discardPlay && (state.discardPlays ?? []).some((f) => f.player === p && f.id === card.id)) plays(card, 'discard')
   }
   // A card in the opponent's discard pile this player may play this phase, ignoring its aspect
   // penalties (Obi-Wan Kenobi, Finding What Doesn't Exist)
@@ -1403,15 +1404,23 @@ function perform(state: GameState, p: PlayerId, action: Action) {
         state.passes = 0
         break
       }
-      const freed = !!(action.discard && action.awakened) && freeFromDiscard(state, p, action.card)
+      const freed = action.discard && action.awakened ? freeFromDiscard(state, p, action.card) : undefined
       const awakened = !freed && !!(action.discard && action.awakened) && wakeUp(state, p, action.card)
+      // A paid play from the discard pile allowed this phase (Boga) is used up
+      if (action.discard && !action.awakened) state.discardPlays = (state.discardPlays ?? []).filter((f) => !(f.player === p && f.id === action.card))
       playCard(state, p, action.card, action.attachTo, action.smuggle ? 'smuggle' : action.discard ? 'discard' : 'hand', {
         spiceInstead: action.spice,
-        free: awakened || freed,
+        free: awakened || !!freed,
         awakened,
         pilot: action.pilot,
         creditsFirst: action.creditsFirst,
       })
+      // Weakness tokens it is played with (Tireless Magnaguard)
+      const weakened = freed?.weakness ? findUnit(state, action.card) : undefined
+      if (weakened) {
+        for (let i = 0; i < freed!.weakness!; i++) giveToken(state, weakened, 'Weakness', i === 0, p)
+        checkDefeats(state)
+      }
       state.passes = 0
       break
     }
@@ -1530,6 +1539,7 @@ function moveToResources(player: PlayerState, cards: string[], exhausted: boolea
 // What lasts "this phase" ends with it
 function endPhase(state: GameState) {
   state.discounts = []
+  state.discardPlays = []
   state.readyNext = []
   state.grantNext = []
   state.shieldNext = []
@@ -1642,7 +1652,8 @@ const discountsFor = (state: GameState, p: PlayerId, card: CardDef, from?: Playe
     (d) =>
       d.player === p &&
       // 'name:X': the next copy of a card (Albrekh)
-      (d.trait === ':plot' ? from === 'plot' : d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
+      // 'discard:X': a card named X played from the discard pile (Boga)
+      (d.trait === ':plot' ? from === 'plot' : d.trait.startsWith('discard:') ? from === 'discard' && card.name === d.trait.slice(8) : d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
   )
 
 // "[Creature] cards you play cost [1] less.": what the cards on a player's side take off, and
@@ -1747,9 +1758,10 @@ function playForeign(state: GameState, p: PlayerId, id: string, attachTo?: strin
 // using that up
 const freedFromDiscard = (state: GameState, p: PlayerId, id: string) => (state.freeDiscard ?? []).some((f) => f.player === p && f.id === id)
 function freeFromDiscard(state: GameState, p: PlayerId, id: string) {
-  if (!freedFromDiscard(state, p, id)) return false
-  state.freeDiscard = state.freeDiscard!.filter((f) => !(f.player === p && f.id === id))
-  return true
+  const entry = (state.freeDiscard ?? []).find((f) => f.player === p && f.id === id)
+  if (!entry) return undefined
+  state.freeDiscard = state.freeDiscard!.filter((f) => f !== entry)
+  return entry
 }
 
 // Playing it uses that permission up
@@ -3274,8 +3286,16 @@ export class Game {
     this.state.whenPlayedAgain = [...(this.state.whenPlayedAgain ?? []), p]
   }
   // "For this phase, you may play those cards from your discard pile for free." (Sifo-Dyas)
-  freeFromDiscardThisPhase(p: PlayerId, ids: string[]) {
-    this.state.freeDiscard = [...(this.state.freeDiscard ?? []), ...ids.map((id) => ({ player: p, id }))]
+  // weakness: given to it as it is played (Tireless Magnaguard)
+  freeFromDiscardThisPhase(p: PlayerId, ids: string[], weakness?: number) {
+    this.state.freeDiscard = [...(this.state.freeDiscard ?? []), ...ids.map((id) => ({ player: p, id, ...(weakness && { weakness }) }))]
+  }
+  // "For this phase, you may play that unit from your discard pile. It costs [1] less." (Boga)
+  playFromDiscardThisPhase(p: PlayerId, id: string, discount = 0) {
+    const card = this.player(p).discard.find((c) => c.id === id)
+    if (!card) return
+    this.state.discardPlays = [...(this.state.discardPlays ?? []), { player: p, id }]
+    if (discount) this.state.discounts.push({ player: p, trait: `discard:${def(this.state, card).name}`, amount: discount })
   }
   // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
   playFromTheirDiscardThisPhase(p: PlayerId, id: string) {

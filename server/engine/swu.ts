@@ -9908,6 +9908,27 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  {
+    card: 'swu-HMW-109',
+    name: 'Tireless Magnaguard',
+    text: '[When Defeated:] If this unit had 5 or more power, for this phase you may play this unit from your discard pile for free and give 2 Weakness tokens to it.',
+    front: {
+      // Its power as it left play: printed, with its upgrades' (a Weakness token -1)
+      whenDefeated: (g, self) => {
+        const power = (self.def.power ?? 0) + (self.defeatedWith ?? []).reduce((sum, id) => sum + (g.state.defs[id]?.power ?? 0), 0)
+        if (power < 5 || !g.player(self.controller).discard.some((c) => c.id === self.id)) return
+        g.freeFromDiscardThisPhase(self.controller, [self.id], 2)
+        g.log('Tireless Magnaguard may be played from the discard pile for free this phase, with 2 Weakness tokens', self.controller)
+      },
+    },
+  },
+  {
+    card: 'swu-HMW-122',
+    name: 'Boga',
+    subtitle: 'Loyal Varactyl',
+    text: '[When Played/When Defeated:] Choose a non-[{Vehicle}] unit in your discard pile not named Boga. For this phase, you may play that unit from your discard pile. It costs [1] less.',
+    front: { whenPlayed: (g, self) => bogaChoice(g, self), whenDefeated: (g, self) => bogaChoice(g, self) },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -11605,4 +11626,14 @@ function trapSpring(g: Game, self: Self, enemyUnit: boolean) {
 // The Marauder: the friendly units its discount counts, those that survive 1 damage
 function marauderUnits(g: Game, p: PlayerId) {
   return g.units((u) => g.controller(u) === p && g.hp(u) - u.damage > 1).map((u) => u.id)
+}
+// Boga: a non-Vehicle unit in the discard pile, not named Boga, playable from there this phase
+// for 1 less. The AI: the dearest
+function bogaChoice(g: Game, self: Self) {
+  const p = self.controller
+  const ids = g.player(p).discard.filter((c) => g.def(c).type === 'unit' && g.def(c).name !== 'Boga' && !g.def(c).traits.includes('Vehicle')).map((c) => c.id)
+  if (!ids.length) return
+  const best = [...ids].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+  const pick = g.chooseOne(p, 'Boga: choose a non-Vehicle unit in your discard pile; you may play it from there this phase for 1 less', ids, { ai: best, firm: true, source: self.def.id })
+  if (pick) g.playFromDiscardThisPhase(p, pick, 1)
 }

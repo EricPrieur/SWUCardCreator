@@ -265,7 +265,10 @@ export type GameState = {
   // are played (The Sleeper Has Awakened); a game saved before it had none
   awakened?: { player: PlayerId; name: string }[]
   // "For this phase, you may play those cards from your discard pile for free." (Sifo-Dyas): the cards
-  freeDiscard?: { player: PlayerId; id: string }[]
+  // weakness: Weakness tokens given to it as it is played (Tireless Magnaguard)
+  freeDiscard?: { player: PlayerId; id: string; weakness?: number }[]
+  // Cards a player may play from their discard pile this phase, paying for them (Boga)
+  discardPlays?: { player: PlayerId; id: string }[]
   // Weakness tokens a card played from the discard pile this phase gets (Delta Squad)
   weaknessOnReplay?: { player: PlayerId; id: string; count: number }[]
   // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
