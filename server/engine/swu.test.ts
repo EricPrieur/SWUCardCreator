@@ -492,6 +492,8 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-LAW-077', { type: 'upgrade', cost: 4, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
+  swu('swu-LAW-083', { cost: 5, power: 5, hp: 4, arena: 'space', unique: true, traits: ['Underworld', 'Vehicle', 'Transport'], aspects: [] }),
   swu('swu-HMW-239', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
   swu('swu-HMW-240', { type: 'event', cost: 3, arena: undefined, unique: false, traits: ['Disaster'], aspects: [] }),
   swu('swu-HMW-244', { cost: 3, power: 1, hp: 4, arena: 'space', unique: false, traits: ['Separatist', 'Vehicle', 'Transport'], aspects: [] }),
@@ -4501,4 +4503,43 @@ test("Booma Ball (HMW): an enemy upgrade that costs 3 or less back to its owner'
   state = resolve(act(state, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
   assert.equal(unit(state, 'u10')!.upgrades.length, 0)
   assert.ok(state.players[1].hand.some((c) => c.id === 'x1'))
+})
+
+// --- Bossk deck (2026-12-11) ---
+test("Shadow of Stygeon Prime: its unit can't ready, and its controller's base takes 2 as the regroup phase starts", () => {
+  let s = table({ units1: ['big'], hand0: ['swu-LAW-077'] })
+  s.players[0].resources.push(...Array.from({ length: 4 }, (_, i) => ({ card: { id: `xr${i}`, def: 'big' }, exhausted: false })))
+  unit(s, 'u10')!.exhausted = true
+  s = resolve(act(s, 0, { type: 'play', card: 'h0', attachTo: 'u10' }))
+  new Game(s).ready('u10')
+  assert.ok(unit(s, 'u10')!.exhausted)
+  const before = s.players[1].base.damage
+  s.active = 0
+  s = act(s, 0, { type: 'pass' })
+  s = act(s, 1, { type: 'pass' })
+  s = resolve(s)
+  assert.equal(s.players[1].base.damage - before, 2)
+  assert.equal(s.players[0].base.damage, 0)
+})
+test('Broken Horn: fewer cards in hand and fewer resources than the opponent: a draw and a resource', () => {
+  let s = table({ hand0: ['swu-LAW-083'] })
+  s.players[0].resources.push(...Array.from({ length: 5 }, (_, i) => ({ card: { id: `xr${i}`, def: 'big' }, exhausted: false })))
+  s.players[1].resources.push(...Array.from({ length: 9 }, (_, i) => ({ card: { id: `yr${i}`, def: 'big' }, exhausted: false })))
+  s.players[1].hand.push({ id: 'yh0', def: 'big' }, { id: 'yh1', def: 'big' })
+  const [hand, res] = [s.players[0].hand.length, s.players[0].resources.length]
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(s.players[0].hand.length, hand - 1 + 1, 'played, then a draw')
+  assert.equal(s.players[0].resources.length, res + 1)
+})
+test('Shadow of Stygeon Prime: the AI plays it on an exhausted enemy unit', () => {
+  let s = table({ units1: ['big'], hand0: ['swu-LAW-077'] })
+  s.players[0].resources.push(...Array.from({ length: 4 }, (_, i) => ({ card: { id: `xr${i}`, def: 'big' }, exhausted: false })))
+  unit(s, 'u10')!.exhausted = true
+  // Leader deployed already (its rule held upgrades for the deploy): worth playing
+  s = act(s, 0, { type: 'deploy' })
+  s.active = 0
+  const why: Weighed[] = []
+  chooseAction(s, 0, why)
+  const play = why.find((w) => w.action.type === 'play' && w.action.attachTo === 'u10')
+  assert.ok(play && play.gain > 2, JSON.stringify(why))
 })

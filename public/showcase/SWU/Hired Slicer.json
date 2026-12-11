@@ -1,0 +1,25 @@
+{
+  "id": "swu-SEC-220",
+  "frameId": "unit-cunning",
+  "name": "Hired Slicer",
+  "trait": "Fringe",
+  "text": "[On Attack:] Reveal the top 2 cards of a deck. If you do, you may exhaust a unit that shares a [{Trait}] with one of those cards. Put those cards on the bottom of that deck in a random order.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "SEC",
+  "number": "220",
+  "rarity": "U",
+  "setName": "Secrets of Power",
+  "setKind": "core",
+  "block": "A",
+  "released": "2025-11-07",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

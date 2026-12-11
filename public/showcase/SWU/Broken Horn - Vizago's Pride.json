@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-083",
+  "frameId": "unit-aggression-cunning-space",
+  "name": "Broken Horn",
+  "subtitle": "Vizago's Pride",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[When Played:] If you have fewer cards in hand than an opponent, draw a card. If you control fewer resources than an opponent, resource the top card of your deck.",
+  "unique": true,
+  "cost": 5,
+  "power": 5,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "083",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

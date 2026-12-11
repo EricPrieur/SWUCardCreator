@@ -10694,6 +10694,58 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Bossk / Dendroid Wilds (SamH41, Melbourne Sector Qualifier 2026-12-05): its last 3 cards ---
+  {
+    card: 'swu-LAW-077',
+    name: 'Shadow of Stygeon Prime',
+    text: 'Attach to a non-leader unit.\nAttached unit can\'t ready. It gains: "[When the regroup phase starts:] Deal 2 damage to your base."',
+    front: {
+      attachedCantReady: true,
+      // self.controller: the attached unit's controller ("your base" is theirs)
+      regroupStart: (g, self) => {
+        if (self.attachedTo) g.damage(baseOf(self.controller), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-083',
+    name: 'Broken Horn',
+    subtitle: "Vizago's Pride",
+    text: '[When Played:] If you have fewer cards in hand than an opponent, draw a card. If you control fewer resources than an opponent, resource the top card of your deck.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        if (g.player(p).hand.length < g.player(foe).hand.length) g.draw(p, 1)
+        if (g.player(p).resources.length < g.player(foe).resources.length) g.resourceFromDeck(p)
+      },
+    },
+  },
+  {
+    card: 'swu-SEC-220',
+    name: 'Hired Slicer',
+    text: '[On Attack:] Reveal the top 2 cards of a deck. If you do, you may exhaust a unit that shares a [{Trait}] with one of those cards. Put those cards on the bottom of that deck in a random order.',
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        // The AI: the deck whose top cards are likelier to match a ready enemy unit: the opponent's
+        const which = g.option(p, 'Hired Slicer: reveal the top 2 cards of which deck?', [g.player(foe).name, g.player(p).name], { ai: 0, source: self.def.id })
+        const q = which === 1 ? p : foe
+        const cards = g.top(q, 2)
+        if (!cards.length) return
+        g.reveal(q, cards.map((c) => c.id), self)
+        const traits = new Set(cards.flatMap((c) => g.def(c).traits))
+        const ids = all(g, (u) => u.id !== self.id && g.def(u).traits.some((t) => traits.has(t)))
+        if (ids.length) {
+          const ready = enemy(g, self, (u) => ids.includes(u.id) && !u.exhausted)
+          const pick = g.chooseOne(p, 'Hired Slicer: you may exhaust a unit that shares a trait with those cards', ids, { optional: true, ai: mostThreat(g, ready) ?? 'none', source: self.def.id })
+          if (pick) g.exhaust(pick)
+        }
+        g.shuffleToBottom(q, cards.map((c) => c.id))
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',

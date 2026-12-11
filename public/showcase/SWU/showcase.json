@@ -24279,6 +24279,28 @@
       "block": "B"
     },
     {
+      "id": "swu-LAW-077",
+      "image": "Shadow of Stygeon Prime",
+      "name": "Shadow of Stygeon Prime",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression",
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Condition"
+      ],
+      "text": "attach to a non-leader unit.\nattached unit can't ready. it gains: \"when the regroup phase starts: deal 2 damage to your base.\"",
+      "set": "LAW",
+      "number": "077",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
+    },
+    {
       "arts": [
         {
           "set": "LAW",
@@ -24496,6 +24518,31 @@
           "image": "art/P26-116.webp"
         }
       ]
+    },
+    {
+      "id": "swu-LAW-083",
+      "image": "Broken Horn - Vizago's Pride",
+      "name": "Broken Horn",
+      "subtitle": "Vizago's Pride",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: if you have fewer cards in hand than an opponent, draw a card. if you control fewer resources than an opponent, resource the top card of your deck.",
+      "set": "LAW",
+      "number": "083",
+      "arena": "Space",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-086",
@@ -32156,6 +32203,27 @@
           "image": "Emissary's Sheathipede.jpg"
         }
       ]
+    },
+    {
+      "id": "swu-SEC-220",
+      "image": "Hired Slicer",
+      "name": "Hired Slicer",
+      "type": "Unit",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 3,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "on attack: reveal the top 2 cards of a deck. if you do, you may exhaust a unit that shares a trait with one of those cards. put those cards on the bottom of that deck in a random order.",
+      "set": "SEC",
+      "number": "220",
+      "arena": "Ground",
+      "setName": "Secrets of Power",
+      "released": "2025-11-07",
+      "block": "A",
+      "premier": true
     },
     {
       "id": "swu-SEC-233",

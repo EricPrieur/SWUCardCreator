@@ -1,0 +1,25 @@
+{
+  "id": "swu-LAW-077",
+  "frameId": "upgrade-aggression-cunning-villainy",
+  "name": "Shadow of Stygeon Prime",
+  "trait": "Condition",
+  "text": "Attach to a non-leader unit.\nAttached unit can't ready. It gains: \"[When the regroup phase starts:] Deal 2 damage to your base.\"",
+  "unique": false,
+  "cost": 4,
+  "power": 0,
+  "hp": 0,
+  "setCode": "LAW",
+  "number": "077",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-11"
+}

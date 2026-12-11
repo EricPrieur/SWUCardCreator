@@ -677,6 +677,8 @@ const UPGRADE_AT_RISK = 1.5
 const BUFF_ON_ENEMY = 3
 const CANT_READY = /Attached unit can't ready\./
 const FREEZE_OWN = 10
+const FROZEN_EXHAUSTED = 0.3
+const FROZEN_READY = 0.6
 // An event that makes a token for each friendly unit of a kind (A Web of Spies: a Spy token for
 // each friendly non-token Spy) waits for at least 2 of them, unless its hand holds nothing else
 const TOKENS_PER_KIND = /^Create an? (\w+) token for each friendly (non-token )?\[\{(\w+)\}\] unit/
@@ -1207,7 +1209,9 @@ const HOLD_FOR_LEADER = 5
 const DEPLOY_FOR_UPGRADE = 2
 const ATTACH_ONLY = /Attach to a (non-)?\[\{(\w[\w ]*)\}\] unit/i
 function fitsLeader(state: GameState, p: PlayerId, d: CardDef) {
-  if (d.type !== 'upgrade' || CONDEMNS.test(d.text ?? '')) return false
+  // Not one that can't go on a leader, nor one that harms its unit (Shadow of Stygeon Prime's
+  // "It gains:" read as a buff: held for Bossk's deploy, 2 plays in 150 games, 2026-12-11)
+  if (d.type !== 'upgrade' || CONDEMNS.test(d.text ?? '') || CANT_READY.test(d.text ?? '') || /Attach to a non-leader unit/i.test(d.text ?? '')) return false
   if (!((d.power ?? 0) > 0 || (d.hp ?? 0) > 0 || /gains|gets \+/i.test(d.text ?? ''))) return false
   const leader = state.defs[state.players[p].leader.def]
   if (!leader.unit) return false
@@ -3009,6 +3013,10 @@ function unitWorth(state: GameState, unit: UnitState, isBlocked = false) {
     storedDefeatedWorth(state, unit)
   // Ready, it may still attack this phase
   if (unit.exhausted) worth -= 0.2
+  // Kept from readying by an upgrade (Shadow of Stygeon Prime, Frozen in Carbonite): exhausted,
+  // it never attacks again, a body only; ready, one attack left. The AI held Shadow of Stygeon
+  // Prime 790 times it could play it, for 2 plays in 150 games (2026-12-11)
+  if (unit.upgrades.some((u) => CANT_READY.test(state.defs[u.def].text ?? ''))) worth *= unit.exhausted ? FROZEN_EXHAUSTED : FROZEN_READY
   if (state.doomed.includes(unit.id)) worth *= 0.2
   else if (state.borrowed.some((b) => b.unit === unit.id)) worth *= 0.5
   return worth
