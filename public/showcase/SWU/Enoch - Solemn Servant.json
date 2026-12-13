@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-027",
+  "frameId": "unit-vigilance-command-villainy",
+  "name": "Enoch",
+  "subtitle": "Solemn Servant",
+  "trait": "Imperial, Trooper",
+  "text": "[When Defeated:] You may deal up to 6 damage to your base. The next unit you play this phase costs [1] less for every 2 damage dealt this way.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "027",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

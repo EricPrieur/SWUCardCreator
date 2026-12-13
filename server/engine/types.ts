@@ -295,6 +295,10 @@ export type GameState = {
   returnAtRegroup?: string[]
   // Units to defeat when the next regroup phase starts (Worm Signs)
   doomed: string[]
+  // Units dealt lethal combat damage, until their defeat ("defeated by combat damage": Paz Vizsla)
+  combatKills?: string[]
+  // The phase each player's last upgrade was defeated in (Baylan Skoll)
+  upgradeFell?: [number, number]
   // Abilities waiting for the next action phase to start ("at the start of the next action
   // phase, …"): the card's script's later ability, with what it noted; a game saved before it
   // had none

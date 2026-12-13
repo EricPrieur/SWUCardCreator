@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-037",
+  "frameId": "unit-command-cunning-heroism-space",
+  "name": "Red Leader",
+  "subtitle": "Strike the Reactor",
+  "trait": "Rebel, Vehicle, Fighter",
+  "text": "[Support]\nThis unit may attack units in either arena.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "037",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

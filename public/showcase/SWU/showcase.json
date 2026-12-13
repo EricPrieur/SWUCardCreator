@@ -603,6 +603,120 @@
       "premier": true
     },
     {
+      "id": "swu-ASH-019",
+      "image": "Fortress of the Great Mothers",
+      "name": "Fortress of the Great Mothers",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Peridea"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "019",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-020",
+      "image": "Nevarro City, Restored",
+      "name": "Nevarro City, Restored",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Nevarro"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "020",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-021",
+      "image": "Emperor's Throne Room",
+      "name": "Emperor's Throne Room",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Death Star"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "021",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-022",
+      "image": "Kryze Castle",
+      "name": "Kryze Castle",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Kalevala"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "022",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-023",
+      "image": "Ancient Henge",
+      "name": "Ancient Henge",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Seatos"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "023",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-024",
+      "image": "Dragonsnake Bog",
+      "name": "Dragonsnake Bog",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Dagobah"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "024",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-025",
       "image": "Emperor's Observatory",
       "name": "Emperor's Observatory",
@@ -677,6 +791,78 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-027",
+      "image": "Enoch - Solemn Servant",
+      "name": "Enoch",
+      "subtitle": "Solemn Servant",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "when defeated: you may deal up to 6 damage to your base. the next unit you play this phase costs 1 less for every 2 damage dealt this way.",
+      "set": "ASH",
+      "number": "027",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-028",
+      "image": "Paz Vizsla - For a Brighter Future",
+      "name": "Paz Vizsla",
+      "subtitle": "For a Brighter Future",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "sentinel\nwhen defeated: if this unit wasn't defeated by combat damage, create 2 mandalorian tokens.",
+      "set": "ASH",
+      "number": "028",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-029",
+      "image": "Scorpenek Annihilator Droid",
+      "name": "Scorpenek Annihilator Droid",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "sentinel\nshielded\noverwhelm",
+      "set": "ASH",
+      "number": "029",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-030",
       "image": "Marrok - Mysterious Warrior",
       "name": "Marrok",
@@ -742,6 +928,79 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-031",
+      "image": "Hera Syndulla - Renegade General",
+      "name": "Hera Syndulla",
+      "subtitle": "Renegade General",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "New Republic",
+        "Twi'lek",
+        "Spectre"
+      ],
+      "text": "when attack ends: if this unit dealt combat damage to a base, heal that much damage from your base.",
+      "set": "ASH",
+      "number": "031",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-032",
+      "image": "Rancor Keeper",
+      "name": "Rancor Keeper",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "when a friendly unit is dealt damage and survives: deal 1 damage to any number of bases. use this ability only once each round.",
+      "set": "ASH",
+      "number": "032",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-033",
+      "image": "Grand Admiral Thrawn - Orchestrating His Return",
+      "name": "Grand Admiral Thrawn",
+      "subtitle": "Orchestrating His Return",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "support\nwhen attack ends: if the defending unit was defeated, ready this unit.",
+      "set": "ASH",
+      "number": "033",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "arts": [
@@ -818,6 +1077,126 @@
       "premier": true
     },
     {
+      "id": "swu-ASH-035",
+      "image": "Tatooine Repulsor Train",
+      "name": "Tatooine Repulsor Train",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 7,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Speeder"
+      ],
+      "text": "this unit can't be attacked while you control 2 or more exhausted units.\non attack: choose a ground unit. deal 2 damage to it for each friendly exhausted unit..",
+      "set": "ASH",
+      "number": "035",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-036",
+      "image": "Rukh - From the Shadows",
+      "name": "Rukh",
+      "subtitle": "From the Shadows",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial"
+      ],
+      "text": "support\nwhen attack ends: if the defending unit was defeated, you may give 3 advantage tokens to a unit.",
+      "set": "ASH",
+      "number": "036",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-037",
+      "image": "Red Leader - Strike the Reactor",
+      "name": "Red Leader",
+      "subtitle": "Strike the Reactor",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "support\nthis unit may attack units in either arena.",
+      "set": "ASH",
+      "number": "037",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-038",
+      "image": "Purrgil Ultra",
+      "name": "Purrgil Ultra",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning"
+      ],
+      "cost": 8,
+      "traits": [
+        "Creature"
+      ],
+      "text": "when played/when defeated: you may return another friendly non-leader unit to its owner's hand. if you do, deal damage to a unit equal to the returned unit's cost.",
+      "set": "ASH",
+      "number": "038",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-039",
+      "image": "Baylan Skoll - Fallen Jedi",
+      "name": "Baylan Skoll",
+      "subtitle": "Fallen Jedi",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force"
+      ],
+      "text": "overwhelm\nwhen played/when attack ends: if an enemy base was damaged this phase, give an advantage token to a unit. if a friendly upgrade was defeated this phase, you may exhaust a unit.",
+      "set": "ASH",
+      "number": "039",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-040",
       "image": "Poe Dameron - I'll Come Back For You",
       "name": "Poe Dameron",
@@ -874,6 +1253,56 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-041",
+      "image": "Outcast - Mercenary Starship",
+      "name": "Outcast",
+      "subtitle": "Mercenary Starship",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Cunning"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when a friendly unit enters play: it gets +1/+0 for this phase.",
+      "set": "ASH",
+      "number": "041",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-042",
+      "image": "Jabba the Hutt - Eminence of Tatooine",
+      "name": "Jabba the Hutt",
+      "subtitle": "Eminence of Tatooine",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Hutt"
+      ],
+      "text": "restore 2\nwhen played: you may return an upgrade to its owner's hand. if it's returned to your hand, you may play it for free.",
+      "set": "ASH",
+      "number": "042",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "arts": [
@@ -1243,6 +1672,31 @@
       "set": "ASH",
       "number": "062",
       "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-063",
+      "image": "Bo-Katan's Gauntlet - Reinforce from Above",
+      "name": "Bo-Katan's Gauntlet",
+      "subtitle": "Reinforce from Above",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "restore 1\neach other friendly non-token unit gains: \"when defeated: create a mandalorian token.\"",
+      "set": "ASH",
+      "number": "063",
+      "arena": "Space",
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B",

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-035",
+  "frameId": "unit-command-aggression",
+  "name": "Tatooine Repulsor Train",
+  "trait": "Underworld, Vehicle, Speeder",
+  "text": "This unit can't be attacked while you control 2 or more exhausted units.\n[On Attack:] Choose a ground unit. Deal 2 damage to it for each friendly exhausted unit..",
+  "unique": false,
+  "cost": 7,
+  "power": 8,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "035",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

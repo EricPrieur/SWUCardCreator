@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-028",
+  "frameId": "unit-command-vigilance-heroism",
+  "name": "Paz Vizsla",
+  "subtitle": "For a Brighter Future",
+  "trait": "Mandalorian",
+  "text": "[Sentinel]\n[When Defeated:] If this unit wasn't defeated by combat damage, create 2 Mandalorian tokens.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "028",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

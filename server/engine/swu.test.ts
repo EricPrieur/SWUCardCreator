@@ -492,6 +492,13 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-HMW-207', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
+  swu('swu-ASH-028', { cost: 5, power: 4, hp: 7, traits: ['Mandalorian'], aspects: [] }),
+  swu('swu-ASH-033', { cost: 7, power: 5, hp: 7, traits: ['Imperial', 'Official'], aspects: [] }),
+  swu('swu-ASH-035', { cost: 7, power: 8, hp: 7, unique: false, traits: ['Underworld', 'Vehicle', 'Speeder'], aspects: [] }),
+  swu('swu-ASH-037', { cost: 7, power: 6, hp: 6, arena: 'space', traits: ['Rebel', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-ASH-063', { cost: 5, power: 4, hp: 5, arena: 'space', traits: ['Mandalorian', 'Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-ASH-031', { cost: 3, power: 3, hp: 4, traits: ["New Republic", "Twi'lek", 'Spectre'], aspects: [] }),
   swu('swu-LAW-077', { type: 'upgrade', cost: 4, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
   swu('swu-LAW-083', { cost: 5, power: 5, hp: 4, arena: 'space', unique: true, traits: ['Underworld', 'Vehicle', 'Transport'], aspects: [] }),
   swu('swu-HMW-239', { type: 'event', cost: 2, arena: undefined, unique: false, traits: ['Trick'], aspects: [] }),
@@ -4542,4 +4549,52 @@ test('Shadow of Stygeon Prime: the AI plays it on an exhausted enemy unit', () =
   chooseAction(s, 0, why)
   const play = why.find((w) => w.action.type === 'play' && w.action.attachTo === 'u10')
   assert.ok(play && play.gain > 2, JSON.stringify(why))
+})
+
+// --- ASH batch 1 (2026-12-13) ---
+test('Paz Vizsla: 2 Mandalorian tokens when defeated by an ability, none by combat damage', () => {
+  let s = table({ units0: ['swu-ASH-028'], hand0: ['swu-HMW-207'] })
+  unit(s, 'u00')!.damage = 6
+  s = settle(act(s, 0, { type: 'play', card: 'h0' }), 'u00')
+  assert.ok(!unit(s, 'u00'))
+  assert.equal(s.players[0].units.filter((u) => s.defs[u.def].name === 'Mandalorian').length, 2)
+  let c = table({ units0: ['swu-ASH-028'], units1: ['big'] })
+  unit(c, 'u00')!.damage = 5
+  c.active = 1
+  c = resolve(act(c, 1, { type: 'attack', attacker: 'u10', target: 'u00' }))
+  assert.ok(!unit(c, 'u00'))
+  assert.equal(c.players[0].units.filter((u) => c.defs[u.def].name === 'Mandalorian').length, 0)
+})
+test("Tatooine Repulsor Train: can't be attacked while its player controls 2 or more exhausted units", () => {
+  const s = table({ units0: ['swu-ASH-035', 'small', 'small'], units1: ['big'] })
+  s.active = 1
+  const targets = () => legalActions(s, 1).filter((a) => a.type === 'attack').map((a) => (a as { target: string }).target)
+  assert.ok(targets().includes('u00'))
+  unit(s, 'u01')!.exhausted = true
+  unit(s, 'u02')!.exhausted = true
+  assert.ok(!targets().includes('u00'))
+})
+test('Red Leader (Strike the Reactor): attacks a ground unit from space', () => {
+  const s = table({ units0: ['swu-ASH-037'], units1: ['big'] })
+  assert.ok(legalActions(s, 0).some((a) => a.type === 'attack' && a.target === 'u10'))
+})
+test('Grand Admiral Thrawn: ready again after his attack defeats the defender', () => {
+  let s = table({ units0: ['swu-ASH-033'], units1: ['cheap'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u10'))
+  assert.ok(!unit(s, 'u00')!.exhausted)
+})
+test("Bo-Katan's Gauntlet: another friendly non-token unit defeated leaves a Mandalorian token", () => {
+  let s = table({ units0: ['swu-ASH-063', 'cheap'], units1: ['big'] })
+  s.active = 1
+  s = resolve(act(s, 1, { type: 'attack', attacker: 'u10', target: 'u01' }))
+  assert.ok(!unit(s, 'u01'))
+  assert.equal(s.players[0].units.filter((u) => s.defs[u.def].name === 'Mandalorian').length, 1)
+})
+test('Hera Syndulla (Renegade General): her combat damage to a base healed from her own', () => {
+  let s = table({ units0: ['swu-ASH-031'] })
+  s.players[0].base.damage = 5
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(s.players[1].base.damage, 3)
+  assert.equal(s.players[0].base.damage, 2)
 })

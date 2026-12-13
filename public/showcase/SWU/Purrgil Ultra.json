@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-038",
+  "frameId": "unit-command-cunning-space",
+  "name": "Purrgil Ultra",
+  "trait": "Creature",
+  "text": "[When Played/When Defeated:] You may return another friendly non-leader unit to its owner's hand. If you do, deal damage to a unit equal to the returned unit's cost.",
+  "unique": false,
+  "cost": 8,
+  "power": 6,
+  "hp": 10,
+  "setCode": "ASH",
+  "number": "038",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

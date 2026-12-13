@@ -90,7 +90,7 @@ function disclose(g: Game, self: Self, aspects: Aspect[]) {
 // other abilities for this attack." gains: those abilities, keywords and an On Attack.
 // prefer: the units the AI attacks with first, when there are some (an upgraded one, for Yellow
 // Aces Bomber, whose On Attack needs it); the strongest of them
-function support(g: Game, self: Self, gains: { keywords?: Keywords; onAttack?: Ability; prefer?: (u: UnitState) => boolean } = {}) {
+function support(g: Game, self: Self, gains: { keywords?: Keywords; onAttack?: Ability; whenAttackEnds?: Ability; prefer?: (u: UnitState) => boolean } = {}) {
   const p = self.controller
   const ids = friendly(g, self, (u) => u.id !== self.id && g.canAttack(u.id))
   const preferred = gains.prefer ? ids.map((id) => g.unit(id)!).filter(gains.prefer).sort((a, b) => g.power(b) - g.power(a))[0] : undefined
@@ -101,7 +101,7 @@ function support(g: Game, self: Self, gains: { keywords?: Keywords; onAttack?: A
   })
   if (!pick) return
   if (gains.keywords) g.grant(pick, gains.keywords, 'attack')
-  g.attackWith(pick, gains.onAttack ? { onAttack: gains.onAttack } : {})
+  g.attackWith(pick, { ...(gains.onAttack && { onAttack: gains.onAttack }), ...(gains.whenAttackEnds && { whenAttackEnds: gains.whenAttackEnds }) })
 }
 const hasExperience = (g: Game, u: UnitState) => g.tokens(u.id, 'Experience') > 0
 
@@ -10746,6 +10746,182 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- ASH batch 1 (2026-12-13): Bo-Katan's Gauntlet and 019-042 ---
+  {
+    card: 'swu-ASH-027',
+    name: 'Enoch',
+    subtitle: 'Solemn Servant',
+    text: '[When Defeated:] You may deal up to 6 damage to your base. The next unit you play this phase costs [1] less for every 2 damage dealt this way.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const pl = g.player(p)
+        const left = g.def(pl.base).hp - pl.base.damage
+        // The AI: on its own turn, with a unit in hand that the discount brings within reach, and
+        // only as much as its base can spare (10 left after)
+        const ready = pl.resources.filter((r) => !r.exhausted).length
+        const units = pl.hand.map((c) => g.def(c)).filter((d) => d.type === 'unit')
+        const spare = Math.max(0, Math.min(6, left - 10))
+        let ai = 0
+        if (g.state.active === p)
+          for (const n of [2, 4, 6].filter((n) => n <= spare)) if (units.some((d) => d.cost > ready + (n - 2) / 2 && d.cost <= ready + n / 2)) ai = ai || n
+        const choice = g.option(p, 'Enoch: deal up to 6 damage to your base (1 less for the next unit you play this phase for every 2)', ['None', '2', '4', '6'], { ai: ai / 2, source: self.def.id })
+        const amount = (choice ?? 0) * 2
+        if (!amount) return
+        g.damage(baseOf(p), amount, self)
+        g.discountNext(p, ':unit', amount / 2)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-028',
+    name: 'Paz Vizsla',
+    subtitle: 'For a Brighter Future',
+    text: "[Sentinel]\n[When Defeated:] If this unit wasn't defeated by combat damage, create 2 Mandalorian tokens.",
+    front: {
+      whenDefeated: (g, self) => {
+        if (self.byCombat) return
+        g.createToken(self.controller, 'Mandalorian')
+        g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-031',
+    name: 'Hera Syndulla',
+    subtitle: 'Renegade General',
+    text: '[When Attack Ends:] If this unit dealt combat damage to a base, heal that much damage from your base.',
+    front: {
+      whenAttackEnds: (g, self) => {
+        if (self.baseDamage) g.heal(baseOf(self.controller), self.baseDamage, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-032',
+    name: 'Rancor Keeper',
+    text: '[When a friendly unit is dealt damage and survives:] Deal 1 damage to any number of bases. Use this ability only once each round.',
+    front: {
+      triggersIf: {
+        whenFriendlyDamaged: (g, self) => !g.used(self) && !!self.other && !!g.unit(self.other) && g.unit(self.other)!.damage < g.hp(g.unit(self.other)!),
+      },
+      whenFriendlyDamaged: (g, self) => {
+        if (g.used(self)) return
+        const u = self.other ? g.unit(self.other) : undefined
+        if (!u || u.damage >= g.hp(u)) return
+        g.use(self)
+        const p = self.controller
+        const picks = g.choose(p, 'Rancor Keeper: deal 1 damage to any number of bases', [baseOf(g.other(p)), baseOf(p)], { min: 0, max: 2, ai: `ids:${baseOf(g.other(p))}`, source: self.def.id })
+        for (const id of picks ?? []) g.damage(id, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-033',
+    name: 'Grand Admiral Thrawn',
+    subtitle: 'Orchestrating His Return',
+    text: '[Support]\n[When Attack Ends:] If the defending unit was defeated, ready this unit.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { whenAttackEnds: thrawnReady }),
+      whenAttackEnds: thrawnReady,
+    },
+  },
+  {
+    card: 'swu-ASH-035',
+    name: 'Tatooine Repulsor Train',
+    text: "This unit can't be attacked while you control 2 or more exhausted units.\n[On Attack:] Choose a ground unit. Deal 2 damage to it for each friendly exhausted unit..",
+    front: {
+      cantBeAttacked: (g, self) => friendly(g, self, (u) => u.exhausted).length >= 2,
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.arena === 'ground')
+        if (!ids.length) return
+        // It is exhausted itself as it attacks: counted
+        const amount = 2 * friendly(g, self, (u) => u.exhausted).length
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, `Tatooine Repulsor Train: deal ${amount} damage to a ground unit`, ids, { ai: bestHit(g, self, foes, amount) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (pick && amount) g.damage(pick, amount, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-036',
+    name: 'Rukh',
+    subtitle: 'From the Shadows',
+    text: '[Support]\n[When Attack Ends:] If the defending unit was defeated, you may give 3 Advantage tokens to a unit.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { whenAttackEnds: rukhAdvantage }),
+      whenAttackEnds: rukhAdvantage,
+    },
+  },
+  {
+    card: 'swu-ASH-037',
+    name: 'Red Leader',
+    subtitle: 'Strike the Reactor',
+    text: '[Support]\nThis unit may attack units in either arena.',
+    front: {
+      whenPlayed: (g, self) => support(g, self),
+      attacksEitherArena: true,
+    },
+  },
+  {
+    card: 'swu-ASH-038',
+    name: 'Purrgil Ultra',
+    text: "[When Played/When Defeated:] You may return another friendly non-leader unit to its owner's hand. If you do, deal damage to a unit equal to the returned unit's cost.",
+    front: { whenPlayed: (g, self) => purrgil(g, self), whenDefeated: (g, self) => purrgil(g, self) },
+  },
+  {
+    card: 'swu-ASH-039',
+    name: 'Baylan Skoll',
+    subtitle: 'Fallen Jedi',
+    text: '[Overwhelm]\n[When Played/When Attack Ends:] If an enemy base was damaged this phase, give an Advantage token to a unit. If a friendly upgrade was defeated this phase, you may exhaust a unit.',
+    front: { whenPlayed: (g, self) => baylan(g, self), whenAttackEnds: (g, self) => baylan(g, self) },
+  },
+  {
+    card: 'swu-ASH-041',
+    name: 'Outcast',
+    subtitle: 'Mercenary Starship',
+    text: '[When a friendly unit enters play:] It gets [+1/+0] for this phase.',
+    front: {
+      triggersIf: { whenFriendlyEnters: (g, self) => !!self.other && self.other !== self.id && !!g.unit(self.other) },
+      whenFriendlyEnters: (g, self) => {
+        if (self.other && self.other !== self.id && g.unit(self.other)) g.buff(self.other, 1, 0, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-042',
+    name: 'Jabba the Hutt',
+    subtitle: 'Eminence of Tatooine',
+    text: "[Restore 2]\n[When Played:] You may return an upgrade to its owner's hand. If it's returned to your hand, you may play it for free.",
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const ups = g.upgrades().filter((u) => !g.def(u).token && g.def(u).type === 'upgrade')
+        if (!ups.length) return
+        // The AI: an enemy one (the dearest), else one of its own to play again for free onto a
+        // better unit only when it's on a unit nearly defeated
+        const theirs = ups.filter((u) => u.controller !== p).sort((a, b) => g.def(b).cost - g.def(a).cost)[0]
+        const pick = g.chooseOne(p, "Jabba the Hutt: you may return an upgrade to its owner's hand", ups.map((u) => u.id), { optional: true, ai: theirs?.id ?? 'none', source: self.def.id })
+        if (!pick) return
+        const owner = ups.find((u) => u.id === pick)!.owner
+        g.upgradeToHand(pick)
+        if (owner === p) g.mayPlay(p, pick, 'Jabba the Hutt: play that upgrade for free?', { free: true, source: self.def.id })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-063',
+    name: "Bo-Katan's Gauntlet",
+    subtitle: 'Reinforce from Above',
+    text: '[Restore 1]\nEach other friendly non-token unit gains: "[When Defeated:] Create a Mandalorian token."',
+    front: {
+      // The gained When Defeated, as this unit's trigger on each other friendly non-token unit's defeat
+      triggersIf: { whenFriendlyDefeated: (_g, self) => !!self.otherDef && !self.otherDef.token && self.other !== self.id },
+      whenFriendlyDefeated: (g, self) => {
+        if (self.otherDef && !self.otherDef.token && self.other !== self.id) g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -12481,4 +12657,62 @@ function harbinger(g: Game, self: Self) {
     source: self.def.id,
   })
   if (pick && g.may(p, `Separatist Harbinger: deal 2 damage to ${g.name(pick)}?`, { yes: 'Deal 2', no: 'Skip', ai: true, source: self.def.id })) g.damage(pick, 2, self)
+}
+
+// Grand Admiral Thrawn's When Attack Ends: its own, or the one a unit it supports gains
+function thrawnReady(g: Game, self: Self) {
+  if (self.other && !g.unit(self.other) && g.unit(self.id)) g.ready(self.id)
+}
+// Rukh's When Attack Ends, the same way: 3 Advantage tokens to a unit (the AI: the attacker, or
+// its strongest unit that can still attack)
+function rukhAdvantage(g: Game, self: Self) {
+  if (!self.other || g.unit(self.other)) return
+  const ids = all(g)
+  if (!ids.length) return
+  const ready = friendly(g, self, (u) => !u.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+  const pick = g.chooseOne(self.controller, 'Rukh: you may give 3 Advantage tokens to a unit', ids, { optional: true, ai: ready ?? (g.unit(self.id) ? self.id : 'help'), source: 'swu-ASH-036' })
+  if (pick) for (let i = 0; i < 3; i++) g.giveToken(pick, 'Advantage')
+}
+// Purrgil Ultra: return another friendly non-leader unit, damage equal to its cost to a unit. The
+// AI: a cheap unit whose When Played comes again, or the one whose cost finishes an enemy unit
+function purrgil(g: Game, self: Self) {
+  const p = self.controller
+  const mine = friendly(g, self, (u) => u.id !== self.id && !u.leader)
+  const foes = enemy(g, self)
+  if (!mine.length) return
+  let best: { id: string; target: string; gain: number } | undefined
+  for (const id of mine) {
+    const cost = g.def(g.unit(id)!).cost
+    for (const t of foes) {
+      const u = g.unit(t)!
+      if (cost < g.hp(u) - u.damage) continue
+      const gain = threat(g, t) - threat(g, id) * 0.5
+      if (gain > 0 && (!best || gain > best.gain)) best = { id, target: t, gain }
+    }
+  }
+  const pick = g.chooseOne(p, "Purrgil Ultra: you may return another friendly non-leader unit to its owner's hand", mine, { optional: true, ai: best?.id ?? 'none', source: self.def.id })
+  if (!pick) return
+  const cost = g.def(g.unit(pick)!).cost
+  g.returnToHand(pick)
+  const ids = all(g)
+  if (!ids.length || !cost) return
+  const target = g.chooseOne(p, `Purrgil Ultra: deal ${cost} damage to a unit`, ids, { ai: (best?.target && g.unit(best.target) ? best.target : undefined) ?? bestHit(g, self, enemy(g, self), cost) ?? 'harm', firm: true, source: self.def.id })
+  if (target) g.damage(target, cost, self)
+}
+// Baylan Skoll: an Advantage token if an enemy base was damaged this phase; an exhaust if a friendly
+// upgrade was defeated this phase
+function baylan(g: Game, self: Self) {
+  const p = self.controller
+  if (g.baseHits(g.other(p)) > 0) {
+    const ids = all(g)
+    const ready = friendly(g, self, (u) => !u.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+    const pick = ids.length ? g.chooseOne(p, 'Baylan Skoll: give an Advantage token to a unit', ids, { ai: ready ?? (g.unit(self.id) ? self.id : 'help'), firm: true, source: self.def.id }) : undefined
+    if (pick) g.giveToken(pick, 'Advantage')
+  }
+  if (g.upgradeFellThisPhase(p)) {
+    const ids = all(g, (u) => !u.exhausted)
+    if (!ids.length) return
+    const pick = g.chooseOne(p, 'Baylan Skoll: you may exhaust a unit', ids, { optional: true, ai: mostThreat(g, enemy(g, self, (u) => !u.exhausted)) ?? 'none', source: self.def.id })
+    if (pick) g.exhaust(pick)
+  }
 }

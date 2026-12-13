@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-042",
+  "frameId": "unit-cunning-vigilance-villainy",
+  "name": "Jabba the Hutt",
+  "subtitle": "Eminence of Tatooine",
+  "trait": "Underworld, Hutt",
+  "text": "[Restore 2]\n[When Played:] You may return an upgrade to its owner's hand. If it's returned to your hand, you may play it for free.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "042",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

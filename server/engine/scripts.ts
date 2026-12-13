@@ -36,6 +36,8 @@ export type Self = {
   spice?: { owner: PlayerId; by: PlayerId }
   // When Attack Ends, When Defense Ends: whether this unit is still in play
   survived?: boolean
+  // A unit defeated: by combat damage (Paz Vizsla)
+  byCombat?: boolean
   // When a friendly unit's attack ends: the combat damage it dealt to a base
   baseDamage?: number
   // When you deal damage: how much (other: what took it), and all that took some at once; when
@@ -159,6 +161,10 @@ export type Abilities = {
   // "When Attack Ends:": once its attack is over, whether it survived or not (self.survived);
   // self.other is the defending unit (none for a base)
   whenAttackEnds?: Ability
+  // "This unit can't be attacked while …" (Tatooine Repulsor Train)
+  cantBeAttacked?: (g: Game, self: Self) => boolean
+  // "This unit may attack units in either arena." (Red Leader, Strike the Reactor)
+  attacksEitherArena?: boolean
   // "When Defense Ends:": once an attack on this unit is over, whether it survived or not
   // (self.survived); self.other is the attacker
   afterDefending?: Ability

@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-033",
+  "frameId": "unit-command-aggression-villainy",
+  "name": "Grand Admiral Thrawn",
+  "subtitle": "Orchestrating His Return",
+  "trait": "Imperial, Official",
+  "text": "[Support]\n[When Attack Ends:] If the defending unit was defeated, ready this unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "033",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

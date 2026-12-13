@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-039",
+  "frameId": "unit-aggression-cunning-villainy",
+  "name": "Baylan Skoll",
+  "subtitle": "Fallen Jedi",
+  "trait": "Force",
+  "text": "[Overwhelm]\n[When Played/When Attack Ends:] If an enemy base was damaged this phase, give an Advantage token to a unit. If a friendly upgrade was defeated this phase, you may exhaust a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "039",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

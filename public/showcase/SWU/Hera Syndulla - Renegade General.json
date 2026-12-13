@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-031",
+  "frameId": "unit-vigilance-aggression-heroism",
+  "name": "Hera Syndulla",
+  "subtitle": "Renegade General",
+  "trait": "New Republic, Twi'lek, Spectre",
+  "text": "[When Attack Ends:] If this unit dealt combat damage to a base, heal that much damage from your base.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "031",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

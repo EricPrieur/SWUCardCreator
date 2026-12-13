@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-020",
+  "frameId": "base-vigilance-text",
+  "name": "Nevarro City, Restored",
+  "trait": "Nevarro",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "ASH",
+  "number": "020",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

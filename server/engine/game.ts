@@ -323,7 +323,13 @@ function printedSeven(state: GameState, unit: UnitState) {
   return mine.length >= 7 && mine.some((u) => unitScript(state, u).printedSeven)
 }
 // "Can't be attacked for this phase" (Dooku, It Is Too Late)
-const untouchable = (state: GameState, unit: UnitState) => state.effects.some((e) => e.unit === unit.id && e.untouchable)
+const untouchable = (state: GameState, unit: UnitState) => {
+  if (state.effects.some((e) => e.unit === unit.id && e.untouchable)) return true
+  // "This unit can't be attacked while …" (Tatooine Repulsor Train)
+  const cant = unitScript(state, unit).cantBeAttacked
+  const p = controllerOf(state, unit)
+  return !!cant && cant(new Game(state), { id: unit.id, controller: p, def: def(state, unit) })
+}
 // Hidden (7.5.18): a unit with it can't be attacked the phase it entered play
 export const isHidden = (state: GameState, unit: UnitState) => !!keywordsOf(state, unit).hidden && unit.entered === state.phaseCount
 
@@ -582,6 +588,8 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
       amount = change(new Game(state, owner), { id: upgrade.id, controller: owner, def: def(state, upgrade), attachedTo: unit.id }, amount)
     }
   unit.damage += amount
+  // Its defeat comes from combat damage ("If this unit wasn't defeated by combat damage": Paz Vizsla)
+  if (combat && unit.damage >= hpOf(state, unit)) state.combatKills = [...(state.combatKills ?? []), unit.id]
   // "When another friendly unit … is dealt damage:" (Logray)
   if (amount > 0) trigger(state, p, 'whenFriendlyDamaged', { other: unit.id, dealt: amount }, unit.id)
   if (amount > 0 && !combat) trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
@@ -595,12 +603,22 @@ const shieldOn = (state: GameState, unit: UnitState) => unit.upgrades.find((u) =
 // "When a Shield token on this unit is defeated:"
 function shieldDefeated(state: GameState, unit: UnitState) {
   const p = controllerOf(state, unit)
+  upgradeFell(state, p)
   queue(state, p, nameOf(state, unit), 'a Shield token on it is defeated', unitScript(state, unit).whenShieldDefeated, { id: unit.id, controller: p, def: def(state, unit) })
 }
 
 // An upgrade leaving play: to its owner's discard pile, a token set aside (3.7.3)
+// "If a friendly upgrade was defeated this phase" (Baylan Skoll): the phase each player's last one was
+function upgradeFell(state: GameState, p: PlayerId) {
+  const fell: [number, number] = [...(state.upgradeFell ?? [-1, -1])] as [number, number]
+  fell[p] = state.phaseCount
+  state.upgradeFell = fell
+}
+export const upgradeFellThisPhase = (state: GameState, p: PlayerId) => state.upgradeFell?.[p] === state.phaseCount
+
 function discardUpgrade(state: GameState, upgrade: Inst & { owner: PlayerId }) {
   state.effects = state.effects.filter((e) => e.source !== upgrade.id)
+  if (def(state, upgrade).type !== 'leader') upgradeFell(state, upgrade.owner)
   // A pilot leader: back to its base zone, exhausted (3.4.5)
   if (def(state, upgrade).type === 'leader') {
     const leader = state.players[upgrade.owner].leader
@@ -1039,7 +1057,9 @@ function defeatUnit(state: GameState, unit: UnitState) {
     upgrades: unit.upgrades.map((u) => u.id),
     defeatedWith: unit.upgrades.map((u) => u.def),
     ...(inAttack && { attack: { ...inAttack } }),
+    byCombat: !!state.combatKills?.includes(unit.id),
   })
+  if (state.combatKills?.includes(unit.id)) state.combatKills = state.combatKills.filter((id) => id !== unit.id)
   trigger(state, p, 'whenFriendlyDefeated', { other: unit.id, otherDef: def(state, unit), ...(inAttack && { attack: { ...inAttack } }) })
   trigger(state, other(p), 'whenEnemyDefeated', { other: unit.id, otherDef: def(state, unit), otherUpgrades: unit.upgrades.map((u) => u.def) })
 }
@@ -1093,7 +1113,9 @@ export function raceTarget(state: GameState, targets: string[]) {
   return [...targets].sort((a, b) => left(a) - left(b))[0]
 }
 function attackTargets(state: GameState, p: PlayerId, attacker: UnitState): (string | 'base')[] {
-  const enemies = state.players[other(p)].units.filter((u) => u.arena === attacker.arena)
+  // "This unit may attack units in either arena." (Red Leader, Strike the Reactor)
+  const anyArena = !!unitScript(state, attacker).attacksEitherArena
+  const enemies = state.players[other(p)].units.filter((u) => anyArena || u.arena === attacker.arena)
   // Sentinel (7.5.11): while an enemy in the arena has it, only those can be attacked, unless
   // the attacker has Saboteur (7.5.10)
   const sentinels = keywordsOf(state, attacker).saboteur ? [] : enemies.filter((u) => keywordsOf(state, u).sentinel)
@@ -2158,7 +2180,7 @@ const sabotage: Ability = (g, self) => {
 
 // hpDamage: it deals combat damage equal to its remaining HP instead of its power (Kylo Ren, Force
 // Majeure's Action)
-type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability; hpDamage?: boolean }
+type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability; hpDamage?: boolean; whenAttackEnds?: Ability }
 
 // "If a friendly non-leader ground unit would deal combat damage while attacking a base, you may
 // reveal this unit from your hand and pay [5][Cunning][Villainy]. If you do, return the attacker
@@ -2397,7 +2419,19 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       attack,
       other: target === 'base' ? undefined : target,
       survived: !!findUnit(state, attackerId),
+      baseDamage: toBase,
     })
+    // One gained for this attack (Support: Grand Admiral Thrawn's, Rukh's)
+    if (options.whenAttackEnds)
+      queue(state, p, nameOf(state, attacker), 'when attack ends', options.whenAttackEnds, {
+        id: attackerId,
+        controller: p,
+        def: self.def,
+        attack,
+        other: target === 'base' ? undefined : target,
+        survived: !!findUnit(state, attackerId),
+        baseDamage: toBase,
+      })
     if (defending)
       queue(state, other(p), nameOf(state, defending), 'when defense ends', unitScript(state, defending).afterDefending, {
         id: defending.id,
@@ -2805,6 +2839,9 @@ export class Game {
   // How many times a player's base was dealt damage this phase
   baseHits(p: PlayerId) {
     return baseHits(this.state, p)
+  }
+  upgradeFellThisPhase(p: PlayerId) {
+    return upgradeFellThisPhase(this.state, p)
   }
   heal(target: string, amount: number, from?: Self) {
     const owner = baseOwner(target)

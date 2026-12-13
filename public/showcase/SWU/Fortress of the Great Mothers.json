@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-019",
+  "frameId": "base-vigilance-text",
+  "name": "Fortress of the Great Mothers",
+  "trait": "Peridea",
+  "text": "",
+  "unique": false,
+  "hp": 30,
+  "setCode": "ASH",
+  "number": "019",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

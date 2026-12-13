@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-063",
+  "frameId": "unit-vigilance-heroism-space",
+  "name": "Bo-Katan's Gauntlet",
+  "subtitle": "Reinforce from Above",
+  "trait": "Mandalorian, Vehicle, Transport",
+  "text": "[Restore 1]\nEach other friendly non-token unit gains: \"[When Defeated:] Create a Mandalorian token.\"",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "063",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

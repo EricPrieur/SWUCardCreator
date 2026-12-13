@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-032",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Rancor Keeper",
+  "trait": "Underworld",
+  "text": "[When a friendly unit is dealt damage and survives:] Deal 1 damage to any number of bases. Use this ability only once each round.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "032",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
