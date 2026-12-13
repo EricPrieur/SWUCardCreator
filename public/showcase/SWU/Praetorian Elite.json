@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-145",
+  "frameId": "unit-aggression-villainy",
+  "name": "Praetorian Elite",
+  "trait": "Imperial",
+  "text": "[Grit]",
+  "unique": false,
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "145",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

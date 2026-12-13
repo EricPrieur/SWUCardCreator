@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-137",
+  "frameId": "event-command",
+  "name": "Wipe Them Out",
+  "trait": "Tactic",
+  "text": "Attack with a unit. For this attack, you may deal its excess damage to another unit in the same arena.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "137",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

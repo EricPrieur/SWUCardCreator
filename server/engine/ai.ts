@@ -677,7 +677,7 @@ const UPGRADE_AT_RISK = 1.5
 const BUFF_ON_ENEMY = 3
 const CANT_READY = /Attached unit can't ready\./
 // An upgrade that only weakens its unit (Pointless to Resist: "-3/-0 while attacking a base"): on an enemy unit
-const WEAKENS_HOST = /^Attached unit gets -\d+\/-\d+|attack ends:\] Deal \d+ damage to it and defeat this upgrade|If you don't, exhaust this unit/
+const WEAKENS_HOST = /^Attached unit gets -\d+\/-\d+|attack ends:\] Deal \d+ damage to it and defeat this upgrade|If you don't, exhaust this unit|it takes twice as much damage instead/
 const FREEZE_OWN = 10
 const FROZEN_EXHAUSTED = 0.3
 const FROZEN_READY = 0.6

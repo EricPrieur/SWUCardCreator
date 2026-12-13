@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-125",
+  "frameId": "unit-command-space",
+  "name": "Stolen Eta Shuttle",
+  "trait": "Vehicle, Transport",
+  "text": "[Hidden]\nWhile you have the initiative, this unit gets [+2/+0].",
+  "unique": false,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "125",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

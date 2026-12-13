@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-131",
+  "frameId": "unit-command",
+  "name": "Dinosaur Turtle",
+  "trait": "Creature",
+  "text": "",
+  "unique": false,
+  "cost": 6,
+  "power": 7,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "131",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

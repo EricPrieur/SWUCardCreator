@@ -523,6 +523,9 @@ function endAdvantage(state: GameState, unitId: string) {
   if (!unit) return
   const tokens = unit.upgrades.filter((u) => def(state, u).token && def(state, u).name === 'Advantage')
   if (!tokens.length) return
+  // "Advantage tokens on friendly units lose all abilities." (Eviscerator): they stay
+  const p = controllerOf(state, unit)
+  if (state.players[p].units.some((u) => unitScript(state, u).keepsAdvantage)) return
   unit.upgrades = unit.upgrades.filter((u) => !tokens.includes(u))
   log(state, `${nameOf(state, unit)}'s Advantage token${tokens.length > 1 ? 's are' : ' is'} defeated`, controllerOf(state, unit))
   checkDefeats(state)
@@ -544,6 +547,8 @@ function dealtDamage(state: GameState, p: PlayerId, hits: [string, number][]) {
 // for each time damage is dealt (3.7.6): the damage dealt
 function damageUnit(state: GameState, unit: UnitState, amount: number, combat = false, unpreventable = false) {
   if (amount <= 0) return 0
+  // "If attached unit would take damage, it takes twice as much damage instead." (Deadly Vulnerability)
+  for (const u of unit.upgrades) if (upgradeScript(state, u).vulnerable) amount *= 2
   // Indirect damage (8.35.2): no Shield token or ability prevents it, the tokens left as they are
   if (unpreventable) {
     unit.damage += amount
@@ -2208,7 +2213,9 @@ const sabotage: Ability = (g, self) => {
 
 // hpDamage: it deals combat damage equal to its remaining HP instead of its power (Kylo Ren, Force
 // Majeure's Action)
-type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability; hpDamage?: boolean; whenAttackEnds?: Ability }
+// excess: "For this attack, you may deal its excess damage to another unit in the same arena."
+// (Wipe Them Out), the damage beyond what defeats the defender
+type AttackOptions = { power?: number; firstStrike?: boolean; overwhelm?: boolean; onAttack?: Ability; hpDamage?: boolean; whenAttackEnds?: Ability; excess?: (g: Game, amount: number, defenderId: string) => void }
 
 // "If a friendly non-leader ground unit would deal combat damage while attacking a base, you may
 // reveal this unit from your hand and pay [5][Cunning][Villainy]. If you do, return the attacker
@@ -2403,7 +2410,10 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
         })
       // Overwhelm (7.5.7): damage beyond what defeats the defender goes to its controller's base,
       // unless a Shield token prevented it (7.5.7e)
-      if (keywords.overwhelm && dealt && hit > remaining) {
+      // "While attached unit is defending, the attacker loses Overwhelm." (Deadly Vulnerability)
+      const vulnerable = defender.upgrades.some((u) => upgradeScript(state, u).vulnerable)
+      if (options.excess && dealt && hit > remaining) options.excess(new Game(state, p), hit - remaining, defender.id)
+      if (keywords.overwhelm && !vulnerable && dealt && hit > remaining) {
         toBase = hitBase(state, other(p), hit - remaining, true, true)
         if (toBase) trigger(state, p, 'whenCombatDamageBase', { other: attackerId, attack: { attacker: attackerId, target } })
         if (toBase) trigger(state, p, 'whenFriendlyDamagesBase', { other: attackerId, dealt: toBase })

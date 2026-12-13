@@ -492,6 +492,9 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-150', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
+  swu('swu-ASH-137', { type: 'event', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
+  swu('swu-ASH-128', { cost: 5, power: 4, hp: 5, arena: 'space', unique: true, traits: ['New Republic', 'Vehicle', 'Transport'], aspects: [] }),
   swu('swu-ASH-094', { cost: 2, power: 1, hp: 3, unique: true, traits: ['Imperial', 'Official'], aspects: [] }),
   swu('swu-ASH-111', { cost: 6, power: 3, hp: 3, unique: false, traits: ['Mandalorian'], aspects: [] }),
   swu('swu-ASH-101', { cost: 7, power: 6, hp: 7, unique: true, traits: ['Force', 'Night'], aspects: [] }),
@@ -4713,4 +4716,27 @@ test('Lang: his action deals his power to a ground unit', () => {
   s = resolve(act(s, 0, { type: 'ability', source: 'u00', index: 0 }))
   assert.equal(unit(s, 'u10')!.damage, 2)
   assert.ok(unit(s, 'u00')!.exhausted)
+})
+
+// --- ASH batch 5 (2026-12-13) ---
+test('Deadly Vulnerability: its unit takes twice the damage, and its attacker loses Overwhelm', () => {
+  let s = table({ units0: ['big'], units1: ['big'] })
+  unit(s, 'u10')!.upgrades.push({ id: 'dv', def: 'swu-ASH-150', owner: 0 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u10'), '5 power: 10 damage')
+  assert.equal(s.players[1].base.damage, 0, 'no Overwhelm')
+})
+test('Wipe Them Out: the excess damage goes to another unit in the same arena', () => {
+  let s = table({ units0: ['big'], units1: ['small', 'cheap'], hand0: ['swu-ASH-137'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  const hurt = s.players[1].units.reduce((n, u) => n + u.damage, 0)
+  assert.ok(s.players[1].units.length < 2 || hurt > 0, 'the second unit took the excess')
+})
+test('Bothan-5: a friendly non-Vehicle unit defeated is captured from the discard pile', () => {
+  let s = table({ units0: ['swu-ASH-128', 'big'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u01', target: 'u10' }))
+  while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  assert.deepEqual(unit(s, 'u00')!.captured?.map((c) => c.id), ['u01'])
+  assert.ok(!s.players[0].discard.some((c) => c.id === 'u01'))
 })

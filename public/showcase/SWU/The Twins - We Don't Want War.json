@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-127",
+  "frameId": "unit-command",
+  "name": "The Twins",
+  "subtitle": "We Don't Want War",
+  "trait": "Underworld, Hutt",
+  "text": "[When Played/On Attack:] You may give another friendly unit [Sentinel] for this phase.\n[When another friendly unit is defeated:] Heal 1 damage from your base.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "127",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

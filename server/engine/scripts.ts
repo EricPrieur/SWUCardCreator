@@ -171,6 +171,10 @@ export type Abilities = {
   attachedWhenReadies?: Ability
   // "If you would create a number of tokens, you may defeat this unit…" (Moff Jerjerrod)
   doublesTokens?: boolean
+  // Deadly Vulnerability, as an upgrade: attached unit takes twice the damage; its attacker loses Overwhelm
+  vulnerable?: boolean
+  // "Advantage tokens on friendly units lose all abilities." (Eviscerator)
+  keepsAdvantage?: boolean
   // "When Defense Ends:": once an attack on this unit is over, whether it survived or not
   // (self.survived); self.other is the attacker
   afterDefending?: Ability

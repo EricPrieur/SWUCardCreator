@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-136",
+  "frameId": "event-command",
+  "name": "Display of Strength",
+  "trait": "Tactic",
+  "text": "Give a unit [+3/+3] for this phase.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "136",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

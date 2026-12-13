@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-142",
+  "frameId": "unit-aggression-villainy",
+  "name": "Mortar Trooper",
+  "trait": "Imperial, Trooper",
+  "text": "[Action [Arrow]:] Deal 1 damage to each of up to 3 ground units.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "142",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

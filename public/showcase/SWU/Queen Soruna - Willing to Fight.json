@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-132",
+  "frameId": "unit-command",
+  "name": "Queen Soruna",
+  "subtitle": "Willing to Fight",
+  "trait": "Naboo, Official",
+  "text": "[When Played/On Attack:] You may reveal a unit from your hand. If you do, deal 3 damage to a unit with the same cost as the revealed unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "132",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

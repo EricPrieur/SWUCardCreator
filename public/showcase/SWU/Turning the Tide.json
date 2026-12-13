@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-138",
+  "frameId": "event-command",
+  "name": "Turning the Tide",
+  "trait": "Tactic",
+  "text": "Choose a unit. Deal 1 damage to it for each friendly unit.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "ASH",
+  "number": "138",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

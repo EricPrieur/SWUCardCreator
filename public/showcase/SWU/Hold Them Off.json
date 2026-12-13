@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-139",
+  "frameId": "event-command",
+  "name": "Hold Them Off",
+  "trait": "Tactic",
+  "text": "Choose a friendly unit. That unit deals damage equal to its power divided as you choose among any number of units in its arena.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "ASH",
+  "number": "139",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

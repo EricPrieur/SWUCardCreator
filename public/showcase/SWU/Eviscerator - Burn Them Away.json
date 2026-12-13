@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-149",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Eviscerator",
+  "subtitle": "Burn Them Away",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "Advantage tokens on friendly units lose all abilities.\n[When Played/On Attack:] Give 2 Advantage tokens to each other friendly unit.",
+  "unique": true,
+  "cost": 8,
+  "power": 9,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "149",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

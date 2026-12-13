@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-130",
+  "frameId": "unit-command-space",
+  "name": "Fang Fighter Squadron",
+  "trait": "Mandalorian, Vehicle, Transport",
+  "text": "[Support]",
+  "unique": false,
+  "cost": 5,
+  "power": 5,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "130",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

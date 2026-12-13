@@ -11608,6 +11608,190 @@ export const swuScripts: (CardScript & { card: string })[] = [
       ],
     },
   },
+  // --- ASH batch 5 (2026-12-13): 125-150 ---
+  {
+    card: 'swu-ASH-125',
+    name: 'Stolen Eta Shuttle',
+    text: '[Hidden]\nWhile you have the initiative, this unit gets [+2/+0].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.state.initiative === self.controller ? { power: 2 } : undefined) },
+  },
+  {
+    card: 'swu-ASH-127',
+    name: 'The Twins',
+    subtitle: "We Don't Want War",
+    text: '[When Played/On Attack:] You may give another friendly unit [Sentinel] for this phase.\n[When another friendly unit is defeated:] Heal 1 damage from your base.',
+    front: {
+      whenPlayed: twinsSentinel,
+      onAttack: twinsSentinel,
+      triggersIf: { whenFriendlyDefeated: (_g, self) => self.other !== self.id },
+      whenFriendlyDefeated: (g, self) => {
+        if (self.other !== self.id) g.heal(baseOf(self.controller), 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-128',
+    name: 'Bothan-5',
+    subtitle: 'New Republic Prison Ship',
+    text: '[When another friendly non-[{Vehicle}] unit is defeated:] You may have this unit capture that unit from your discard pile. Use this ability only once each round.',
+    front: {
+      triggersIf: { whenFriendlyDefeated: (g, self) => self.other !== self.id && !g.used(self) && !!self.otherDef && !self.otherDef.token && !self.otherDef.traits.includes('Vehicle') },
+      whenFriendlyDefeated: (g, self) => {
+        const me = g.unit(self.id)
+        const p = self.controller
+        const card = g.player(p).discard.find((c) => c.id === self.other)
+        if (!me || !card || g.used(self)) return
+        // The AI: a unit worth guarding (rescued later, it comes back)
+        if (!g.may(p, `Bothan-5: capture ${g.def(card).name} from your discard pile?`, { yes: 'Capture', no: 'Skip', ai: g.def(card).cost >= 3, source: self.def.id })) return
+        g.use(self)
+        g.player(p).discard = g.player(p).discard.filter((c) => c !== card)
+        me.captured = [...(me.captured ?? []), { id: card.id, def: card.def, owner: p }]
+        g.log(`Bothan-5 captures ${g.def(card).name} from the discard pile`)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-130',
+    name: 'Fang Fighter Squadron',
+    text: '[Support]',
+    front: { whenPlayed: (g, self) => support(g, self) },
+  },
+  {
+    card: 'swu-ASH-132',
+    name: 'Queen Soruna',
+    subtitle: 'Willing to Fight',
+    text: '[When Played/On Attack:] You may reveal a unit from your hand. If you do, deal 3 damage to a unit with the same cost as the revealed unit.',
+    front: { whenPlayed: soruna, onAttack: soruna },
+  },
+  {
+    card: 'swu-ASH-134',
+    name: "Warrior's Legacy",
+    text: 'Attached unit gains: "[When Defeated:] Create a Mandalorian token."',
+    front: { attachedWhenDefeated: (g, self) => void g.createToken(self.controller, 'Mandalorian') },
+  },
+  {
+    card: 'swu-ASH-136',
+    name: 'Display of Strength',
+    text: 'Give a unit [+3/+3] for this phase.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g)
+        const pick = g.chooseOne(self.controller, 'Display of Strength: give a unit +3/+3 for this phase', ids, { ai: mostThreat(g, friendly(g, self, (u) => !u.exhausted)) ?? mostThreat(g, friendly(g, self)) ?? 'help', firm: true, source: self.def.id })
+        if (pick) g.buff(pick, 3, 3, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-137',
+    name: 'Wipe Them Out',
+    text: 'Attack with a unit. For this attack, you may deal its excess damage to another unit in the same arena.',
+    front: {
+      play: (g, self) => {
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        const pick = g.chooseOne(self.controller, 'Wipe Them Out: attack with a unit; its excess damage may go to another unit in the same arena', units, { ai: 'help', source: self.def.id })
+        if (!pick) return
+        const arena = g.unit(pick)!.arena
+        g.attackWith(pick, {
+          excess: (g2, amount, defenderId) => {
+            const ids = all(g2, (u) => u.arena === arena && u.id !== defenderId && u.id !== pick)
+            if (!ids.length) return
+            const foes = enemy(g2, self, (u) => u.arena === arena && u.id !== defenderId)
+            const target = g2.chooseOne(self.controller, `Wipe Them Out: you may deal the ${amount} excess damage to another unit in the same arena`, ids, { optional: true, ai: bestHit(g2, self, foes, amount) ?? mostThreat(g2, foes) ?? 'none', source: self.def.id })
+            if (target) g2.damage(target, amount, { ...self, id: pick, def: g2.def(g2.unit(pick) ?? { def: self.def.id }) })
+          },
+        })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-138',
+    name: 'Turning the Tide',
+    text: 'Choose a unit. Deal 1 damage to it for each friendly unit.',
+    front: {
+      play: (g, self) => {
+        const n = friendly(g, self).length
+        const foes = enemy(g, self)
+        const pick = g.chooseOne(self.controller, `Turning the Tide: deal ${n} damage to a unit`, all(g), { ai: bestHit(g, self, foes, n) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (pick && n > 0) g.damage(pick, n, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-139',
+    name: 'Hold Them Off',
+    text: 'Choose a friendly unit. That unit deals damage equal to its power divided as you choose among any number of units in its arena.',
+    front: {
+      play: (g, self) => {
+        const units = friendly(g, self, (u) => g.power(u) > 0)
+        const arenaFoes = (id: string) => enemy(g, self, (u) => u.arena === g.unit(id)!.arena)
+        const ai = [...units].filter((id) => arenaFoes(id).length).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const pick = g.chooseOne(self.controller, 'Hold Them Off: choose a friendly unit to deal damage equal to its power among units in its arena', units, { ai: ai ?? units[0], firm: true, source: self.def.id })
+        if (!pick) return
+        const u = g.unit(pick)!
+        // Among the enemy units of its arena (its own side spared)
+        divideAmongEnemies(g, { ...self, id: u.id, def: g.def(u) }, g.power(u), 'Hold Them Off', arenaFoes(pick))
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-140',
+    name: 'Stronger Together',
+    text: 'Create 2 Mandalorian tokens.',
+    front: { play: (g, self) => void g.createTokens(self.controller, 'Mandalorian', 2) },
+  },
+  {
+    card: 'swu-ASH-142',
+    name: 'Mortar Trooper',
+    text: '[Action [Arrow]:] Deal 1 damage to each of up to 3 ground units.',
+    front: {
+      actions: [
+        {
+          label: 'deal 1 damage to each of up to 3 ground units',
+          exhaust: true,
+          can: (g) => g.units((u) => u.arena === 'ground').length > 0,
+          run: (g, self) => {
+            const ids = all(g, (u) => u.arena === 'ground')
+            const foes = enemy(g, self, (u) => u.arena === 'ground')
+            const best = [...foes].sort((a, b) => left(g, a) - left(g, b) || threat(g, b) - threat(g, a)).slice(0, 3)
+            const picks = g.choose(self.controller, 'Mortar Trooper: deal 1 damage to each of up to 3 ground units', ids, { min: 0, max: 3, ai: `ids:${best.join(',')}`, source: self.def.id })
+            g.together(() => {
+              for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+            })
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-ASH-144',
+    name: "Vane's Snub Fighter",
+    subtitle: 'Brash and Proud',
+    text: "[When a friendly unit's attack ends:] If it dealt combat damage to a base, give an Advantage token to this unit.",
+    front: {
+      triggersIf: { whenFriendlyAttackEnds: (_g, self) => (self.baseDamage ?? 0) > 0 },
+      whenFriendlyAttackEnds: (g, self) => {
+        if ((self.baseDamage ?? 0) > 0 && g.unit(self.id)) g.giveToken(self.id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-149',
+    name: 'Eviscerator',
+    subtitle: 'Burn Them Away',
+    text: 'Advantage tokens on friendly units lose all abilities.\n[When Played/On Attack:] Give 2 Advantage tokens to each other friendly unit.',
+    front: {
+      keepsAdvantage: true,
+      whenPlayed: eviscerator,
+      onAttack: eviscerator,
+    },
+  },
+  {
+    card: 'swu-ASH-150',
+    name: 'Deadly Vulnerability',
+    text: 'If attached unit would take damage, it takes twice as much damage instead.\nWhile attached unit is defending, the attacker loses [Overwhelm].',
+    // damageUnit doubles it; the combat damage skips Overwhelm
+    front: { vulnerable: true },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -12842,9 +13026,9 @@ function tradeTarget(g: Game, self: Self, amount: number) {
 // user, 2026-11-27: "you cannot ping 1 to remove a shield, then another 1"). The AI: the dearest
 // units it can defeat, 1 on each shielded unit (its Shield gone for the next batch), the rest on
 // the biggest threat
-function divideAmongEnemies(g: Game, self: Self, total: number, source: string) {
+function divideAmongEnemies(g: Game, self: Self, total: number, source: string, among?: string[]) {
   const p = self.controller
-  const foes = enemy(g, self)
+  const foes = among ?? enemy(g, self)
   if (!foes.length) return
   const shielded = (id: string) => g.tokens(id, 'Shield') > 0
   const dearest = (a: string, b: string) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!)
@@ -13437,4 +13621,38 @@ function pershingDraw(g: Game, self: Self) {
 function greatMothers(g: Game, self: Self) {
   const target = self.other ? g.unit(self.other) : undefined
   if (target && !target.leader && target.damage > 0) g.defeat(target.id)
+}
+
+// The Twins: may give another friendly unit Sentinel for this phase. The AI: the sturdiest ready one
+function twinsSentinel(g: Game, self: Self) {
+  const ids = friendly(g, self, (u) => u.id !== self.id)
+  if (!ids.length) return
+  const best = [...ids].sort((a, b) => left(g, b) - left(g, a))[0]
+  const pick = g.chooseOne(self.controller, 'The Twins: you may give another friendly unit Sentinel for this phase', ids, { optional: true, ai: best, source: self.def.id })
+  if (pick) g.grant(pick, { sentinel: true }, 'phase', self.def.id)
+}
+
+// Queen Soruna: reveal a unit from the hand, then 3 damage to a unit of its cost. The AI: the
+// enemy unit 3 hurts most among the costs it can reveal
+function soruna(g: Game, self: Self) {
+  const p = self.controller
+  const hand = g.player(p).hand.filter((c) => g.def(c).type === 'unit')
+  const costs = new Set(hand.map((c) => g.def(c).cost))
+  const targets = all(g, (u) => costs.has(g.cost(u)))
+  if (!targets.length) return
+  const foes = enemy(g, self, (u) => costs.has(g.cost(u)))
+  const aim = bestHit(g, self, foes, 3) ?? mostThreat(g, foes)
+  const fits = hand.filter((c) => (aim ? g.def(c).cost === g.cost(g.unit(aim)!) : true)).map((c) => c.id)
+  const card = g.chooseOne(p, 'Queen Soruna: you may reveal a unit from your hand (then 3 damage to a unit with the same cost)', hand.filter((c) => all(g, (u) => g.cost(u) === g.def(c).cost).length).map((c) => c.id), { optional: true, ai: aim ? fits[0] : 'none', source: self.def.id })
+  if (!card) return
+  const cost = g.def(g.card(card)!).cost
+  g.reveal(p, [card], self)
+  const ids = all(g, (u) => g.cost(u) === cost)
+  const pick = g.chooseOne(p, `Queen Soruna: deal 3 damage to a unit that costs ${cost}`, ids, { ai: aim && ids.includes(aim) ? aim : mostThreat(g, enemy(g, self, (u) => g.cost(u) === cost)) ?? 'harm', firm: true, source: self.def.id })
+  if (pick) g.damage(pick, 3, self)
+}
+
+// Eviscerator: 2 Advantage tokens to each other friendly unit
+function eviscerator(g: Game, self: Self) {
+  for (const id of friendly(g, self, (u) => u.id !== self.id)) g.giveToken(id, 'Advantage', 2)
 }

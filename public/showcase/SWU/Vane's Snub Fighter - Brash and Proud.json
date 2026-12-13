@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-144",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "Vane's Snub Fighter",
+  "subtitle": "Brash and Proud",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[When a friendly unit's attack ends:] If it dealt combat damage to a base, give an Advantage token to this unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "144",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

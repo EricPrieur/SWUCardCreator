@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-134",
+  "frameId": "upgrade-command",
+  "name": "Warrior's Legacy",
+  "trait": "Learned",
+  "text": "Attached unit gains: \"[When Defeated:] Create a Mandalorian token.\"",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "134",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

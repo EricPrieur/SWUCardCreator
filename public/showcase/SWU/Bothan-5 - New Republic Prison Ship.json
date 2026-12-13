@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-128",
+  "frameId": "unit-command-space",
+  "name": "Bothan-5",
+  "subtitle": "New Republic Prison Ship",
+  "trait": "New Republic, Vehicle, Transport",
+  "text": "[When another friendly non-[{Vehicle}] unit is defeated:] You may have this unit capture that unit from your discard pile. Use this ability only once each round.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "128",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

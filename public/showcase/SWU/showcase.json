@@ -5918,6 +5918,299 @@
       ]
     },
     {
+      "id": "swu-ASH-125",
+      "image": "Stolen Eta Shuttle",
+      "name": "Stolen Eta Shuttle",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "hidden\nwhile you have the initiative, this unit gets +2/+0.",
+      "set": "ASH",
+      "number": "125",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "125",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-125.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "389",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Stolen Eta Shuttle.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-126",
+      "image": "Survivors' Langskib",
+      "name": "Survivors' Langskib",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Speeder"
+      ],
+      "text": "sentinel",
+      "set": "ASH",
+      "number": "126",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "126",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-126.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "390",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Survivors' Langskib.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-127",
+      "image": "The Twins - We Don't Want War",
+      "name": "The Twins",
+      "subtitle": "We Don't Want War",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Hutt"
+      ],
+      "text": "when played/on attack: you may give another friendly unit sentinel for this phase.\nwhen another friendly unit is defeated: heal 1 damage from your base.",
+      "set": "ASH",
+      "number": "127",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "127",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-127.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "391",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "The Twins - We Don't Want War.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-128",
+      "image": "Bothan-5 - New Republic Prison Ship",
+      "name": "Bothan-5",
+      "subtitle": "New Republic Prison Ship",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 5,
+      "traits": [
+        "New Republic",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when another friendly non-vehicle unit is defeated: you may have this unit capture that unit from your discard pile. use this ability only once each round.",
+      "set": "ASH",
+      "number": "128",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "128",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-128.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "392",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Bothan-5 - New Republic Prison Ship.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-130",
+      "image": "Fang Fighter Squadron",
+      "name": "Fang Fighter Squadron",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "support",
+      "set": "ASH",
+      "number": "130",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "130",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-130.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "394",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Fang Fighter Squadron.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-131",
+      "image": "Dinosaur Turtle",
+      "name": "Dinosaur Turtle",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Creature"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "131",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "131",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-131.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "395",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Dinosaur Turtle.jpg"
+        },
+        {
+          "set": "ASHP",
+          "number": "13",
+          "variant": "Promo",
+          "setName": "Ashes of the Empire Organized Play",
+          "released": "2026-07-17",
+          "image": "art/ASHP-13.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-132",
+      "image": "Queen Soruna - Willing to Fight",
+      "name": "Queen Soruna",
+      "subtitle": "Willing to Fight",
+      "type": "Unit",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 6,
+      "traits": [
+        "Naboo",
+        "Official"
+      ],
+      "text": "when played/on attack: you may reveal a unit from your hand. if you do, deal 3 damage to a unit with the same cost as the revealed unit.",
+      "set": "ASH",
+      "number": "132",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "132",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-132.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "396",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Queen Soruna - Willing to Fight.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-133",
       "image": "Trask Walker",
       "name": "Trask Walker",
@@ -5956,6 +6249,44 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-134",
+      "image": "Warrior's Legacy",
+      "name": "Warrior's Legacy",
+      "type": "Upgrade",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Learned"
+      ],
+      "text": "attached unit gains: \"when defeated: create a mandalorian token.\"",
+      "set": "ASH",
+      "number": "134",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "134",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-134.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "398",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Warrior's Legacy.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-135",
@@ -6021,6 +6352,403 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-136",
+      "image": "Display of Strength",
+      "name": "Display of Strength",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "give a unit +3/+3 for this phase.",
+      "set": "ASH",
+      "number": "136",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "136",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-136.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "400",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Display of Strength.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-137",
+      "image": "Wipe Them Out",
+      "name": "Wipe Them Out",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "attack with a unit. for this attack, you may deal its excess damage to another unit in the same arena.",
+      "set": "ASH",
+      "number": "137",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "137",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-137.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "401",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Wipe Them Out.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-138",
+      "image": "Turning the Tide",
+      "name": "Turning the Tide",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 3,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "choose a unit. deal 1 damage to it for each friendly unit.",
+      "set": "ASH",
+      "number": "138",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "138",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-138.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "402",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Turning the Tide.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-139",
+      "image": "Hold Them Off",
+      "name": "Hold Them Off",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "choose a friendly unit. that unit deals damage equal to its power divided as you choose among any number of units in its arena.",
+      "set": "ASH",
+      "number": "139",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "139",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-139.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "403",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Hold Them Off.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-140",
+      "image": "Stronger Together",
+      "name": "Stronger Together",
+      "type": "Event",
+      "aspects": [
+        "Command"
+      ],
+      "cost": 4,
+      "traits": [
+        "Learned"
+      ],
+      "text": "create 2 mandalorian tokens.",
+      "set": "ASH",
+      "number": "140",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "140",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-140.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "404",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Stronger Together.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-141",
+      "image": "TIE Striker",
+      "name": "TIE Striker",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "saboteur",
+      "set": "ASH",
+      "number": "141",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "141",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-141.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "405",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "TIE Striker.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-142",
+      "image": "Mortar Trooper",
+      "name": "Mortar Trooper",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "action arrow: deal 1 damage to each of up to 3 ground units.",
+      "set": "ASH",
+      "number": "142",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "142",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-142.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "406",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Mortar Trooper.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-143",
+      "image": "Tempest Lieutenant",
+      "name": "Tempest Lieutenant",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "overwhelm",
+      "set": "ASH",
+      "number": "143",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "143",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-143.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "407",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Tempest Lieutenant.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-144",
+      "image": "Vane's Snub Fighter - Brash and Proud",
+      "name": "Vane's Snub Fighter",
+      "subtitle": "Brash and Proud",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when a friendly unit's attack ends: if it dealt combat damage to a base, give an advantage token to this unit.",
+      "set": "ASH",
+      "number": "144",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "144",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-144.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "408",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Vane's Snub Fighter - Brash and Proud.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-145",
+      "image": "Praetorian Elite",
+      "name": "Praetorian Elite",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial"
+      ],
+      "text": "grit",
+      "set": "ASH",
+      "number": "145",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "145",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-145.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "409",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Praetorian Elite.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-146",
@@ -6180,6 +6908,88 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-149",
+      "image": "Eviscerator - Burn Them Away",
+      "name": "Eviscerator",
+      "subtitle": "Burn Them Away",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "advantage tokens on friendly units lose all abilities.\nwhen played/on attack: give 2 advantage tokens to each other friendly unit.",
+      "set": "ASH",
+      "number": "149",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "149",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-149.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "413",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Eviscerator - Burn Them Away.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-150",
+      "image": "Deadly Vulnerability",
+      "name": "Deadly Vulnerability",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Condition"
+      ],
+      "text": "if attached unit would take damage, it takes twice as much damage instead.\nwhile attached unit is defending, the attacker loses overwhelm.",
+      "set": "ASH",
+      "number": "150",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "150",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-150.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "414",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Deadly Vulnerability.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-153",

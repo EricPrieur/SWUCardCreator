@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-141",
+  "frameId": "unit-aggression-villainy-space",
+  "name": "TIE Striker",
+  "trait": "Imperial, Vehicle, Fighter",
+  "text": "[Saboteur]",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "141",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
