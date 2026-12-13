@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-082",
+  "frameId": "unit-vigilance",
+  "name": "Trexler Armored Marauder",
+  "trait": "Imperial, Vehicle, Tank",
+  "text": "[Grit]\n[When Played:] You may give a Shield token to a unit that costs 3 or less.",
+  "unique": false,
+  "cost": 6,
+  "power": 5,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "082",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

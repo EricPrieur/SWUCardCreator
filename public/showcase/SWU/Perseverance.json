@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-089",
+  "frameId": "event-vigilance",
+  "name": "Perseverance",
+  "trait": "Innate",
+  "text": "Heal 3 damage from a unit and give a Shield token to it.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "089",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

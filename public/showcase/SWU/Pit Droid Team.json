@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-075",
+  "frameId": "unit-vigilance",
+  "name": "Pit Droid Team",
+  "trait": "Droid",
+  "text": "The first upgrade you play on another friendly unit each phase costs [1] less.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "075",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

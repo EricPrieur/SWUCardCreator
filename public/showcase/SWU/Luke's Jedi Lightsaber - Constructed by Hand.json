@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-066",
+  "frameId": "upgrade-vigilance-heroism",
+  "name": "Luke's Jedi Lightsaber",
+  "subtitle": "Constructed by Hand",
+  "trait": "Item, Weapon, Lightsaber",
+  "text": "Attach to a non-[{Vehicle}] unit.\nIf attached unit is Luke Skywalker, he gains [Sentinel].",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "066",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-054",
+  "frameId": "upgrade-vigilance-villainy",
+  "name": "Pointless to Resist",
+  "trait": "Condition",
+  "text": "Attached unit gets -3/-0 while attacking a base.",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "054",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

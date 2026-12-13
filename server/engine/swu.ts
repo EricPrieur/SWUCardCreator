@@ -92,6 +92,8 @@ function disclose(g: Game, self: Self, aspects: Aspect[]) {
 // Aces Bomber, whose On Attack needs it); the strongest of them
 function support(g: Game, self: Self, gains: { keywords?: Keywords; onAttack?: Ability; whenAttackEnds?: Ability; prefer?: (u: UnitState) => boolean } = {}) {
   const p = self.controller
+  // "Enemy units lose [Ambush] and [Support]." (Domesticated Loth-Cat)
+  if (g.units((u) => g.controller(u) !== p && g.def(u).id === 'swu-ASH-068').length) return
   const ids = friendly(g, self, (u) => u.id !== self.id && g.canAttack(u.id))
   const preferred = gains.prefer ? ids.map((id) => g.unit(id)!).filter(gains.prefer).sort((a, b) => g.power(b) - g.power(a))[0] : undefined
   const pick = g.chooseOne(p, `${self.def.name}: Support: you may attack with another unit; it gains this unit's abilities`, ids, {
@@ -2249,7 +2251,7 @@ export const swuScripts: (CardScript & { card: string })[] = [
     card: "swu-JTL-250",
     name: "Sabine's Masterpiece",
     subtitle: "Crazy Colorful",
-    text: "[On Attack:] If you control a:\n• {Vigilance} unit, heal 2 damage from a base.\n• {Command} unit, give an Experience token to a unit.\n• {Aggression} unit, deal 1 damage to a unit or base.\n• {Cunning} unit, exhaust or ready a resource.",
+    text: "[On Attack:] If you control a:\n• [Vigilance] unit, heal 2 damage from a base.\n• [Command] unit, give an Experience token to a unit.\n• [Aggression] unit, deal 1 damage to a unit or base.\n• [Cunning] unit, exhaust or ready a resource.",
     front: {
       onAttack: (g, self) => {
         const p = self.controller
@@ -2813,7 +2815,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
     front: {
       whenDefeated: (g, self) => {
         const foe = self.controller === 0 ? 1 : 0
-        for (const id of enemy(g, self)) if (g.unit(id)) g.damage(id, 5, self)
+        g.together(() => {
+          for (const id of enemy(g, self)) if (g.unit(id)) g.damage(id, 5, self)
+        })
         g.damage(baseOf(foe), 5, self)
       },
     },
@@ -4803,7 +4807,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const ship = g.chooseOne(p, 'Turbolaser Salvo: a friendly space unit to deal its power in damage', ships, { ai: strongest, firm: true, source: self.def.id })
         if (!ship) return
         const amount = g.power(g.unit(ship)!)
-        for (const id of enemy(g, self, (u) => u.arena === arena)) if (g.unit(id)) g.damage(id, amount, { ...self, id: ship })
+        g.together(() => {
+          for (const id of enemy(g, self, (u) => u.arena === arena)) if (g.unit(id)) g.damage(id, amount, { ...self, id: ship })
+        })
       },
     },
   },
@@ -4956,7 +4962,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const dies = (id: string) => Number(left(id) <= 1 && !g.tokens(id, 'Shield'))
         const order = [...foes].sort((a, b) => dies(b) - dies(a) || threat(g, b) - threat(g, a))
         const picks = g.choose(self.controller, 'B-Wing Skirmisher: deal 1 damage to each of up to 2 space units', ids, { min: 0, max: 2, ai: order.length ? `ids:${order.slice(0, 2).join(',')}` : 'none', source: self.def.id })
-        for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -5569,7 +5577,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
     front: {
       whenPlayed: (g, self) => {
         if (friendly(g, self).length < 4) return
-        for (const id of enemy(g, self)) if (g.unit(id)) g.damage(id, 3, self)
+        g.together(() => {
+          for (const id of enemy(g, self)) if (g.unit(id)) g.damage(id, 3, self)
+        })
       },
     },
   },
@@ -5606,7 +5616,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const host = g.unit(self.attachedTo)
         if (!host) return
         const foe = g.other(g.controller(host))
-        for (const id of all(g, (u) => g.controller(u) === foe && u.arena === host.arena)) if (g.unit(id)) g.damage(id, 2, self)
+        g.together(() => {
+          for (const id of all(g, (u) => g.controller(u) === foe && u.arena === host.arena)) if (g.unit(id)) g.damage(id, 2, self)
+        })
       },
     },
   },
@@ -5716,7 +5728,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
           played.push(pick)
         }
         g.shuffleToBottom(p, top.map((c) => c.id))
-        for (const id of played) if (g.unit(id)) g.damage(id, 2, self)
+        g.together(() => {
+          for (const id of played) if (g.unit(id)) g.damage(id, 2, self)
+        })
       },
     },
   },
@@ -5728,7 +5742,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
     front: {
       whenPlayed: (g, self) => {
         const mine = friendly(g, self, (u) => u.id !== self.id)
-        for (const id of all(g, (u) => u.id !== self.id)) if (g.unit(id)) g.damage(id, 4, self)
+        g.together(() => {
+          for (const id of all(g, (u) => u.id !== self.id)) if (g.unit(id)) g.damage(id, 4, self)
+        })
         const lost = mine.filter((id) => !g.unit(id)).length
         if (lost) g.draw(self.controller, lost)
       },
@@ -5754,7 +5770,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         if (!ids.length) return
         const order = pingOrder(g, self, enemy(g, self))
         const picks = g.choose(self.controller, 'IG-2000: deal 1 damage to each of up to 3 units', ids, { min: 0, max: 3, ai: order.length ? `ids:${order.slice(0, 3).join(',')}` : 'none', source: self.def.id })
-        for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -7753,7 +7771,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
     text: '[When Played:] Deal 1 damage to each other unit.',
     front: {
       whenPlayed: (g, self) => {
-        for (const id of all(g, (u) => u.id !== self.id)) if (g.unit(id)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of all(g, (u) => u.id !== self.id)) if (g.unit(id)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -7816,7 +7836,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
     text: '[When Defeated:] Deal 2 damage to each ground unit.',
     front: {
       whenDefeated: (g, self) => {
-        for (const id of all(g, (u) => u.arena === 'ground')) if (g.unit(id)) g.damage(id, 2, self)
+        g.together(() => {
+          for (const id of all(g, (u) => u.arena === 'ground')) if (g.unit(id)) g.damage(id, 2, self)
+        })
       },
     },
   },
@@ -8614,7 +8636,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         if (!ids.length) return
         const order = pingOrder(g, self, enemy(g, self))
         const picks = g.choose(self.controller, 'Saesee Tiin: deal 1 damage to each of up to 3 units', ids, { min: 0, max: 3, ai: order.length ? `ids:${order.slice(0, 3).join(',')}` : 'none', source: self.def.id })
-        for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of picks) if (g.unit(id)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -9019,7 +9043,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         const one = bestHit(g, self, foes, 5)
         const pick = g.option(self.controller, 'Anakin Skywalker: choose one', ['Deal 5 damage to an enemy unit', 'Deal 2 damage to each enemy unit'], { ai: sweep >= 2 || !one ? 1 : 0, source: self.def.id })
         if (pick === 1) {
-          for (const id of enemy(g, self)) g.damage(id, 2, self)
+          g.together(() => {
+            for (const id of enemy(g, self)) g.damage(id, 2, self)
+          })
           return
         }
         const target = g.chooseOne(self.controller, 'Anakin Skywalker: deal 5 damage to an enemy unit', foes, { ai: one ?? 'harm', source: self.def.id })
@@ -9770,7 +9796,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
       // play (the player doesn't choose them one by one)
       costsLessSelf: (g, p) => marauderUnits(g, p).length,
       whenPlayed: (g, self) => {
-        for (const id of marauderUnits(g, self.controller).filter((id) => id !== self.id)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of marauderUnits(g, self.controller).filter((id) => id !== self.id)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -10126,7 +10154,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
           const pick = g.chooseOne(p, 'Wrecker: choose a unit you control; 3 damage to it', ids, { ai: shield ?? sturdy, firm: true, source: self.def.id })
           if (pick) picks.push(pick)
         }
-        for (const id of picks) g.damage(id, 3, self)
+        g.together(() => {
+          for (const id of picks) g.damage(id, 3, self)
+        })
       },
     },
   },
@@ -10812,7 +10842,9 @@ export const swuScripts: (CardScript & { card: string })[] = [
         g.use(self)
         const p = self.controller
         const picks = g.choose(p, 'Rancor Keeper: deal 1 damage to any number of bases', [baseOf(g.other(p)), baseOf(p)], { min: 0, max: 2, ai: `ids:${baseOf(g.other(p))}`, source: self.def.id })
-        for (const id of picks ?? []) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of picks ?? []) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -10920,6 +10952,446 @@ export const swuScripts: (CardScript & { card: string })[] = [
       whenFriendlyDefeated: (g, self) => {
         if (self.otherDef && !self.otherDef.token && self.other !== self.id) g.createToken(self.controller, 'Mandalorian')
       },
+    },
+  },
+  // --- ASH batch 2 (2026-12-13): 044-071 ---
+  {
+    card: 'swu-ASH-044',
+    name: 'Barriss Offee',
+    subtitle: 'Redeeming Herself',
+    text: '[When Played:] Heal up to 2 damage from a unit. Give an Advantage token to it for each damage healed this way.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.damage > 0)
+        if (!ids.length) return
+        // The AI: its own most damaged unit (Advantage tokens on an enemy help them)
+        const mine = friendly(g, self, (u) => u.damage > 0).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage)[0]
+        const pick = g.chooseOne(self.controller, 'Barriss Offee: heal up to 2 damage from a unit (an Advantage token for each)', ids, { optional: true, ai: mine ?? 'none', source: self.def.id })
+        if (!pick) return
+        const healed = Math.min(2, g.unit(pick)!.damage)
+        g.heal(pick, healed, self)
+        for (let i = 0; i < healed; i++) if (g.unit(pick)) g.giveToken(pick, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-045',
+    name: 'Reanimated Night Trooper',
+    text: '[When Defeated:] Look at the top card of a deck. You may discard it.',
+    front: {
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        // The AI: the opponent's deck, their top card discarded when it's worth 3 or more; else its own, a
+        // card it can't use soon (dearer than its resources + 2) discarded
+        const theirs = g.top(foe, 1)[0]
+        const mine = g.top(p, 1)[0]
+        const which = g.option(p, 'Reanimated Night Trooper: look at the top card of which deck?', [g.player(foe).name, g.player(p).name], { ai: theirs ? 0 : 1, source: self.def.id })
+        const q = which === 1 ? p : foe
+        const top = q === p ? mine : theirs
+        if (!top) return
+        const cost = g.def(top).cost ?? 0
+        const want = q === foe ? cost >= 3 : cost > g.player(p).resources.length + 2
+        if (g.may(p, `Reanimated Night Trooper: discard ${g.def(top).name} from the top of ${g.player(q).name}'s deck?`, { yes: 'Discard it', no: 'Leave it', ai: want, source: self.def.id }))
+          g.mill(q, top.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-046',
+    name: 'Scion Shuttle',
+    subtitle: "At Morgan's Bidding",
+    text: '[Support]\nWhile this unit is attacking, the defending unit gets -1/-1.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: scionWeaken }),
+      onAttack: scionWeaken,
+    },
+  },
+  {
+    card: 'swu-ASH-047',
+    name: 'Gar Saxon',
+    subtitle: 'Coveting Power',
+    text: '[When you play an upgrade on this unit:] You may create a Mandalorian token. Use this ability only once each round.',
+    front: {
+      triggersIf: { whenUpgradePlayedOn: (g, self) => !g.used(self) },
+      whenUpgradePlayedOn: (g, self) => {
+        if (g.used(self)) return
+        g.use(self)
+        g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-051',
+    name: 'Reinforcing Light Cruiser',
+    text: '[Restore 1]\n[When Played:] You may exhaust a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => !u.exhausted && u.id !== self.id)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Reinforcing Light Cruiser: you may exhaust a unit', ids, { optional: true, ai: mostThreat(g, enemy(g, self, (u) => !u.exhausted)) ?? 'none', source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-052',
+    name: 'Chimaera',
+    subtitle: 'A Frightening Reality',
+    text: '[When Played:] You may choose a friendly unit and an enemy non-leader unit. If you do, defeat those units.\n[When an enemy unit is defeated:] Heal 2 damage from your base.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const mine = friendly(g, self, (u) => !u.leader)
+        const foes = enemy(g, self, (u) => !u.leader)
+        if (!mine.length || !foes.length) return
+        // The AI: its cheapest non-leader unit (a token first) for their biggest threat, when the trade
+        // is worth it
+        const cheap = [...mine].sort((a, b) => threat(g, a) - threat(g, b))[0]
+        const big = mostThreat(g, foes)
+        const worth = !!big && threat(g, big) > threat(g, cheap) + 2
+        const ally = g.chooseOne(p, 'Chimaera: you may choose a friendly unit to defeat (with an enemy non-leader unit)', mine, { optional: true, ai: worth ? cheap : 'none', source: self.def.id })
+        if (!ally) return
+        const foe = g.chooseOne(p, 'Chimaera: choose an enemy non-leader unit to defeat', foes, { ai: big ?? 'harm', firm: true, source: self.def.id })
+        if (!foe) return
+        g.together(() => {
+          g.defeat(ally)
+          g.defeat(foe)
+        })
+      },
+      whenEnemyDefeated: (g, self) => g.heal(baseOf(self.controller), 2, self),
+    },
+  },
+  {
+    card: 'swu-ASH-054',
+    name: 'Pointless to Resist',
+    text: 'Attached unit gets -3/-0 while attacking a base.',
+    front: {
+      gives: (g, self, unit) => (unit.id === self.attachedTo && g.state.attack?.attacker === unit.id && g.state.attack.target === 'base' ? { power: -3 } : undefined),
+    },
+  },
+  {
+    card: 'swu-ASH-055',
+    name: 'Blade of Talzin',
+    subtitle: 'A Gift of Shadows',
+    text: 'Attach to a non-[{Vehicle}] unit.\n[When Defeated:] If this upgrade was on a friendly [{Night}] unit, return this upgrade from your discard pile to your hand.',
+    front: {
+      // Defeated with its unit (the usual way): the unit's last known traits
+      attachedWhenDefeated: (g, self) => {
+        const card = g.card(self.id)
+        if (!card || !self.otherDef?.traits.includes('Night')) return
+        const owner = g.player(0).discard.some((c) => c.id === self.id) ? 0 : 1
+        if (owner === self.controller) g.fromDiscard(owner, self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-057',
+    name: 'Lothal E-Wing',
+    text: 'While an enemy unit is upgraded, this unit gains [Restore 2].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && enemy(g, self, (u) => u.upgrades.length > 0).length ? { keywords: { restore: 2 } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-058',
+    name: "Duchess's Protector",
+    text: '[When Defeated:] Create a Mandalorian token.',
+    front: { whenDefeated: (g, self) => void g.createToken(self.controller, 'Mandalorian') },
+  },
+  {
+    card: 'swu-ASH-059',
+    name: 'Leia Organa',
+    subtitle: 'Vigilant for Danger',
+    text: '[Support]\n[On Attack:] You may deal 1 damage to this unit. If you do, heal 2 damage from your base.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: leiaHeal }),
+      onAttack: leiaHeal,
+    },
+  },
+  {
+    card: 'swu-ASH-060',
+    name: 'Cobb Vanth',
+    subtitle: 'Let Me Handle This',
+    text: '[Grit]\n[When you play another unit:] You may deal 2 damage to this unit. If you do, give a Shield token to that unit.',
+    front: {
+      triggersIf: { whenYouPlay: (g, self) => !!self.other && self.other !== self.id && !!g.unit(self.other) },
+      whenYouPlay: (g, self) => {
+        const u = self.other && self.other !== self.id ? g.unit(self.other) : undefined
+        const me = g.unit(self.id)
+        if (!u || !me) return
+        // The AI: while it survives the 2 damage with room to spare
+        const left = g.hp(me) - me.damage
+        if (!g.may(self.controller, `Cobb Vanth: deal 2 damage to him to give ${g.name(u.id)} a Shield token?`, { yes: 'Do it', no: 'Skip', ai: left > 3, source: self.def.id })) return
+        g.damage(self.id, 2, self)
+        if (g.unit(u.id)) g.giveToken(u.id, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-064',
+    name: 'The Armorer',
+    subtitle: 'Secrecy is Our Survival',
+    text: '[Shielded]\n[When Played:] Give a Shield token to each friendly unit with [Shielded].',
+    front: {
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => !!g.keywords(u).shielded)) g.giveToken(id, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-066',
+    name: "Luke's Jedi Lightsaber",
+    subtitle: 'Constructed by Hand',
+    text: 'Attach to a non-[{Vehicle}] unit.\nIf attached unit is Luke Skywalker, he gains [Sentinel].',
+    front: { gives: (g, self, unit) => (unit.id === self.attachedTo && g.def(unit).name === 'Luke Skywalker' ? { keywords: { sentinel: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-067',
+    name: 'Get Lost',
+    text: 'Defeat an upgraded non-leader unit.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => !u.leader && u.upgrades.length > 0)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Get Lost: defeat an upgraded non-leader unit', ids, { ai: mostThreat(g, enemy(g, self, (u) => !u.leader && u.upgrades.length > 0)) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.defeat(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-068',
+    name: 'Domesticated Loth-Cat',
+    text: 'Enemy units lose [Ambush] and [Support].',
+    // Support: support() checks for it
+    front: { gives: (g, self, unit) => (g.controller(unit) !== self.controller ? { loses: ['ambush'] } : undefined) },
+  },
+  {
+    card: 'swu-ASH-070',
+    name: 'At Attin Safety Droid',
+    text: 'If your base would be dealt more than 4 damage, prevent all but 4 of that damage.',
+    front: { capsBaseDamage: 4 },
+  },
+  {
+    card: 'swu-ASH-071',
+    name: 'Battered Haulcraft',
+    text: '[When Played:] Deal 1 damage to this unit and 1 damage to an enemy space unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const foes = enemy(g, self, (u) => u.arena === 'space')
+        const pick = foes.length ? g.chooseOne(self.controller, 'Battered Haulcraft: deal 1 damage to an enemy space unit', foes, { ai: bestHit(g, self, foes, 1) ?? 'harm', firm: true, source: self.def.id }) : undefined
+        g.together(() => {
+          g.damage(self.id, 1, self)
+          if (pick) g.damage(pick, 1, self)
+        })
+      },
+    },
+  },
+  // --- ASH batch 3 (2026-12-13): 072-093 ---
+  {
+    card: 'swu-ASH-072',
+    name: 'Doctor Pershing',
+    subtitle: 'Dedicated to Research',
+    text: '[Support]\n[On Attack:] If this unit has 3 or more remaining HP, draw a card.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: pershingDraw }),
+      onAttack: pershingDraw,
+    },
+  },
+  {
+    card: 'swu-ASH-073',
+    name: 'Palace Chef Droid',
+    text: '[Sentinel]\nThis unit gets [+2/+0] while defending.',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.state.attack?.target === unit.id ? { power: 2 } : undefined) },
+  },
+  {
+    card: 'swu-ASH-074',
+    name: 'Mos Eisley Modifier',
+    text: '[Support]\n[Grit]',
+    front: { whenPlayed: (g, self) => support(g, self) },
+  },
+  {
+    card: 'swu-ASH-075',
+    name: 'Pit Droid Team',
+    text: 'The first upgrade you play on another friendly unit each phase costs [1] less.',
+    front: {
+      costsLess: (g, self, card, _from, onto) =>
+        card.type === 'upgrade' && !!onto && onto.id !== self.id && g.controller(onto) === self.controller && !g.used(self) ? 1 : 0,
+      costedLess: (g, self) => g.use(self),
+    },
+  },
+  {
+    card: 'swu-ASH-078',
+    name: 'B-Wing Rearguard',
+    text: 'While you control a ground unit, this unit gains [Sentinel].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => u.arena === 'ground').length ? { keywords: { sentinel: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-079',
+    name: 'Koska Reeves',
+    subtitle: 'Warrior of Mandalore',
+    text: 'While you control a token unit, this unit gains [Sentinel].\n[When Played:] If a friendly unit was defeated this phase, create a Mandalorian token.',
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => !!g.def(u).token).length ? { keywords: { sentinel: true } } : undefined),
+      whenPlayed: (g, self) => {
+        if (g.fellThisPhase(self.controller, (d) => d.type === 'unit' || d.type === 'leader' || !!d.token)) g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-080',
+    name: 'Covert Believers',
+    text: '[When Defeated:] Create a Mandalorian token.',
+    front: { whenDefeated: (g, self) => void g.createToken(self.controller, 'Mandalorian') },
+  },
+  {
+    card: 'swu-ASH-081',
+    name: 'Nebulon-C Frigate',
+    text: '[When Played:] You may heal 3 damage from a unit or base.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const ids = [...all(g, (u) => u.damage > 0), ...([0, 1] as PlayerId[]).filter((q) => g.player(q).base.damage > 0).map(baseOf)]
+        if (!ids.length) return
+        // The AI: its own most damaged unit with 3 or more, else its base
+        const unit = friendly(g, self, (u) => u.damage >= 3).sort((a, b) => threat(g, b) - threat(g, a))[0]
+        const ai = unit ?? (g.player(p).base.damage > 0 ? baseOf(p) : friendly(g, self, (u) => u.damage > 0)[0] ?? 'none')
+        const pick = g.chooseOne(p, 'Nebulon-C Frigate: you may heal 3 damage from a unit or base', ids, { optional: true, ai, source: self.def.id })
+        if (pick) g.heal(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-082',
+    name: 'Trexler Armored Marauder',
+    text: '[Grit]\n[When Played:] You may give a Shield token to a unit that costs 3 or less.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => g.cost(u) <= 3)
+        if (!ids.length) return
+        const best = friendly(g, self, (u) => g.cost(u) <= 3).sort((a, b) => threat(g, b) - threat(g, a))[0]
+        const pick = g.chooseOne(self.controller, 'Trexler Armored Marauder: you may give a Shield token to a unit that costs 3 or less', ids, { optional: true, ai: best ?? 'none', source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-083',
+    name: 'Summa-verminoth',
+    text: '[Sentinel]\n[On Attack:] Defeat all other space units.',
+    front: {
+      onAttack: (g, self) => {
+        const ids = all(g, (u) => u.arena === 'space' && u.id !== self.id)
+        g.together(() => {
+          for (const id of ids) if (g.unit(id)) g.defeat(id)
+        })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-084',
+    name: 'Arcana Star Map',
+    subtitle: 'Path to Peridea',
+    text: 'Attached unit gains: "If you would search a number of cards from your deck, search twice that number of cards instead."',
+    // searchDeck doubles its count while it is on a friendly unit
+    front: {},
+  },
+  {
+    card: 'swu-ASH-085',
+    name: 'Grav Charge',
+    text: "[When attached unit's attack ends:] Deal 4 damage to it and defeat this upgrade.",
+    front: {
+      triggersIf: { whenFriendlyAttackEnds: (_g, self) => !!self.attachedTo && self.other === self.attachedTo },
+      whenFriendlyAttackEnds: (g, self) => {
+        const host = self.attachedTo
+        if (!host || self.other !== host) return
+        if (g.unit(host)) g.damage(host, 4, self)
+        if (g.unit(host)?.upgrades.some((u) => u.id === self.id)) g.defeatUpgrade(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-086',
+    name: 'Durasteel Plating',
+    text: '[When Played:] Give a Shield token to attached unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (self.attachedTo && g.unit(self.attachedTo)) g.giveToken(self.attachedTo, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-087',
+    name: 'Cybernetic Enhancements',
+    text: '[When Played:] Draw a card.',
+    front: { whenPlayed: (g, self) => g.draw(self.controller, 1) },
+  },
+  {
+    card: 'swu-ASH-088',
+    name: 'The Conflict Within',
+    text: 'Attached unit gains: "[When this unit readies:] You may pay [3]. If you don\'t, exhaust this unit."',
+    front: {
+      // self.controller: the attached unit's
+      attachedWhenReadies: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host) return
+        const p = self.controller
+        // The AI: pays for a unit worth keeping ready (power 4 or more) while 3 still leaves it a play
+        const ready = g.player(p).resources.filter((r) => !r.exhausted).length
+        const pays = g.canPay(p, 3) && g.may(p, `The Conflict Within: pay 3 to keep ${g.name(host.id)} ready?`, { yes: 'Pay 3', no: 'Exhaust it', ai: g.power(host) >= 4 && ready >= 5, firm: true, source: self.def.id })
+        if (pays) g.pay(p, 3)
+        else g.exhaust(host.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-089',
+    name: 'Perseverance',
+    text: 'Heal 3 damage from a unit and give a Shield token to it.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g)
+        if (!ids.length) return
+        const mine = friendly(g, self).sort((a, b) => g.unit(b)!.damage - g.unit(a)!.damage || threat(g, b) - threat(g, a))[0]
+        const pick = g.chooseOne(self.controller, 'Perseverance: heal 3 damage from a unit and give a Shield token to it', ids, { ai: mine ?? 'help', firm: true, source: self.def.id })
+        if (!pick) return
+        g.heal(pick, 3, self)
+        g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-091',
+    name: 'Buy Time',
+    text: 'Create a Mandalorian token and give it [Sentinel] for this phase.',
+    front: {
+      play: (g, self) => {
+        const id = g.createToken(self.controller, 'Mandalorian')
+        if (id && g.unit(id)) g.grant(id, { sentinel: true }, 'phase', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-092',
+    name: 'Foundling Rescue',
+    text: 'You may defeat a unit with 2 or less remaining HP.\nCreate a Mandalorian token.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => g.hp(u) - u.damage <= 2)
+        if (ids.length) {
+          const pick = g.chooseOne(self.controller, 'Foundling Rescue: you may defeat a unit with 2 or less remaining HP', ids, { optional: true, ai: mostThreat(g, enemy(g, self, (u) => g.hp(u) - u.damage <= 2)) ?? 'none', source: self.def.id })
+          if (pick) g.defeat(pick)
+        }
+        g.createToken(self.controller, 'Mandalorian')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-093',
+    name: 'Captain Pellaeon',
+    subtitle: 'Plotting from the Shadows',
+    text: 'While a leader unit has been defeated this phase, this unit gains [Raid 3].',
+    front: {
+      gives: (g, self, unit) =>
+        unit.id === self.id && ([0, 1] as PlayerId[]).some((q) => g.fellThisPhase(q, (d) => d.type === 'leader')) ? { keywords: { raid: 3 } } : undefined,
     },
   },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
@@ -12191,7 +12663,9 @@ function divideAmongEnemies(g: Game, self: Self, total: number, source: string) 
     shares.set(target, amount)
     rest -= amount
   }
-  for (const [id, amount] of shares) if (g.unit(id)) g.damage(id, amount, self)
+  g.together(() => {
+    for (const [id, amount] of shares) if (g.unit(id)) g.damage(id, amount, self)
+  })
 }
 
 // Inferno Squad: 1 damage and a Weakness token (-1/-1). The AI: an enemy unit that defeats, the
@@ -12715,4 +13189,31 @@ function baylan(g: Game, self: Self) {
     const pick = g.chooseOne(p, 'Baylan Skoll: you may exhaust a unit', ids, { optional: true, ai: mostThreat(g, enemy(g, self, (u) => !u.exhausted)) ?? 'none', source: self.def.id })
     if (pick) g.exhaust(pick)
   }
+}
+
+// Scion Shuttle's On Attack: its own, or the one a unit it supports gains: the defender -1/-1 for this attack
+function scionWeaken(g: Game, self: Self) {
+  const target = self.attack?.target
+  if (target && target !== 'base' && g.unit(target)) g.buff(target, -1, -1, 'attack')
+}
+// Leia Organa's On Attack, the same way: 1 damage to the attacker, 2 healed from her base. The AI:
+// with damage on its base to heal and the unit not left within reach of its defender
+function leiaHeal(g: Game, self: Self) {
+  const me = g.unit(self.id)
+  if (!me) return
+  const p = self.controller
+  const hurt = g.player(p).base.damage >= 2
+  const target = self.attack?.target && self.attack.target !== 'base' ? g.unit(self.attack.target) : undefined
+  const left = g.hp(me) - me.damage - 1
+  const safe = left > (target ? g.power(target) : 0)
+  if (!g.may(p, `${g.def(me).name}: deal 1 damage to it to heal 2 damage from your base?`, { yes: 'Do it', no: 'Skip', ai: hurt && safe, source: 'swu-ASH-059' })) return
+  g.damage(self.id, 1, self)
+  g.heal(baseOf(p), 2, self)
+}
+
+// Doctor Pershing's On Attack: its own, or the one a unit it supports gains: a draw while the
+// attacker has 3 or more HP left
+function pershingDraw(g: Game, self: Self) {
+  const u = g.unit(self.id)
+  if (u && g.hp(u) - u.damage >= 3) g.draw(self.controller, 1)
 }

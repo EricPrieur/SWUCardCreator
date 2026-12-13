@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-085",
+  "frameId": "upgrade-vigilance",
+  "name": "Grav Charge",
+  "trait": "Condition, Item, Weapon",
+  "text": "[When attached unit's attack ends:] Deal 4 damage to it and defeat this upgrade.",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "085",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-069",
+  "frameId": "unit-vigilance",
+  "name": "Noti Nomad",
+  "trait": "Fringe",
+  "text": "[Shielded]",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "069",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

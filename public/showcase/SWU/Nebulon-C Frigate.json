@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-081",
+  "frameId": "unit-vigilance-space",
+  "name": "Nebulon-C Frigate",
+  "trait": "New Republic, Vehicle, Capital Ship",
+  "text": "[When Played:] You may heal 3 damage from a unit or base.",
+  "unique": false,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "081",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

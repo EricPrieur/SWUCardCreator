@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-088",
+  "frameId": "upgrade-vigilance",
+  "name": "The Conflict Within",
+  "trait": "Condition",
+  "text": "Attached unit gains: \"[When this unit readies:] You may pay [3]. If you don't, exhaust this unit.\"",
+  "unique": false,
+  "cost": 3,
+  "power": 0,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "088",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

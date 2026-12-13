@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-084",
+  "frameId": "upgrade-vigilance",
+  "name": "Arcana Star Map",
+  "subtitle": "Path to Peridea",
+  "trait": "Item",
+  "text": "Attached unit gains: \"If you would search a number of cards from your deck, search twice that number of cards instead.\"",
+  "unique": true,
+  "cost": 1,
+  "power": 0,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "084",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

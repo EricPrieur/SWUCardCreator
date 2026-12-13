@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-057",
+  "frameId": "unit-vigilance-heroism-space",
+  "name": "Lothal E-Wing",
+  "trait": "New Republic, Vehicle, Fighter",
+  "text": "While an enemy unit is upgraded, this unit gains [Restore 2].",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "057",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

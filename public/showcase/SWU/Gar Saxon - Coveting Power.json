@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-047",
+  "frameId": "unit-vigilance-villainy",
+  "name": "Gar Saxon",
+  "subtitle": "Coveting Power",
+  "trait": "Mandalorian, Trooper",
+  "text": "[When you play an upgrade on this unit:] You may create a Mandalorian token. Use this ability only once each round.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "047",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

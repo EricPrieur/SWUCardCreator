@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-091",
+  "frameId": "event-vigilance",
+  "name": "Buy Time",
+  "trait": "Tactic",
+  "text": "Create a Mandalorian token and give it [Sentinel] for this phase.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "ASH",
+  "number": "091",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

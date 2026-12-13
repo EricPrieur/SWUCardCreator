@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-064",
+  "frameId": "unit-vigilance-heroism",
+  "name": "The Armorer",
+  "subtitle": "Secrecy is Our Survival",
+  "trait": "Mandalorian",
+  "text": "[Shielded]\n[When Played:] Give a Shield token to each friendly unit with [Shielded].",
+  "unique": true,
+  "cost": 6,
+  "power": 5,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "064",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

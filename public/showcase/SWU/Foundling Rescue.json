@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-092",
+  "frameId": "event-vigilance",
+  "name": "Foundling Rescue",
+  "trait": "Plan",
+  "text": "You may defeat a unit with 2 or less remaining HP.\nCreate a Mandalorian token.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "ASH",
+  "number": "092",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

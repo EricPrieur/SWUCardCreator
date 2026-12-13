@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-055",
+  "frameId": "upgrade-vigilance-villainy",
+  "name": "Blade of Talzin",
+  "subtitle": "A Gift of Shadows",
+  "trait": "Night, Item, Weapon",
+  "text": "Attach to a non-[{Vehicle}] unit.\n[When Defeated:] If this upgrade was on a friendly [{Night}] unit, return this upgrade from your discard pile to your hand.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "055",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

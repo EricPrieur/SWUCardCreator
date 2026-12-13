@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-074",
+  "frameId": "unit-vigilance",
+  "name": "Mos Eisley Modifier",
+  "trait": "Fringe",
+  "text": "[Support]\n[Grit]",
+  "unique": false,
+  "cost": 3,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "074",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -165,6 +165,10 @@ export type Abilities = {
   cantBeAttacked?: (g: Game, self: Self) => boolean
   // "This unit may attack units in either arena." (Red Leader, Strike the Reactor)
   attacksEitherArena?: boolean
+  // "If your base would be dealt more than N damage, prevent all but N" (At Attin Safety Droid)
+  capsBaseDamage?: number
+  // An upgrade's "Attached unit gains: [When this unit readies:] …" (The Conflict Within)
+  attachedWhenReadies?: Ability
   // "When Defense Ends:": once an attack on this unit is over, whether it survived or not
   // (self.survived); self.other is the attacker
   afterDefending?: Ability
@@ -703,7 +707,9 @@ const dune: CardScript[] = [
     text: '[When Defeated:] Deal 1 damage to each enemy ground unit.',
     front: {
       whenDefeated: (g, self) => {
-        for (const id of unitIds(g, (u) => u.arena === 'ground' && g.controller(u) !== self.controller)) g.damage(id, 1, self)
+        g.together(() => {
+          for (const id of unitIds(g, (u) => u.arena === 'ground' && g.controller(u) !== self.controller)) g.damage(id, 1, self)
+        })
       },
     },
   },
@@ -2189,7 +2195,9 @@ const dune: CardScript[] = [
       },
       // The poison tooth
       whenDefeated: (g, self) => {
-        for (const u of g.units((u) => g.controller(u) !== self.controller && u.arena === 'ground')) g.damage(u.id, 1, self)
+        g.together(() => {
+          for (const u of g.units((u) => g.controller(u) !== self.controller && u.arena === 'ground')) g.damage(u.id, 1, self)
+        })
       },
     },
   },
@@ -2501,7 +2509,9 @@ const dune: CardScript[] = [
         // The AI hits the arena with the most enemy units against its own
         const net = (arena: string) => hit(arena).reduce((sum, id) => sum + (g.controller(g.unit(id)!) === p ? -1 : 1), 0)
         const arena = g.option(p, 'Battle of Arrakeen: choose an arena', ['Ground', 'Space'], { ai: net('space') > net('ground') ? 1 : 0, source: self.def.id })
-        for (const id of hit(arena ? 'space' : 'ground')) if (g.unit(id)) g.damage(id, 2, self)
+        g.together(() => {
+          for (const id of hit(arena ? 'space' : 'ground')) if (g.unit(id)) g.damage(id, 2, self)
+        })
       },
     },
   },
@@ -4084,6 +4094,8 @@ const keywordLabel = (card: { def: string }, g: Game) => (name: CombatKeyword) =
 // "Search the top N cards of your deck for …, reveal it and draw it.": the rest go to the bottom
 export function searchDeck(g: Game, self: Self, count: number, test: (card: CardDef) => boolean, what: string) {
   const p = self.controller
+  // "If you would search a number of cards from your deck, search twice that number of cards instead." (Arcana Star Map, on a friendly unit)
+  if (g.units((u) => g.controller(u) === p && u.upgrades.some((x) => g.def(x).id === 'swu-ASH-084')).length) count *= 2
   const top = g.top(p, count)
   const found = top.filter((c) => test(g.def(c))).map((c) => c.id)
   const text = found.length

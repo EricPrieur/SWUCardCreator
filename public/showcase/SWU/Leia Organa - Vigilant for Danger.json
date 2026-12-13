@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-059",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Leia Organa",
+  "subtitle": "Vigilant for Danger",
+  "trait": "Rebel, Official",
+  "text": "[Support]\n[On Attack:] You may deal 1 damage to this unit. If you do, heal 2 damage from your base.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "059",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

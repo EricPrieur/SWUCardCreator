@@ -179,7 +179,9 @@ export const communityScripts: (CardScript & { card: string })[] = [
           ai: true,
           source: self.def.id,
         })
-        if (yes) for (const u of inked) g.damage(u.id, 1, self)
+        if (yes) g.together(() => {
+          for (const u of inked) g.damage(u.id, 1, self)
+        })
       },
     },
   },
@@ -302,7 +304,9 @@ export const communityScripts: (CardScript & { card: string })[] = [
     text: 'Deal 2 damage to each enemy unit with an Ink token.',
     front: {
       play: (g, self) => {
-        for (const u of enemyUnits(g, self).filter((u) => inkOn(g, u.id) > 0)) g.damage(u.id, 2, self)
+        g.together(() => {
+          for (const u of enemyUnits(g, self).filter((u) => inkOn(g, u.id) > 0)) g.damage(u.id, 2, self)
+        })
       },
     },
   },

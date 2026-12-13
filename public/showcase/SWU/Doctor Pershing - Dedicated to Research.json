@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-072",
+  "frameId": "unit-vigilance",
+  "name": "Doctor Pershing",
+  "subtitle": "Dedicated to Research",
+  "trait": "New Republic",
+  "text": "[Support]\n[On Attack:] If this unit has 3 or more remaining HP, draw a card.",
+  "unique": true,
+  "cost": 2,
+  "power": 0,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "072",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-093",
+  "frameId": "unit-command-villainy",
+  "name": "Captain Pellaeon",
+  "subtitle": "Plotting from the Shadows",
+  "trait": "Imperial, Official",
+  "text": "While a leader unit has been defeated this phase, this unit gains [Raid 3].",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "093",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-061",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Strike Team Vanguard",
+  "trait": "Rebel, Trooper",
+  "text": "",
+  "unique": false,
+  "cost": 4,
+  "power": 5,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "061",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

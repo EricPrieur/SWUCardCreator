@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-067",
+  "frameId": "event-vigilance-heroism",
+  "name": "Get Lost",
+  "trait": "Tactic",
+  "text": "Defeat an upgraded non-leader unit.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "ASH",
+  "number": "067",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1349,6 +1349,104 @@
       "premier": true
     },
     {
+      "id": "swu-ASH-044",
+      "image": "Barriss Offee - Redeeming Herself",
+      "name": "Barriss Offee",
+      "subtitle": "Redeeming Herself",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Fringe"
+      ],
+      "text": "when played: heal up to 2 damage from a unit. give an advantage token to it for each damage healed this way.",
+      "set": "ASH",
+      "number": "044",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-045",
+      "image": "Reanimated Night Trooper",
+      "name": "Reanimated Night Trooper",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Night",
+        "Undead",
+        "Trooper"
+      ],
+      "text": "when defeated: look at the top card of a deck. you may discard it.",
+      "set": "ASH",
+      "number": "045",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-046",
+      "image": "Scion Shuttle - At Morgan's Bidding",
+      "name": "Scion Shuttle",
+      "subtitle": "At Morgan's Bidding",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "support\nwhile this unit is attacking, the defending unit gets -1/-1.",
+      "set": "ASH",
+      "number": "046",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-047",
+      "image": "Gar Saxon - Coveting Power",
+      "name": "Gar Saxon",
+      "subtitle": "Coveting Power",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian",
+        "Trooper"
+      ],
+      "text": "when you play an upgrade on this unit: you may create a mandalorian token. use this ability only once each round.",
+      "set": "ASH",
+      "number": "047",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-048",
       "image": "Imperial Armored Commando",
       "name": "Imperial Armored Commando",
@@ -1513,6 +1611,55 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-051",
+      "image": "Reinforcing Light Cruiser",
+      "name": "Reinforcing Light Cruiser",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "restore 1\nwhen played: you may exhaust a unit.",
+      "set": "ASH",
+      "number": "051",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-052",
+      "image": "Chimaera - A Frightening Reality",
+      "name": "Chimaera",
+      "subtitle": "A Frightening Reality",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played: you may choose a friendly unit and an enemy non-leader unit. if you do, defeat those units.\nwhen an enemy unit is defeated: heal 2 damage from your base.",
+      "set": "ASH",
+      "number": "052",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-053",
       "image": "Pre Vizsla - Strong-Willed Ruler",
       "name": "Pre Vizsla",
@@ -1563,6 +1710,51 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-054",
+      "image": "Pointless to Resist",
+      "name": "Pointless to Resist",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Condition"
+      ],
+      "text": "attached unit gets -3/-0 while attacking a base.",
+      "set": "ASH",
+      "number": "054",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-055",
+      "image": "Blade of Talzin - A Gift of Shadows",
+      "name": "Blade of Talzin",
+      "subtitle": "A Gift of Shadows",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Night",
+        "Item",
+        "Weapon"
+      ],
+      "text": "attach to a non-vehicle unit.\nwhen defeated: if this upgrade was on a friendly night unit, return this upgrade from your discard pile to your hand.",
+      "set": "ASH",
+      "number": "055",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-056",
       "image": "Huyang - Your Aptitude Falls Short",
       "name": "Huyang",
@@ -1611,6 +1803,122 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-057",
+      "image": "Lothal E-Wing",
+      "name": "Lothal E-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "New Republic",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "while an enemy unit is upgraded, this unit gains restore 2.",
+      "set": "ASH",
+      "number": "057",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-058",
+      "image": "Duchess's Protector",
+      "name": "Duchess's Protector",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "when defeated: create a mandalorian token.",
+      "set": "ASH",
+      "number": "058",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-059",
+      "image": "Leia Organa - Vigilant for Danger",
+      "name": "Leia Organa",
+      "subtitle": "Vigilant for Danger",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "support\non attack: you may deal 1 damage to this unit. if you do, heal 2 damage from your base.",
+      "set": "ASH",
+      "number": "059",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-060",
+      "image": "Cobb Vanth - Let Me Handle This",
+      "name": "Cobb Vanth",
+      "subtitle": "Let Me Handle This",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Official"
+      ],
+      "text": "grit\nwhen you play another unit: you may deal 2 damage to this unit. if you do, give a shield token to that unit.",
+      "set": "ASH",
+      "number": "060",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-061",
+      "image": "Strike Team Vanguard",
+      "name": "Strike Team Vanguard",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Trooper"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "061",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "arts": [
@@ -1703,6 +2011,29 @@
       "premier": true
     },
     {
+      "id": "swu-ASH-064",
+      "image": "The Armorer - Secrecy is Our Survival",
+      "name": "The Armorer",
+      "subtitle": "Secrecy is Our Survival",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "shielded\nwhen played: give a shield token to each friendly unit with shielded.",
+      "set": "ASH",
+      "number": "064",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-065",
       "image": "Home One - Heart of the Fleet",
       "name": "Home One",
@@ -1754,6 +2085,245 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-066",
+      "image": "Luke's Jedi Lightsaber - Constructed by Hand",
+      "name": "Luke's Jedi Lightsaber",
+      "subtitle": "Constructed by Hand",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Item",
+        "Weapon",
+        "Lightsaber"
+      ],
+      "text": "attach to a non-vehicle unit.\nif attached unit is luke skywalker, he gains sentinel.",
+      "set": "ASH",
+      "number": "066",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-067",
+      "image": "Get Lost",
+      "name": "Get Lost",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "defeat an upgraded non-leader unit.",
+      "set": "ASH",
+      "number": "067",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-068",
+      "image": "Domesticated Loth-Cat",
+      "name": "Domesticated Loth-Cat",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Creature"
+      ],
+      "text": "enemy units lose ambush and support.",
+      "set": "ASH",
+      "number": "068",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-069",
+      "image": "Noti Nomad",
+      "name": "Noti Nomad",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "shielded",
+      "set": "ASH",
+      "number": "069",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-070",
+      "image": "At Attin Safety Droid",
+      "name": "At Attin Safety Droid",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Republic",
+        "Droid"
+      ],
+      "text": "if your base would be dealt more than 4 damage, prevent all but 4 of that damage.",
+      "set": "ASH",
+      "number": "070",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-071",
+      "image": "Battered Haulcraft",
+      "name": "Battered Haulcraft",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: deal 1 damage to this unit and 1 damage to an enemy space unit.",
+      "set": "ASH",
+      "number": "071",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-072",
+      "image": "Doctor Pershing - Dedicated to Research",
+      "name": "Doctor Pershing",
+      "subtitle": "Dedicated to Research",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "New Republic"
+      ],
+      "text": "support\non attack: if this unit has 3 or more remaining hp, draw a card.",
+      "set": "ASH",
+      "number": "072",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-073",
+      "image": "Palace Chef Droid",
+      "name": "Palace Chef Droid",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "sentinel\nthis unit gets +2/+0 while defending.",
+      "set": "ASH",
+      "number": "073",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-074",
+      "image": "Mos Eisley Modifier",
+      "name": "Mos Eisley Modifier",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "support\ngrit",
+      "set": "ASH",
+      "number": "074",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-075",
+      "image": "Pit Droid Team",
+      "name": "Pit Droid Team",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Droid"
+      ],
+      "text": "the first upgrade you play on another friendly unit each phase costs 1 less.",
+      "set": "ASH",
+      "number": "075",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-076",
+      "image": "Remnant Official",
+      "name": "Remnant Official",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "restore 2",
+      "set": "ASH",
+      "number": "076",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-077",
       "image": "Ryder Azadi - Restored Governor",
       "name": "Ryder Azadi",
@@ -1795,6 +2365,262 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-078",
+      "image": "B-Wing Rearguard",
+      "name": "B-Wing Rearguard",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "while you control a ground unit, this unit gains sentinel.",
+      "set": "ASH",
+      "number": "078",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-079",
+      "image": "Koska Reeves - Warrior of Mandalore",
+      "name": "Koska Reeves",
+      "subtitle": "Warrior of Mandalore",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "while you control a token unit, this unit gains sentinel.\nwhen played: if a friendly unit was defeated this phase, create a mandalorian token.",
+      "set": "ASH",
+      "number": "079",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-080",
+      "image": "Covert Believers",
+      "name": "Covert Believers",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 5,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "when defeated: create a mandalorian token.",
+      "set": "ASH",
+      "number": "080",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-081",
+      "image": "Nebulon-C Frigate",
+      "name": "Nebulon-C Frigate",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 5,
+      "traits": [
+        "New Republic",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "when played: you may heal 3 damage from a unit or base.",
+      "set": "ASH",
+      "number": "081",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-082",
+      "image": "Trexler Armored Marauder",
+      "name": "Trexler Armored Marauder",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Tank"
+      ],
+      "text": "grit\nwhen played: you may give a shield token to a unit that costs 3 or less.",
+      "set": "ASH",
+      "number": "082",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-083",
+      "image": "Summa-verminoth",
+      "name": "Summa-verminoth",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 12,
+      "traits": [
+        "Creature"
+      ],
+      "text": "sentinel\non attack: defeat all other space units.",
+      "set": "ASH",
+      "number": "083",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-084",
+      "image": "Arcana Star Map - Path to Peridea",
+      "name": "Arcana Star Map",
+      "subtitle": "Path to Peridea",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Item"
+      ],
+      "text": "attached unit gains: \"if you would search a number of cards from your deck, search twice that number of cards instead.\"",
+      "set": "ASH",
+      "number": "084",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-085",
+      "image": "Grav Charge",
+      "name": "Grav Charge",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 1,
+      "traits": [
+        "Condition",
+        "Item",
+        "Weapon"
+      ],
+      "text": "when attached unit's attack ends: deal 4 damage to it and defeat this upgrade.",
+      "set": "ASH",
+      "number": "085",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-086",
+      "image": "Durasteel Plating",
+      "name": "Durasteel Plating",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Armor"
+      ],
+      "text": "when played: give a shield token to attached unit.",
+      "set": "ASH",
+      "number": "086",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-087",
+      "image": "Cybernetic Enhancements",
+      "name": "Cybernetic Enhancements",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Modification"
+      ],
+      "text": "when played: draw a card.",
+      "set": "ASH",
+      "number": "087",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-088",
+      "image": "The Conflict Within",
+      "name": "The Conflict Within",
+      "type": "Upgrade",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Condition"
+      ],
+      "text": "attached unit gains: \"when this unit readies: you may pay 3. if you don't, exhaust this unit.\"",
+      "set": "ASH",
+      "number": "088",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-089",
+      "image": "Perseverance",
+      "name": "Perseverance",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "heal 3 damage from a unit and give a shield token to it.",
+      "set": "ASH",
+      "number": "089",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
       "id": "swu-ASH-090",
       "image": "Reforge",
       "name": "Reforge",
@@ -1831,6 +2657,70 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-091",
+      "image": "Buy Time",
+      "name": "Buy Time",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 3,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "create a mandalorian token and give it sentinel for this phase.",
+      "set": "ASH",
+      "number": "091",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-092",
+      "image": "Foundling Rescue",
+      "name": "Foundling Rescue",
+      "type": "Event",
+      "aspects": [
+        "Vigilance"
+      ],
+      "cost": 4,
+      "traits": [
+        "Plan"
+      ],
+      "text": "you may defeat a unit with 2 or less remaining hp.\ncreate a mandalorian token.",
+      "set": "ASH",
+      "number": "092",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-ASH-093",
+      "image": "Captain Pellaeon - Plotting from the Shadows",
+      "name": "Captain Pellaeon",
+      "subtitle": "Plotting from the Shadows",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "while a leader unit has been defeated this phase, this unit gains raid 3.",
+      "set": "ASH",
+      "number": "093",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-ASH-097",
@@ -20316,21 +21206,6 @@
       "block": "B"
     },
     {
-      "id": "swu-IC27-175",
-      "image": "Shoot First",
-      "name": "Shoot First",
-      "type": "Event",
-      "aspects": [
-        "Cunning"
-      ],
-      "cost": 1,
-      "traits": [
-        "Trick"
-      ],
-      "text": "attack with a unit. it gets +1/+0 for this attack and deals its combat damage before the defending unit.",
-      "set": "IC27",
-      "number": "175",
-      "premier": true,
       "arts": [
         {
           "set": "IC27",
@@ -20365,9 +21240,24 @@
           "image": "Shoot First.jpg"
         }
       ],
+      "id": "swu-IC27-175",
+      "image": "Shoot First",
+      "name": "Shoot First",
+      "type": "Event",
+      "aspects": [
+        "Cunning"
+      ],
+      "cost": 1,
+      "traits": [
+        "Trick"
+      ],
+      "text": "attack with a unit. it gets +1/+0 for this attack and deals its combat damage before the defending unit.",
+      "set": "IC27",
+      "number": "175",
       "setName": "Icons 2027 Edition",
       "released": "2026-11-20",
-      "block": "B"
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-IC27-177",
@@ -23693,25 +24583,6 @@
       ]
     },
     {
-      "id": "swu-JTL-249",
-      "image": "Millennium Falcon - Get Out And Push",
-      "name": "Millennium Falcon",
-      "subtitle": "Get Out And Push",
-      "type": "Unit",
-      "aspects": [
-        "Heroism"
-      ],
-      "cost": 3,
-      "traits": [
-        "Rebel",
-        "Vehicle",
-        "Transport"
-      ],
-      "text": "you may play or deploy 1 additional pilot on this unit.\nthis unit gets +1/+0 for each pilot on it.",
-      "set": "JTL",
-      "number": "249",
-      "arena": "Space",
-      "premier": true,
       "arts": [
         {
           "set": "JTL",
@@ -23746,6 +24617,25 @@
           "image": "art/JTLP-19.webp"
         }
       ],
+      "id": "swu-JTL-249",
+      "image": "Millennium Falcon - Get Out And Push",
+      "name": "Millennium Falcon",
+      "subtitle": "Get Out And Push",
+      "type": "Unit",
+      "aspects": [
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "you may play or deploy 1 additional pilot on this unit.\nthis unit gets +1/+0 for each pilot on it.",
+      "set": "JTL",
+      "number": "249",
+      "arena": "Space",
+      "premier": true,
       "setName": "Jump to Lightspeed",
       "released": "2025-03-14",
       "block": "A"

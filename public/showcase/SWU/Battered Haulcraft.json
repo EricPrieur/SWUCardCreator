@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-071",
+  "frameId": "unit-vigilance-space",
+  "name": "Battered Haulcraft",
+  "trait": "Vehicle, Transport",
+  "text": "[When Played:] Deal 1 damage to this unit and 1 damage to an enemy space unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "071",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

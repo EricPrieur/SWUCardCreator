@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-080",
+  "frameId": "unit-vigilance",
+  "name": "Covert Believers",
+  "trait": "Mandalorian",
+  "text": "[When Defeated:] Create a Mandalorian token.",
+  "unique": false,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "080",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

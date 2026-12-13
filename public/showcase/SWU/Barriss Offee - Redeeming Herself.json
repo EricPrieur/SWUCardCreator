@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-044",
+  "frameId": "unit-cunning-vigilance",
+  "name": "Barriss Offee",
+  "subtitle": "Redeeming Herself",
+  "trait": "Force, Fringe",
+  "text": "[When Played:] Heal up to 2 damage from a unit. Give an Advantage token to it for each damage healed this way.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "044",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

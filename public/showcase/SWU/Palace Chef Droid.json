@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-073",
+  "frameId": "unit-vigilance",
+  "name": "Palace Chef Droid",
+  "trait": "Underworld, Droid",
+  "text": "[Sentinel]\nThis unit gets [+2/+0] while defending.",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "073",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

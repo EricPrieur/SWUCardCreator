@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-060",
+  "frameId": "unit-vigilance-heroism",
+  "name": "Cobb Vanth",
+  "subtitle": "Let Me Handle This",
+  "trait": "Official",
+  "text": "[Grit]\n[When you play another unit:] You may deal 2 damage to this unit. If you do, give a Shield token to that unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "060",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

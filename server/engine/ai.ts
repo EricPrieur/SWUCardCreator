@@ -676,6 +676,8 @@ const UPGRADE_AT_RISK = 1.5
 // Played: the enemy keeps the bonus, and what the upgrade gives on attack
 const BUFF_ON_ENEMY = 3
 const CANT_READY = /Attached unit can't ready\./
+// An upgrade that only weakens its unit (Pointless to Resist: "-3/-0 while attacking a base"): on an enemy unit
+const WEAKENS_HOST = /^Attached unit gets -\d+\/-\d+|attack ends:\] Deal \d+ damage to it and defeat this upgrade|If you don't, exhaust this unit/
 const FREEZE_OWN = 10
 const FROZEN_EXHAUSTED = 0.3
 const FROZEN_READY = 0.6
@@ -1211,7 +1213,7 @@ const ATTACH_ONLY = /Attach to a (non-)?\[\{(\w[\w ]*)\}\] unit/i
 function fitsLeader(state: GameState, p: PlayerId, d: CardDef) {
   // Not one that can't go on a leader, nor one that harms its unit (Shadow of Stygeon Prime's
   // "It gains:" read as a buff: held for Bossk's deploy, 2 plays in 150 games, 2026-12-11)
-  if (d.type !== 'upgrade' || CONDEMNS.test(d.text ?? '') || CANT_READY.test(d.text ?? '') || /Attach to a non-leader unit/i.test(d.text ?? '')) return false
+  if (d.type !== 'upgrade' || CONDEMNS.test(d.text ?? '') || CANT_READY.test(d.text ?? '') || WEAKENS_HOST.test(d.text ?? '') || /Attach to a non-leader unit/i.test(d.text ?? '')) return false
   if (!((d.power ?? 0) > 0 || (d.hp ?? 0) > 0 || /gains|gets \+/i.test(d.text ?? ''))) return false
   const leader = state.defs[state.players[p].leader.def]
   if (!leader.unit) return false
@@ -1567,7 +1569,7 @@ function baseTiming(state: GameState, p: PlayerId, move: Action, actions: Action
   if (DISCARDS_EVENT.test(d.text ?? '')) worth += jamWorth(state, p)
   const foeUnits = state.players[p === 0 ? 1 : 0].units
   // An upgrade that keeps its unit from readying (Frozen in Carbonite) goes on an enemy unit
-  if (d.type === 'upgrade' && move.attachTo && CANT_READY.test(d.text ?? '') && !foeUnits.some((u) => u.id === move.attachTo)) worth -= FREEZE_OWN
+  if (d.type === 'upgrade' && move.attachTo && (CANT_READY.test(d.text ?? '') || WEAKENS_HOST.test(d.text ?? '')) && !foeUnits.some((u) => u.id === move.attachTo)) worth -= FREEZE_OWN
   if (d.type === 'upgrade' && move.attachTo && ((d.power ?? 0) > 0 || (d.hp ?? 0) > 0) && foeUnits.some((u) => u.id === move.attachTo))
     worth -= BUFF_ON_ENEMY + (d.power ?? 0) + (d.hp ?? 0)
   // Condemn: -6/-0 on the unit as it attacks (its player discloses), so on the enemy unit that

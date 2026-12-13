@@ -85,6 +85,13 @@ export function hitBase(state: GameState, p: PlayerId, amount: number, preventab
       draw(state, p, 1)
       return 0
     }
+    // "If your base would be dealt more than 4 damage, prevent all but 4 of that damage." (At Attin
+    // Safety Droid)
+    const caps = holders(state, p).map(({ abilities }) => abilities.capsBaseDamage).filter((n): n is number => n !== undefined)
+    if (caps.length && amount > Math.min(...caps)) {
+      amount = Math.min(...caps)
+      log(state, `${def(state, base).name} is dealt only ${amount} damage`, p)
+    }
   }
   base.damage += amount
   if (base.hitPhase !== state.phaseCount) base.hits = 0
@@ -917,7 +924,12 @@ function resolveTriggers(state: GameState) {
 
 // 1.12.4: defeated once its damage reaches its HP. A unit goes to its owner's discard pile with
 // its upgrades; a leader unit flips back to its leader side, exhausted, and can't deploy again.
+// Damage dealt to several at once by one ability ("each of up to 3 units", "each enemy unit"):
+// all of it first, then the defeats together (8.1: all damage dealt simultaneously; 7.6.4: their
+// abilities that trigger on each other's defeat still trigger). Game.together counts the depth.
+let together = 0
 function checkDefeats(state: GameState) {
+  if (together > 0) return
   // Again until none is left: a unit defeated may take another's HP with it (Sardaukar Burseg's
   // +1/+1, the smoke test found 2026-11-24: a Sardaukar Recruit checked before him stayed alive)
   for (let again = true; again; ) {
@@ -1492,6 +1504,18 @@ function mulligan(state: GameState, p: PlayerId, take: boolean) {
   if (state.players.every((pl) => pl.mulliganDone)) state.phase = 'resource'
 }
 
+// "Attached unit gains: [When this unit readies:] …" (The Conflict Within)
+function unitReadied(state: GameState, unit: UnitState) {
+  const p = controllerOf(state, unit)
+  for (const upgrade of unit.upgrades)
+    queue(state, p, nameOf(state, unit), 'when this unit readies', upgradeScript(state, upgrade).attachedWhenReadies, {
+      id: upgrade.id,
+      controller: p,
+      def: def(state, upgrade),
+      attachedTo: unit.id,
+    })
+}
+
 // A unit that can't ready: held this round (Shigawire Snare), or an upgrade on it says so
 // ("Attached unit can't ready.", Frozen in Carbonite)
 function cantReady(state: GameState, unit: UnitState) {
@@ -1517,6 +1541,7 @@ function regroupResource(state: GameState, p: PlayerId, cards: string[]) {
   else log(state, `${player.name} doesn't resource a card`, p)
   if (cards.length) trigger(state, p, 'whenYouResource')
   if (!state.players.every((pl) => pl.regroupDone)) return
+  const readied: UnitState[] = []
   for (const [i, pl] of state.players.entries()) {
     const limited = holders(state, other(i as PlayerId)).find(({ abilities }) => abilities.limitsRegroupReady)
     for (const unit of limited ? readiedUnder(state, pl, limited.self.def.name) : pl.units) {
@@ -1527,11 +1552,14 @@ function regroupResource(state: GameState, p: PlayerId, cards: string[]) {
         if (unit.exhausted) log(state, `${nameOf(state, unit)} doesn't ready: its power is under ${needs}`)
         continue
       }
+      if (unit.exhausted) readied.push(unit)
       unit.exhausted = false
     }
     for (const resource of pl.resources) resource.exhausted = false
     pl.leader.exhausted = false
   }
+  for (const unit of readied) unitReadied(state, unit)
+  resolveTriggers(state)
   state.round++
   state.usedThisRound = []
   state.held = []
@@ -2446,7 +2474,8 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   }
   endAdvantage(state, attackerId)
   if (defending) endAdvantage(state, defending.id)
-  state.effects = state.effects.filter((e) => !(e.until === 'attack' && e.unit === attackerId))
+  // "For this attack": the attacker's, and the defender's (Scion Shuttle's -1/-1)
+  state.effects = state.effects.filter((e) => !(e.until === 'attack' && (e.unit === attackerId || (!!defending && e.unit === defending.id))))
   state.attack = outer
   run.queue = [...run.queue, ...waiting]
 }
@@ -2840,6 +2869,16 @@ export class Game {
   baseHits(p: PlayerId) {
     return baseHits(this.state, p)
   }
+  // Damage an ability deals to several at once: the defeats after all of it (see checkDefeats)
+  together(deal: () => void) {
+    together++
+    try {
+      deal()
+    } finally {
+      together--
+    }
+    checkDefeats(this.state)
+  }
   upgradeFellThisPhase(p: PlayerId) {
     return upgradeFellThisPhase(this.state, p)
   }
@@ -2910,7 +2949,10 @@ export class Game {
   }
   ready(unitId: string) {
     const unit = this.unit(unitId)
-    if (unit && !cantReady(this.state, unit)) unit.exhausted = false
+    if (!unit || cantReady(this.state, unit)) return
+    const was = unit.exhausted
+    unit.exhausted = false
+    if (was) unitReadied(this.state, unit)
   }
   // "It can't ready this round (including during the regroup phase)."
   // The units a player played this phase (one action phase a round)

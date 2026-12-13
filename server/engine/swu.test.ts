@@ -492,6 +492,19 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-088', { type: 'upgrade', cost: 3, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
+  swu('swu-ASH-075', { cost: 3, power: 3, hp: 3, unique: false, traits: ['Droid'], aspects: [] }),
+  swu('swu-ASH-085', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition', 'Item', 'Weapon'], aspects: [] }),
+  swu('swu-ASH-083', { cost: 12, power: 15, hp: 15, arena: 'space', unique: false, traits: ['Creature'], aspects: [] }),
+  swu('swu-ASH-087', { type: 'upgrade', cost: 3, power: 2, hp: 2, arena: undefined, unique: false, traits: ['Modification'], aspects: [] }),
+  swu('swu-ASH-070', { cost: 2, power: 1, hp: 4, unique: false, traits: ['Republic', 'Droid'], aspects: [] }),
+  swu('swu-ASH-046', { cost: 2, power: 1, hp: 3, arena: 'space', traits: ['Imperial', 'Vehicle', 'Transport'], aspects: [] }),
+  swu('swu-ASH-068', { cost: 1, power: 1, hp: 3, unique: false, traits: ['Creature'], aspects: [] }),
+  swu('swu-ASH-052', { cost: 7, power: 6, hp: 6, arena: 'space', traits: ['Imperial', 'Vehicle', 'Capital Ship'], aspects: [] }),
+  swu('swu-ASH-054', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
+  card('ship33', { cost: 3, power: 3, hp: 3, arena: 'space' }),
+  card('ship11', { cost: 1, power: 1, hp: 1, arena: 'space' }),
+  swu('swu-JTL-140', { cost: 4, power: 3, hp: 4, arena: 'space', traits: ['Underworld', 'Vehicle', 'Transport'], aspects: [] }),
   swu('swu-HMW-207', { type: 'event', cost: 1, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
   swu('swu-ASH-028', { cost: 5, power: 4, hp: 7, traits: ['Mandalorian'], aspects: [] }),
   swu('swu-ASH-033', { cost: 7, power: 5, hp: 7, traits: ['Imperial', 'Official'], aspects: [] }),
@@ -4597,4 +4610,84 @@ test('Hera Syndulla (Renegade General): her combat damage to a base healed from 
   s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
   assert.equal(s.players[1].base.damage, 3)
   assert.equal(s.players[0].base.damage, 2)
+})
+test("Bo-Katan's Gauntlet defeated at the same time as another friendly unit: that unit still leaves a Mandalorian token (8.11, 7.6.4)", () => {
+  let s = table({ units1: ['swu-ASH-063', 'cheap'], hand0: ['swu-JTL-140'] })
+  unit(s, 'u10')!.damage = 4
+  unit(s, 'u11')!.damage = 1
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(s, 'u10') && !unit(s, 'u11'), 'both defeated by the same ability')
+  assert.equal(s.players[1].units.filter((u) => s.defs[u.def].name === 'Mandalorian').length, 1, 'one token: the other unit, not the Gauntlet')
+})
+
+// --- ASH batch 2 (2026-12-13) ---
+test('At Attin Safety Droid: its base is dealt no more than 4 damage at once', () => {
+  let s = table({ units1: ['swu-ASH-070'], units0: ['big'] })
+  s.players[0].units[0].exhausted = false
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(s.players[1].base.damage, 4)
+})
+test('Scion Shuttle: the defender gets -1/-1 while it attacks, gone after', () => {
+  let s = table({ units0: ['swu-ASH-046'], units1: ['ship33'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u00')!.damage, 2, 'hit back for 3 - 1')
+  assert.equal(unit(s, 'u10')!.damage, 1)
+  assert.equal(hpOf(s, unit(s, 'u10')!), 3, 'its -1/-1 ended with the attack')
+})
+test("Domesticated Loth-Cat: an enemy unit's Support offers no attack", () => {
+  let s = table({ units0: ['big'], units1: ['swu-ASH-068'], hand0: ['swu-ASH-046'] })
+  s = act(s, 0, { type: 'play', card: 'h0' })
+  assert.ok(!s.prompt, 'no Support attack offered')
+  assert.ok(!unit(s, 'u00')!.exhausted)
+})
+test('Chimaera: a friendly unit and an enemy non-leader unit defeated together', () => {
+  let s = table({ units0: ['ship11'], units1: ['big'], hand0: ['swu-ASH-052'] })
+  s = settle(act(s, 0, { type: 'play', card: 'h0' }), 'u00', 'u10')
+  assert.ok(!unit(s, 'u00') && !unit(s, 'u10'))
+  assert.ok(s.players[0].units.some((u) => u.def === 'swu-ASH-052'))
+})
+test('Pointless to Resist: the AI puts it on an enemy unit', () => {
+  let s = table({ units0: ['big'], units1: ['big'], hand0: ['swu-ASH-054'] })
+  const why: Weighed[] = []
+  chooseAction(s, 0, why)
+  const own = why.find((w) => w.action.type === 'play' && w.action.attachTo === 'u00')
+  const theirs = why.find((w) => w.action.type === 'play' && w.action.attachTo === 'u10')
+  assert.ok(!own || !theirs || theirs.gain > own.gain, JSON.stringify(why))
+})
+
+// --- ASH batch 3 (2026-12-13) ---
+test("The Conflict Within: as its unit readies in the regroup phase, its player pays 3 or it's exhausted again", () => {
+  let s = table({ units1: ['small'] })
+  unit(s, 'u10')!.upgrades.push({ id: 'cw', def: 'swu-ASH-088', owner: 0 })
+  unit(s, 'u10')!.exhausted = true
+  for (const r of s.players[1].resources) r.exhausted = true
+  s = act(s, 0, { type: 'pass' })
+  s = act(s, 1, { type: 'pass' })
+  s = resolve(s)
+  for (let i = 0; i < 6 && s.phase !== 'action'; i++) {
+    const seat = ([0, 1] as PlayerId[]).find((q) => legalActions(s, q).length)
+    if (seat === undefined) break
+    s = resolve(act(s, seat, chooseAction(s, seat)!))
+  }
+  assert.equal(s.phase, 'action')
+  assert.ok(unit(s, 'u10')!.exhausted, 'the 1/4 not worth 3: exhausted again')
+})
+test('Pit Droid Team: the first upgrade on another friendly unit each phase costs 1 less', () => {
+  const s = table({ units0: ['swu-ASH-075', 'big'], hand0: ['swu-ASH-087', 'swu-ASH-087'] })
+  const g = new Game(s, 0)
+  assert.equal(g.price(0, 'h0', { target: 'u01' }), 2)
+  assert.equal(g.price(0, 'h0', { target: 'u00' }), 3, 'not on itself')
+})
+test("Grav Charge: as its unit's attack ends, 4 damage to it and the upgrade is defeated", () => {
+  let s = table({ units0: ['big'] })
+  unit(s, 'u00')!.upgrades.push({ id: 'gc', def: 'swu-ASH-085', owner: 1 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(unit(s, 'u00')!.damage, 4)
+  assert.equal(unit(s, 'u00')!.upgrades.length, 0)
+})
+test('Summa-verminoth: its attack defeats all other space units, its own side too', () => {
+  let s = table({ units0: ['swu-ASH-083', 'ship11'], units1: ['ship33', 'big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(!unit(s, 'u01') && !unit(s, 'u10'))
+  assert.ok(unit(s, 'u00') && unit(s, 'u11'), 'itself and the ground unit stay')
 })

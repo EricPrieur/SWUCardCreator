@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-079",
+  "frameId": "unit-vigilance",
+  "name": "Koska Reeves",
+  "subtitle": "Warrior of Mandalore",
+  "trait": "Mandalorian",
+  "text": "While you control a token unit, this unit gains [Sentinel].\n[When Played:] If a friendly unit was defeated this phase, create a Mandalorian token.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "079",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-083",
+  "frameId": "unit-vigilance-space",
+  "name": "Summa-verminoth",
+  "trait": "Creature",
+  "text": "[Sentinel]\n[On Attack:] Defeat all other space units.",
+  "unique": false,
+  "cost": 12,
+  "power": 15,
+  "hp": 15,
+  "setCode": "ASH",
+  "number": "083",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

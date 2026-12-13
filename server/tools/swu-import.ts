@@ -133,10 +133,13 @@ export function markup(text = '') {
       .replace(/\{keyword\}([^{]+)\{\/keyword\}/gi, '[$1]')
       // A trait swudb capitalised ({Fighter}); not one {trait}…{/trait} made [{Kashyyyk}] already,
       // which came out [[{Kashyyyk}]] (Overgrowth, The First Legion: their scripts no longer matched)
-      .replace(/(?<!\[)\{([A-Z][a-z]+)\}(?!\])/g, '[{$1}]')
+      // …or an aspect ({Vigilance}: Sabine's Masterpiece), its icon [Vigilance]
+      .replace(/(?<!\[)\{([A-Z][a-z]+)\}(?!\])/g, (_, w: string) => (ASPECTS.includes(w) ? `[${w}]` : `[{${w}}]`))
       // A trait of more than one word swudb wrote in lower case ({first order}: General Hux, Malicious
       // Compliance); one word goes by the keyword and aspect rule below
       .replace(/(?<!\[)\{([a-z]+(?: [a-z]+)+)\}(?!\])/g, (_, t: string) => `[{${t.replace(/\b[a-z]/g, (c) => c.toUpperCase())}}]`)
+      // A number in the HP icon: "{hp:3} or more remaining HP" (Doctor Pershing), the number
+      .replace(/\{hp:(\d+)\}/g, '$1')
       .replace(/\{R(\d+)\}/g, '[$1]')
       .replace(/\{T\}/g, 'Arrow')
       // Not a trait already made [{Gambit}] ({trait}gambit{/trait})

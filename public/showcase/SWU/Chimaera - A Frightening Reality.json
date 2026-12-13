@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-052",
+  "frameId": "unit-vigilance-villainy-space",
+  "name": "Chimaera",
+  "subtitle": "A Frightening Reality",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[When Played:] You may choose a friendly unit and an enemy non-leader unit. If you do, defeat those units.\n[When an enemy unit is defeated:] Heal 2 damage from your base.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "052",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 6,
+  "legalityAt": "2026-12-13"
+}

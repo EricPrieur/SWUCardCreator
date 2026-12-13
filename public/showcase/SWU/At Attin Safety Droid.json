@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-070",
+  "frameId": "unit-vigilance",
+  "name": "At Attin Safety Droid",
+  "trait": "Republic, Droid",
+  "text": "If your base would be dealt more than 4 damage, prevent all but 4 of that damage.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "070",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
