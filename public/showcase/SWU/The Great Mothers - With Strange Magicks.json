@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-101",
+  "frameId": "unit-command-villainy",
+  "name": "The Great Mothers",
+  "subtitle": "With Strange Magicks",
+  "trait": "Force, Night",
+  "text": "[Support]\n[When Attack Ends:] If this unit dealt combat damage to 1 or more non-leader units, defeat those units.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "101",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

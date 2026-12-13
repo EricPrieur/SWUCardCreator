@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-119",
+  "frameId": "unit-command",
+  "name": "Greef Karga",
+  "subtitle": "Introductions are in Order",
+  "trait": "Official",
+  "text": "[Action [[1], Arrow]:] If your base was attacked this phase, create a Mandalorian token.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "119",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

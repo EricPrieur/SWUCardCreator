@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-100",
+  "frameId": "unit-command-villainy",
+  "name": "Gallius Rax",
+  "subtitle": "Counselor to the Empire",
+  "trait": "Imperial, Official",
+  "text": "Other friendly units with 2 or more different [keywords] get [+2/+2].",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "100",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

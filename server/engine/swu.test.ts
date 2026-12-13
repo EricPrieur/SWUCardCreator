@@ -492,6 +492,10 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-094', { cost: 2, power: 1, hp: 3, unique: true, traits: ['Imperial', 'Official'], aspects: [] }),
+  swu('swu-ASH-111', { cost: 6, power: 3, hp: 3, unique: false, traits: ['Mandalorian'], aspects: [] }),
+  swu('swu-ASH-101', { cost: 7, power: 6, hp: 7, unique: true, traits: ['Force', 'Night'], aspects: [] }),
+  swu('swu-ASH-123', { cost: 3, power: 2, hp: 5, unique: true, traits: ['Fringe'], aspects: [] }),
   swu('swu-ASH-088', { type: 'upgrade', cost: 3, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
   swu('swu-ASH-075', { cost: 3, power: 3, hp: 3, unique: false, traits: ['Droid'], aspects: [] }),
   swu('swu-ASH-085', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition', 'Item', 'Weapon'], aspects: [] }),
@@ -4690,4 +4694,23 @@ test('Summa-verminoth: its attack defeats all other space units, its own side to
   s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
   assert.ok(!unit(s, 'u01') && !unit(s, 'u10'))
   assert.ok(unit(s, 'u00') && unit(s, 'u11'), 'itself and the ground unit stay')
+})
+
+// --- ASH batch 4 (2026-12-13) ---
+test('Moff Jerjerrod: Children of the Watch makes 4 Mandalorian tokens, Jerjerrod defeated', () => {
+  let s = table({ units0: ['swu-ASH-094'], hand0: ['swu-ASH-111'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!s.players[0].units.some((u) => u.def === 'swu-ASH-094'), 'Jerjerrod defeated')
+  assert.equal(s.players[0].units.filter((u) => s.defs[u.def]?.name === 'Mandalorian').length, 4)
+})
+test('The Great Mothers: the non-leader unit it dealt combat damage to is defeated', () => {
+  let s = table({ units0: ['swu-ASH-101'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u10'))
+})
+test('Lang: his action deals his power to a ground unit', () => {
+  let s = table({ units0: ['swu-ASH-123'], units1: ['big'] })
+  s = resolve(act(s, 0, { type: 'ability', source: 'u00', index: 0 }))
+  assert.equal(unit(s, 'u10')!.damage, 2)
+  assert.ok(unit(s, 'u00')!.exhausted)
 })

@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-103",
+  "frameId": "event-command-villainy",
+  "name": "Long Live the Empire",
+  "trait": "Imperial",
+  "text": "Defeat a friendly [{Imperial}] unit. If you do, resource the top card of your deck.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "103",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

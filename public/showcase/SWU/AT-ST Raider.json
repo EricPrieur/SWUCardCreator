@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-098",
+  "frameId": "unit-command-villainy",
+  "name": "AT-ST Raider",
+  "trait": "Vehicle, Walker",
+  "text": "While you control another non-[{Unique}] unit, this unit gains [Ambush].",
+  "unique": false,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "098",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

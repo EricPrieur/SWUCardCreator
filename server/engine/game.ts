@@ -3134,7 +3134,24 @@ export class Game {
     return this.state.players[p].spice.map((t) => t.id)
   }
   // A token unit (Fremen), exhausted unless readied: its id
-  createToken(p: PlayerId, name: string, options: { ready?: boolean } = {}) {
+  // Several tokens created at once ("Create 2 Mandalorian tokens."): the ids
+  createTokens(p: PlayerId, name: string, count: number, options: { ready?: boolean } = {}) {
+    const n = this.doubleTokens(p, name, count)
+    const ids: string[] = []
+    for (let i = 0; i < n; i++) ids.push(this.createToken(p, name, { ...options, doubled: true }))
+    return ids
+  }
+  // "If you would create a number of tokens, you may defeat this unit. If you do, create twice
+  // that number of tokens instead." (Moff Jerjerrod): the AI does
+  private doubleTokens(p: PlayerId, name: string, count: number) {
+    const doubler = this.units((u) => controllerOf(this.state, u) === p && !!unitScript(this.state, u).doublesTokens)[0]
+    if (!doubler || count <= 0) return count
+    if (!this.may(p, `${nameOf(this.state, doubler)}: defeat him to create ${count * 2} ${name} tokens instead of ${count}?`, { yes: 'Defeat him', no: 'No', ai: true, source: doubler.def })) return count
+    this.defeat(doubler.id)
+    return count * 2
+  }
+  createToken(p: PlayerId, name: string, options: { ready?: boolean; doubled?: boolean } = {}): string {
+    if (!options.doubled && this.doubleTokens(p, name, 1) === 2) this.createToken(p, name, { ...options, doubled: true })
     const unit = createUnitToken(this.state, p, name)
     if (options.ready) unit.exhausted = false
     // One that enters at 0 HP is defeated (Clone of the Zillo Beast's -2/-2 on a 2/2 token)

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-111",
+  "frameId": "unit-command-heroism",
+  "name": "Children of the Watch",
+  "trait": "Mandalorian",
+  "text": "[When Played:] Create 2 Mandalorian tokens.",
+  "unique": false,
+  "cost": 6,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "111",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

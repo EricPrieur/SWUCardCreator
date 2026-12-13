@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-105",
+  "frameId": "unit-command-heroism",
+  "name": "Bo-Katan Kryze",
+  "subtitle": "For All of Mandalore",
+  "trait": "Mandalorian",
+  "text": "While you control another [{Mandalorian}] unit, this unit gains [Raid 2].",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "105",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

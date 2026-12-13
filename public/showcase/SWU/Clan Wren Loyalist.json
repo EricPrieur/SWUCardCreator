@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-107",
+  "frameId": "unit-command-heroism",
+  "name": "Clan Wren Loyalist",
+  "trait": "Mandalorian, Trooper",
+  "text": "[When Played:] Search the top 5 cards of your deck for a card that shares a [{Trait}] with a unit you control, reveal it, and draw it.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "107",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

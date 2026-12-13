@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-104",
+  "frameId": "event-command-villainy",
+  "name": "Dathomiri Magicks",
+  "trait": "Force",
+  "text": "If you control a [{Force}] unit, this event costs [1] less to play.\nPlay up to 3 non-[{Vehicle}] units that each cost 2 or less from your discard pile for free.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "ASH",
+  "number": "104",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

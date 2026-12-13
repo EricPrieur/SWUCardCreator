@@ -11394,6 +11394,220 @@ export const swuScripts: (CardScript & { card: string })[] = [
         unit.id === self.id && ([0, 1] as PlayerId[]).some((q) => g.fellThisPhase(q, (d) => d.type === 'leader')) ? { keywords: { raid: 3 } } : undefined,
     },
   },
+  // --- ASH batch 4 (2026-12-13): 094-123 ---
+  {
+    card: 'swu-ASH-094',
+    name: 'Moff Jerjerrod',
+    subtitle: 'We Shall Redouble Our Efforts',
+    text: 'If you would create a number of tokens, you may defeat this unit. If you do, create twice that number of tokens instead.',
+    // Game.createToken asks
+    front: { doublesTokens: true },
+  },
+  {
+    card: 'swu-ASH-095',
+    name: 'Remnant Interceptor',
+    text: '[Support]\n[Restore 1]',
+    front: { whenPlayed: (g, self) => support(g, self, { keywords: { restore: 1 } }) },
+  },
+  {
+    card: 'swu-ASH-098',
+    name: 'AT-ST Raider',
+    text: 'While you control another non-[{Unique}] unit, this unit gains [Ambush].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => u.id !== self.id && !g.def(u).unique).length ? { keywords: { ambush: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-100',
+    name: 'Gallius Rax',
+    subtitle: 'Counselor to the Empire',
+    text: 'Other friendly units with 2 or more different [keywords] get [+2/+2].',
+    // Their printed keywords (counting those given would loop through this ability)
+    front: {
+      gives: (g, self, unit) =>
+        unit.id !== self.id && g.controller(unit) === self.controller && Object.values(g.def(unit).keywords ?? {}).filter((v) => v !== undefined && v !== false).length >= 2 ? { power: 2, hp: 2 } : undefined,
+    },
+  },
+  {
+    card: 'swu-ASH-101',
+    name: 'The Great Mothers',
+    subtitle: 'With Strange Magicks',
+    text: '[Support]\n[When Attack Ends:] If this unit dealt combat damage to 1 or more non-leader units, defeat those units.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { whenAttackEnds: greatMothers }),
+      whenAttackEnds: greatMothers,
+    },
+  },
+  {
+    card: 'swu-ASH-102',
+    name: 'Ravager',
+    subtitle: 'Final Imperial Command',
+    text: '[Restore 2]\n[When you play a unit:] You may have it deal damage equal to its power to a unit in the same arena.',
+    front: {
+      triggersIf: { whenYouPlay: (g, self) => !!self.other && !!g.unit(self.other) },
+      whenYouPlay: (g, self) => {
+        const u = self.other ? g.unit(self.other) : undefined
+        if (!u) return
+        const power = g.power(u)
+        const ids = all(g, (x) => x.arena === u.arena && x.id !== u.id)
+        if (!ids.length || power <= 0) return
+        const foes = enemy(g, self, (x) => x.arena === u.arena)
+        const pick = g.chooseOne(self.controller, `Ravager: you may have ${g.name(u.id)} deal ${power} damage to a unit in its arena`, ids, { optional: true, ai: bestHit(g, self, foes, power) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, power, { ...self, id: u.id, def: g.def(u) })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-103',
+    name: 'Long Live the Empire',
+    text: 'Defeat a friendly [{Imperial}] unit. If you do, resource the top card of your deck.',
+    front: {
+      play: (g, self) => {
+        const ids = friendly(g, self, (u) => g.hasTrait(u, 'Imperial') && !u.leader)
+        const all2 = friendly(g, self, (u) => g.hasTrait(u, 'Imperial'))
+        if (!all2.length) return
+        const cheap = [...(ids.length ? ids : all2)].sort((a, b) => threat(g, a) - threat(g, b))[0]
+        const pick = g.chooseOne(self.controller, 'Long Live the Empire: defeat a friendly Imperial unit (then resource the top card of your deck)', all2, { ai: cheap, firm: true, source: self.def.id })
+        if (!pick) return
+        g.defeat(pick)
+        g.resourceFromDeck(self.controller)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-104',
+    name: 'Dathomiri Magicks',
+    text: 'If you control a [{Force}] unit, this event costs [1] less to play.\nPlay up to 3 non-[{Vehicle}] units that each cost 2 or less from your discard pile for free.',
+    front: {
+      costsLessSelf: (g, p) => (g.units((u) => g.controller(u) === p && g.hasTrait(u, 'Force')).length ? 1 : 0),
+      play: (g, self) => {
+        const p = self.controller
+        const ids = g.player(p).discard.filter((c) => g.def(c).type === 'unit' && g.def(c).cost <= 2 && !g.def(c).traits.includes('Vehicle')).map((c) => c.id)
+        if (!ids.length) return
+        const best = [...ids].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost).slice(0, 3)
+        const picks = g.choose(p, 'Dathomiri Magicks: play up to 3 non-Vehicle units that each cost 2 or less from your discard pile for free', ids, { min: 0, max: 3, ai: `ids:${best.join(',')}`, source: self.def.id })
+        for (const id of picks) if (g.canPlay(p, id, { free: true })) g.playCard(p, id, { free: true })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-105',
+    name: 'Bo-Katan Kryze',
+    subtitle: 'For All of Mandalore',
+    text: 'While you control another [{Mandalorian}] unit, this unit gains [Raid 2].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Mandalorian')).length ? { keywords: { raid: 2 } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-107',
+    name: 'Clan Wren Loyalist',
+    text: '[When Played:] Search the top 5 cards of your deck for a card that shares a [{Trait}] with a unit you control, reveal it, and draw it.',
+    front: {
+      whenPlayed: (g, self) => {
+        const traits = new Set(friendly(g, self).flatMap((id) => g.def(g.unit(id)!).traits))
+        searchDeck(g, self, 5, (d) => d.traits.some((t) => traits.has(t)), 'a card that shares a trait with a unit you control')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-108',
+    name: 'Crix Madine',
+    subtitle: 'Strike Team Strategist',
+    text: '[When Played:] You may play a [Heroism] unit from your hand. It costs [2] less for each arena in which you control more units than each opponent.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const foe = g.other(p)
+        const count = (q: PlayerId, arena: string) => g.units((u) => g.controller(u) === q && u.arena === arena).length
+        const discount = 2 * (['ground', 'space'] as const).filter((a) => count(p, a) > count(foe, a)).length
+        const ids = g.player(p).hand.filter((c) => g.def(c).type === 'unit' && g.def(c).aspects.includes('Heroism') && g.canPlay(p, c.id, { discount })).map((c) => c.id)
+        if (!ids.length) return
+        const best = [...ids].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+        const pick = g.chooseOne(p, `Crix Madine: you may play a Heroism unit from your hand for ${discount} less`, ids, { optional: true, ai: best, source: self.def.id })
+        if (pick) g.playCard(p, pick, { discount })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-111',
+    name: 'Children of the Watch',
+    text: '[When Played:] Create 2 Mandalorian tokens.',
+    front: {
+      whenPlayed: (g, self) => void g.createTokens(self.controller, 'Mandalorian', 2),
+    },
+  },
+  {
+    card: 'swu-ASH-113',
+    name: 'Mandalorian Flagship',
+    subtitle: 'Captured from the Empire',
+    text: 'While you control a leader unit, this unit gains [Ambush].\nThis unit gets [+1/+0] for each other friendly [{Mandalorian}] unit.',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const mandos = friendly(g, self, (u) => u.id !== self.id && g.hasTrait(u, 'Mandalorian')).length
+        const leader = friendly(g, self, (u) => !!u.leader).length > 0
+        return mandos || leader ? { power: mandos, ...(leader && { keywords: { ambush: true } }) } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-119',
+    name: 'Greef Karga',
+    subtitle: 'Introductions are in Order',
+    text: '[Action [[1], Arrow]:] If your base was attacked this phase, create a Mandalorian token.',
+    front: {
+      actions: [
+        {
+          label: 'create a Mandalorian token (your base was attacked this phase)',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => g.attackedBase(self.controller).length > 0,
+          run: (g, self) => {
+            if (g.attackedBase(self.controller).length) g.createToken(self.controller, 'Mandalorian')
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-ASH-120',
+    name: 'Warrior of Clan Kryze',
+    text: 'While you control another exhausted unit, this unit gains [Sentinel].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => u.id !== self.id && u.exhausted).length ? { keywords: { sentinel: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-121',
+    name: 'Blurrg',
+    text: '[Support]\n[Overwhelm]',
+    front: { whenPlayed: (g, self) => support(g, self, { keywords: { overwhelm: true } }) },
+  },
+  {
+    card: 'swu-ASH-122',
+    name: 'Consortium StarViper',
+    text: 'While you have the initiative, this unit gains [Restore 2].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && g.state.initiative === self.controller ? { keywords: { restore: 2 } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-123',
+    name: 'Lang',
+    subtitle: 'Arrogant Mercenary',
+    text: '[Action [Arrow]:] This unit deals damage equal to his power to a ground unit.',
+    front: {
+      actions: [
+        {
+          label: 'deal damage equal to his power to a ground unit',
+          exhaust: true,
+          can: (g) => g.units((u) => u.arena === 'ground').length > 0,
+          run: (g, self) => {
+            const me = g.unit(self.id)
+            if (!me) return
+            const power = g.power(me)
+            const ids = all(g, (u) => u.arena === 'ground')
+            const foes = enemy(g, self, (u) => u.arena === 'ground')
+            const pick = g.chooseOne(self.controller, `Lang: deal ${power} damage to a ground unit`, ids, { ai: bestHit(g, self, foes, power) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+            if (pick && power > 0) g.damage(pick, power, self)
+          },
+        },
+      ],
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -13216,4 +13430,11 @@ function leiaHeal(g: Game, self: Self) {
 function pershingDraw(g: Game, self: Self) {
   const u = g.unit(self.id)
   if (u && g.hp(u) - u.damage >= 3) g.draw(self.controller, 1)
+}
+
+// The Great Mothers' When Attack Ends: its own, or the one a unit it supports gains: the
+// non-leader unit it dealt combat damage to (the defender, damaged and still there) is defeated
+function greatMothers(g: Game, self: Self) {
+  const target = self.other ? g.unit(self.other) : undefined
+  if (target && !target.leader && target.damage > 0) g.defeat(target.id)
 }

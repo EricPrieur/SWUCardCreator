@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-096",
+  "frameId": "unit-command-villainy",
+  "name": "Forest Patroller",
+  "trait": "Imperial, Trooper",
+  "text": "[Overwhelm]\n[Restore 1]",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "096",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

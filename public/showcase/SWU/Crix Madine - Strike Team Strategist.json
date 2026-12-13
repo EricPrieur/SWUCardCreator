@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-108",
+  "frameId": "unit-command-heroism",
+  "name": "Crix Madine",
+  "subtitle": "Strike Team Strategist",
+  "trait": "Rebel, Official",
+  "text": "[When Played:] You may play a [Heroism] unit from your hand. It costs [2] less for each arena in which you control more units than each opponent.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "108",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

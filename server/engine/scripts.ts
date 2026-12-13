@@ -169,6 +169,8 @@ export type Abilities = {
   capsBaseDamage?: number
   // An upgrade's "Attached unit gains: [When this unit readies:] …" (The Conflict Within)
   attachedWhenReadies?: Ability
+  // "If you would create a number of tokens, you may defeat this unit…" (Moff Jerjerrod)
+  doublesTokens?: boolean
   // "When Defense Ends:": once an attack on this unit is over, whether it survived or not
   // (self.survived); self.other is the attacker
   afterDefending?: Ability

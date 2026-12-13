@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-102",
+  "frameId": "unit-command-villainy-space",
+  "name": "Ravager",
+  "subtitle": "Final Imperial Command",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "[Restore 2]\n[When you play a unit:] You may have it deal damage equal to its power to a unit in the same arena.",
+  "unique": true,
+  "cost": 9,
+  "power": 8,
+  "hp": 10,
+  "setCode": "ASH",
+  "number": "102",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
