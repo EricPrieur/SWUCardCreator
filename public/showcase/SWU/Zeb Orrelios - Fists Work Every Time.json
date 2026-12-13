@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-161",
+  "frameId": "unit-aggression-heroism",
+  "name": "Zeb Orrelios",
+  "subtitle": "Fists Work Every Time",
+  "trait": "Rebel, Spectre",
+  "text": "[When Played:] Give 3 Advantage tokens to another unit.\n[When a friendly upgrade is defeated:] Deal 1 damage to a base.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "161",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

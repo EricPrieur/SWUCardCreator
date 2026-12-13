@@ -1,0 +1,29 @@
+{
+  "id": "swu-ASH-172",
+  "frameId": "unit-aggression-space",
+  "name": "Razor Crest",
+  "subtitle": "Outfitted Armament",
+  "trait": "Mandalorian, Vehicle, Transport",
+  "text": "[Saboteur]\n[On Attack:] You may discard a card from your hand. If you do, this unit gets [+1/+0] for this attack.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "172",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13",
+  "printings": [
+    "MV26-2"
+  ]
+}

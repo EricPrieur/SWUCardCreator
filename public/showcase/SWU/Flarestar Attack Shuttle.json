@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-167",
+  "frameId": "unit-aggression-space",
+  "name": "Flarestar Attack Shuttle",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[When Played/When Defeated:] You may give an Advantage token to a unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "167",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

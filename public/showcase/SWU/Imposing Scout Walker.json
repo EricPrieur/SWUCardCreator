@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-176",
+  "frameId": "unit-aggression",
+  "name": "Imposing Scout Walker",
+  "trait": "Imperial, Vehicle, Walker",
+  "text": "[When Played:] You may deal 3 damage to a ground unit. If it's defeated this way, give 3 Advantage tokens to this unit.",
+  "unique": false,
+  "cost": 6,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "176",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

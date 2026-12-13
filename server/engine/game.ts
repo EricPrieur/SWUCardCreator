@@ -527,6 +527,7 @@ function endAdvantage(state: GameState, unitId: string) {
   const p = controllerOf(state, unit)
   if (state.players[p].units.some((u) => unitScript(state, u).keepsAdvantage)) return
   unit.upgrades = unit.upgrades.filter((u) => !tokens.includes(u))
+  for (const _ of tokens) upgradeFell(state, p)
   log(state, `${nameOf(state, unit)}'s Advantage token${tokens.length > 1 ? 's are' : ' is'} defeated`, controllerOf(state, unit))
   checkDefeats(state)
 }
@@ -625,6 +626,8 @@ function upgradeFell(state: GameState, p: PlayerId) {
   const fell: [number, number] = [...(state.upgradeFell ?? [-1, -1])] as [number, number]
   fell[p] = state.phaseCount
   state.upgradeFell = fell
+  // "When a friendly upgrade is defeated:" (Zeb Orrelios), each one
+  trigger(state, p, 'whenFriendlyUpgradeDefeated', {})
 }
 export const upgradeFellThisPhase = (state: GameState, p: PlayerId) => state.upgradeFell?.[p] === state.phaseCount
 
@@ -826,6 +829,8 @@ type Hook =
   | 'whenFriendlyEnters'
   | 'whenEnemyEnters'
   | 'whenOpponentDraws'
+  | 'whenYouDraw'
+  | 'whenFriendlyUpgradeDefeated'
   | 'whenFriendlyDamagesBase'
   | 'whenYouResource'
   | 'whenYouUseForce'
@@ -859,6 +864,8 @@ const hookNames: Record<Hook, string> = {
   whenFriendlyEnters: 'when another friendly unit enters play',
   whenEnemyEnters: 'when an enemy unit enters play',
   whenOpponentDraws: 'when an opponent draws',
+  whenYouDraw: 'when you draw',
+  whenFriendlyUpgradeDefeated: 'when a friendly upgrade is defeated',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
   whenYouResource: 'when you resource a card',
   whenFriendlyNonCombat: 'when non-combat damage is dealt to a friendly unit or base',
@@ -1101,6 +1108,8 @@ function draw(state: GameState, p: PlayerId, count: number) {
     } else hitBase(state, p, EMPTY_DECK_DAMAGE)
   }
   if (count > 0 && state.phase === 'action') trigger(state, other(p), 'whenOpponentDraws', { dealt: count })
+  // "When you draw 1 or more cards:" (Axe Woves)
+  if (count > 0) trigger(state, p, 'whenYouDraw', { dealt: count })
 }
 
 // "[When you draw this card during the action phase:]" (Rey, With Palpatine's Power)
@@ -2484,6 +2493,8 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   }
   endAdvantage(state, attackerId)
   if (defending) endAdvantage(state, defending.id)
+  // What their defeat triggers (Zeb Orrelios), before the abilities waiting outside the attack
+  resolveTriggers(state)
   // "For this attack": the attacker's, and the defender's (Scion Shuttle's -1/-1)
   state.effects = state.effects.filter((e) => !(e.until === 'attack' && (e.unit === attackerId || (!!defending && e.unit === defending.id))))
   state.attack = outer

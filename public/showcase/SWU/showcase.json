@@ -6992,6 +6992,54 @@
       ]
     },
     {
+      "id": "swu-ASH-151",
+      "image": "Operation Cinder",
+      "name": "Operation Cinder",
+      "type": "Event",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Disaster",
+        "Plan"
+      ],
+      "text": "deal 5 damage to your base. then, deal 5 damage to each unit.",
+      "set": "ASH",
+      "number": "151",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "151",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-151.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "415",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Operation Cinder.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "268",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-268.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-153",
       "image": "Green Leader - Crynyd's Sacrifice",
       "name": "Green Leader",
@@ -7043,6 +7091,178 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-154",
+      "image": "Honorable Nite Owl",
+      "name": "Honorable Nite Owl",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Mandalorian",
+        "Trooper"
+      ],
+      "text": "support\nraid 1",
+      "set": "ASH",
+      "number": "154",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "154",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-154.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "418",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Honorable Nite Owl.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-155",
+      "image": "Grogu - Yes. Yes. Yes.",
+      "name": "Grogu",
+      "subtitle": "Yes. Yes. Yes.",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Force",
+        "Droid"
+      ],
+      "text": "when you take the initiative: you may attack with a unit.",
+      "set": "ASH",
+      "number": "155",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "155",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-155.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "419",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Grogu - Yes. Yes. Yes..jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "804",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-804.webp"
+        },
+        {
+          "set": "P26",
+          "number": "16",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-16.webp"
+        },
+        {
+          "set": "P26",
+          "number": "17",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-17.webp"
+        },
+        {
+          "set": "P26",
+          "number": "18",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-18.webp"
+        },
+        {
+          "set": "P26",
+          "number": "19",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-19.webp"
+        },
+        {
+          "set": "P26",
+          "number": "197",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-197.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-156",
+      "image": "R5-D4 - Built for Adventure",
+      "name": "R5-D4",
+      "subtitle": "Built for Adventure",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 3,
+      "traits": [
+        "Droid"
+      ],
+      "text": "support\non attack: defeat all upgrades on the defending unit.",
+      "set": "ASH",
+      "number": "156",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "156",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-156.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "420",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "R5-D4 - Built for Adventure.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-157",
       "image": "Danger Squadron Wingmen",
       "name": "Danger Squadron Wingmen",
@@ -7083,6 +7303,72 @@
       "setName": "Ashes of the Empire",
       "released": "2026-07-17",
       "block": "B"
+    },
+    {
+      "id": "swu-ASH-158",
+      "image": "Han Solo - It'll Work",
+      "name": "Han Solo",
+      "subtitle": "It'll Work",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Official"
+      ],
+      "text": "saboteur\nwhen played: deal 3 damage to this unit. give 3 advantage tokens to a unit.",
+      "set": "ASH",
+      "number": "158",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "158",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-158.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "422",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Han Solo - It'll Work.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "823",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-823.webp"
+        },
+        {
+          "set": "CST",
+          "number": "3",
+          "variant": "Special",
+          "setName": "Costco Exclusive",
+          "released": "2026-09-10",
+          "image": "art/CST-3.webp"
+        },
+        {
+          "set": "P26",
+          "number": "236",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-236.webp"
+        }
+      ]
     },
     {
       "id": "swu-ASH-159",
@@ -7128,6 +7414,136 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-160",
+      "image": "Kachirho Militia",
+      "name": "Kachirho Militia",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Wookiee",
+        "Trooper"
+      ],
+      "text": "hidden\nwhen an enemy ground unit attacks your base: ready this unit. use this ability only once each round.",
+      "set": "ASH",
+      "number": "160",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "160",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-160.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "424",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Kachirho Militia.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-161",
+      "image": "Zeb Orrelios - Fists Work Every Time",
+      "name": "Zeb Orrelios",
+      "subtitle": "Fists Work Every Time",
+      "type": "Unit",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "when played: give 3 advantage tokens to another unit.\nwhen a friendly upgrade is defeated: deal 1 damage to a base.",
+      "set": "ASH",
+      "number": "161",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "161",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-161.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "425",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Zeb Orrelios - Fists Work Every Time.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "824",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-824.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-162",
+      "image": "Rash Action",
+      "name": "Rash Action",
+      "type": "Event",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "attack with a unit. for this attack, it gets +1/+0 and gains: \"when attack ends: if this unit dealt combat damage to an opponent's base, that opponent discards a card.\"",
+      "set": "ASH",
+      "number": "162",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "162",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-162.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "426",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Rash Action.jpg"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "ASH",
@@ -7165,6 +7581,165 @@
       "released": "2026-07-17",
       "block": "B",
       "premier": true
+    },
+    {
+      "id": "swu-ASH-164",
+      "image": "Alamite Hunter",
+      "name": "Alamite Hunter",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "overwhelm",
+      "set": "ASH",
+      "number": "164",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "164",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-164.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "428",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Alamite Hunter.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-165",
+      "image": "Clan Vizsla Soldier",
+      "name": "Clan Vizsla Soldier",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Mandalorian",
+        "Trooper"
+      ],
+      "text": "when defeated: you may defeat an upgrade.",
+      "set": "ASH",
+      "number": "165",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "165",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-165.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "429",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Clan Vizsla Soldier.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-166",
+      "image": "Ewok Warrior",
+      "name": "Ewok Warrior",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Ewok"
+      ],
+      "text": "hidden",
+      "set": "ASH",
+      "number": "166",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "166",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-166.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "430",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Ewok Warrior.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-167",
+      "image": "Flarestar Attack Shuttle",
+      "name": "Flarestar Attack Shuttle",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played/when defeated: you may give an advantage token to a unit.",
+      "set": "ASH",
+      "number": "167",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "167",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-167.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "431",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Flarestar Attack Shuttle.jpg"
+        }
+      ]
     },
     {
       "arts": [
@@ -7205,6 +7780,354 @@
       "released": "2026-07-17",
       "block": "B",
       "premier": true
+    },
+    {
+      "id": "swu-ASH-169",
+      "image": "Axe Woves - Undaunted",
+      "name": "Axe Woves",
+      "subtitle": "Undaunted",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Mandalorian"
+      ],
+      "text": "when you draw 1 or more cards: give an advantage token to this unit.",
+      "set": "ASH",
+      "number": "169",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "169",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-169.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "433",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Axe Woves - Undaunted.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-170",
+      "image": "Desert Sharpshooter",
+      "name": "Desert Sharpshooter",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Twi'lek",
+        "Bounty Hunter"
+      ],
+      "text": "when played: you may deal 2 damage to an upgraded ground unit.",
+      "set": "ASH",
+      "number": "170",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "170",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-170.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "434",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Desert Sharpshooter.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-171",
+      "image": "Pegasus Tri-Wing",
+      "name": "Pegasus Tri-Wing",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when played: you may defeat a friendly upgrade. if you do, ready this unit.",
+      "set": "ASH",
+      "number": "171",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "171",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-171.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "435",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Pegasus Tri-Wing.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-172",
+      "image": "Razor Crest - Outfitted Armament",
+      "name": "Razor Crest",
+      "subtitle": "Outfitted Armament",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Mandalorian",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "saboteur\non attack: you may discard a card from your hand. if you do, this unit gets +1/+0 for this attack.",
+      "set": "ASH",
+      "number": "172",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "172",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-172.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "436",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Razor Crest - Outfitted Armament.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "805",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-805.webp"
+        },
+        {
+          "set": "MV26",
+          "number": "2",
+          "variant": "Normal",
+          "setName": "The Mandalorian and Grogu Movie Promo",
+          "released": "2026-05-21",
+          "image": "art/MV26-2.webp"
+        },
+        {
+          "set": "P26",
+          "number": "198",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-198.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-173",
+      "image": "Shydopp Pirate Skiff",
+      "name": "Shydopp Pirate Skiff",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "saboteur",
+      "set": "ASH",
+      "number": "173",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "173",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-173.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "437",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Shydopp Pirate Skiff.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-174",
+      "image": "StarFortress Heavy Bomber",
+      "name": "StarFortress Heavy Bomber",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Resistance",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when played: you may deal 6 damage to a non-unique ground unit.",
+      "set": "ASH",
+      "number": "174",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "174",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-174.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "438",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "StarFortress Heavy Bomber.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-175",
+      "image": "Wookiee Chieftain",
+      "name": "Wookiee Chieftain",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Wookiee"
+      ],
+      "text": "grit",
+      "set": "ASH",
+      "number": "175",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "175",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-175.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "439",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Wookiee Chieftain.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-176",
+      "image": "Imposing Scout Walker",
+      "name": "Imposing Scout Walker",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Walker"
+      ],
+      "text": "when played: you may deal 3 damage to a ground unit. if it's defeated this way, give 3 advantage tokens to this unit.",
+      "set": "ASH",
+      "number": "176",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "176",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-176.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "440",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Imposing Scout Walker.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-179",

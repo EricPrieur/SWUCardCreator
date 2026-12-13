@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-151",
+  "frameId": "event-aggression-villainy",
+  "name": "Operation Cinder",
+  "trait": "Disaster, Plan",
+  "text": "Deal 5 damage to your base. Then, deal 5 damage to each unit.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "ASH",
+  "number": "151",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

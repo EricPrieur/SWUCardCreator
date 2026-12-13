@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-156",
+  "frameId": "unit-aggression-heroism",
+  "name": "R5-D4",
+  "subtitle": "Built for Adventure",
+  "trait": "Droid",
+  "text": "[Support]\n[On Attack:] Defeat all upgrades on the defending unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "156",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

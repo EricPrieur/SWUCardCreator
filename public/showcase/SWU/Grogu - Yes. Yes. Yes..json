@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-155",
+  "frameId": "unit-aggression-heroism",
+  "name": "Grogu",
+  "subtitle": "Yes. Yes. Yes.",
+  "trait": "Force, Droid",
+  "text": "[When you take the initiative:] You may attack with a unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "155",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

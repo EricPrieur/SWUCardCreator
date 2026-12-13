@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-170",
+  "frameId": "unit-aggression",
+  "name": "Desert Sharpshooter",
+  "trait": "Twi'lek, Bounty Hunter",
+  "text": "[When Played:] You may deal 2 damage to an upgraded ground unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "170",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -492,6 +492,9 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-161', { cost: 7, power: 5, hp: 7, unique: true, traits: ['Rebel', 'Spectre'], aspects: [] }),
+  swu('swu-ASH-169', { cost: 3, power: 2, hp: 4, unique: true, traits: ['Mandalorian'], aspects: [] }),
+  swu('swu-ASH-156', { cost: 3, power: 3, hp: 4, unique: true, traits: ['Droid'], aspects: [] }),
   swu('swu-ASH-150', { type: 'upgrade', cost: 1, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Condition'], aspects: [] }),
   swu('swu-ASH-137', { type: 'event', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Tactic'], aspects: [] }),
   swu('swu-ASH-128', { cost: 5, power: 4, hp: 5, arena: 'space', unique: true, traits: ['New Republic', 'Vehicle', 'Transport'], aspects: [] }),
@@ -4739,4 +4742,23 @@ test('Bothan-5: a friendly non-Vehicle unit defeated is captured from the discar
   while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
   assert.deepEqual(unit(s, 'u00')!.captured?.map((c) => c.id), ['u01'])
   assert.ok(!s.players[0].discard.some((c) => c.id === 'u01'))
+})
+
+// --- ASH batch 6 (2026-12-13) ---
+test("Zeb Orrelios: each friendly Advantage token defeated as its unit's attack ends deals 1 damage to a base", () => {
+  let s = table({ units0: ['swu-ASH-161', 'big'] })
+  unit(s, 'u01')!.upgrades.push({ id: 'a1', def: 'advantage', owner: 0 }, { id: 'a2', def: 'advantage', owner: 0 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u01', target: 'base' }))
+  assert.equal(s.players[1].base.damage, 7 + 2, '7 combat damage, then 1 for each token')
+})
+test('Axe Woves: an Advantage token each time you draw', () => {
+  let s = table({ units0: ['swu-ASH-169'], hand0: ['swu-ASH-087'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0', attachTo: 'u00' }))
+  assert.equal(tokensOn(s, 'u00', 'Advantage'), 1)
+})
+test('R5-D4: his attack defeats every upgrade on the defender', () => {
+  let s = table({ units0: ['swu-ASH-156'], units1: ['big'] })
+  unit(s, 'u10')!.upgrades.push({ id: 'a1', def: 'advantage', owner: 1 }, { id: 'cw', def: 'swu-ASH-088', owner: 0 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.equal(unit(s, 'u10')!.upgrades.length, 0)
 })

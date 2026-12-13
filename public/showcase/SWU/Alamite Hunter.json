@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-164",
+  "frameId": "unit-aggression",
+  "name": "Alamite Hunter",
+  "trait": "Fringe",
+  "text": "[Overwhelm]",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "164",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

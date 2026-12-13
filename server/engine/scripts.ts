@@ -292,6 +292,10 @@ export type Abilities = {
   whenEnemyEnters?: Ability
   // When an opponent draws 1 or more cards during the action phase (Crosshair); self.dealt how many
   whenOpponentDraws?: Ability
+  // "When you draw 1 or more cards:" (Axe Woves), self.dealt how many
+  whenYouDraw?: Ability
+  // "When a friendly upgrade is defeated:" (Zeb Orrelios), each one, tokens too
+  whenFriendlyUpgradeDefeated?: Ability
   // While in play: bases can't be healed (General Grievous, Scourge of Dathomir)
   basesCantHeal?: boolean
   // A friendly ability's damage to an enemy unit or base is 1 more (Ty Yorrick, Monster Hunter)

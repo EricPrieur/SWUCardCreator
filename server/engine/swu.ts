@@ -11792,6 +11792,226 @@ export const swuScripts: (CardScript & { card: string })[] = [
     // damageUnit doubles it; the combat damage skips Overwhelm
     front: { vulnerable: true },
   },
+  // --- ASH batch 6 (2026-12-13): 151-176 ---
+  {
+    card: 'swu-ASH-151',
+    name: 'Operation Cinder',
+    text: 'Deal 5 damage to your base. Then, deal 5 damage to each unit.',
+    front: {
+      play: (g, self) => {
+        g.damage(baseOf(self.controller), 5, self)
+        const ids = all(g)
+        g.together(() => {
+          for (const id of ids) if (g.unit(id)) g.damage(id, 5, self)
+        })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-154',
+    name: 'Honorable Nite Owl',
+    text: '[Support]\n[Raid 1]',
+    front: { whenPlayed: (g, self) => support(g, self, { keywords: { raid: 1 } }) },
+  },
+  {
+    card: 'swu-ASH-155',
+    name: 'Grogu',
+    subtitle: 'Yes. Yes. Yes.',
+    text: '[When you take the initiative:] You may attack with a unit.',
+    front: {
+      whenYouTakeInitiative: (g, self) => {
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        if (!units.length) return
+        const pick = g.chooseOne(self.controller, 'Grogu: you may attack with a unit', units, { optional: true, ai: 'help', source: self.def.id })
+        if (pick) g.attackWith(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-156',
+    name: 'R5-D4',
+    subtitle: 'Built for Adventure',
+    text: '[Support]\n[On Attack:] Defeat all upgrades on the defending unit.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: r5d4 }),
+      onAttack: r5d4,
+    },
+  },
+  {
+    card: 'swu-ASH-158',
+    name: 'Han Solo',
+    subtitle: "It'll Work",
+    text: '[Saboteur]\n[When Played:] Deal 3 damage to this unit. Give 3 Advantage tokens to a unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.unit(self.id)) g.damage(self.id, 3, self)
+        advantageTo(g, self, 3, 'Han Solo: give 3 Advantage tokens to a unit', all(g))
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-160',
+    name: 'Kachirho Militia',
+    text: '[Hidden]\n[When an enemy ground unit attacks your base:] Ready this unit. Use this ability only once each round.',
+    front: {
+      triggersIf: { whenEnemyAttacks: (g, self) => !g.used(self) && self.attack?.target === 'base' && !!self.other && g.unit(self.other)?.arena === 'ground' && !!g.unit(self.id)?.exhausted },
+      whenEnemyAttacks: (g, self) => {
+        if (g.used(self) || !g.unit(self.id)?.exhausted) return
+        g.use(self)
+        g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-161',
+    name: 'Zeb Orrelios',
+    subtitle: 'Fists Work Every Time',
+    text: '[When Played:] Give 3 Advantage tokens to another unit.\n[When a friendly upgrade is defeated:] Deal 1 damage to a base.',
+    front: {
+      whenPlayed: (g, self) => advantageTo(g, self, 3, 'Zeb Orrelios: give 3 Advantage tokens to another unit', all(g, (u) => u.id !== self.id)),
+      whenFriendlyUpgradeDefeated: (g, self) => {
+        if (!g.unit(self.id)) return
+        const foe = baseOf(g.other(self.controller))
+        const pick = g.chooseOne(self.controller, 'Zeb Orrelios: deal 1 damage to a base', [foe, baseOf(self.controller)], { ai: foe, firm: true, source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-162',
+    name: 'Rash Action',
+    text: 'Attack with a unit. For this attack, it gets [+1/+0] and gains: "[When Attack Ends:] If this unit dealt combat damage to an opponent\'s base, that opponent discards a card."',
+    front: {
+      play: (g, self) => {
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        const pick = g.chooseOne(self.controller, 'Rash Action: attack with a unit; it gets +1/+0', units, { ai: 'help', source: self.def.id })
+        if (!pick) return
+        g.attackWith(pick, {
+          power: 1,
+          whenAttackEnds: (g2, s2) => {
+            if ((s2.baseDamage ?? 0) > 0) {
+              const foe = g2.other(self.controller)
+              g2.discardChosen(foe, Math.min(1, g2.player(foe).hand.length), 'Rash Action: discard a card from your hand', self.def.id)
+            }
+          },
+        })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-165',
+    name: 'Clan Vizsla Soldier',
+    text: '[When Defeated:] You may defeat an upgrade.',
+    front: {
+      whenDefeated: (g, self) => {
+        const ups = g.upgrades()
+        if (!ups.length) return
+        const theirs = ups.filter((u) => u.controller !== self.controller).sort((a, b) => Number(!!g.def(a).token) - Number(!!g.def(b).token))
+        const pick = g.chooseOne(self.controller, 'Clan Vizsla Soldier: you may defeat an upgrade', ups.map((u) => u.id), { optional: true, ai: theirs[0]?.id ?? 'none', source: self.def.id })
+        if (pick) g.defeatUpgrade(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-167',
+    name: 'Flarestar Attack Shuttle',
+    text: '[When Played/When Defeated:] You may give an Advantage token to a unit.',
+    front: {
+      whenPlayed: (g, self) => advantageTo(g, self, 1, 'Flarestar Attack Shuttle: you may give an Advantage token to a unit', all(g), true),
+      whenDefeated: (g, self) => advantageTo(g, self, 1, 'Flarestar Attack Shuttle: you may give an Advantage token to a unit', all(g), true),
+    },
+  },
+  {
+    card: 'swu-ASH-169',
+    name: 'Axe Woves',
+    subtitle: 'Undaunted',
+    text: '[When you draw 1 or more cards:] Give an Advantage token to this unit.',
+    front: {
+      whenYouDraw: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-170',
+    name: 'Desert Sharpshooter',
+    text: '[When Played:] You may deal 2 damage to an upgraded ground unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.arena === 'ground' && u.upgrades.length > 0)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => u.arena === 'ground' && u.upgrades.length > 0)
+        const pick = g.chooseOne(self.controller, 'Desert Sharpshooter: you may deal 2 damage to an upgraded ground unit', ids, { optional: true, ai: bestHit(g, self, foes, 2) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-171',
+    name: 'Pegasus Tri-Wing',
+    text: '[When Played:] You may defeat a friendly upgrade. If you do, ready this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const mine = g.upgrades().filter((u) => u.controller === self.controller)
+        if (!mine.length) return
+        // The AI: an Advantage token (gone at its unit's next attack anyway)
+        const spare = mine.find((u) => g.def(u).token && g.def(u).name === 'Advantage')
+        const pick = g.chooseOne(self.controller, 'Pegasus Tri-Wing: you may defeat a friendly upgrade to ready this unit', mine.map((u) => u.id), { optional: true, ai: spare?.id ?? 'none', source: self.def.id })
+        if (!pick) return
+        g.defeatUpgrade(pick)
+        if (g.unit(self.id)) g.ready(self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-172',
+    name: 'Razor Crest',
+    subtitle: 'Outfitted Armament',
+    text: '[Saboteur]\n[On Attack:] You may discard a card from your hand. If you do, this unit gets [+1/+0] for this attack.',
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const hand = g.player(p).hand
+        if (!hand.length) return
+        // The AI: with a big hand only
+        const pick = g.chooseOne(p, 'Razor Crest: you may discard a card from your hand for +1/+0 this attack', hand.map((c) => c.id), { optional: true, ai: hand.length >= 5 ? 'discard' : 'none', source: self.def.id })
+        if (!pick) return
+        g.discard(p, pick)
+        if (g.unit(self.id)) g.buff(self.id, 1, 0, 'attack')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-174',
+    name: 'StarFortress Heavy Bomber',
+    text: '[When Played:] You may deal 6 damage to a non-[{Unique}] ground unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const fits = (u: UnitState) => u.arena === 'ground' && !g.def(u).unique
+        const ids = all(g, fits)
+        if (!ids.length) return
+        const foes = enemy(g, self, fits)
+        const pick = g.chooseOne(self.controller, 'StarFortress Heavy Bomber: you may deal 6 damage to a non-unique ground unit', ids, { optional: true, ai: bestHit(g, self, foes, 6) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, 6, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-176',
+    name: 'Imposing Scout Walker',
+    text: "[When Played:] You may deal 3 damage to a ground unit. If it's defeated this way, give 3 Advantage tokens to this unit.",
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.arena === 'ground' && u.id !== self.id)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, 'Imposing Scout Walker: you may deal 3 damage to a ground unit', ids, { optional: true, ai: bestHit(g, self, foes, 3) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (!pick) return
+        g.damage(pick, 3, self)
+        if (!g.unit(pick) && g.unit(self.id)) g.giveToken(self.id, 'Advantage', 3)
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -13655,4 +13875,22 @@ function soruna(g: Game, self: Self) {
 // Eviscerator: 2 Advantage tokens to each other friendly unit
 function eviscerator(g: Game, self: Self) {
   for (const id of friendly(g, self, (u) => u.id !== self.id)) g.giveToken(id, 'Advantage', 2)
+}
+
+// R5-D4's On Attack: its own, or the one a unit it supports gains: every upgrade on the defender
+function r5d4(g: Game, self: Self) {
+  const target = self.attack?.target
+  const unit = target && target !== 'base' ? g.unit(target) : undefined
+  if (!unit) return
+  for (const up of [...unit.upgrades]) if (g.unit(unit.id)?.upgrades.some((u) => u.id === up.id)) g.defeatUpgrade(up.id)
+}
+
+// Advantage tokens to a unit. The AI: its own ready unit hitting hardest (they go at its next
+// attack), else its strongest
+function advantageTo(g: Game, self: Self, count: number, text: string, ids: string[], optional = false) {
+  if (!ids.length) return
+  const mine = ids.filter((id) => g.controller(g.unit(id)!) === self.controller)
+  const best = mostThreat(g, mine.filter((id) => !g.unit(id)!.exhausted)) ?? mostThreat(g, mine)
+  const pick = g.chooseOne(self.controller, text, ids, { ...(optional ? { optional: true } : { firm: true }), ai: best ?? (optional ? 'none' : ids[0]), source: self.def.id })
+  if (pick) g.giveToken(pick, 'Advantage', count)
 }

@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-158",
+  "frameId": "unit-aggression-heroism",
+  "name": "Han Solo",
+  "subtitle": "It'll Work",
+  "trait": "Rebel, Official",
+  "text": "[Saboteur]\n[When Played:] Deal 3 damage to this unit. Give 3 Advantage tokens to a unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "158",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

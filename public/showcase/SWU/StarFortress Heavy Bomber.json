@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-174",
+  "frameId": "unit-aggression-space",
+  "name": "StarFortress Heavy Bomber",
+  "trait": "Resistance, Vehicle, Transport",
+  "text": "[When Played:] You may deal 6 damage to a non-[{Unique}] ground unit.",
+  "unique": false,
+  "cost": 5,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "174",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

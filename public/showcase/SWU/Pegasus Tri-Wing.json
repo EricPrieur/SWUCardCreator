@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-171",
+  "frameId": "unit-aggression-space",
+  "name": "Pegasus Tri-Wing",
+  "trait": "Vehicle, Fighter",
+  "text": "[When Played:] You may defeat a friendly upgrade. If you do, ready this unit.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "171",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-162",
+  "frameId": "event-aggression-heroism",
+  "name": "Rash Action",
+  "trait": "Tactic",
+  "text": "Attack with a unit. For this attack, it gets [+1/+0] and gains: \"[When Attack Ends:] If this unit dealt combat damage to an opponent's base, that opponent discards a card.\"",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "162",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

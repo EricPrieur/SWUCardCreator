@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-166",
+  "frameId": "unit-aggression",
+  "name": "Ewok Warrior",
+  "trait": "Ewok",
+  "text": "[Hidden]",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "166",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

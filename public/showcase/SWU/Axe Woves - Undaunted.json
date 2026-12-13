@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-169",
+  "frameId": "unit-aggression",
+  "name": "Axe Woves",
+  "subtitle": "Undaunted",
+  "trait": "Mandalorian",
+  "text": "[When you draw 1 or more cards:] Give an Advantage token to this unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 2,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "169",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
