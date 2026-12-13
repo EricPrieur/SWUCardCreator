@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-190",
+  "frameId": "unit-cunning-villainy",
+  "name": "Peridea Bandit",
+  "trait": "Fringe",
+  "text": "",
+  "unique": false,
+  "cost": 2,
+  "power": 4,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "190",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

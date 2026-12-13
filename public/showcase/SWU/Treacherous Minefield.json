@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-186",
+  "frameId": "event-aggression",
+  "name": "Treacherous Minefield",
+  "trait": "Plan",
+  "text": "Choose an arena. For this phase, each unit in that arena gains: \"[On Attack:] Deal 2 damage to this unit.\"",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "186",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

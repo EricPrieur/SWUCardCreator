@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-196",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Gorian Shard's Corsair",
+  "subtitle": "Pirate Warship",
+  "trait": "Underworld, Vehicle, Capital Ship",
+  "text": "Damage dealt by friendly [{Underworld}] cards is unpreventable.\n[When Played/On Attack:] You may deal 2 damage to a unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "196",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-197",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Executor",
+  "subtitle": "Final Destruction of the Alliance",
+  "trait": "Imperial, Vehicle, Capital Ship",
+  "text": "This unit gets [+1/+0] for each upgrade on other friendly units.\n[When Played:] Give an Advantage token to each other friendly unit.",
+  "unique": true,
+  "cost": 8,
+  "power": 5,
+  "hp": 12,
+  "setCode": "ASH",
+  "number": "197",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

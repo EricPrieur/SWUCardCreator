@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-180",
+  "frameId": "upgrade-aggression",
+  "name": "Bokken Saber",
+  "trait": "Item, Weapon",
+  "text": "Attach to a non-[{Vehicle}] unit.\nAttached unit gains: \"[When Attack Ends:] Give an Advantage token to this unit.\"",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "180",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

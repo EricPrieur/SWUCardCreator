@@ -204,6 +204,10 @@ export type Abilities = {
   whenAttachedExhausted?: Ability
   attachedWhenDefeated?: Ability
   attachedOnAttack?: Ability
+  // Attached unit gains: "When Attack Ends: …" (Bokken Saber): self is the attacker, attachedTo it
+  attachedWhenAttackEnds?: Ability
+  // "Damage dealt by friendly [{Underworld}] cards is unpreventable." (Gorian Shard's Corsair)
+  underworldUnpreventable?: boolean
   // "When this unit attacks and defeats a unit:" (The Mandalorian, Cleaning Up Nevarro): other is
   // the unit defeated
   whenAttackDefeats?: Ability

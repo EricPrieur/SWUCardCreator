@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-182",
+  "frameId": "upgrade-aggression",
+  "name": "Unfettered Ambition",
+  "trait": "",
+  "text": "[When Played:] For each upgrade on attached unit not named Advantage, give an Advantage token to attached unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "182",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

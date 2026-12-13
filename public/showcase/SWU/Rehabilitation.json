@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-200",
+  "frameId": "event-cunning-villainy",
+  "name": "Rehabilitation",
+  "trait": "Learned",
+  "text": "Choose a non-leader unit. Give that unit [-3/-0] for this phase, then take control of it. At the start of the regroup phase, its owner takes control of it.",
+  "unique": false,
+  "cost": 5,
+  "setCode": "ASH",
+  "number": "200",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

@@ -492,6 +492,9 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-180', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined, unique: false, traits: ['Item', 'Weapon'], aspects: [] }),
+  swu('swu-ASH-196', { cost: 6, power: 6, hp: 5, arena: 'space', unique: true, traits: ['Underworld', 'Vehicle', 'Capital Ship'], aspects: [] }),
+  swu('swu-ASH-186', { type: 'event', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Plan'], aspects: [] }),
   swu('swu-ASH-161', { cost: 7, power: 5, hp: 7, unique: true, traits: ['Rebel', 'Spectre'], aspects: [] }),
   swu('swu-ASH-169', { cost: 3, power: 2, hp: 4, unique: true, traits: ['Mandalorian'], aspects: [] }),
   swu('swu-ASH-156', { cost: 3, power: 3, hp: 4, unique: true, traits: ['Droid'], aspects: [] }),
@@ -4761,4 +4764,27 @@ test('R5-D4: his attack defeats every upgrade on the defender', () => {
   unit(s, 'u10')!.upgrades.push({ id: 'a1', def: 'advantage', owner: 1 }, { id: 'cw', def: 'swu-ASH-088', owner: 0 })
   s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
   assert.equal(unit(s, 'u10')!.upgrades.length, 0)
+})
+
+// --- ASH batch 7 (2026-12-13) ---
+test("Bokken Saber: the Advantage token its attack's end gives stays; the one it had is defeated", () => {
+  let s = table({ units0: ['big'] })
+  unit(s, 'u00')!.upgrades.push({ id: 'bk', def: 'swu-ASH-180', owner: 0 }, { id: 'a1', def: 'advantage', owner: 0 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(tokensOn(s, 'u00', 'Advantage'), 1)
+  assert.ok(!unit(s, 'u00')!.upgrades.some((u) => u.id === 'a1'))
+})
+test("Gorian Shard's Corsair: its damage goes through a Shield token", () => {
+  let s = table({ units0: ['swu-ASH-196'], units1: ['ship33'] })
+  unit(s, 'u10')!.upgrades.push({ id: 'sh', def: 'shield', owner: 1 })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  assert.ok(!unit(s, 'u10'), 'the Shield prevented nothing')
+})
+test('Treacherous Minefield: units in that arena take 2 damage as they attack this phase', () => {
+  let s = table({ units0: ['big'], units1: ['big'], hand0: ['swu-ASH-186'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  s = resolve(act(s, 1, { type: 'attack', attacker: 'u10', target: 'base' }))
+  assert.equal(unit(s, 'u10')!.damage, 2)
 })

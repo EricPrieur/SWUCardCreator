@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-177",
+  "frameId": "unit-aggression-space",
+  "name": "Onyx Cinder",
+  "subtitle": "Adventure Awaits",
+  "trait": "Vehicle, Transport",
+  "text": "[Hidden]\nOther friendly units gain [Hidden].",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "177",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

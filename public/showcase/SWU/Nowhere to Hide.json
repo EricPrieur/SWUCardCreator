@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-198",
+  "frameId": "upgrade-cunning-villainy",
+  "name": "Nowhere to Hide",
+  "trait": "Condition",
+  "text": "Attached unit gains [Sentinel].",
+  "unique": false,
+  "cost": 2,
+  "power": -2,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "198",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

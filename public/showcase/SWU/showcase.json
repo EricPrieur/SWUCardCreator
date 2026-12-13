@@ -8130,6 +8130,86 @@
       ]
     },
     {
+      "id": "swu-ASH-177",
+      "image": "Onyx Cinder - Adventure Awaits",
+      "name": "Onyx Cinder",
+      "subtitle": "Adventure Awaits",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "hidden\nother friendly units gain hidden.",
+      "set": "ASH",
+      "number": "177",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "177",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-177.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "441",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Onyx Cinder - Adventure Awaits.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-178",
+      "image": "Knobby White Ice Spider",
+      "name": "Knobby White Ice Spider",
+      "type": "Unit",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 7,
+      "traits": [
+        "Creature"
+      ],
+      "text": "hidden\nwhen played: for each enemy unit, give an advantage token to this unit.",
+      "set": "ASH",
+      "number": "178",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "178",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-178.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "442",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Knobby White Ice Spider.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-ASH-179",
       "image": "Boba Fett's Rancor - Emotionally Complex Creature",
       "name": "Boba Fett's Rancor",
@@ -8187,6 +8267,121 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-180",
+      "image": "Bokken Saber",
+      "name": "Bokken Saber",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Item",
+        "Weapon"
+      ],
+      "text": "attach to a non-vehicle unit.\nattached unit gains: \"when attack ends: give an advantage token to this unit.\"",
+      "set": "ASH",
+      "number": "180",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "180",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-180.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "444",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Bokken Saber.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-181",
+      "image": "Mark My Words",
+      "name": "Mark My Words",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Learned"
+      ],
+      "text": "attach to a damaged unit.\nattached unit gains overwhelm.",
+      "set": "ASH",
+      "number": "181",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "181",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-181.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "445",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Mark My Words.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-182",
+      "image": "Unfettered Ambition",
+      "name": "Unfettered Ambition",
+      "type": "Upgrade",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        ""
+      ],
+      "text": "when played: for each upgrade on attached unit not named advantage, give an advantage token to attached unit.",
+      "set": "ASH",
+      "number": "182",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "182",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-182.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "446",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Unfettered Ambition.jpg"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "ASH",
@@ -8232,6 +8427,327 @@
       "released": "2026-07-17",
       "block": "B",
       "premier": true
+    },
+    {
+      "id": "swu-ASH-184",
+      "image": "Follow Me",
+      "name": "Follow Me",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 1,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "attack with a unit. after completing the attack, give 3 advantage tokens to a unit.",
+      "set": "ASH",
+      "number": "184",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "184",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-184.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "448",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Follow Me.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-185",
+      "image": "Intimidation",
+      "name": "Intimidation",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "if you control a unit with 4 or more power, draw 2 cards.",
+      "set": "ASH",
+      "number": "185",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "185",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-185.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "449",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Intimidation.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-186",
+      "image": "Treacherous Minefield",
+      "name": "Treacherous Minefield",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Plan"
+      ],
+      "text": "choose an arena. for this phase, each unit in that arena gains: \"on attack: deal 2 damage to this unit.\"",
+      "set": "ASH",
+      "number": "186",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "186",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-186.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "450",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Treacherous Minefield.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-187",
+      "image": "Reckoning",
+      "name": "Reckoning",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Plan"
+      ],
+      "text": "deal damage to a unit equal to the total amount of damage on all units you control.",
+      "set": "ASH",
+      "number": "187",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "187",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-187.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "451",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Reckoning.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-188",
+      "image": "Galvanized Leap",
+      "name": "Galvanized Leap",
+      "type": "Event",
+      "aspects": [
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force"
+      ],
+      "text": "ready a unit that was damaged this phase.",
+      "set": "ASH",
+      "number": "188",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "188",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-188.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "452",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Galvanized Leap.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-189",
+      "image": "Emperor's Messenger",
+      "name": "Emperor's Messenger",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Imperial",
+        "Droid"
+      ],
+      "text": "support\non attack: ready a resource.",
+      "set": "ASH",
+      "number": "189",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "189",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-189.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "453",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Emperor's Messenger.jpg"
+        },
+        {
+          "set": "ASHP",
+          "number": "16",
+          "variant": "Promo",
+          "setName": "Ashes of the Empire Organized Play",
+          "released": "2026-07-17",
+          "image": "art/ASHP-16.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-190",
+      "image": "Peridea Bandit",
+      "name": "Peridea Bandit",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "",
+      "set": "ASH",
+      "number": "190",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "190",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-190.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "454",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Peridea Bandit.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-191",
+      "image": "Shin Hati's Fiend Fighter - Compact and Agile",
+      "name": "Shin Hati's Fiend Fighter",
+      "subtitle": "Compact and Agile",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Vehicle",
+        "Fighter"
+      ],
+      "text": "when defeated: you may give 2 advantage tokens to a unit. if this unit wasn't defeated by combat damage, you may give 3 advantage tokens to that unit instead.",
+      "set": "ASH",
+      "number": "191",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "191",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-191.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "455",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Shin Hati's Fiend Fighter - Compact and Agile.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-192",
@@ -8300,6 +8816,46 @@
       "block": "B"
     },
     {
+      "id": "swu-ASH-193",
+      "image": "Emperor's Champion",
+      "name": "Emperor's Champion",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Imperial"
+      ],
+      "text": "shielded\nsaboteur",
+      "set": "ASH",
+      "number": "193",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "193",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-193.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "457",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Emperor's Champion.jpg"
+        }
+      ]
+    },
+    {
       "arts": [
         {
           "set": "ASH",
@@ -8340,6 +8896,266 @@
       "released": "2026-07-17",
       "block": "B",
       "premier": true
+    },
+    {
+      "id": "swu-ASH-195",
+      "image": "Helgait - Dooku Was a Visionary",
+      "name": "Helgait",
+      "subtitle": "Dooku Was a Visionary",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Separatist"
+      ],
+      "text": "when defeated: you may distribute a number of advantage tokens equal to this unit's power among friendly units.",
+      "set": "ASH",
+      "number": "195",
+      "arena": "Ground",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "195",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-195.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "459",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Helgait - Dooku Was a Visionary.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-196",
+      "image": "Gorian Shard's Corsair - Pirate Warship",
+      "name": "Gorian Shard's Corsair",
+      "subtitle": "Pirate Warship",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "damage dealt by friendly underworld cards is unpreventable.\nwhen played/on attack: you may deal 2 damage to a unit.",
+      "set": "ASH",
+      "number": "196",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "196",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-196.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "460",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Gorian Shard's Corsair - Pirate Warship.jpg"
+        },
+        {
+          "set": "ASH",
+          "number": "808",
+          "variant": "Prestige",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-808.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-197",
+      "image": "Executor - Final Destruction of the Alliance",
+      "name": "Executor",
+      "subtitle": "Final Destruction of the Alliance",
+      "type": "Unit",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 8,
+      "traits": [
+        "Imperial",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "this unit gets +1/+0 for each upgrade on other friendly units.\nwhen played: give an advantage token to each other friendly unit.",
+      "set": "ASH",
+      "number": "197",
+      "arena": "Space",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "197",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-197.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "461",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Executor - Final Destruction of the Alliance.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "237",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-237.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-198",
+      "image": "Nowhere to Hide",
+      "name": "Nowhere to Hide",
+      "type": "Upgrade",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Condition"
+      ],
+      "text": "attached unit gains sentinel.",
+      "set": "ASH",
+      "number": "198",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "198",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-198.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "462",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Nowhere to Hide.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-199",
+      "image": "There Is No Conflict",
+      "name": "There Is No Conflict",
+      "type": "Upgrade",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Innate"
+      ],
+      "text": "when played: return any number of other upgrades on attached unit to their owners' hands.",
+      "set": "ASH",
+      "number": "199",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "199",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-199.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "463",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "There Is No Conflict.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-ASH-200",
+      "image": "Rehabilitation",
+      "name": "Rehabilitation",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Learned"
+      ],
+      "text": "choose a non-leader unit. give that unit -3/-0 for this phase, then take control of it. at the start of the regroup phase, its owner takes control of it.",
+      "set": "ASH",
+      "number": "200",
+      "setName": "Ashes of the Empire",
+      "released": "2026-07-17",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "ASH",
+          "number": "200",
+          "variant": "Normal",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "art/ASH-200.webp"
+        },
+        {
+          "set": "ASH",
+          "number": "464",
+          "variant": "Hyperspace",
+          "setName": "Ashes of the Empire",
+          "released": "2026-07-17",
+          "image": "Rehabilitation.jpg"
+        }
+      ]
     },
     {
       "id": "swu-ASH-203",

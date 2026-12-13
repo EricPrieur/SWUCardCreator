@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-188",
+  "frameId": "event-aggression",
+  "name": "Galvanized Leap",
+  "trait": "Force",
+  "text": "Ready a unit that was damaged this phase.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "ASH",
+  "number": "188",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

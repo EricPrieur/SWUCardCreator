@@ -54,7 +54,7 @@ export type CardDef = {
   // A base's or leader's "You start the game with a [Spice Token]."
   startSpice?: number
   // An upgrade's "Attach to a friendly unit." or "Attach to a non-[{Vehicle}], non-leader unit."
-  attach?: { friendly?: boolean; enemy?: boolean; not?: string[]; only?: string[]; nonLeader?: boolean; maxPower?: number; unique?: boolean }
+  attach?: { friendly?: boolean; enemy?: boolean; not?: string[]; only?: string[]; nonLeader?: boolean; maxPower?: number; unique?: boolean; damaged?: boolean }
   // An upgrade's "Attached unit gains [Sentinel]."; a unit's, as it is attached as an upgrade
   attachedKeywords?: Keywords
   // A unit attached as an upgrade (a pilot frame's second box): its modifiers then
@@ -89,6 +89,8 @@ export type UnitState = Inst & {
   owner: PlayerId
   arena: Arena
   damage: number
+  // The phase it last took damage ("a unit that was damaged this phase": Galvanized Leap)
+  damagedPhase?: number
   exhausted: boolean
   // The leader's unit side, deployed
   leader?: boolean
@@ -287,6 +289,8 @@ export type GameState = {
   grantNext?: { player: PlayerId; keywords: Keywords }[]
   // Damage to each enemy unit in an arena at the start of the next regroup phase (Seismic Detonation)
   regroupBlasts?: { player: PlayerId; name: string; arena: 'ground' | 'space'; amount: number }[]
+  // "For this phase, each unit in that arena gains: "On Attack: Deal 2 damage to this unit."" (Treacherous Minefield)
+  minefields?: { units: string[]; phase: number; amount: number; name: string }[]
   // Every unit defeated this phase, tokens and leaders too: who controlled it, and its card; a
   // game saved before it had none
   fallen?: { player: PlayerId; def: string }[]

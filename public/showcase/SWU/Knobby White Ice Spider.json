@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-178",
+  "frameId": "unit-aggression",
+  "name": "Knobby White Ice Spider",
+  "trait": "Creature",
+  "text": "[Hidden]\n[When Played:] For each enemy unit, give an Advantage token to this unit.",
+  "unique": false,
+  "cost": 7,
+  "power": 5,
+  "hp": 7,
+  "setCode": "ASH",
+  "number": "178",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

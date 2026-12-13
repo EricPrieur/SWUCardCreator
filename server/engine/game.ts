@@ -518,10 +518,10 @@ function upgradeAttached(state: GameState, unit: UnitState, upgradeId: string) {
 }
 
 // Advantage tokens (ASH): "When attached unit's attack or defense ends: Defeat this upgrade."
-function endAdvantage(state: GameState, unitId: string) {
+function endAdvantage(state: GameState, unitId: string, only?: string[]) {
   const unit = findUnit(state, unitId)
   if (!unit) return
-  const tokens = unit.upgrades.filter((u) => def(state, u).token && def(state, u).name === 'Advantage')
+  const tokens = unit.upgrades.filter((u) => def(state, u).token && def(state, u).name === 'Advantage' && (!only || only.includes(u.id)))
   if (!tokens.length) return
   // "Advantage tokens on friendly units lose all abilities." (Eviscerator): they stay
   const p = controllerOf(state, unit)
@@ -546,6 +546,9 @@ function dealtDamage(state: GameState, p: PlayerId, hits: [string, number][]) {
 
 // Damage to a unit, unless a Shield token on it prevents it and is defeated instead, one Shield
 // for each time damage is dealt (3.7.6): the damage dealt
+// "Damage dealt by friendly [{Underworld}] cards is unpreventable." (Gorian Shard's Corsair)
+const unpreventableBy = (state: GameState, p: PlayerId, card: CardDef | undefined) =>
+  !!card && card.traits.includes('Underworld') && holders(state, p).some(({ abilities }) => abilities.underworldUnpreventable)
 function damageUnit(state: GameState, unit: UnitState, amount: number, combat = false, unpreventable = false) {
   if (amount <= 0) return 0
   // "If attached unit would take damage, it takes twice as much damage instead." (Deadly Vulnerability)
@@ -553,6 +556,8 @@ function damageUnit(state: GameState, unit: UnitState, amount: number, combat = 
   // Indirect damage (8.35.2): no Shield token or ability prevents it, the tokens left as they are
   if (unpreventable) {
     unit.damage += amount
+  unit.damagedPhase = state.phaseCount
+    unit.damagedPhase = state.phaseCount
     const p = controllerOf(state, unit)
     trigger(state, p, 'whenFriendlyDamaged', { other: unit.id, dealt: amount }, unit.id)
     trigger(state, p, 'whenFriendlyNonCombat', { other: unit.id })
@@ -1856,6 +1861,8 @@ function canAttach(state: GameState, p: PlayerId, card: CardDef, unit: UnitState
   if (card.attach?.enemy && controllerOf(state, unit) === p) return false
   if (controllerOf(state, unit) !== p && holders(state, controllerOf(state, unit)).some(({ abilities }) => abilities.blocksEnemyUpgrades)) return false
   if (card.attach?.nonLeader && isLeaderUnit(state, unit)) return false
+  // "Attach to a damaged unit." (Mark My Words)
+  if (card.attach?.damaged && unit.damage <= 0) return false
   // "Attach to a [{Unique}] unit." (Figure of Unity)
   if (card.attach?.unique && !def(state, unit).unique) return false
   const traits = traitsOf(state, unit)
@@ -2297,6 +2304,9 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   let self: Self = { id: attackerId, controller: p, def: def(state, attacker), attack: { attacker: attackerId, target } }
   queue(state, p, nameOf(state, attacker), 'On Attack', unitScript(state, attacker).onAttack, self)
   if (options.onAttack) queue(state, p, nameOf(state, attacker), 'On Attack', options.onAttack, self)
+  for (const mine of state.minefields ?? [])
+    if (mine.phase === state.phaseCount && mine.units.includes(attackerId))
+      queue(state, p, `${nameOf(state, attacker)} (${mine.name})`, 'On Attack', (g, s) => void (g.unit(s.id) && g.damage(s.id, mine.amount)), self)
   // An On Attack its upgrades give it (Maula Pistol): the unit's own, as it attacks
   for (const upgrade of attacker.upgrades)
     queue(state, p, nameOf(state, attacker), 'On Attack', upgradeScript(state, upgrade).attachedOnAttack, { ...self, attachedTo: attackerId })
@@ -2387,18 +2397,18 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
       let hit = power
       if (second) {
         log(state, `${nameOf(state, defender)} deals its combat damage first`, p)
-        taken = damageUnit(state, still, back, true)
+        taken = damageUnit(state, still, back, true, unpreventableBy(state, other(p), def(state, defender)))
         dealtDamage(state, other(p), [[still.id, taken]])
         checkDefeats(state)
         hit = findUnit(state, still.id) && !mute(still.id) ? byHp(still, true, powerOf(state, still, true)) : 0
       }
       const remaining = Math.max(0, hpOf(state, defender) - defender.damage)
-      const dealt = damageUnit(state, defender, hit, true)
+      const dealt = damageUnit(state, defender, hit, true, unpreventableBy(state, p, def(state, still)))
       // Dealing its combat damage first, a unit that defeats the defender takes none back
       if (keywords.firstStrike || defenderLast) {
         checkDefeats(state)
         if (findUnit(state, defender.id)) taken = damageUnit(state, still, defenderLast && !mute(defender.id) ? byHp(defender, false, powerOf(state, defender)) : back, true)
-      } else if (!second) taken = damageUnit(state, still, back, true)
+      } else if (!second) taken = damageUnit(state, still, back, true, unpreventableBy(state, other(p), def(state, defender)))
       if (!second) dealtDamage(state, other(p), [[still.id, taken]])
       // "When this unit deals combat damage to an enemy unit:", each that did
       if (dealt > 0)
@@ -2457,8 +2467,21 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
   }
   // "When Attack Ends:" and "When Defense Ends:", whether the unit survived or not (a card that
   // asks says "If this unit survived": self.survived)
+  // The Advantage tokens there as the attack ends: those its When Attack Ends abilities give stay
+  const advantages = [attackerId, defending?.id].flatMap((id) => (id ? findUnit(state, id)?.upgrades.filter((u) => def(state, u).token && def(state, u).name === 'Advantage').map((u) => u.id) ?? [] : []))
   if (state.phase !== 'over' && state.winner === null) {
     const attack = { attacker: attackerId, target }
+    // "Attached unit gains: "When Attack Ends: …"" (Bokken Saber)
+    for (const upgrade of findUnit(state, attackerId)?.upgrades ?? [])
+      queue(state, p, nameOf(state, attacker), 'when attack ends', upgradeScript(state, upgrade).attachedWhenAttackEnds, {
+        id: attackerId,
+        controller: p,
+        def: self.def,
+        attack,
+        attachedTo: attackerId,
+        survived: true,
+        baseDamage: toBase,
+      })
     queue(state, p, nameOf(state, attacker), 'when attack ends', unitScript(state, attacker).whenAttackEnds, {
       id: attackerId,
       controller: p,
@@ -2491,8 +2514,8 @@ function attack(state: GameState, p: PlayerId, attackerId: string, target: strin
     trigger(state, p, 'whenFriendlyAttackEnds', { other: attackerId, attack, baseDamage: toBase })
     resolveTriggers(state)
   }
-  endAdvantage(state, attackerId)
-  if (defending) endAdvantage(state, defending.id)
+  endAdvantage(state, attackerId, advantages)
+  if (defending) endAdvantage(state, defending.id, advantages)
   // What their defeat triggers (Zeb Orrelios), before the abilities waiting outside the attack
   resolveTriggers(state)
   // "For this attack": the attacker's, and the defender's (Scion Shuttle's -1/-1)
@@ -2807,7 +2830,7 @@ export class Game {
       if (!hitBase(this.state, owner, amount, true)) return 0
     } else {
       const unit = this.unit(target)
-      if (!unit || !damageUnit(this.state, unit, amount)) return 0
+      if (!unit || !damageUnit(this.state, unit, amount, false, !!from && unpreventableBy(this.state, from.controller, from.def))) return 0
     }
     if (from) dealtDamage(this.state, from.controller, [[target, amount]])
     this.log(`${from ? `${from.def.name} deals` : 'Dealt'} ${amount} damage to ${this.name(target)}`, from?.controller)

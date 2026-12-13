@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-191",
+  "frameId": "unit-cunning-villainy-space",
+  "name": "Shin Hati's Fiend Fighter",
+  "subtitle": "Compact and Agile",
+  "trait": "Vehicle, Fighter",
+  "text": "[When Defeated:] You may give 2 Advantage tokens to a unit. If this unit wasn't defeated by combat damage, you may give 3 Advantage tokens to that unit instead.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "191",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

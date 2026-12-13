@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-184",
+  "frameId": "event-aggression",
+  "name": "Follow Me",
+  "trait": "Tactic",
+  "text": "Attack with a unit. After completing the attack, give 3 Advantage tokens to a unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "ASH",
+  "number": "184",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

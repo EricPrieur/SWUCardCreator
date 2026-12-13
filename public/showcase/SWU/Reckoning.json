@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-187",
+  "frameId": "event-aggression",
+  "name": "Reckoning",
+  "trait": "Plan",
+  "text": "Deal damage to a unit equal to the total amount of damage on all units you control.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "ASH",
+  "number": "187",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

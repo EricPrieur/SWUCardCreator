@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-185",
+  "frameId": "event-aggression",
+  "name": "Intimidation",
+  "trait": "Innate",
+  "text": "If you control a unit with 4 or more power, draw 2 cards.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "185",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

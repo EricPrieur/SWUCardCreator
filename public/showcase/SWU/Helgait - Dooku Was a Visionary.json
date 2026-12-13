@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-195",
+  "frameId": "unit-cunning-villainy",
+  "name": "Helgait",
+  "subtitle": "Dooku Was a Visionary",
+  "trait": "Separatist",
+  "text": "[When Defeated:] You may distribute a number of Advantage tokens equal to this unit's power among friendly units.",
+  "unique": true,
+  "cost": 5,
+  "power": 6,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "195",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

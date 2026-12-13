@@ -11952,10 +11952,13 @@ export const swuScripts: (CardScript & { card: string })[] = [
     text: '[When Played:] You may defeat a friendly upgrade. If you do, ready this unit.',
     front: {
       whenPlayed: (g, self) => {
-        const mine = g.upgrades().filter((u) => u.controller === self.controller)
+        // Friendly: a token on a friendly unit, a card upgrade its player played (on an enemy unit too)
+        const mine = g.upgrades().filter((u) => (g.def(u).token ? u.controller : u.owner) === self.controller)
         if (!mine.length) return
-        // The AI: an Advantage token (gone at its unit's next attack anyway)
-        const spare = mine.find((u) => g.def(u).token && g.def(u).name === 'Advantage')
+        // The AI: an Advantage token (gone at its unit's next attack anyway), else a Weakness
+        // token (its -1/-1 gone too), else a Shield
+        const token = (name: string) => mine.find((u) => g.def(u).token && g.def(u).name === name)
+        const spare = token('Advantage') ?? token('Weakness') ?? token('Shield')
         const pick = g.chooseOne(self.controller, 'Pegasus Tri-Wing: you may defeat a friendly upgrade to ready this unit', mine.map((u) => u.id), { optional: true, ai: spare?.id ?? 'none', source: self.def.id })
         if (!pick) return
         g.defeatUpgrade(pick)
@@ -12009,6 +12012,220 @@ export const swuScripts: (CardScript & { card: string })[] = [
         if (!pick) return
         g.damage(pick, 3, self)
         if (!g.unit(pick) && g.unit(self.id)) g.giveToken(self.id, 'Advantage', 3)
+      },
+    },
+  },
+  // --- ASH batch 7 (2026-12-13): 177-200 ---
+  {
+    card: 'swu-ASH-177',
+    name: 'Onyx Cinder',
+    subtitle: 'Adventure Awaits',
+    text: '[Hidden]\nOther friendly units gain [Hidden].',
+    front: { gives: (g, self, unit) => (unit.id !== self.id && g.controller(unit) === self.controller ? { keywords: { hidden: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-178',
+    name: 'Knobby White Ice Spider',
+    text: '[Hidden]\n[When Played:] For each enemy unit, give an Advantage token to this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const n = enemy(g, self).length
+        if (n && g.unit(self.id)) g.giveToken(self.id, 'Advantage', n)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-180',
+    name: 'Bokken Saber',
+    text: 'Attach to a non-[{Vehicle}] unit.\nAttached unit gains: "[When Attack Ends:] Give an Advantage token to this unit."',
+    front: {
+      attachedWhenAttackEnds: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-182',
+    name: 'Unfettered Ambition',
+    text: '[When Played:] For each upgrade on attached unit not named Advantage, give an Advantage token to attached unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host) return
+        const n = host.upgrades.filter((u) => g.def(u).name !== 'Advantage').length
+        if (n) g.giveToken(host.id, 'Advantage', n)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-184',
+    name: 'Follow Me',
+    text: 'Attack with a unit. After completing the attack, give 3 Advantage tokens to a unit.',
+    front: {
+      play: (g, self) => {
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        const pick = g.chooseOne(self.controller, 'Follow Me: attack with a unit (then give 3 Advantage tokens to a unit)', units, { ai: 'help', source: self.def.id })
+        if (pick) g.attackWith(pick)
+        advantageTo(g, self, 3, 'Follow Me: give 3 Advantage tokens to a unit', all(g))
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-185',
+    name: 'Intimidation',
+    text: 'If you control a unit with 4 or more power, draw 2 cards.',
+    front: {
+      play: (g, self) => {
+        if (friendly(g, self, (u) => g.power(u) >= 4).length) g.draw(self.controller, 2)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-186',
+    name: 'Treacherous Minefield',
+    text: 'Choose an arena. For this phase, each unit in that arena gains: "[On Attack:] Deal 2 damage to this unit."',
+    front: {
+      play: (g, self) => {
+        // The AI: the arena where the opponent has more power ready to attack
+        const ready = (q: PlayerId, arena: string) => g.units((u) => g.controller(u) === q && u.arena === arena && !u.exhausted).reduce((n, u) => n + g.power(u), 0)
+        const foe = g.other(self.controller)
+        const gap = (arena: string) => ready(foe, arena) - ready(self.controller, arena)
+        const ai = gap('space') > gap('ground') ? 1 : 0
+        const arena = (['ground', 'space'] as const)[g.option(self.controller, 'Treacherous Minefield: choose an arena', ['Ground', 'Space'], { ai, firm: true, source: self.def.id })]
+        const units = g.units((u) => u.arena === arena).map((u) => u.id)
+        g.state.minefields = [...(g.state.minefields ?? []).filter((m) => m.phase === g.state.phaseCount), { units, phase: g.state.phaseCount, amount: 2, name: 'Treacherous Minefield' }]
+        g.log(`Treacherous Minefield: each ${arena} unit takes 2 damage as it attacks this phase`)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-187',
+    name: 'Reckoning',
+    text: 'Deal damage to a unit equal to the total amount of damage on all units you control.',
+    front: {
+      play: (g, self) => {
+        const n = friendly(g, self).reduce((sum, id) => sum + g.unit(id)!.damage, 0)
+        const foes = enemy(g, self)
+        const pick = g.chooseOne(self.controller, `Reckoning: deal ${n} damage to a unit`, all(g), { ai: bestHit(g, self, foes, n) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (pick && n > 0) g.damage(pick, n, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-188',
+    name: 'Galvanized Leap',
+    text: 'Ready a unit that was damaged this phase.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => u.damagedPhase === g.state.phaseCount)
+        if (!ids.length) return
+        const mine = friendly(g, self, (u) => u.damagedPhase === g.state.phaseCount && u.exhausted)
+        const pick = g.chooseOne(self.controller, 'Galvanized Leap: ready a unit that was damaged this phase', ids, { ai: mostThreat(g, mine) ?? 'help', firm: true, source: self.def.id })
+        if (pick) g.ready(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-189',
+    name: "Emperor's Messenger",
+    text: '[Support]\n[On Attack:] Ready a resource.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { onAttack: (g2, s2) => g2.readyResource(s2.controller) }),
+      onAttack: (g, self) => g.readyResource(self.controller),
+    },
+  },
+  {
+    card: 'swu-ASH-191',
+    name: "Shin Hati's Fiend Fighter",
+    subtitle: 'Compact and Agile',
+    text: "[When Defeated:] You may give 2 Advantage tokens to a unit. If this unit wasn't defeated by combat damage, you may give 3 Advantage tokens to that unit instead.",
+    front: {
+      whenDefeated: (g, self) => {
+        const n = self.byCombat ? 2 : 3
+        advantageTo(g, self, n, `Shin Hati's Fiend Fighter: you may give ${n} Advantage tokens to a unit`, all(g), true)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-195',
+    name: 'Helgait',
+    subtitle: 'Dooku Was a Visionary',
+    text: "[When Defeated:] You may distribute a number of Advantage tokens equal to this unit's power among friendly units.",
+    front: {
+      whenDefeated: (g, self) => {
+        const n = self.def.power
+        const ids = friendly(g, self, (u) => u.id !== self.id)
+        if (!ids.length || n <= 0) return
+        // One at a time: the AI spreads them on its ready units hitting hardest
+        for (let i = 0; i < n; i++) {
+          const open = friendly(g, self, (u) => u.id !== self.id)
+          const ready = open.filter((id) => !g.unit(id)!.exhausted)
+          const best = [...(ready.length ? ready : open)].sort((a, b) => g.tokens(a, 'Advantage') - g.tokens(b, 'Advantage') || threat(g, b) - threat(g, a))[0]
+          const pick = g.chooseOne(self.controller, `Helgait: you may give an Advantage token to a friendly unit (${n - i} left)`, open, { optional: true, ai: best ?? 'none', source: self.def.id })
+          if (!pick) break
+          g.giveToken(pick, 'Advantage')
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-196',
+    name: "Gorian Shard's Corsair",
+    subtitle: 'Pirate Warship',
+    text: 'Damage dealt by friendly [{Underworld}] cards is unpreventable.\n[When Played/On Attack:] You may deal 2 damage to a unit.',
+    front: {
+      underworldUnpreventable: true,
+      whenPlayed: corsair,
+      onAttack: corsair,
+    },
+  },
+  {
+    card: 'swu-ASH-197',
+    name: 'Executor',
+    subtitle: 'Final Destruction of the Alliance',
+    text: 'This unit gets [+1/+0] for each upgrade on other friendly units.\n[When Played:] Give an Advantage token to each other friendly unit.',
+    front: {
+      gives: (g, self, unit) => {
+        if (unit.id !== self.id) return undefined
+        const n = friendly(g, self, (u) => u.id !== self.id).reduce((sum, id) => sum + g.unit(id)!.upgrades.length, 0)
+        return n ? { power: n } : undefined
+      },
+      whenPlayed: (g, self) => {
+        for (const id of friendly(g, self, (u) => u.id !== self.id)) g.giveToken(id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-199',
+    name: 'There Is No Conflict',
+    text: "[When Played:] Return any number of other upgrades on attached unit to their owners' hands.",
+    front: {
+      whenPlayed: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host) return
+        const ups = host.upgrades.filter((u) => u.id !== self.id)
+        if (!ups.length) return
+        // The AI: the opponent's upgrades on its unit, or the upgrades on an enemy unit
+        const mine = g.controller(host) === self.controller
+        const ai = ups.filter((u) => (mine ? (g.def(u).token ? false : u.owner !== self.controller) : true)).map((u) => u.id)
+        const picks = g.choose(self.controller, "There Is No Conflict: return any number of other upgrades on attached unit to their owners' hands", ups.map((u) => u.id), { min: 0, max: ups.length, ai: `ids:${ai.join(',')}`, source: self.def.id })
+        for (const id of picks) if (g.unit(host.id)?.upgrades.some((u) => u.id === id)) g.upgradeToHand(id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-200',
+    name: 'Rehabilitation',
+    text: 'Choose a non-leader unit. Give that unit [-3/-0] for this phase, then take control of it. At the start of the regroup phase, its owner takes control of it.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => !u.leader)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => !u.leader)
+        const pick = g.chooseOne(self.controller, 'Rehabilitation: choose a non-leader unit (-3/-0 this phase, then you take control of it until the regroup phase)', ids, { ai: mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+        if (!pick) return
+        g.buff(pick, -3, 0, 'phase')
+        g.takeControl(pick, self.controller, true)
       },
     },
   },
@@ -13893,4 +14110,11 @@ function advantageTo(g: Game, self: Self, count: number, text: string, ids: stri
   const best = mostThreat(g, mine.filter((id) => !g.unit(id)!.exhausted)) ?? mostThreat(g, mine)
   const pick = g.chooseOne(self.controller, text, ids, { ...(optional ? { optional: true } : { firm: true }), ai: best ?? (optional ? 'none' : ids[0]), source: self.def.id })
   if (pick) g.giveToken(pick, 'Advantage', count)
+}
+
+// Gorian Shard's Corsair: may deal 2 damage to a unit
+function corsair(g: Game, self: Self) {
+  const foes = enemy(g, self)
+  const pick = g.chooseOne(self.controller, "Gorian Shard's Corsair: you may deal 2 damage to a unit", all(g), { optional: true, ai: bestHit(g, self, foes, 2) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+  if (pick) g.damage(pick, 2, self)
 }
