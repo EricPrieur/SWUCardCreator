@@ -50,6 +50,41 @@ KINDS = {
     # master; the Spice token is the same frame, its label wiped by its own master
     "token-credit": dict(size=(501, 700), window=(50, 44, 452, 446), cut=662),
 }
+# The cost / power / HP icons' centres, per type (frames.ts). The regular printing's icons are a
+# little bigger than the Hyperspace master's (3 to 4 px wider): what of them the master's clean
+# icon doesn't cover showed as a second outline beside it (the user, 2026-12-14: "2 stacked hp
+# markers" on a Vigilance / Command ground unit)
+ICONS = {
+    "unit": [(72, 73), (73, 638), (636, 638)],
+    "leader": [(72, 73), (73, 638), (636, 638)],
+    "event": [(72, 73)],
+    "upgrade": [(72, 73), (74, 890), (637, 888)],
+    "fortification": [(72, 73)],
+}
+ICON_REACH = 62  # half the box looked at around an icon's centre
+ICON_RING = 10  # how far past the master's icon the scans' own icon may reach
+
+
+def clear_icons(frame, master, centres):
+    """Wipe the scans' own icons from around the master's: a ring just past each master icon
+    takes the nearest pixels beyond it (the black border, an aspect stripe, a panel's edge), so
+    only the master's clean icon shows once it goes on top."""
+    h, w = frame.shape[:2]
+    for cx, cy in centres:
+        x0, y0 = max(cx - ICON_REACH, 0), max(cy - ICON_REACH, 0)
+        x1, y1 = min(cx + ICON_REACH, w), min(cy + ICON_REACH, h)
+        labels, _ = ndimage.label(master[y0:y1, x0:x1, 3] > 128)
+        at = labels[cy - y0, cx - x0]
+        if not at:
+            continue
+        icon = labels == at
+        reach = ndimage.binary_dilation(icon, iterations=ICON_RING)
+        ring = reach & ~icon
+        box = frame[y0:y1, x0:x1]
+        _, (iy, ix) = ndimage.distance_transform_edt(reach, return_indices=True)
+        box[ring] = box[iy[ring], ix[ring]]
+
+
 # Lining scans up: the black outer border, the same on every type
 def probes(size):
     w, h = size
@@ -164,6 +199,9 @@ def extract(kind, key):
     touching = np.unique(labels[max(y0 - 3, 0):y1 + 3, max(x0 - 3, 0):x1 + 3])
     alpha[np.isin(labels, touching[touching > 0])] = 0
     frame[..., 3] = np.minimum(np.maximum(frame[..., 3], 0), alpha)
+    # (a token's and a pilot's icons sit elsewhere: their own masters, left as they are)
+    if hyper.exists() and ICONS.get(kind) and size == SIZE and not key.startswith("token") and "pilot" not in words:
+        clear_icons(frame, load(hyper, size), ICONS[kind])
     # The Hyperspace master on top: its name, trait and text panels, icons and bars are the
     # Standard frame's too, clean; only the border around the art comes from the scans
     if hyper.exists():
