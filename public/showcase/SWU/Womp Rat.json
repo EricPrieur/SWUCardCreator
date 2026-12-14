@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-213",
+  "frameId": "unit-cunning",
+  "name": "Womp Rat",
+  "trait": "Creature",
+  "text": "[Hidden]",
+  "unique": false,
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "213",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

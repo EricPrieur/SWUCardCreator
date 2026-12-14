@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-212",
+  "frameId": "unit-cunning",
+  "name": "Peli Motto",
+  "subtitle": "You Bring the Cash?",
+  "trait": "Fringe",
+  "text": "[Shielded]\nIgnore the aspect penalties of the first non‑unit card you play each phase.",
+  "unique": true,
+  "cost": 1,
+  "power": 1,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "212",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

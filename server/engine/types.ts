@@ -103,6 +103,8 @@ export type UnitState = Inst & {
 }
 
 export type PlayerState = {
+  // The phase this player last played a non-unit card (Peli Motto)
+  nonUnitPhase?: number
   name: string
   leader: { def: string; deployed: boolean; exhausted: boolean; epicUsed: boolean }
   // Fortifications attached to it (none in a game saved before them)

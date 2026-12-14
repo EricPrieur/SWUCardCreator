@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-210",
+  "frameId": "upgrade-cunning-heroism",
+  "name": "DDC Defender",
+  "trait": "Item, Weapon",
+  "text": "Attach to a non-[{Vehicle}] unit.\nAttached unit gains: \"[On Defense:] You may deal 1 damage to a unit in this unit's arena and exhaust it.\"",
+  "unique": false,
+  "cost": 1,
+  "setCode": "ASH",
+  "number": "210",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

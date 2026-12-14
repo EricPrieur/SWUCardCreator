@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-217",
+  "frameId": "unit-cunning",
+  "name": "Mayor's Majordomo",
+  "subtitle": "No Problem Groveling",
+  "trait": "Official, Twi'lek",
+  "text": "[Action [Arrow, discard a card from your hand]:] Exhaust a unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "217",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

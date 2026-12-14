@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-215",
+  "frameId": "unit-cunning-space",
+  "name": "Flanking TIE Interceptor",
+  "trait": "Imperial, Vehicle, Fighter",
+  "text": "[Support]",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "215",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

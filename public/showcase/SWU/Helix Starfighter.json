@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-221",
+  "frameId": "unit-cunning-space",
+  "name": "Helix Starfighter",
+  "trait": "Underworld, Vehicle, Fighter",
+  "text": "[When Played:] If an opponent controls a space unit, give a Shield token to this unit. Otherwise, give 2 Advantage tokens to this unit.",
+  "unique": false,
+  "cost": 4,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "221",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

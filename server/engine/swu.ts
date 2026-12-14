@@ -11955,10 +11955,10 @@ export const swuScripts: (CardScript & { card: string })[] = [
         // Friendly: a token on a friendly unit, a card upgrade its player played (on an enemy unit too)
         const mine = g.upgrades().filter((u) => (g.def(u).token ? u.controller : u.owner) === self.controller)
         if (!mine.length) return
-        // The AI: an Advantage token (gone at its unit's next attack anyway), else a Weakness
-        // token (its -1/-1 gone too), else a Shield
+        // The AI: a Weakness token first (its -1/-1 gone: the user, 2026-12-13), else an Advantage
+        // token (gone at its unit's next attack anyway), else a Shield
         const token = (name: string) => mine.find((u) => g.def(u).token && g.def(u).name === name)
-        const spare = token('Advantage') ?? token('Weakness') ?? token('Shield')
+        const spare = token('Weakness') ?? token('Advantage') ?? token('Shield')
         const pick = g.chooseOne(self.controller, 'Pegasus Tri-Wing: you may defeat a friendly upgrade to ready this unit', mine.map((u) => u.id), { optional: true, ai: spare?.id ?? 'none', source: self.def.id })
         if (!pick) return
         g.defeatUpgrade(pick)
@@ -12226,6 +12226,239 @@ export const swuScripts: (CardScript & { card: string })[] = [
         if (!pick) return
         g.buff(pick, -3, 0, 'phase')
         g.takeControl(pick, self.controller, true)
+      },
+    },
+  },
+  // --- ASH batch 8 (2026-12-13): 201-229 ---
+  {
+    card: 'swu-ASH-202',
+    name: 'Carson Teva',
+    subtitle: "There's Something Going On",
+    text: '[Support]\nWhile attacking, this unit deals combat damage before the defender.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { keywords: { firstStrike: true } }),
+      gives: (g, self, unit) => (unit.id === self.id && g.state.attack?.attacker === unit.id ? { keywords: { firstStrike: true } } : undefined),
+    },
+  },
+  {
+    card: 'swu-ASH-204',
+    name: 'Blade Three',
+    subtitle: 'Bane of the Devastator',
+    text: '[When your base is dealt damage:] Give an Advantage token to this unit.',
+    front: {
+      whenYourBaseDamaged: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-205',
+    name: 'Inspiring Veteran',
+    text: '[When Played:] Give an Advantage token to each of up to 3 exhausted units.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.exhausted)
+        if (!ids.length) return
+        // The AI: its own exhausted units (they defend better)
+        const mine = friendly(g, self, (u) => u.exhausted).sort((a, b) => threat(g, b) - threat(g, a)).slice(0, 3)
+        const picks = g.choose(self.controller, 'Inspiring Veteran: give an Advantage token to each of up to 3 exhausted units', ids, { min: 0, max: 3, ai: `ids:${mine.join(',')}`, source: self.def.id })
+        for (const id of picks) if (g.unit(id)) g.giveToken(id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-210',
+    name: 'DDC Defender',
+    text: 'Attach to a non-[{Vehicle}] unit.\nAttached unit gains: "[On Defense:] You may deal 1 damage to a unit in this unit\'s arena and exhaust it."',
+    front: {
+      attachedWhenDefending: (g, self) => {
+        const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+        if (!host) return
+        const ids = all(g, (u) => u.arena === host.arena)
+        const foes = enemy(g, self, (u) => u.arena === host.arena && !u.exhausted)
+        const pick = g.chooseOne(self.controller, 'DDC Defender: you may deal 1 damage to a unit in its arena and exhaust it', ids, { optional: true, ai: mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (!pick) return
+        g.damage(pick, 1, self)
+        if (g.unit(pick)) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-211',
+    name: 'Fateful Goodbye',
+    text: 'If a friendly unit left play this phase, distribute 3 Advantage tokens among friendly units. If a friendly leader unit left play this phase, distribute 5 Advantage tokens instead.',
+    // Left play: defeated (a unit returned to hand isn't counted)
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const n = g.fellThisPhase(p, (d) => d.type === 'leader') ? 5 : g.fellThisPhase(p, (d) => d.type === 'unit' || d.type === 'leader' || !!d.token) ? 3 : 0
+        for (let i = 0; i < n; i++) {
+          const open = friendly(g, self)
+          if (!open.length) break
+          const ready = open.filter((id) => !g.unit(id)!.exhausted)
+          const best = [...(ready.length ? ready : open)].sort((a, b) => g.tokens(a, 'Advantage') - g.tokens(b, 'Advantage') || threat(g, b) - threat(g, a))[0]
+          const pick = g.chooseOne(p, `Fateful Goodbye: give an Advantage token to a friendly unit (${n - i} left)`, open, { ai: best, firm: true, source: self.def.id })
+          if (!pick) break
+          g.giveToken(pick, 'Advantage')
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-212',
+    name: 'Peli Motto',
+    subtitle: 'You Bring the Cash?',
+    text: '[Shielded]\nIgnore the aspect penalties of the first non‑unit card you play each phase.',
+    // aspectPenalty reads her
+    front: {},
+  },
+  {
+    card: 'swu-ASH-214',
+    name: 'Amnesty Officer',
+    text: '[When Played:] You may exhaust a unit with one or more [keywords].',
+    front: {
+      whenPlayed: (g, self) => {
+        const has = (u: UnitState) => Object.values(g.keywords(u)).some((v) => v !== undefined && v !== false && v !== 0)
+        const ids = all(g, has)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Amnesty Officer: you may exhaust a unit with one or more keywords', ids, { optional: true, ai: mostThreat(g, enemy(g, self, (u) => has(u) && !u.exhausted)) ?? 'none', source: self.def.id })
+        if (pick) g.exhaust(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-215',
+    name: 'Flanking TIE Interceptor',
+    text: '[Support]',
+    front: { whenPlayed: (g, self) => support(g, self) },
+  },
+  {
+    card: 'swu-ASH-216',
+    name: 'Mandalorian Scout',
+    text: '[When Defeated:] Exhaust a ready friendly resource.',
+    front: {
+      whenDefeated: (g, self) => {
+        const r = g.player(self.controller).resources.find((x) => !x.exhausted)
+        if (!r) return
+        r.exhausted = true
+        g.log(`Mandalorian Scout exhausts a resource of ${g.player(self.controller).name}`)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-217',
+    name: "Mayor's Majordomo",
+    subtitle: 'No Problem Groveling',
+    text: '[Action [Arrow, discard a card from your hand]:] Exhaust a unit.',
+    front: {
+      actions: [
+        {
+          label: 'discard a card from your hand to exhaust a unit',
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).hand.length > 0 && g.units((u) => !u.exhausted && u.id !== self.id).length > 0,
+          run: (g, self) => {
+            g.discardChosen(self.controller, 1, "Mayor's Majordomo: discard a card from your hand", self.def.id)
+            const ids = all(g, (u) => !u.exhausted)
+            const pick = g.chooseOne(self.controller, "Mayor's Majordomo: exhaust a unit", ids, { ai: mostThreat(g, enemy(g, self, (u) => !u.exhausted)) ?? ids[0], firm: true, source: self.def.id })
+            if (pick) g.exhaust(pick)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-ASH-218',
+    name: 'Ferry Droid',
+    text: '[When Played:] Give 4 Advantage tokens to this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Advantage', 4)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-220',
+    name: 'Remnant Lookouts',
+    text: "[When Played:] Look at an opponent's hand. You may discard a card from it. If you do, they draw a card.",
+    front: {
+      whenPlayed: (g, self) => {
+        const foe = g.other(self.controller)
+        const hand = g.player(foe).hand
+        if (!hand.length) return
+        g.log(`${g.player(self.controller).name} looks at ${g.player(foe).name}'s hand: ${hand.map((c) => g.def(c).name).join(', ')}`, self.controller)
+        // The AI: their dearest card
+        const best = [...hand].sort((a, b) => g.def(b).cost - g.def(a).cost)[0]
+        const pick = g.chooseOne(self.controller, "Remnant Lookouts: you may discard a card from the opponent's hand (they draw a card)", hand.map((c) => c.id), { optional: true, ai: g.def(best).cost >= 4 ? best.id : 'none', source: self.def.id })
+        if (!pick) return
+        g.discard(foe, pick)
+        g.draw(foe, 1)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-221',
+    name: 'Helix Starfighter',
+    text: '[When Played:] If an opponent controls a space unit, give a Shield token to this unit. Otherwise, give 2 Advantage tokens to this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (!g.unit(self.id)) return
+        if (enemy(g, self, (u) => u.arena === 'space').length) g.giveToken(self.id, 'Shield')
+        else g.giveToken(self.id, 'Advantage', 2)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-223',
+    name: 'Halo',
+    subtitle: 'Not According to Plan',
+    text: '[Support]\n[When Attack Ends:] If the defending unit was defeated, give a Shield token to this unit.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { whenAttackEnds: haloShield }),
+      whenAttackEnds: haloShield,
+    },
+  },
+  {
+    card: 'swu-ASH-226',
+    name: "Qi'ra",
+    subtitle: 'Master of Teräs Käsi',
+    text: 'This unit gets [-1/-0] for each card in your hand.\n[When Played:] You may discard a card from your hand. If you do, deal 3 damage to a unit.',
+    front: {
+      gives: (g, self, unit) => (unit.id === self.id && g.player(self.controller).hand.length ? { power: -g.player(self.controller).hand.length } : undefined),
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const hand = g.player(p).hand
+        if (!hand.length) return
+        const foes = enemy(g, self)
+        const aim = bestHit(g, self, foes, 3) ?? mostThreat(g, foes)
+        const pick = g.chooseOne(p, "Qi'ra: you may discard a card from your hand to deal 3 damage to a unit", hand.map((c) => c.id), { optional: true, ai: aim ? 'discard' : 'none', source: self.def.id })
+        if (!pick) return
+        g.discard(p, pick)
+        const target = g.chooseOne(p, "Qi'ra: deal 3 damage to a unit", all(g), { ai: aim ?? 'harm', firm: true, source: self.def.id })
+        if (target) g.damage(target, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-227',
+    name: 'Heightened Awareness',
+    text: 'Attached unit gains: "[When the regroup phase starts:] Give an Advantage token to this unit."',
+    front: {
+      regroupStart: (g, self) => {
+        if (self.attachedTo && g.unit(self.attachedTo)) g.giveToken(self.attachedTo, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-229',
+    name: 'Camtono',
+    text: 'Attached unit gains: "[When Attack Ends:] Look at the top card of your deck. If it costs 2 or less, you may play it for free."',
+    front: {
+      attachedWhenAttackEnds: (g, self) => {
+        const p = self.controller
+        const top = g.top(p, 1)[0]
+        if (!top) return
+        g.log(`Camtono: ${g.player(p).name} looks at the top card of their deck`, p)
+        if (g.def(top).cost <= 2) g.mayPlay(p, top.id, `Camtono: play ${g.def(top).name} for free?`, { free: true, source: self.def.id })
       },
     },
   },
@@ -14117,4 +14350,10 @@ function corsair(g: Game, self: Self) {
   const foes = enemy(g, self)
   const pick = g.chooseOne(self.controller, "Gorian Shard's Corsair: you may deal 2 damage to a unit", all(g), { optional: true, ai: bestHit(g, self, foes, 2) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
   if (pick) g.damage(pick, 2, self)
+}
+
+// Halo's When Attack Ends: its own, or the one a unit it supports gains: a Shield if the
+// defending unit was defeated
+function haloShield(g: Game, self: Self) {
+  if (self.other && !g.unit(self.other) && g.unit(self.id)) g.giveToken(self.id, 'Shield')
 }

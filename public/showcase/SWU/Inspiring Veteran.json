@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-205",
+  "frameId": "unit-cunning-heroism",
+  "name": "Inspiring Veteran",
+  "trait": "Resistance, Trooper",
+  "text": "[When Played:] Give an Advantage token to each of up to 3 exhausted units.",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "205",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

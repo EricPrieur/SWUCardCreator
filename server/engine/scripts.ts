@@ -298,6 +298,8 @@ export type Abilities = {
   whenOpponentDraws?: Ability
   // "When you draw 1 or more cards:" (Axe Woves), self.dealt how many
   whenYouDraw?: Ability
+  // "When your base is dealt damage:" (Blade Three)
+  whenYourBaseDamaged?: Ability
   // "When a friendly upgrade is defeated:" (Zeb Orrelios), each one, tokens too
   whenFriendlyUpgradeDefeated?: Ability
   // While in play: bases can't be healed (General Grievous, Scourge of Dathomir)

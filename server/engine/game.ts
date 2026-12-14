@@ -94,6 +94,8 @@ export function hitBase(state: GameState, p: PlayerId, amount: number, preventab
     }
   }
   base.damage += amount
+  // "When your base is dealt damage:" (Blade Three)
+  trigger(state, p, 'whenYourBaseDamaged', { dealt: amount })
   if (base.hitPhase !== state.phaseCount) base.hits = 0
   base.hitPhase = state.phaseCount
   base.hits = (base.hits ?? 0) + 1
@@ -220,6 +222,8 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef, only
   // "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play." (Mon Mothma, Forming a Coalition)
   // A leader's only: its side in play (cheap: this runs for each price the AI weighs)
   if (abilitiesOf(def(state, player.leader), player.leader.deployed ? 'back' : 'front').leaderWaives?.(card)) return 0
+  // "Ignore the aspect penalties of the first non-unit card you play each phase." (Peli Motto)
+  if (card.type !== 'unit' && player.nonUnitPhase !== state.phaseCount && player.units.some((u) => !u.leader && def(state, u).id === 'swu-ASH-212')) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
   const count = (list: Aspect[], aspect: Aspect) => list.filter((a) => a === aspect).length
   const missing = [...new Set(card.aspects)].filter((aspect) => !only || only.includes(aspect)).reduce(
@@ -835,6 +839,7 @@ type Hook =
   | 'whenEnemyEnters'
   | 'whenOpponentDraws'
   | 'whenYouDraw'
+  | 'whenYourBaseDamaged'
   | 'whenFriendlyUpgradeDefeated'
   | 'whenFriendlyDamagesBase'
   | 'whenYouResource'
@@ -870,6 +875,7 @@ const hookNames: Record<Hook, string> = {
   whenEnemyEnters: 'when an enemy unit enters play',
   whenOpponentDraws: 'when an opponent draws',
   whenYouDraw: 'when you draw',
+  whenYourBaseDamaged: 'when your base is dealt damage',
   whenFriendlyUpgradeDefeated: 'when a friendly upgrade is defeated',
   whenFriendlyDamagesBase: 'when a friendly unit deals damage to an enemy base',
   whenYouResource: 'when you resource a card',
@@ -2018,6 +2024,7 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
     noted.units ??= [0, 0]
     noted.units[p]++
   }
+  if (d.type !== 'unit') state.players[p].nonUnitPhase = state.phaseCount
   trigger(state, p, 'whenYouPlay', { other: card.id, otherDef: d, smuggled: from === 'smuggle', plot: from === 'plot' }, card.id)
   trigger(state, other(p), 'whenOpponentPlays', { other: card.id, otherDef: d })
   checkDefeats(state)

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-229",
+  "frameId": "upgrade-cunning",
+  "name": "Camtono",
+  "trait": "Item",
+  "text": "Attached unit gains: \"[When Attack Ends:] Look at the top card of your deck. If it costs 2 or less, you may play it for free.\"",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "229",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

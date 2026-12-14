@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-202",
+  "frameId": "unit-cunning-heroism",
+  "name": "Carson Teva",
+  "subtitle": "There's Something Going On",
+  "trait": "New Republic",
+  "text": "[Support]\nWhile attacking, this unit deals combat damage before the defender.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "202",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

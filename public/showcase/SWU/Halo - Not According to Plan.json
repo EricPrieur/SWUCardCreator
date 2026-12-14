@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-223",
+  "frameId": "unit-cunning-space",
+  "name": "Halo",
+  "subtitle": "Not According to Plan",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[Support]\n[When Attack Ends:] If the defending unit was defeated, give a Shield token to this unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "223",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

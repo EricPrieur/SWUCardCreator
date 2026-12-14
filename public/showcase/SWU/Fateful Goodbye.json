@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-211",
+  "frameId": "event-cunning-heroism",
+  "name": "Fateful Goodbye",
+  "trait": "Innate",
+  "text": "If a friendly unit left play this phase, distribute 3 Advantage tokens among friendly units. If a friendly leader unit left play this phase, distribute 5 Advantage tokens instead.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "211",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}

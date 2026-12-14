@@ -492,6 +492,10 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-212', { cost: 1, power: 1, hp: 1, unique: true, traits: ['Fringe'], aspects: [] }),
+  swu('swu-ASH-204', { cost: 3, power: 2, hp: 4, arena: 'space', unique: true, traits: ['Rebel', 'Vehicle', 'Fighter'], aspects: [] }),
+  swu('swu-ASH-202', { cost: 2, power: 1, hp: 4, unique: true, traits: ['New Republic'], aspects: [] }),
+  card('aggroEvent', { type: 'event', cost: 2, power: 0, hp: 0, arena: undefined, aspects: ['Aggression'] }),
   swu('swu-ASH-180', { type: 'upgrade', cost: 1, power: 1, hp: 1, arena: undefined, unique: false, traits: ['Item', 'Weapon'], aspects: [] }),
   swu('swu-ASH-196', { cost: 6, power: 6, hp: 5, arena: 'space', unique: true, traits: ['Underworld', 'Vehicle', 'Capital Ship'], aspects: [] }),
   swu('swu-ASH-186', { type: 'event', cost: 2, power: 0, hp: 0, arena: undefined, unique: false, traits: ['Plan'], aspects: [] }),
@@ -4787,4 +4791,26 @@ test('Treacherous Minefield: units in that arena take 2 damage as they attack th
   while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
   s = resolve(act(s, 1, { type: 'attack', attacker: 'u10', target: 'base' }))
   assert.equal(unit(s, 'u10')!.damage, 2)
+})
+
+// --- ASH batch 8 (2026-12-13) ---
+test('Peli Motto: the first non-unit card each phase ignores its aspect penalty, not the second', () => {
+  const s = table({ units0: ['swu-ASH-212'], hand0: ['aggroEvent', 'aggroEvent'] })
+  const g = new Game(s, 0)
+  assert.equal(g.penalty(0, 'h0'), 0)
+  s.players[0].nonUnitPhase = s.phaseCount
+  assert.equal(g.penalty(0, 'h0'), 2)
+})
+test('Blade Three: an Advantage token as your base is dealt damage', () => {
+  let s = table({ units0: ['swu-ASH-204'], units1: ['big'] })
+  s.active = 1
+  s = resolve(act(s, 1, { type: 'attack', attacker: 'u10', target: 'base' }))
+  assert.equal(tokensOn(s, 'u00', 'Advantage'), 1)
+})
+test('Carson Teva: attacking, he deals his combat damage first', () => {
+  let s = table({ units0: ['swu-ASH-202'], units1: ['cheap'] })
+  unit(s, 'u10')!.damage = 1
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
+  assert.ok(!unit(s, 'u10'))
+  assert.equal(unit(s, 'u00')!.damage, 0)
 })

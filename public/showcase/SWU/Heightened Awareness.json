@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-227",
+  "frameId": "upgrade-cunning",
+  "name": "Heightened Awareness",
+  "trait": "Force",
+  "text": "Attached unit gains: \"[When the regroup phase starts:] Give an Advantage token to this unit.\"",
+  "unique": false,
+  "cost": 1,
+  "power": 0,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "227",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-13"
+}
