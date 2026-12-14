@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-230",
+  "frameId": "upgrade-cunning",
+  "name": "Improvised Identity",
+  "trait": "Gambit",
+  "text": "Attach to a ground unit.\nAttached unit gains: \"[Action:] Search the top 3 cards of your deck for a ground unit and discard it. Then, you may attack with this unit. For this attack, this unit gains the discarded unit's abilities. Use this ability only once each round.\"",
+  "unique": false,
+  "cost": 2,
+  "power": 0,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "230",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-245",
+  "frameId": "unit-villainy-space",
+  "name": "Eye of Sion",
+  "subtitle": "Delivered from Exile",
+  "trait": "Imperial, Vehicle, Transport",
+  "text": "[Action [Arrow]:] Search the top 8 cards of your deck for a unit that costs the same as or less than this unit's power. Play it for free. It enters play ready.",
+  "unique": true,
+  "cost": 7,
+  "power": 5,
+  "hp": 8,
+  "setCode": "ASH",
+  "number": "245",
+  "rarity": "L",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

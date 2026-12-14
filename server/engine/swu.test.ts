@@ -492,6 +492,10 @@ const defs: CardDef[] = [
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
   // HMW batch (2026-12-09)
+  swu('swu-ASH-248', { cost: 1, power: 1, hp: 4, unique: true, traits: ['Fringe'], aspects: [] }),
+  swu('swu-ASH-237', { cost: 1, power: 1, hp: 1, unique: false, traits: ['Imperial', 'Droid'], aspects: [] }),
+  swu('swu-ASH-230', { type: 'upgrade', cost: 2, power: 0, hp: 3, arena: undefined, unique: false, traits: ['Gambit'], aspects: [] }),
+  card('imperial3', { cost: 3, power: 3, hp: 3, traits: ['Imperial'] }),
   swu('swu-ASH-212', { cost: 1, power: 1, hp: 1, unique: true, traits: ['Fringe'], aspects: [] }),
   swu('swu-ASH-204', { cost: 3, power: 2, hp: 4, arena: 'space', unique: true, traits: ['Rebel', 'Vehicle', 'Fighter'], aspects: [] }),
   swu('swu-ASH-202', { cost: 2, power: 1, hp: 4, unique: true, traits: ['New Republic'], aspects: [] }),
@@ -4813,4 +4817,31 @@ test('Carson Teva: attacking, he deals his combat damage first', () => {
   s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' }))
   assert.ok(!unit(s, 'u10'))
   assert.equal(unit(s, 'u00')!.damage, 0)
+})
+
+// --- ASH batch 9 (2026-12-13) ---
+test('Neel: the next unit with 1 or less printed power enters play ready, not a bigger one', () => {
+  let s = table({ units0: ['swu-ASH-248'], hand0: ['big', 'swu-ASH-237'] })
+  s = resolve(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  s = resolve(act(s, 1, { type: 'pass' }))
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(s, 'h0')!.exhausted, 'the 5-power unit enters exhausted')
+  s = resolve(act(s, 1, { type: 'pass' }))
+  s = resolve(act(s, 0, { type: 'play', card: 'h1' }))
+  assert.ok(!unit(s, 'h1')!.exhausted, 'Mouse Droid (1 power) enters ready')
+})
+test('Mouse Droid: the next Imperial unit costs 1 less', () => {
+  let s = table({ hand0: ['swu-ASH-237', 'imperial3'] })
+  s = resolve(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(new Game(s, 0).price(0, 'h1'), 2)
+})
+test("Improvised Identity: its unit's Action discards a ground unit from the top 3, then attacks", () => {
+  let s = table({ units0: ['big'] })
+  s.players[0].deck = [{ id: 'd1', def: 'ship33' }, { id: 'd2', def: 'cheap' }, { id: 'd3', def: 'small' }]
+  unit(s, 'u00')!.upgrades.push({ id: 'ii', def: 'swu-ASH-230', owner: 0 })
+  s = resolve(act(s, 0, { type: 'ability', source: 'ii', index: 0 }))
+  while (s.prompt) s = act(s, s.prompt.player, chooseAction(s, s.prompt.player)!)
+  assert.equal(s.players[0].discard.length, 1)
+  assert.equal(s.defs[s.players[0].discard[0].def]?.arena, 'ground')
+  assert.ok(s.players[1].base.damage > 0, 'it attacked')
 })

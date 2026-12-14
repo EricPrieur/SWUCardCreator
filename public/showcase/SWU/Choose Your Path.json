@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-257",
+  "frameId": "event-heroism",
+  "name": "Choose Your Path",
+  "trait": "Force, Mandalorian",
+  "text": "Choose one:\n• If you control a [{Force}] unit, heal 5 damage from your base.\n• If you control a [{Mandalorian}] unit, create a Mandalorian token and give an Advantage token to it.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "257",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

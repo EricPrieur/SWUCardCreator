@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-263",
+  "frameId": "upgrade-neutral",
+  "name": "The Way of the Mand'alor",
+  "trait": "Mandalorian",
+  "text": "This upgrade costs [1] less to play on a [{Mandalorian}] unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 0,
+  "setCode": "ASH",
+  "number": "263",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

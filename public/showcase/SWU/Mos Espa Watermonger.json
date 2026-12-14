@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-260",
+  "frameId": "unit-neutral",
+  "name": "Mos Espa Watermonger",
+  "trait": "Fringe",
+  "text": "[When Played:] You may draw a card. If you do, discard a card.",
+  "unique": false,
+  "cost": 2,
+  "power": 1,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "260",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

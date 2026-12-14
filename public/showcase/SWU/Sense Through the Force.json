@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-235",
+  "frameId": "event-cunning",
+  "name": "Sense Through the Force",
+  "trait": "Force",
+  "text": "Choose a number, then search the top 5 cards of your deck for a card, reveal it, and draw it. If its cost is the chosen number, you may give 3 Advantage tokens to a [{Force}] unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "235",
+  "rarity": "R",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

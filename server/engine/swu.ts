@@ -12462,6 +12462,340 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- ASH batch 9 (2026-12-13): 230-264, the last of ASH ---
+  {
+    card: 'swu-ASH-230',
+    name: 'Improvised Identity',
+    text: 'Attach to a ground unit.\nAttached unit gains: "[Action:] Search the top 3 cards of your deck for a ground unit and discard it. Then, you may attack with this unit. For this attack, this unit gains the discarded unit\'s abilities. Use this ability only once each round."',
+    // The discarded unit's abilities: its keywords, On Attack and When Attack Ends
+    front: {
+      actions: [
+        {
+          label: 'search the top 3 cards for a ground unit to discard, then you may attack gaining its abilities',
+          can: (g, self) => !g.used(self) && g.player(self.controller).deck.length > 0,
+          run: (g, self) => {
+            const host = self.attachedTo ? g.unit(self.attachedTo) : undefined
+            if (!host || g.used(self)) return
+            g.use(self)
+            const p = self.controller
+            const top = g.top(p, 3)
+            const found = top.filter((c) => g.def(c).type === 'unit' && g.def(c).arena === 'ground').map((c) => c.id)
+            const best = [...found].sort((a, b) => g.def(g.card(b)!).power - g.def(g.card(a)!).power)[0]
+            const pick = g.chooseOne(p, 'Improvised Identity: search the top 3 cards of your deck for a ground unit to discard', found, { ai: best, firm: true, source: self.def.id, seen: top.map((c) => c.id) })
+            if (pick) g.mill(p, pick)
+            g.shuffleToBottom(p, top.filter((c) => c.id !== pick).map((c) => c.id))
+            if (!g.canAttack(host.id)) return
+            if (!g.may(p, `Improvised Identity: attack with ${g.name(host.id)}?`, { yes: 'Attack', no: 'Skip', ai: true, source: self.def.id })) return
+            const d = pick ? g.def(g.card(pick)!) : undefined
+            const script = d ? abilitiesOf(d, 'front') : undefined
+            if (d && Object.keys(d.keywords).length) g.grant(host.id, d.keywords, 'attack', self.def.id)
+            g.attackWith(host.id, { ...(script?.onAttack && { onAttack: script.onAttack }), ...(script?.whenAttackEnds && { whenAttackEnds: script.whenAttackEnds }) })
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-ASH-231',
+    name: 'Diplomatic Pageantry',
+    text: 'Exhaust a friendly unit and an enemy unit. If you do, give 2 Advantage tokens to that friendly unit.',
+    front: {
+      play: (g, self) => {
+        const mine = friendly(g, self, (u) => !u.exhausted)
+        const theirs = enemy(g, self, (u) => !u.exhausted)
+        if (!mine.length || !theirs.length) return
+        const a = g.chooseOne(self.controller, 'Diplomatic Pageantry: exhaust a friendly unit', mine, { ai: [...mine].sort((x, y) => threat(g, x) - threat(g, y))[0], firm: true, source: self.def.id })
+        const b = g.chooseOne(self.controller, 'Diplomatic Pageantry: exhaust an enemy unit', theirs, { ai: mostThreat(g, theirs) ?? theirs[0], firm: true, source: self.def.id })
+        if (!a || !b) return
+        g.exhaust(a)
+        g.exhaust(b)
+        g.giveToken(a, 'Advantage', 2)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-232',
+    name: 'Full of Surprises',
+    text: "Return an upgrade that costs 2 or less to its owner's hand.\nGive a Shield token to a unit.",
+    front: {
+      play: (g, self) => {
+        const ups = g.upgrades().filter((u) => !g.def(u).token && g.def(u).cost <= 2)
+        if (ups.length) {
+          const theirs = ups.filter((u) => u.owner !== self.controller)
+          const pick = g.chooseOne(self.controller, "Full of Surprises: return an upgrade that costs 2 or less to its owner's hand", ups.map((u) => u.id), { ai: theirs[0]?.id ?? ups[0].id, firm: true, source: self.def.id })
+          if (pick) g.upgradeToHand(pick)
+        }
+        const ids = all(g)
+        if (!ids.length) return
+        const pick = g.chooseOne(self.controller, 'Full of Surprises: give a Shield token to a unit', ids, { ai: mostThreat(g, friendly(g, self)) ?? 'help', firm: true, source: self.def.id })
+        if (pick) g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-233',
+    name: 'Keep Them Talking',
+    text: 'Exhaust up to 2 units that each cost 3 or less.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => g.cost(u) <= 3 && !u.exhausted)
+        if (!ids.length) return
+        const best = enemy(g, self, (u) => g.cost(u) <= 3 && !u.exhausted).sort((a, b) => threat(g, b) - threat(g, a)).slice(0, 2)
+        const picks = g.choose(self.controller, 'Keep Them Talking: exhaust up to 2 units that each cost 3 or less', ids, { min: 0, max: 2, ai: `ids:${best.join(',')}`, source: self.def.id })
+        for (const id of picks) g.exhaust(id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-234',
+    name: 'Masterstroke',
+    text: 'Attack with a unit. It gets [+1/+0] for this attack for each unit the defending player controls in its arena.',
+    front: {
+      play: (g, self) => {
+        const units = friendly(g, self, (u) => g.canAttack(u.id))
+        const n = (id: string) => enemy(g, self, (u) => u.arena === g.unit(id)!.arena).length
+        const pick = g.chooseOne(self.controller, 'Masterstroke: attack with a unit; +1/+0 for each enemy unit in its arena', units, { ai: [...units].sort((a, b) => n(b) - n(a) || threat(g, b) - threat(g, a))[0] ?? 'help', source: self.def.id })
+        if (pick) g.attackWith(pick, { power: n(pick) })
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-235',
+    name: 'Sense Through the Force',
+    text: 'Choose a number, then search the top 5 cards of your deck for a card, reveal it, and draw it. If its cost is the chosen number, you may give 3 Advantage tokens to a [{Force}] unit.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const costs = Array.from({ length: 11 }, (_, i) => String(i))
+        // The AI: the cost most cards in its deck have
+        const deck = g.player(p).deck
+        const tally = costs.map((c) => deck.filter((x) => g.def(x).cost === Number(c)).length)
+        const chosen = g.option(p, 'Sense Through the Force: choose a number', costs, { ai: tally.indexOf(Math.max(...tally)), firm: true, source: self.def.id })
+        const pick = searchDeck(g, self, 5, () => true, 'a card')
+        if (!pick || g.def(g.card(pick)!).cost !== chosen) return
+        g.log(`Sense Through the Force: its cost is ${chosen}`, p)
+        const ids = all(g, (u) => g.hasTrait(u, 'Force'))
+        if (!ids.length) return
+        const mine = friendly(g, self, (u) => g.hasTrait(u, 'Force'))
+        const target = g.chooseOne(p, 'Sense Through the Force: you may give 3 Advantage tokens to a Force unit', ids, { optional: true, ai: mostThreat(g, mine) ?? 'none', source: self.def.id })
+        if (target) g.giveToken(target, 'Advantage', 3)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-237',
+    name: 'Mouse Droid',
+    text: '[Raid 1]\n[When Played:] The next [{Imperial}] unit you play this phase costs [1] less.',
+    front: { whenPlayed: (g, self) => g.discountNext(self.controller, 'unit:Imperial', 1) },
+  },
+  {
+    card: 'swu-ASH-238',
+    name: 'Attendant Navigator',
+    text: '[When Played:] You may give 2 Advantage tokens to a space unit.',
+    front: { whenPlayed: (g, self) => advantageTo(g, self, 2, 'Attendant Navigator: you may give 2 Advantage tokens to a space unit', all(g, (u) => u.arena === 'space'), true) },
+  },
+  {
+    card: 'swu-ASH-240',
+    name: 'Mandalorian Super Commandos',
+    text: 'While you control a leader unit, this unit gets [+2/+0].',
+    front: { gives: (g, self, unit) => (unit.id === self.id && friendly(g, self, (u) => !!u.leader).length ? { power: 2 } : undefined) },
+  },
+  {
+    card: 'swu-ASH-241',
+    name: "Marrok's Fiend Fighter",
+    subtitle: 'Formidable Pursuer',
+    text: '[Support]\n[Overwhelm]\nThis unit gets [+2/+0] while attacking a damaged unit.',
+    front: {
+      whenPlayed: (g, self) => support(g, self, { keywords: { overwhelm: true } }),
+      gives: (g, self, unit) => {
+        const a = g.state.attack
+        const target = a && a.attacker === unit.id && a.target !== 'base' ? g.unit(a.target) : undefined
+        return unit.id === self.id && target && target.damage > 0 ? { power: 2 } : undefined
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-243',
+    name: 'Darth Vader',
+    subtitle: 'Meet Your Destiny',
+    text: '[Shielded]\nWhile this unit is ready, he gains [Sentinel].',
+    front: { gives: (_g, self, unit) => (unit.id === self.id && !unit.exhausted ? { keywords: { sentinel: true } } : undefined) },
+  },
+  {
+    card: 'swu-ASH-245',
+    name: 'Eye of Sion',
+    subtitle: 'Delivered from Exile',
+    text: "[Action [Arrow]:] Search the top 8 cards of your deck for a unit that costs the same as or less than this unit's power. Play it for free. It enters play ready.",
+    front: {
+      actions: [
+        {
+          label: 'search the top 8 cards for a unit to play for free, ready',
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).deck.length > 0,
+          run: (g, self) => {
+            const me = g.unit(self.id)
+            if (!me) return
+            const p = self.controller
+            const power = g.power(me)
+            const top = g.top(p, 8)
+            const found = top.filter((c) => g.def(c).type === 'unit' && g.def(c).cost <= power && g.canPlay(p, c.id, { free: true })).map((c) => c.id)
+            const best = [...found].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+            const pick = g.chooseOne(p, `Eye of Sion: search the top 8 cards of your deck for a unit that costs ${power} or less to play for free`, found, { ai: best, firm: true, source: self.def.id, seen: top.map((c) => c.id) })
+            g.shuffleToBottom(p, top.filter((c) => c.id !== pick).map((c) => c.id))
+            if (!pick) return
+            g.reveal(p, [pick], self)
+            g.playCard(p, pick, { free: true })
+            if (g.unit(pick)?.exhausted) g.ready(pick)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-ASH-246',
+    name: 'Exploit Advantage',
+    text: 'Defeat a friendly upgrade. If you do, draw 2 cards.',
+    front: {
+      play: (g, self) => {
+        const mine = g.upgrades().filter((u) => (g.def(u).token ? u.controller : u.owner) === self.controller)
+        if (!mine.length) return
+        const token = (name: string) => mine.find((u) => g.def(u).token && g.def(u).name === name)
+        const spare = token('Weakness') ?? token('Advantage') ?? token('Shield') ?? mine[0]
+        const pick = g.chooseOne(self.controller, 'Exploit Advantage: defeat a friendly upgrade (then draw 2 cards)', mine.map((u) => u.id), { ai: spare.id, firm: true, source: self.def.id })
+        if (!pick) return
+        g.defeatUpgrade(pick)
+        g.draw(self.controller, 2)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-248',
+    name: 'Neel',
+    subtitle: 'The Cutest Boy',
+    text: '[When Played/On Attack:] The next unit you play this phase with 1 or less printed power enters play ready.',
+    front: {
+      whenPlayed: (g, self) => g.readyNextUnit(self.controller, 'power:1'),
+      onAttack: (g, self) => g.readyNextUnit(self.controller, 'power:1'),
+    },
+  },
+  {
+    card: 'swu-ASH-250',
+    name: 'Imperial Defector',
+    text: "[When Played:] Look at an opponent's hand.",
+    front: {
+      whenPlayed: (g, self) => {
+        const foe = g.other(self.controller)
+        const hand = g.player(foe).hand
+        g.log(`${g.player(self.controller).name} looks at ${g.player(foe).name}'s hand${hand.length ? `: ${hand.map((c) => g.def(c).name).join(', ')}` : ' (empty)'}`, self.controller)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-251',
+    name: 'Zealous Soldier',
+    text: '[When Played:] Give an Advantage token to this unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Advantage')
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-254',
+    name: 'Gallofree Transport',
+    text: '[When Defeated:] Give 2 Advantage tokens to a friendly unit.',
+    front: { whenDefeated: (g, self) => advantageTo(g, self, 2, 'Gallofree Transport: give 2 Advantage tokens to a friendly unit', friendly(g, self, (u) => u.id !== self.id)) },
+  },
+  {
+    card: 'swu-ASH-257',
+    name: 'Choose Your Path',
+    text: 'Choose one:\n• If you control a [{Force}] unit, heal 5 damage from your base.\n• If you control a [{Mandalorian}] unit, create a Mandalorian token and give an Advantage token to it.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const force = friendly(g, self, (u) => g.hasTrait(u, 'Force')).length > 0
+        const mando = friendly(g, self, (u) => g.hasTrait(u, 'Mandalorian')).length > 0
+        // The AI: the heal when its base has 5 or more damage and it can, else the token
+        const ai = force && (g.player(p).base.damage >= 5 || !mando) ? 0 : 1
+        const pick = g.option(p, 'Choose Your Path: choose one', ['Heal 5 damage from your base (a Force unit)', 'Create a Mandalorian token with an Advantage token (a Mandalorian unit)'], { ai, firm: true, source: self.def.id })
+        if (pick === 0) {
+          if (force) g.heal(baseOf(p), 5, self)
+        } else if (mando) {
+          const id = g.createToken(p, 'Mandalorian')
+          if (g.unit(id)) g.giveToken(id, 'Advantage')
+        }
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-258',
+    name: 'Grassroots Resistance',
+    text: 'Deal 3 damage to a unit.\nHeal 3 damage from your base.',
+    front: {
+      play: (g, self) => {
+        const foes = enemy(g, self)
+        const ids = all(g)
+        if (ids.length) {
+          const pick = g.chooseOne(self.controller, 'Grassroots Resistance: deal 3 damage to a unit', ids, { ai: bestHit(g, self, foes, 3) ?? mostThreat(g, foes) ?? 'harm', firm: true, source: self.def.id })
+          if (pick) g.damage(pick, 3, self)
+        }
+        g.heal(baseOf(self.controller), 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-259',
+    name: 'LEP Ratcatcher',
+    text: '[When Played:] You may deal 1 damage to a ground unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.arena === 'ground' && u.id !== self.id)
+        if (!ids.length) return
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, 'LEP Ratcatcher: you may deal 1 damage to a ground unit', ids, { optional: true, ai: bestHit(g, self, foes, 1) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-260',
+    name: 'Mos Espa Watermonger',
+    text: '[When Played:] You may draw a card. If you do, discard a card.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        if (!g.may(p, 'Mos Espa Watermonger: draw a card, then discard a card?', { yes: 'Draw and discard', no: 'Skip', ai: true, source: self.def.id })) return
+        g.draw(p, 1)
+        g.discardChosen(p, Math.min(1, g.player(p).hand.length), 'Mos Espa Watermonger: discard a card', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-ASH-262',
+    name: 'Faith in the Empire',
+    text: 'This upgrade costs [1] less to play on an [{Imperial}] unit.',
+    front: { costsLessOnto: (g, _p, unit) => (g.hasTrait(unit, 'Imperial') ? 1 : 0) },
+  },
+  {
+    card: 'swu-ASH-263',
+    name: "The Way of the Mand'alor",
+    text: 'This upgrade costs [1] less to play on a [{Mandalorian}] unit.',
+    front: { costsLessOnto: (g, _p, unit) => (g.hasTrait(unit, 'Mandalorian') ? 1 : 0) },
+  },
+  {
+    card: 'swu-ASH-264',
+    name: 'A New Order',
+    text: 'Give an Advantage token to each of up to 2 units.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g)
+        if (!ids.length) return
+        const best = friendly(g, self, (u) => !u.exhausted).sort((a, b) => threat(g, b) - threat(g, a)).slice(0, 2)
+        const picks = g.choose(self.controller, 'A New Order: give an Advantage token to each of up to 2 units', ids, { min: 0, max: 2, ai: `ids:${best.join(',')}`, source: self.def.id })
+        for (const id of picks) if (g.unit(id)) g.giveToken(id, 'Advantage')
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',

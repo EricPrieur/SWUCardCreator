@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-258",
+  "frameId": "event-heroism",
+  "name": "Grassroots Resistance",
+  "trait": "Tactic",
+  "text": "Deal 3 damage to a unit.\nHeal 3 damage from your base.",
+  "unique": false,
+  "cost": 4,
+  "setCode": "ASH",
+  "number": "258",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14",
+  "printings": [
+    "SEC-258"
+  ]
+}

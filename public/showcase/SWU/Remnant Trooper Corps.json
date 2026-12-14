@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-244",
+  "frameId": "unit-villainy",
+  "name": "Remnant Trooper Corps",
+  "trait": "Imperial,  Trooper",
+  "text": "[Hidden]",
+  "unique": false,
+  "cost": 5,
+  "power": 6,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "244",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

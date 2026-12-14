@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-233",
+  "frameId": "event-cunning",
+  "name": "Keep Them Talking",
+  "trait": "Trick",
+  "text": "Exhaust up to 2 units that each cost 3 or less.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "233",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

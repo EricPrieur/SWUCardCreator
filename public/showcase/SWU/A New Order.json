@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-264",
+  "frameId": "event-neutral",
+  "name": "A New Order",
+  "trait": "Plan",
+  "text": "Give an Advantage token to each of up to 2 units.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "ASH",
+  "number": "264",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

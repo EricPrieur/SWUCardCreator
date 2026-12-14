@@ -1196,8 +1196,14 @@ function actionAbilities(state: GameState, p: PlayerId) {
       def: def(state, player.leader),
     })
   }
-  for (const unit of player.units)
+  for (const unit of player.units) {
     offer(unit.id, unitScript(state, unit), unit.exhausted, { id: unit.id, controller: p, def: def(state, unit) })
+    // "Attached unit gains: "Action: …"" (Improvised Identity): the upgrade's own, used by its unit
+    for (const upgrade of unit.upgrades) {
+      const abilities = upgradeScript(state, upgrade)
+      if (abilities.actions) offer(upgrade.id, abilities, unit.exhausted, { id: upgrade.id, controller: p, def: def(state, upgrade), attachedTo: unit.id })
+    }
+  }
   // A base's Action abilities (an Epic Action: Aldhani Garrison)
   offer(baseId(p), scriptOf(state, player.base), false, { id: baseId(p), controller: p, def: def(state, player.base) })
   // A Fortification's Action ability its base gains (Heavy Ion Cannon)
@@ -1728,7 +1734,8 @@ const discountsFor = (state: GameState, p: PlayerId, card: CardDef, from?: Playe
       d.player === p &&
       // 'name:X': the next copy of a card (Albrekh)
       // 'discard:X': a card named X played from the discard pile (Boga)
-      (d.trait === ':plot' ? from === 'plot' : d.trait.startsWith('discard:') ? from === 'discard' && card.name === d.trait.slice(8) : d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
+      // 'unit:X': the next unit with that trait (Mouse Droid)
+      (d.trait.startsWith('unit:') ? card.type === 'unit' && card.traits.includes(d.trait.slice(5)) : d.trait === ':plot' ? from === 'plot' : d.trait.startsWith('discard:') ? from === 'discard' && card.name === d.trait.slice(8) : d.trait === ':card' || (d.trait === ':unit' ? card.type === 'unit' : d.trait?.startsWith('name:') ? card.name === d.trait.slice(5) : card.traits.includes(d.trait))),
   )
 
 // "[Creature] cards you play cost [1] less.": what the cards on a player's side take off, and
@@ -1956,7 +1963,8 @@ function playCard(state: GameState, p: PlayerId, id: string, attachTo?: string, 
     player.units.push(unit)
     log(state, `${player.name} plays ${d.name}${using}`, p, d.id)
     // "The next [{Jedi}] unit you play this phase enters play ready." (Aayla Secura)
-    const ready = (state.readyNext ?? []).find((r) => r.player === p && d.traits.includes(r.trait))
+    // 'power:N': the next unit with N or less printed power (Neel)
+    const ready = (state.readyNext ?? []).find((r) => r.player === p && (r.trait.startsWith('power:') ? d.power <= Number(r.trait.slice(6)) : d.traits.includes(r.trait)))
     if (ready) {
       unit.exhausted = false
       state.readyNext = state.readyNext!.filter((r) => r !== ready)
@@ -2605,6 +2613,12 @@ function abilitySource(state: GameState, p: PlayerId, source: string) {
   if (source === baseId(p)) return { unit: undefined, card: player.base, abilities: scriptOf(state, player.base) }
   const fort = player.base.upgrades?.find((u) => u.id === source)
   if (fort) return { unit: undefined, card: fort, abilities: scriptOf(state, fort) }
+  // An upgrade's Action, its unit the one that uses it (exhausted if it says so)
+  const host = player.units.find((u) => u.upgrades.some((x) => x.id === source))
+  if (host) {
+    const upgrade = host.upgrades.find((x) => x.id === source)!
+    return { unit: host, card: upgrade as Inst, abilities: upgradeScript(state, upgrade), attachedTo: host.id }
+  }
   const unit = source === 'leader' ? undefined : findUnit(state, source)
   const spice = player.spice.find((t) => t.id === source)
   const card = unit ?? spice ?? player.leader
@@ -2622,7 +2636,8 @@ export function abilityLabel(state: GameState, p: PlayerId, source: string, inde
 // An Action ability: pay its cost, exhausting the card when it says so, then resolve it
 function useAbility(state: GameState, p: PlayerId, source: string, index: number, creditsFirst: boolean | number = false) {
   const player = state.players[p]
-  const { unit, card, abilities } = abilitySource(state, p, source)
+  const found = abilitySource(state, p, source)
+  const { unit, card, abilities } = found
   const ability = abilities.actions?.[index]
   if (!ability) throw new IllegalAction('No such ability')
   pay(state, p, ability.resources ?? 0, creditsFirst)
@@ -2631,7 +2646,7 @@ function useAbility(state: GameState, p: PlayerId, source: string, index: number
     else if (source === 'leader') player.leader.exhausted = true
   }
   log(state, `${player.name} uses ${nameOf(state, card)}: ${ability.label}`, p)
-  ability.run(new Game(state, p), { id: source, controller: p, def: def(state, card) })
+  ability.run(new Game(state, p), { id: source, controller: p, def: def(state, card), ...('attachedTo' in found && { attachedTo: found.attachedTo }) })
   checkDefeats(state)
   resolveTriggers(state)
 }

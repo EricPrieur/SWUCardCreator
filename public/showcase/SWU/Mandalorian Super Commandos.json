@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-240",
+  "frameId": "unit-villainy",
+  "name": "Mandalorian Super Commandos",
+  "trait": "Mandalorian,  Trooper",
+  "text": "While you control a leader unit, this unit gets [+2/+0].",
+  "unique": false,
+  "cost": 3,
+  "power": 2,
+  "hp": 5,
+  "setCode": "ASH",
+  "number": "240",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

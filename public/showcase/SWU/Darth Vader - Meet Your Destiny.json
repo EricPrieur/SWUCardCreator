@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-243",
+  "frameId": "unit-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Meet Your Destiny",
+  "trait": "Force, Imperial, Sith",
+  "text": "[Shielded]\nWhile this unit is ready, he gains [Sentinel].",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "ASH",
+  "number": "243",
+  "rarity": "S",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

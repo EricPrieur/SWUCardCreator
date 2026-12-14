@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-231",
+  "frameId": "event-cunning",
+  "name": "Diplomatic Pageantry",
+  "trait": "Law",
+  "text": "Exhaust a friendly unit and an enemy unit. If you do, give 2 Advantage tokens to that friendly unit.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "ASH",
+  "number": "231",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

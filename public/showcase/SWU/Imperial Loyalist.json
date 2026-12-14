@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-239",
+  "frameId": "unit-villainy",
+  "name": "Imperial Loyalist",
+  "trait": "Imperial",
+  "text": "[Sentinel]",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "239",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-252",
+  "frameId": "unit-heroism",
+  "name": "N5 Sentry Droid",
+  "trait": "New Republic, Droid",
+  "text": "[Sentinel]",
+  "unique": false,
+  "cost": 3,
+  "power": 4,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "252",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

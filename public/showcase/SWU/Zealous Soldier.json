@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-251",
+  "frameId": "unit-heroism",
+  "name": "Zealous Soldier",
+  "trait": "Rebel, Trooper",
+  "text": "[When Played:] Give an Advantage token to this unit.",
+  "unique": false,
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "setCode": "ASH",
+  "number": "251",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

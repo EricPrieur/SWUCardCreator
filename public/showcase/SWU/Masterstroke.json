@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-234",
+  "frameId": "event-cunning",
+  "name": "Masterstroke",
+  "trait": "Tactic",
+  "text": "Attack with a unit. It gets [+1/+0] for this attack for each unit the defending player controls in its arena.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "234",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

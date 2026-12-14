@@ -1,0 +1,26 @@
+{
+  "id": "swu-ASH-241",
+  "frameId": "unit-villainy-space",
+  "name": "Marrok's Fiend Fighter",
+  "subtitle": "Formidable Pursuer",
+  "trait": "Vehicle, Fighter",
+  "text": "[Support]\n[Overwhelm]\nThis unit gets [+2/+0] while attacking a damaged unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 3,
+  "hp": 2,
+  "setCode": "ASH",
+  "number": "241",
+  "rarity": "U",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

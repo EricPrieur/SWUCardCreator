@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-237",
+  "frameId": "unit-villainy",
+  "name": "Mouse Droid",
+  "trait": "Imperial, Droid",
+  "text": "[Raid 1]\n[When Played:] The next [{Imperial}] unit you play this phase costs [1] less.",
+  "unique": false,
+  "cost": 1,
+  "power": 1,
+  "hp": 1,
+  "setCode": "ASH",
+  "number": "237",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "swu-ASH-261",
+  "frameId": "unit-neutral",
+  "name": "Noti Mobile Pod",
+  "trait": "Vehicle, Transport",
+  "text": "",
+  "unique": false,
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "setCode": "ASH",
+  "number": "261",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-ASH-232",
+  "frameId": "event-cunning",
+  "name": "Full of Surprises",
+  "trait": "Trick",
+  "text": "Return an upgrade that costs 2 or less to its owner's hand.\nGive a Shield token to a unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "ASH",
+  "number": "232",
+  "rarity": "C",
+  "setName": "Ashes of the Empire",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-07-17",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-14"
+}
