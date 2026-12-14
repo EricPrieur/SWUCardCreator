@@ -3940,6 +3940,11 @@ function Community(props: { session: Session | null; owner?: string | null }) {
   // The Showroom's page as its owner sees it while it isn't public yet
   const [ownerOnly, setOwnerOnly] = useState(false)
   const admin = !!session?.user.isAdmin
+  // When this browser last looked, before this visit marks them seen: the cards published since
+  // wear a New badge (the tab's count said how many, not which: the user, 2026-12-14). None on a
+  // first visit, when everything would be
+  const [seenBefore] = useState(() => (owner ? 0 : communitySeen()))
+  const isNew = (card: PublicCard) => seenBefore > 0 && card.userId !== session?.user.id && Date.parse(card.publishedAt) > seenBefore
   // The cards the Simulator plays (an admin supported them), by key; and which the list shows
   const [supported, setSupported] = useState<Set<string> | null>(null)
   const [playable, setPlayable] = useRemembered<'all' | 'supported' | 'unsupported'>(`${owner ? 'public-showroom' : 'community'}.playable`, 'all')
@@ -4070,6 +4075,7 @@ function Community(props: { session: Session | null; owner?: string | null }) {
               card={card}
               preview={preview}
               byline={!owner}
+              isNew={isNew(card)}
               session={admin ? session : null}
               onHide={(hidden) => hide(card, hidden)}
             />
@@ -4085,10 +4091,12 @@ function CommunityItem(props: {
   card: PublicCard
   preview: boolean
   byline: boolean
+  // Published since this browser last looked at the Community tab
+  isNew?: boolean
   session: Session | null
   onHide: (hidden: boolean) => void
 }) {
-  const { card, preview, byline, session, onHide } = props
+  const { card, preview, byline, isNew, session, onHide } = props
   const admin = !!session
   const [back, setBack] = useState(false)
   const id = back && card.backImage ? card.backImage : card.image
@@ -4126,7 +4134,8 @@ function CommunityItem(props: {
   )
 
   return (
-    <li className={off ? 'community-off' : undefined}>
+    <li className={[off && 'community-off', isNew && 'community-new'].filter(Boolean).join(' ') || undefined}>
+      {isNew && <span className="community-new-badge">New</span>}
       {off ? (
         <div title={card.hidden ? 'Hidden by an admin' : 'Its owner may not make cards public'}>
           {image ?? <div className="community-placeholder">{name}</div>}

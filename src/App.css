@@ -3244,6 +3244,29 @@ input.picker-button::placeholder {
   color: var(--sand-dim);
 }
 
+/* Published since this browser last looked: a New badge, as the tab's count, on its corner */
+.community-new {
+  position: relative;
+}
+
+.community-new .showcase-image {
+  box-shadow: 0 0 0 2px var(--spice);
+}
+
+.community-new-badge {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  z-index: 2;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--spice);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--night);
+  pointer-events: none;
+}
+
 /* Off the tab for everyone but admins: hidden, or its owner may not publish */
 .community-off .showcase-image {
   filter: grayscale(1);
