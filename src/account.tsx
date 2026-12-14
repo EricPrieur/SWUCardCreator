@@ -40,8 +40,9 @@ export function formatBytes(bytes: number) {
 
 const formatDate = (date: string | null) => (date ? new Date(date).toLocaleDateString() : '—')
 
-// The project's Discord server, as The Chrome Grid has its own
-const DISCORD_INVITE = 'https://discord.gg/5aMudhGRW5'
+// CCG Forge, the Discord server of all the projects (SWU Card Creator, SWU Dune, the SWU
+// Simulator, The Chrome Grid, CCG Quest): its permanent invite, to #welcome (2026-12-13)
+const DISCORD_INVITE = 'https://discord.gg/EHksNrXtpM'
 
 // Support for the project, as on The Chrome Grid
 const KOFI = 'https://ko-fi.com/ericprieur'
