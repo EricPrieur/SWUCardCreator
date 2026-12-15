@@ -885,6 +885,16 @@ input.picker-button::placeholder {
   margin-right: 0.03em;
 }
 
+/* A cost with aspect icons beside it ([Piloting] [[1 Vigilance Heroism]], Smuggle): the yellow
+   icon as tall as their hexagons. Its shape fills 94% of its image (theirs nearly all of
+   theirs), so at 1.1em it showed a quarter smaller (a user's report, 2026-12-15); its foot on
+   theirs, its top level with theirs */
+.action-cost:has(.aspect-icon) .cost-icon {
+  height: 1.37em;
+  margin: -0.12em 0.03em;
+  vertical-align: -0.33em;
+}
+
 .editor-subhead {
   margin: 0.5rem 0 0;
   font-size: 0.95rem;
