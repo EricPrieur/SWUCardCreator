@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-007",
+  "frameId": "leader-command-villainy",
+  "name": "Boba Fett",
+  "subtitle": "Krayt's Claw Commander",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[When a friendly [{Bounty Hunter}] unit's attack ends:] If the defending unit was defeated, you may exhaust this leader. If you do, create a Credit token.",
+  "backText": "[Raid 1]\n[When a friendly [{Bounty Hunter}] unit's attack ends:] If the defending unit was defeated, create a Credit token.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "007",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

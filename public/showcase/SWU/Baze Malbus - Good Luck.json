@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-047",
+  "frameId": "unit-vigilance-aggression-heroism",
+  "name": "Baze Malbus",
+  "subtitle": "Good Luck",
+  "trait": "Rebel",
+  "text": "[Sentinel]\n[When 1 or more damage is healed from this unit:] You may deal that much damage to a unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 8,
+  "setCode": "LAW",
+  "number": "047",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

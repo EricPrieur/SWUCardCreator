@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-008",
+  "frameId": "leader-command-villainy",
+  "name": "Director Krennic",
+  "subtitle": "Amidst My Achievement",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow, defeat a friendly unit]:] Create a Credit token.",
+  "backText": "[When Deployed:] Another friendly unit deals damage equal to its power to an enemy unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 4,
+  "hp": 9,
+  "setCode": "LAW",
+  "number": "008",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

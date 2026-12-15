@@ -372,6 +372,39 @@ function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
   const depth = FLIP_DEPTH + (onFor(state, p, 'deep4') ? 1 : 0)
   const foe: PlayerId = p === 0 ? 1 : 0
   const actions = legalActions(state, p)
+  const { next, reply, reach } = lookahead(p, deadline)
+  const line = (m: Action) => {
+    if (m.type === 'pass' || m.type === 'initiative') return evaluate(reply({ ...state, active: foe }), p)
+    const after = outcome(state, p, m, p, false)
+    return after ? reach(reply(after), depth - 1) + timing(state, p, m, actions) + nudge(m) : -Infinity
+  }
+  const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
+  // A move that wins stands
+  const won = chosen.type !== 'pass' ? outcome(state, p, chosen, p, false) : undefined
+  if (won?.phase === 'over' && won.winner === p) return undefined
+  const glance = next(state)
+    .map((m) => ({ m, after: outcome(state, p, m, p, false) }))
+    .filter((t) => t.after)
+    .map((t) => ({ m: t.m, value: evaluate(t.after!, p) + timing(state, p, t.m, actions) }))
+    .sort((a, b) => b.value - a.value)
+  const firsts = glance.filter((t, i) => i < FLIP_FIRST || t.m.type === 'deploy' || (t.m.type === 'ability' && t.m.source === 'leader')).map((t) => t.m)
+  const own = line(chosen)
+  let best: { move: Action; value: number } | undefined
+  for (const m of firsts) {
+    if (performance.now() > deadline) break
+    if (same(m, chosen)) continue
+    const value = line(m)
+    if (!best || value > best.value) best = { move: m, value }
+  }
+  if (!best || best.value - own <= FLIP_MARGIN) return undefined
+  return { move: best.move, gain: Math.round((best.value - own) * 100) / 100 }
+}
+
+// The look-ahead of flipPlan (deep3/deep4), for a player: its next moves, the opponent's most
+// obvious reply on their board between them, and the best value reachable in `depth` more moves
+// of its own
+function lookahead(p: PlayerId, deadline: number) {
+  const foe: PlayerId = p === 0 ? 1 : 0
   const ownTurn = (s: GameState) => s.phase === 'action' && !s.prompt && !s.players[p].passedForPhase
   const next = (s: GameState) => legalActions(s, p).filter((a) => a.type !== 'pass' && a.type !== 'initiative')
   // The opponent's most obvious reply on their board, the board after it, its turn again
@@ -404,31 +437,7 @@ function flipPlan(state: GameState, p: PlayerId, chosen: Action) {
     for (const t of scored.sort((a, b) => b.value - a.value).slice(0, FLIP_BEAM)) best = Math.max(best, reach(reply(t.after), depth - 1))
     return best
   }
-  const line = (m: Action) => {
-    if (m.type === 'pass' || m.type === 'initiative') return evaluate(reply({ ...state, active: foe }), p)
-    const after = outcome(state, p, m, p, false)
-    return after ? reach(reply(after), depth - 1) + timing(state, p, m, actions) + nudge(m) : -Infinity
-  }
-  const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
-  // A move that wins stands
-  const won = chosen.type !== 'pass' ? outcome(state, p, chosen, p, false) : undefined
-  if (won?.phase === 'over' && won.winner === p) return undefined
-  const glance = next(state)
-    .map((m) => ({ m, after: outcome(state, p, m, p, false) }))
-    .filter((t) => t.after)
-    .map((t) => ({ m: t.m, value: evaluate(t.after!, p) + timing(state, p, t.m, actions) }))
-    .sort((a, b) => b.value - a.value)
-  const firsts = glance.filter((t, i) => i < FLIP_FIRST || t.m.type === 'deploy' || (t.m.type === 'ability' && t.m.source === 'leader')).map((t) => t.m)
-  const own = line(chosen)
-  let best: { move: Action; value: number } | undefined
-  for (const m of firsts) {
-    if (performance.now() > deadline) break
-    if (same(m, chosen)) continue
-    const value = line(m)
-    if (!best || value > best.value) best = { move: m, value }
-  }
-  if (!best || best.value - own <= FLIP_MARGIN) return undefined
-  return { move: best.move, gain: Math.round((best.value - own) * 100) / 100 }
+  return { next, reply, reach }
 }
 
 // A leader's action that plays a card (Shaddam IV's): it comes back each round, so a card played
@@ -552,7 +561,7 @@ const ON_FOR = (globalThis as { process?: { env: Record<string, string | undefin
 let orderNudge: (move: Action) => number = () => 0
 // What the AI does by default, each switched off by AI_OFF (an AI_ON trial of it is then for one
 // deck only with AI_ON_FOR); AI_ON trials are off unless named
-const DEFAULT_ON = new Set(['deep3', 'override', 'deep4'])
+const DEFAULT_ON = new Set(['deep3', 'override', 'deep4', 'restorerole', 'weakfirst'])
 // AI_OFF_FOR=<deck name>: a default switched off by AI_OFF for that deck only (Lando Yellow without
 // deep3, against the field with it)
 const OFF_FOR = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.AI_OFF_FOR
@@ -753,7 +762,8 @@ function timing(state: GameState, p: PlayerId, move: Action, actions: Action[]) 
     condemnsLeader(state, p, move) +
     roundOnePing(state, p, move, actions) -
     intoSteal(state, p, move) -
-    oneShortOfWeakness(state, p, move) +
+    oneShortOfWeakness(state, p, move) -
+    weaknessFirst(state, p, move) +
     leftAtOne(state, p, move) +
     deploysWithCredit(state, p, move, actions) -
     feedsRamp(state, p, move) -
@@ -1077,6 +1087,25 @@ function oneShortOfWeakness(state: GameState, p: PlayerId, move: Action) {
   const ready = player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
   if (!player.leader.exhausted && ready >= playCost(state, p, state.defs[card.def]) + 1) return 0
   return underPressure(state, p) ? 0 : WAIT_FOR_WEAKNESS
+}
+// Doctor Hemlock's Weakness token before a card whose When Played gives one (Nuvo Vindi): his
+// Action needs a unit without one, so the card after it stacks a second (-2/-2), or weakens what
+// the opponent plays next; the card first, his Action can't follow it on that unit, and the
+// weakened unit may still hit the card back (the user, 2026-12-14, game 110: Nuvo played first,
+// Finn dealt her 3 and then took Scorch's attack to finish). Off: AI_OFF=weakfirst
+const GIVES_WEAKNESS = /\[When Played:\][^\n]*Weakness token/
+const WEAKNESS_FIRST = 3
+function weaknessFirst(state: GameState, p: PlayerId, move: Action) {
+  if (move.type !== 'play' || !onFor(state, p, 'weakfirst')) return 0
+  const player = state.players[p]
+  const card = player.hand.find((c) => c.id === move.card)
+  if (!card || !GIVES_WEAKNESS.test(state.defs[card.def].text ?? '')) return 0
+  if (player.leader.deployed || player.leader.exhausted || !LEADER_WEAKNESS.test(state.defs[player.leader.def].text ?? '')) return 0
+  const ready = player.resources.filter((r) => !r.exhausted).length + (player.credits?.length ?? 0)
+  if (ready < 1) return 0
+  const foe = state.players[p === 0 ? 1 : 0]
+  const target = foe.units.some((u) => !isLeaderUnit(state, u) && !u.upgrades.some((up) => state.defs[up.def].name === 'Weakness'))
+  return target ? WEAKNESS_FIRST : 0
 }
 // Doctor Hemlock's round 1 (the user, 2026-11-30): a 1-drop and the leader's Weakness on an enemy
 // unit, killing it if it can; not a second 1-drop (it played two Imperial Door Technicians 16
@@ -2474,9 +2503,26 @@ function bestAnswer(state: GameState, p: PlayerId, deep = true): Action {
 // each: Mohiam 44% to 50%, Paul 44% to 53% (a beatdown/control role on top did worse).
 const RACE = 20
 const RESTORE_RACE = 1
-function raceRate(state: GameState, p: PlayerId) {
+// Restore by the strategy of the side judging: the beatdown (its leader cheaper, or racing: ON
+// race), as good as power (RESTORE_RACE); any other barely cares early, the bases whole: a
+// quarter, half from RESTORE_FULL damage on. -1/-1 on a unit then outweighs the Restore 2 it may give, for board presence (the user,
+// 2026-12-14, game 110: Hemlock's control deck, both bases at 30, kept its Weakness off Finn for
+// the Restore 2 he gains upgraded; "if your strategy is aggro, restore is worth more"). Off:
+// AI_OFF=restorerole
+const RESTORE_FLOOR = 0.25
+const RESTORE_CAP = 0.5
+const RESTORE_FULL = 10
+const restoreWorth = (state: GameState, p: PlayerId, scaled: boolean) =>
+  !scaled ? 1 : Math.max(RESTORE_FLOOR, RESTORE_CAP * Math.min(1, state.players[p].base.damage / RESTORE_FULL))
+// The beatdown (aggro): racing (ON race) or its leader cheaper. Leaders that cost the same are
+// both treated as late-game decks: the one that strikes first with ramp (Lando's Credit tokens
+// against Hemlock) is the aggressor, not an aggro deck (the user, 2026-12-15: "the aggressor is
+// not the same as aggro")
+const beatdown = (state: GameState, p: PlayerId) => onFor(state, p, 'race') || deckPlan(state, p).leader < deckPlan(state, p === 0 ? 1 : 0).leader
+function raceRate(state: GameState, p: PlayerId, scaled = false) {
   const foe = state.players[p === 0 ? 1 : 0]
   const left = Math.max(1, state.defs[foe.base.def].hp - foe.base.damage)
+  const restore = RESTORE_RACE * restoreWorth(state, p, scaled)
   let power = 0
   for (const unit of state.players[p].units) {
     if (state.doomed.includes(unit.id)) continue
@@ -2486,7 +2532,7 @@ function raceRate(state: GameState, p: PlayerId) {
     // A +N for this phase on a unit already exhausted ends before it attacks again (Bold
     // Resistance on a unit just played: nothing gained)
     const fading = unit.exhausted ? state.effects.filter((e) => e.unit === unit.id && e.until === 'phase').reduce((sum, e) => sum + e.power, 0) : 0
-    power += (powerOf(state, unit) - Math.max(0, fading) + (keywords.raid ?? 0) + RESTORE_RACE * (keywords.restore ?? 0)) * (blocked(state, p, unit) ? 0.5 : 1)
+    power += (powerOf(state, unit) - Math.max(0, fading) + (keywords.raid ?? 0) + restore * (keywords.restore ?? 0)) * (blocked(state, p, unit) ? 0.5 : 1)
   }
   return power / left
 }
@@ -2622,10 +2668,11 @@ export function role(state: GameState, p: PlayerId) {
 }
 export function evaluate(state: GameState, p: PlayerId) {
   const r = role(state, p)
+  const scaled = onFor(state, p, 'restorerole') && !beatdown(state, p)
   const board =
     side(state, p, true) -
     side(state, p === 0 ? 1 : 0) +
-    RACE * (raceRate(state, p) - raceRate(state, p === 0 ? 1 : 0)) +
+    RACE * (raceRate(state, p, scaled) - raceRate(state, p === 0 ? 1 : 0, scaled)) +
     (r < 0 ? -CONTROL_BASE * state.players[p].base.damage : 0)
   if (state.phase === 'over') return state.winner === p ? 1000 + board : state.winner === 'draw' ? board : -1000 + board
   return board

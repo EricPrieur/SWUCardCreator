@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-054",
+  "frameId": "unit-command-aggression-villainy",
+  "name": "Maul",
+  "subtitle": "Master of the Shadow Collective",
+  "trait": "Force, Underworld",
+  "text": "[Overwhelm]\n[When Attack Ends:] If this unit dealt combat damage to a player's base, you may take control of a non-leader unit that player controls. When this unit leaves play, that unit's owner takes control of that unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 8,
+  "setCode": "LAW",
+  "number": "054",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

@@ -136,8 +136,9 @@ export function markup(text = '') {
       // …or an aspect ({Vigilance}: Sabine's Masterpiece), its icon [Vigilance]
       .replace(/(?<!\[)\{([A-Z][a-z]+)\}(?!\])/g, (_, w: string) => (ASPECTS.includes(w) ? `[${w}]` : `[{${w}}]`))
       // A trait of more than one word swudb wrote in lower case ({first order}: General Hux, Malicious
-      // Compliance); one word goes by the keyword and aspect rule below
-      .replace(/(?<!\[)\{([a-z]+(?: [a-z]+)+)\}(?!\])/g, (_, t: string) => `[{${t.replace(/\b[a-z]/g, (c) => c.toUpperCase())}}]`)
+      // Compliance), or in mixed case ({bounty Hunter}: Asajj Ventress, Zuckuss); one word goes by the
+      // keyword and aspect rule below
+      .replace(/(?<!\[)\{([a-z]+(?: [A-Za-z]+)+)\}(?!\])/g, (_, t: string) => `[{${t.replace(/\b[a-z]/g, (c) => c.toUpperCase())}}]`)
       // A number in the HP or power icon: "{hp:3} or more remaining HP" (Doctor Pershing), "{power:1} or less printed power" (Neel), the number
       .replace(/\{(?:hp|power|cost):(\d+)\}/g, '$1')
       .replace(/\{R(\d+)\}/g, '[$1]')

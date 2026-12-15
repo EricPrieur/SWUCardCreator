@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-033",
+  "frameId": "unit-vigilance-command-villainy-space",
+  "name": "Hound's Tooth",
+  "subtitle": "Hunters' Approach",
+  "trait": "Underworld, Vehicle, Transport",
+  "text": "[When Attack Ends:] If this unit survived, you may defeat a unit with less power than this unit.",
+  "unique": true,
+  "cost": 7,
+  "power": 4,
+  "hp": 8,
+  "setCode": "LAW",
+  "number": "033",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

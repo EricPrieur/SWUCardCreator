@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-011",
+  "frameId": "leader-aggression-villainy",
+  "name": "Darth Vader",
+  "subtitle": "Unstoppable",
+  "trait": "Force, Imperial, Sith",
+  "text": "[Action [Arrow, discard a card from your hand]:] Deal 1 damage to a unit or base.",
+  "backText": "[On Attack:] Discard any number of cards from your hand. Deal damage to a unit or base equal to the number of cards discarded this way.",
+  "unique": true,
+  "cost": 7,
+  "power": 6,
+  "hp": 8,
+  "setCode": "LAW",
+  "number": "011",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

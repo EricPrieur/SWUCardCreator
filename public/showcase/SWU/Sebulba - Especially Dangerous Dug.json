@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-012",
+  "frameId": "leader-aggression-villainy",
+  "name": "Sebulba",
+  "subtitle": "Especially Dangerous Dug",
+  "trait": "Fringe",
+  "text": "[Action [Arrow, discard a card from your deck]:] A friendly unit gains [Raid 1] for this phase.",
+  "backText": "[Raid 1]\n[On Attack:] Discard a card from your deck.",
+  "unique": true,
+  "cost": 4,
+  "power": 2,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "012",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

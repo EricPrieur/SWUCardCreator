@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-017",
+  "frameId": "leader-cunning-heroism",
+  "name": "Han Solo",
+  "subtitle": "I Got a Really Good Feeling",
+  "trait": "Underworld",
+  "text": "[Action [Arrow, defeat a friendly token]:] Deal 1 damage to a unit.",
+  "backText": "[Saboteur]\n[On Attack:] Defeat any number of friendly tokens. Deal damage to a unit equal to the number of tokens defeated this way.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "017",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

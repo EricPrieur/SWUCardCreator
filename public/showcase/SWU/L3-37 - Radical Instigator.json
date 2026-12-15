@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-063",
+  "frameId": "unit-command-aggression",
+  "name": "L3-37",
+  "subtitle": "Radical Instigator",
+  "trait": "Underworld, Droid",
+  "text": "[Hidden]\n[When Played:] Search the top 10 cards of your deck for any number of [{Droid}] units with combined cost 5 or less and play each of them for free.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "063",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

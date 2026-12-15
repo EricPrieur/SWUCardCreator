@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-032",
+  "frameId": "unit-vigilance-command-villainy",
+  "name": "Cad Bane",
+  "subtitle": "Now It's My Turn",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Shielded]\n[Overwhelm]\n[On Attack:] Defeat any number of friendly Credit tokens. Give an Experience token to this unit for each Credit defeated this way.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "032",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

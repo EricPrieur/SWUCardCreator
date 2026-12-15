@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-061",
+  "frameId": "unit-command-aggression",
+  "name": "Asajj Ventress",
+  "subtitle": "Reluctant Hunter",
+  "trait": "Force, Underworld, Bounty Hunter",
+  "text": "[When Played:] You may ready another [{Bounty Hunter}] unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 3,
+  "setCode": "LAW",
+  "number": "061",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

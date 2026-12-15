@@ -491,6 +491,19 @@ const defs: CardDef[] = [
   swu('swu-SEC-013', { type: 'leader', cost: 5, traits: ['Rebel'], unit: { power: 2, hp: 7, arena: 'ground', keywords: {} } }),
   swu('swu-SEC-018', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 4, hp: 6, arena: 'ground', keywords: { saboteur: true } } }),
   card('vigilanceOfficial', { cost: 2, power: 2, hp: 2, traits: ['Official'], aspects: ['Vigilance'] }),
+  // LAW batch 1 (2026-12-14)
+  swu('swu-LAW-047', { cost: 7, power: 6, hp: 8, traits: ['Rebel'], aspects: [] }),
+  swu('swu-LAW-035', { cost: 4, power: 4, hp: 5, traits: ['Rebel'], aspects: [] }),
+  swu('swu-LAW-054', { cost: 7, power: 6, hp: 8, traits: ['Underworld'], aspects: [] }),
+  swu('swu-LAW-051', { cost: 5, power: 3, hp: 6, traits: ['Rebel'], aspects: [] }),
+  swu('swu-LAW-062', { cost: 6, power: 6, hp: 6, arena: 'space', unique: false, traits: ['Vehicle', 'Capital Ship'], aspects: [] }),
+  card('ship99', { cost: 7, power: 2, hp: 9, arena: 'space' }),
+  swu('swu-LAW-057', { cost: 2, power: 3, hp: 2, traits: ['Rebel'], aspects: [] }),
+  swu('swu-LAW-014', { type: 'leader', cost: 5, traits: ['Underworld'], unit: { power: 3, hp: 7, arena: 'ground', keywords: {} } }),
+  swu('swu-LAW-016', { type: 'leader', cost: 5, traits: ['Imperial', 'Official'], unit: { power: 4, hp: 4, arena: 'ground', keywords: { shielded: true } } }),
+  swu('swu-LAW-009', { type: 'leader', cost: 5, traits: ['Rebel'], aspects: ['Command', 'Heroism'], unit: { power: 3, hp: 6, arena: 'ground', keywords: { restore: 1 } } }),
+  card('vigHero', { cost: 3, power: 3, hp: 3, aspects: ['Vigilance', 'Heroism'] }),
+  swu('swu-LAW-032', { cost: 6, power: 6, hp: 6, traits: ['Underworld', 'Bounty Hunter'], aspects: [] }),
   // HMW batch (2026-12-09)
   swu('swu-ASH-248', { cost: 1, power: 1, hp: 4, unique: true, traits: ['Fringe'], aspects: [] }),
   swu('swu-ASH-237', { cost: 1, power: 1, hp: 1, unique: false, traits: ['Imperial', 'Droid'], aspects: [] }),
@@ -4844,4 +4857,65 @@ test("Improvised Identity: its unit's Action discards a ground unit from the top
   assert.equal(s.players[0].discard.length, 1)
   assert.equal(s.defs[s.players[0].discard[0].def]?.arena, 'ground')
   assert.ok(s.players[1].base.damage > 0, 'it attacked')
+})
+
+// --- LAW batch 1 (2026-12-14) ---
+test('Baze Malbus: healed 2 damage, he deals 2 damage to a unit', () => {
+  let s = table({ units0: ['swu-LAW-047'], units1: ['cheap'], hand0: ['swu-LAW-035'] })
+  unit(s, 'u00')!.damage = 3
+  s = byAI(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(unit(s, 'u00')!.damage, 1)
+  assert.ok(!unit(s, 'u10'), 'the 2/2 took 2 damage')
+})
+test("Maul: damage to a base takes control of a unit; once he leaves play, its owner takes it back", () => {
+  let s = table({ units0: ['swu-LAW-054'], units1: ['big'] })
+  s = byAI(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.ok(s.players[0].units.some((u) => u.id === 'u10'), 'Maul took the unit')
+  const g = new Game(s, 1)
+  g.defeat('u00')
+  assert.ok(s.players[1].units.some((u) => u.id === 'u10'), 'back to its owner')
+})
+test("Beilert Valance: On Attack, draws, then deals damage equal to the cards drawn this phase", () => {
+  let s = table({ units0: ['swu-LAW-051'], units1: ['big'] })
+  new Game(s, 0).draw(0, 1)
+  s = byAI(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(unit(s, 'u10')!.damage, 2)
+})
+test('Defiant Hammerhead: +4/+0 to defeat a defender, then it is defeated', () => {
+  let s = table({ units0: ['swu-LAW-062'], units1: ['ship99'] })
+  s = act(s, 0, { type: 'attack', attacker: 'u00', target: 'u10' })
+  s = byAI(answer(s, 'yes'))
+  assert.ok(!unit(s, 'u10'), 'the 9-HP ship is defeated')
+  assert.ok(!unit(s, 'u00'), 'the Hammerhead is defeated after the attack')
+})
+test("Enfys Nest: pay 2 and exhaust her, an On Attack ability is used again", () => {
+  let s = table({ leader0: 'swu-LAW-014', units0: ['swu-LAW-057'], units1: ['big'] })
+  const before = ready(s, 0)
+  s = byAI(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(unit(s, 'u10')!.damage, 2)
+  assert.equal(ready(s, 0), before - 2)
+  assert.ok(s.players[0].leader.exhausted)
+})
+test('The Client: his Action only once a token was created this phase', () => {
+  let s = table({ leader0: 'swu-LAW-016', units1: ['big'] })
+  const g = new Game(s, 0)
+  assert.ok(!g.createdTokenThisPhase(0))
+  g.createCredit(0)
+  s = byAI(act(s, 0, { type: 'ability', source: 'leader', index: 0 }))
+  assert.ok(unit(s, 'u10')!.exhausted)
+})
+test('Hera Syndulla: with 2 units, Heroism units ignore their aspect penalties', () => {
+  const s = table({ leader0: 'swu-LAW-009', units0: ['cheap'], hand0: ['vigHero'] })
+  const g = new Game(s, 0)
+  assert.equal(g.penalty(0, 'h0'), 2)
+  s.players[0].units.push({ id: 'u01', def: 'cheap', owner: 0, arena: 'ground', damage: 0, exhausted: false, upgrades: [] })
+  assert.equal(g.penalty(0, 'h0'), 0)
+})
+test('Cad Bane: On Attack, Credits defeated for Experience tokens', () => {
+  let s = table({ units0: ['swu-LAW-032'] })
+  s.players[0].hand = []
+  s.players[0].credits = [{ id: 'c1', def: 'credit' }, { id: 'c2', def: 'credit' }]
+  s = byAI(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
+  assert.equal(s.players[0].credits?.length ?? 0, 0)
+  assert.equal(tokensOn(s, 'u00', 'Experience'), 2)
 })

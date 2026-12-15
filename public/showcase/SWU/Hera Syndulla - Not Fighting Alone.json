@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-009",
+  "frameId": "leader-command-heroism",
+  "name": "Hera Syndulla",
+  "subtitle": "Not Fighting Alone",
+  "trait": "Rebel, Twi'lek, Spectre",
+  "text": "While you control 2 or more units, ignore the aspect penalties on [Heroism] units you play.",
+  "backText": "[Restore 1]\nWhile you control 2 or more units, ignore the aspect penalties on [Heroism] units you play.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "009",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

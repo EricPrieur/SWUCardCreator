@@ -1,0 +1,25 @@
+{
+  "id": "swu-LAW-038",
+  "frameId": "unit-vigilance-command",
+  "name": "Lepi Lookout",
+  "trait": "Underworld",
+  "text": "[Shielded]\n[Overwhelm]",
+  "unique": false,
+  "cost": 2,
+  "power": 3,
+  "hp": 1,
+  "setCode": "LAW",
+  "number": "038",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

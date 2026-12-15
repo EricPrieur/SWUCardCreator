@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-043",
+  "frameId": "event-vigilance-aggression-villainy",
+  "name": "Shadow Cloaking",
+  "trait": "Tactic",
+  "text": "Ready a unit and give a Shield token to it.",
+  "unique": false,
+  "cost": 5,
+  "setCode": "LAW",
+  "number": "043",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

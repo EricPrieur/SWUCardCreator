@@ -203,7 +203,8 @@ export type Effect = {
 export type Discount = { player: PlayerId; trait: string; amount: number }
 
 // A unit whose control was taken until the regroup phase starts, when its owner takes it back
-export type Borrowed = { unit: string; owner: PlayerId }
+// while: kept until that unit leaves play (Maul, Master of the Shadow Collective), not the regroup
+export type Borrowed = { unit: string; owner: PlayerId; while?: string }
 
 export type Revealed = { cards: string[]; by: string }
 
@@ -286,7 +287,7 @@ export type GameState = {
   defeatedThisPhase: string[]
   // What each player did this phase (game.ts notePhase): cards played, a token upgrade given
   // units: the units each played (Origin Tree Shyyyo's first, second and third of the round)
-  thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean]; units?: [number, number] }
+  thisPhase?: { phase: number; played: [number, number]; gaveToken: [boolean, boolean]; units?: [number, number]; created?: [boolean, boolean]; drew?: [number, number] }
   // The next unit a player plays gains these keywords for this phase (The Warrior)
   grantNext?: { player: PlayerId; keywords: Keywords }[]
   // Damage to each enemy unit in an arena at the start of the next regroup phase (Seismic Detonation)

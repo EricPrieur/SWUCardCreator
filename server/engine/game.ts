@@ -221,7 +221,7 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef, only
   if (player.discard.some((c) => scriptOf(state, c).waivesPenalty?.(card))) return 0
   // "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play." (Mon Mothma, Forming a Coalition)
   // A leader's only: its side in play (cheap: this runs for each price the AI weighs)
-  if (abilitiesOf(def(state, player.leader), player.leader.deployed ? 'back' : 'front').leaderWaives?.(card)) return 0
+  if (abilitiesOf(def(state, player.leader), player.leader.deployed ? 'back' : 'front').leaderWaives?.(card, player.units.length)) return 0
   // "Ignore the aspect penalties of the first non-unit card you play each phase." (Peli Motto)
   if (card.type !== 'unit' && player.nonUnitPhase !== state.phaseCount && player.units.some((u) => !u.leader && def(state, u).id === 'swu-ASH-212')) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
@@ -412,6 +412,7 @@ function createCredit(state: GameState, p: PlayerId, count = 1) {
   const player = state.players[p]
   player.credits ??= []
   for (let i = 0; i < count; i++) player.credits.push({ id: `c${state.nextId++}`, def: credit.id })
+  noteCreated(state, p)
   log(state, `${player.name} creates ${count === 1 ? 'a Credit token' : `${count} Credit tokens`}`, p)
 }
 // A player's Credit token, the one named or any, defeated: gone from the game
@@ -482,6 +483,7 @@ function createUnitToken(state: GameState, p: PlayerId, name: string) {
   }
   state.players[p].units.push(unit)
   log(state, `${state.players[p].name} creates a ${name} token`, p)
+  noteCreated(state, p)
   queueShielded(state, p, unit)
   queueAmbush(state, p, unit)
   trigger(state, p, 'whenYouCreate', { other: unit.id, otherDef: token }, unit.id)
@@ -497,11 +499,24 @@ export function notePhase(state: GameState) {
   if (state.thisPhase?.phase !== state.phaseCount) state.thisPhase = { phase: state.phaseCount, played: [0, 0], gaveToken: [false, false], units: [0, 0] }
   return state.thisPhase
 }
+// A player created a token this phase: a Credit, a token unit or a token upgrade (The Client)
+function noteCreated(state: GameState, p: PlayerId) {
+  const notes = notePhase(state)
+  notes.created ??= [false, false]
+  notes.created[p] = true
+}
+// The cards a player drew this phase ("the number of cards you've drawn this phase": Beilert Valance)
+function noteDrew(state: GameState, p: PlayerId) {
+  const notes = notePhase(state)
+  notes.drew ??= [0, 0]
+  notes.drew[p]++
+}
 function giveToken(state: GameState, unit: UnitState, name: string, attached = true, by?: PlayerId) {
   const token = tokenDef(state, name)
   // A community card's token (Ink) not in the game: its card isn't supported
   if (!token) return
   notePhase(state).gaveToken[by ?? state.active] = true
+  noteCreated(state, by ?? state.active)
   const id = `k${state.nextId++}`
   unit.upgrades.push({ id, def: token.id, owner: controllerOf(state, unit) })
   log(state, `${nameOf(state, unit)} gets ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} token`, controllerOf(state, unit))
@@ -712,6 +727,7 @@ function queue(state: GameState, player: PlayerId, source: string, what: string,
       ability(new Game(state, player), self)
       if (what === 'When Defeated') usedWhenDefeated(state, player, ability, self, state.log.length > before)
       if (what === 'When Played') usedWhenPlayed(state, player, ability, self, state.log.length > before)
+      if (what === 'On Attack') usedOnAttack(state, player, ability, self, state.log.length > before)
     },
     same: [ability, self.id],
     last,
@@ -729,6 +745,16 @@ function usedWhenDefeated(state: GameState, p: PlayerId, ability: Ability, self:
   const again = holders(state, p).find(({ self: by, abilities }) => abilities.repeatsWhenDefeated?.(g, by, self, did))
   if (!again) return
   log(state, `${again.self.def.name}: ${self.def.name}'s When Defeated ability again`, p)
+  ability(new Game(state, p), self)
+}
+
+// "When you use an "On Attack" ability: … use that ability again." (Enfys Nest): a card on the
+// user's side that says yes uses it again, once (the second use isn't repeated)
+function usedOnAttack(state: GameState, p: PlayerId, ability: Ability, self: Self, did: boolean) {
+  const g = new Game(state, p)
+  const again = holders(state, p).find(({ self: by, abilities }) => abilities.repeatsOnAttack?.(g, by, self, did))
+  if (!again) return
+  log(state, `${again.self.def.name}: ${self.def.name}'s On Attack ability again`, p)
   ability(new Game(state, p), self)
 }
 
@@ -973,6 +999,15 @@ function checkDefeats(state: GameState) {
       leaving = []
     }
   }
+  // A unit taken while another stays in play goes back once that one has left (Maul)
+  for (const b of state.borrowed.filter((b) => b.while && !findUnit(state, b.while!))) {
+    state.borrowed = state.borrowed.filter((x) => x !== b)
+    const unit = findUnit(state, b.unit)
+    if (unit && controllerOf(state, unit) !== b.owner) {
+      moveUnit(state, unit, b.owner)
+      checkUnique(state, b.owner)
+    }
+  }
   // 5.6: the game ends the moment a base is defeated; both at once is a draw
   const lost = ([0, 1] as const).filter((p) => state.players[p].base.damage >= def(state, state.players[p].base).hp)
   if (lost.length && state.phase !== 'over') {
@@ -1115,6 +1150,7 @@ function draw(state: GameState, p: PlayerId, count: number) {
     if (card) {
       player.hand.push(card)
       player.drawn++
+      noteDrew(state, p)
       drawnTrigger(state, p, card)
     } else hitBase(state, p, EMPTY_DECK_DAMAGE)
   }
@@ -1676,11 +1712,11 @@ function startRegroup(state: GameState) {
   state.effects = state.effects.filter((e) => e.until !== 'phase')
   log(state, `Round ${state.round}: regroup phase`)
   // Units taken for a while go back to their owners; units doomed are defeated
-  for (const { unit: id, owner } of state.borrowed) {
+  for (const { unit: id, owner } of state.borrowed.filter((b) => !b.while)) {
     const unit = findUnit(state, id)
     if (unit && controllerOf(state, unit) !== owner) moveUnit(state, unit, owner)
   }
-  state.borrowed = []
+  state.borrowed = state.borrowed.filter((b) => b.while)
   for (const id of state.returnAtRegroup ?? []) new Game(state).returnToHand(id)
   state.returnAtRegroup = []
   for (const id of state.doomed) {
@@ -2960,6 +2996,12 @@ export class Game {
     damaged.damage -= healed
     this.log(`${from ? `${from.def.name} heals` : 'Healed'} ${healed} damage from ${this.name(target)}`, from?.controller)
     if (owner !== undefined && healed > 0) trigger(this.state, owner, 'whenBaseHealed', { dealt: healed })
+    // "When 1 or more damage is healed from this unit:" (Baze Malbus, Good Luck)
+    if (owner === undefined && healed > 0) {
+      const unit = damaged as UnitState
+      const p = controllerOf(this.state, unit)
+      queue(this.state, p, nameOf(this.state, unit), 'when healed', unitScript(this.state, unit).whenHealed, { id: unit.id, controller: p, def: def(this.state, unit), dealt: healed })
+    }
   }
   // A unit an upgrade keeps from being defeated by enemy card abilities isn't; nor one a card
   // on its side keeps from being defeated by the card whose ability it is (`from`)
@@ -3146,6 +3188,7 @@ export class Game {
     player.deck = player.deck.filter((c) => c !== card)
     player.hand.push(card)
     player.drawn++
+    noteDrew(this.state, p)
     this.log(`${player.name} draws a card`, p)
     drawnTrigger(this.state, p, card)
   }
@@ -3172,6 +3215,12 @@ export class Game {
   }
   createCredit(p: PlayerId, count = 1) {
     createCredit(this.state, p, count)
+  }
+  drawnThisPhase(p: PlayerId) {
+    return this.state.thisPhase?.phase === this.state.phaseCount ? (this.state.thisPhase.drew?.[p] ?? 0) : 0
+  }
+  createdTokenThisPhase(p: PlayerId) {
+    return this.state.thisPhase?.phase === this.state.phaseCount && !!this.state.thisPhase.created?.[p]
   }
   defeatCredit(p: PlayerId, id?: string, by: PlayerId = p) {
     return defeatCredit(this.state, p, id, by)
@@ -3310,6 +3359,14 @@ export class Game {
     const before = controllerOf(this.state, unit)
     moveUnit(this.state, unit, p)
     if (untilRegroup && before !== p) this.state.borrowed.push({ unit: unitId, owner: unit.owner })
+    checkUnique(this.state, p)
+  }
+  // "When this unit leaves play, that unit's owner takes control of that unit." (Maul)
+  takeControlWhile(unitId: string, p: PlayerId, whileId: string) {
+    const unit = this.unit(unitId)
+    if (!unit) return
+    moveUnit(this.state, unit, p)
+    if (unit.owner !== p) this.state.borrowed.push({ unit: unitId, owner: unit.owner, while: whileId })
     checkUnique(this.state, p)
   }
   // "At the start of the next regroup phase, return that unit to its owner's hand." (Commandeer)

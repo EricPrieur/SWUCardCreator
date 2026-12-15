@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-010",
+  "frameId": "leader-command-heroism",
+  "name": "Leia Organa",
+  "subtitle": "Someone who loves you",
+  "trait": "Rebel",
+  "text": "[Action [[2], Arrow]:] For this phase, give a unit {power:+1}/{hp:+1} for each different aspect it has.",
+  "backText": "[Overwhelm]\n[When Deployed:] Choose a unit. Give an Experience token to that unit for each different aspect among units you control.",
+  "unique": true,
+  "cost": 5,
+  "power": 2,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "010",
+  "rarity": "S",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

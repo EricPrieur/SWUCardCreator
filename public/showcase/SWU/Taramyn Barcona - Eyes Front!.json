@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-040",
+  "frameId": "unit-vigilance-command",
+  "name": "Taramyn Barcona",
+  "subtitle": "Eyes Front!",
+  "trait": "Rebel, Trooper",
+  "text": "[When Played:] You may defeat a Credit token. If you do, give an Experience token to this unit and another friendly unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "040",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-051",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Beilert Valance",
+  "subtitle": "Target: Vader",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[On Attack:] Draw a card. You may deal damage to a ground unit equal to the number of cards you've drawn this phase.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "051",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

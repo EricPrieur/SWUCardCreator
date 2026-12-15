@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-048",
+  "frameId": "unit-vigilance-aggression",
+  "name": "Chio Fain",
+  "subtitle": "Four-Armed Slicer",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[On Attack:] You may choose 2 players. If you do, they each draw a card.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "048",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

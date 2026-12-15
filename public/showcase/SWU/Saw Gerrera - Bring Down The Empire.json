@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-001",
+  "frameId": "leader-command-aggression",
+  "name": "Saw Gerrera",
+  "subtitle": "Bring Down The Empire",
+  "trait": "Rebel",
+  "text": "[Action [Arrow]:] Attack with a unit. It gets {power:+2}/{hp:+0} and gains [Overwhelm] for this attack. After completing this attack, defeat it.",
+  "backText": "[When Attack Ends:] If this unit survived, you may attack with another unit. It gets {power:+2}/{hp:+0} and gains Overwhelm for this attack. After completing this attack, defeat it.",
+  "unique": true,
+  "cost": 6,
+  "power": 4,
+  "hp": 7,
+  "setCode": "LAW",
+  "number": "001",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-019",
+  "frameId": "base-vigilance-text",
+  "name": "Alliance Outpost",
+  "trait": "Lowick",
+  "text": "[Epic Action [defeat a friendly token]:] Give an Experience or Shield token to a unit, or create a Credit token.",
+  "unique": false,
+  "hp": 26,
+  "setCode": "LAW",
+  "number": "019",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

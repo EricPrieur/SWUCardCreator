@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-042",
+  "frameId": "unit-vigilance-aggression-villainy",
+  "name": "IG-88",
+  "subtitle": "Programmed to Kill",
+  "trait": "Underworld, Droid, Bounty Hunter",
+  "text": "[Shielded]",
+  "unique": true,
+  "cost": 4,
+  "power": 6,
+  "hp": 3,
+  "setCode": "LAW",
+  "number": "042",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

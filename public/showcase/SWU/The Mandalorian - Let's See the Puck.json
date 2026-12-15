@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-052",
+  "frameId": "unit-vigilance-aggression",
+  "name": "The Mandalorian",
+  "subtitle": "Let's See the Puck",
+  "trait": "Mandalorian, Bounty Hunter",
+  "text": "[When Played:] Draw a card.\n[When you draw 1 or more cards during the action phase:] Give a Shield token to this unit.",
+  "unique": true,
+  "cost": 6,
+  "power": 6,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "052",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

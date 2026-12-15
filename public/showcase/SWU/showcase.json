@@ -35291,6 +35291,273 @@
       ]
     },
     {
+      "id": "swu-LAW-001",
+      "image": "Saw Gerrera - Bring Down The Empire",
+      "back": "Saw Gerrera - Bring Down The Empire (unit)",
+      "name": "Saw Gerrera",
+      "subtitle": "Bring Down The Empire",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "action arrow: attack with a unit. it gets power:+2/hp:+0 and gains overwhelm for this attack. after completing this attack, defeat it.",
+      "set": "LAW",
+      "number": "001",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "001",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-001.webp",
+          "back": "art/LAW-001 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "265",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Saw Gerrera - Bring Down The Empire.jpg",
+          "back": "Saw Gerrera - Bring Down The Empire (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "767",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-767.webp",
+          "back": "art/LAW-767 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-002",
+      "image": "Tobias Beckett - People Are Predictable",
+      "back": "Tobias Beckett - People Are Predictable (unit)",
+      "name": "Tobias Beckett",
+      "subtitle": "People Are Predictable",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Vigilance"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow: choose a friendly unit. an opponent takes control of it. if they do, create a credit token.",
+      "set": "LAW",
+      "number": "002",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "002",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-002.webp",
+          "back": "art/LAW-002 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "266",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Tobias Beckett - People Are Predictable.jpg",
+          "back": "Tobias Beckett - People Are Predictable (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "768",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-768.webp",
+          "back": "art/LAW-768 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-003",
+      "image": "Agent Kallus - Reconsider Your Allegiance",
+      "back": "Agent Kallus - Reconsider Your Allegiance (unit)",
+      "name": "Agent Kallus",
+      "subtitle": "Reconsider Your Allegiance",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Trooper"
+      ],
+      "text": "action 1, arrow: play a card from your hand, ignoring its aspect penalties.",
+      "set": "LAW",
+      "number": "003",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "003",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-003.webp",
+          "back": "art/LAW-003 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "267",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Agent Kallus - Reconsider Your Allegiance.jpg",
+          "back": "Agent Kallus - Reconsider Your Allegiance (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "769",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-769.webp",
+          "back": "art/LAW-769 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-004",
+      "image": "Aurra Sing - Assassin",
+      "back": "Aurra Sing - Assassin (unit)",
+      "name": "Aurra Sing",
+      "subtitle": "Assassin",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "action arrow: defeat a non-leader unit with 1 or less remaining hp.",
+      "set": "LAW",
+      "number": "004",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "004",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-004.webp",
+          "back": "art/LAW-004 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "268",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Aurra Sing - Assassin.jpg",
+          "back": "Aurra Sing - Assassin (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "770",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-770.webp",
+          "back": "art/LAW-770 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-005",
+      "image": "Jyn Erso - Time to Fight",
+      "back": "Jyn Erso - Time to Fight (unit)",
+      "name": "Jyn Erso",
+      "subtitle": "Time to Fight",
+      "type": "Leader",
+      "aspects": [
+        "Vigilance",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "action 1, arrow: if a friendly rebel unit was defeated this phase, search the top 3 cards of your deck for a card and draw it.",
+      "set": "LAW",
+      "number": "005",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "005",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-005.webp",
+          "back": "art/LAW-005 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "269",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Jyn Erso - Time to Fight.jpg",
+          "back": "Jyn Erso - Time to Fight (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "771",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-771.webp",
+          "back": "art/LAW-771 back.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-006",
       "image": "Vel Sartha - Aldhani Insurgent",
       "back": "Vel Sartha - Aldhani Insurgent (unit)",
@@ -35342,6 +35609,598 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-007",
+      "image": "Boba Fett - Krayt's Claw Commander",
+      "back": "Boba Fett - Krayt's Claw Commander (unit)",
+      "name": "Boba Fett",
+      "subtitle": "Krayt's Claw Commander",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "when a friendly bounty hunter unit's attack ends: if the defending unit was defeated, you may exhaust this leader. if you do, create a credit token.",
+      "set": "LAW",
+      "number": "007",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "007",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-007.webp",
+          "back": "art/LAW-007 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "271",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Boba Fett - Krayt's Claw Commander.jpg",
+          "back": "Boba Fett - Krayt's Claw Commander (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "773",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-773.webp",
+          "back": "art/LAW-773 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-008",
+      "image": "Director Krennic - Amidst My Achievement",
+      "back": "Director Krennic - Amidst My Achievement (unit)",
+      "name": "Director Krennic",
+      "subtitle": "Amidst My Achievement",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow, defeat a friendly unit: create a credit token.",
+      "set": "LAW",
+      "number": "008",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "008",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-008.webp",
+          "back": "art/LAW-008 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "272",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Director Krennic - Amidst My Achievement.jpg",
+          "back": "Director Krennic - Amidst My Achievement (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "774",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-774.webp",
+          "back": "art/LAW-774 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-009",
+      "image": "Hera Syndulla - Not Fighting Alone",
+      "back": "Hera Syndulla - Not Fighting Alone (unit)",
+      "name": "Hera Syndulla",
+      "subtitle": "Not Fighting Alone",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Twi'lek",
+        "Spectre"
+      ],
+      "text": "while you control 2 or more units, ignore the aspect penalties on heroism units you play.",
+      "set": "LAW",
+      "number": "009",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "009",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-009.webp",
+          "back": "art/LAW-009 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "273",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Hera Syndulla - Not Fighting Alone.jpg",
+          "back": "Hera Syndulla - Not Fighting Alone (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "775",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-775.webp",
+          "back": "art/LAW-775 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-010",
+      "image": "Leia Organa - Someone who loves you",
+      "back": "Leia Organa - Someone who loves you (unit)",
+      "name": "Leia Organa",
+      "subtitle": "Someone who loves you",
+      "type": "Leader",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "action 2, arrow: for this phase, give a unit power:+1/hp:+1 for each different aspect it has.",
+      "set": "LAW",
+      "number": "010",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "010",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-010.webp",
+          "back": "art/LAW-010 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "274",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Leia Organa - Someone who loves you.jpg",
+          "back": "Leia Organa - Someone who loves you (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "776",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-776.webp",
+          "back": "art/LAW-776 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-011",
+      "image": "Darth Vader - Unstoppable",
+      "back": "Darth Vader - Unstoppable (unit)",
+      "name": "Darth Vader",
+      "subtitle": "Unstoppable",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Imperial",
+        "Sith"
+      ],
+      "text": "action arrow, discard a card from your hand: deal 1 damage to a unit or base.",
+      "set": "LAW",
+      "number": "011",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "011",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-011.webp",
+          "back": "art/LAW-011 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "275",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Darth Vader - Unstoppable.jpg",
+          "back": "Darth Vader - Unstoppable (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "777",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-777.webp",
+          "back": "art/LAW-777 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-012",
+      "image": "Sebulba - Especially Dangerous Dug",
+      "back": "Sebulba - Especially Dangerous Dug (unit)",
+      "name": "Sebulba",
+      "subtitle": "Especially Dangerous Dug",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "action arrow, discard a card from your deck: a friendly unit gains raid 1 for this phase.",
+      "set": "LAW",
+      "number": "012",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "012",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-012.webp",
+          "back": "art/LAW-012 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "276",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Sebulba - Especially Dangerous Dug.jpg",
+          "back": "Sebulba - Especially Dangerous Dug (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "778",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-778.webp",
+          "back": "art/LAW-778 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-013",
+      "image": "Chewbacca - Hero of Kessel",
+      "back": "Chewbacca - Hero of Kessel (unit)",
+      "name": "Chewbacca",
+      "subtitle": "Hero of Kessel",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Wookiee"
+      ],
+      "text": "action 1, arrow, defeat a friendly resource: deal 2 damage to a unit and create a credit token.",
+      "set": "LAW",
+      "number": "013",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "013",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-013.webp",
+          "back": "art/LAW-013 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "277",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Chewbacca - Hero of Kessel.jpg",
+          "back": "Chewbacca - Hero of Kessel (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "779",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-779.webp",
+          "back": "art/LAW-779 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-014",
+      "image": "Enfys Nest - Until We Can Go No Higher",
+      "back": "Enfys Nest - Until We Can Go No Higher (unit)",
+      "name": "Enfys Nest",
+      "subtitle": "Until We Can Go No Higher",
+      "type": "Leader",
+      "aspects": [
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "when you use an \"on attack\" ability: you may pay 2 and exhaust this leader. if you do, use that ability again.",
+      "set": "LAW",
+      "number": "014",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "014",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-014.webp",
+          "back": "art/LAW-014 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "278",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Enfys Nest - Until We Can Go No Higher.jpg",
+          "back": "Enfys Nest - Until We Can Go No Higher (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "780",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-780.webp",
+          "back": "art/LAW-780 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-015",
+      "image": "Jabba the Hutt - Crime Boss",
+      "back": "Jabba the Hutt - Crime Boss (unit)",
+      "name": "Jabba the Hutt",
+      "subtitle": "Crime Boss",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Hutt"
+      ],
+      "text": "action 1, arrow, return a friendly underworld unit to its owner's hand: create a credit token.",
+      "set": "LAW",
+      "number": "015",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "015",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-015.webp",
+          "back": "art/LAW-015 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "279",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Jabba the Hutt - Crime Boss.jpg",
+          "back": "Jabba the Hutt - Crime Boss (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "781",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-781.webp",
+          "back": "art/LAW-781 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-016",
+      "image": "The Client - Please Lower Your Blaster",
+      "back": "The Client - Please Lower Your Blaster (unit)",
+      "name": "The Client",
+      "subtitle": "Please Lower Your Blaster",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Imperial",
+        "Official"
+      ],
+      "text": "action arrow: if you created a token this phase, exhaust an enemy unit.",
+      "set": "LAW",
+      "number": "016",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "016",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-016.webp",
+          "back": "art/LAW-016 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "280",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "The Client - Please Lower Your Blaster.jpg",
+          "back": "The Client - Please Lower Your Blaster (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "782",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-782.webp",
+          "back": "art/LAW-782 back.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-017",
+      "image": "Han Solo - I Got a Really Good Feeling",
+      "back": "Han Solo - I Got a Really Good Feeling (unit)",
+      "name": "Han Solo",
+      "subtitle": "I Got a Really Good Feeling",
+      "type": "Leader",
+      "aspects": [
+        "Cunning",
+        "Heroism"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "action arrow, defeat a friendly token: deal 1 damage to a unit.",
+      "set": "LAW",
+      "number": "017",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "017",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-017.webp",
+          "back": "art/LAW-017 back.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "281",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Han Solo - I Got a Really Good Feeling.jpg",
+          "back": "Han Solo - I Got a Really Good Feeling (unit).jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "783",
+          "variant": "Showcase",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-783.webp",
+          "back": "art/LAW-783 back.webp"
+        }
+      ]
     },
     {
       "arts": [
@@ -35397,6 +36256,125 @@
       "premier": true
     },
     {
+      "id": "swu-LAW-019",
+      "image": "Alliance Outpost",
+      "name": "Alliance Outpost",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Lowick"
+      ],
+      "text": "epic action defeat a friendly token: give an experience or shield token to a unit, or create a credit token.",
+      "set": "LAW",
+      "number": "019",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "019",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-019.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "283",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Alliance Outpost.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-020",
+      "image": "Daimyo's Palace",
+      "name": "Daimyo's Palace",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Tatooine"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "020",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "020",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-020.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "284",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Daimyo's Palace.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "129",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-129.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-021",
+      "image": "Coaxium Mine",
+      "name": "Coaxium Mine",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Kessel"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "021",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "021",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-021.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "285",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Coaxium Mine.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-022",
       "image": "Aldhani Garrison",
       "name": "Aldhani Garrison",
@@ -35432,6 +36410,43 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-023",
+      "image": "Great Pit of Carkoon",
+      "name": "Great Pit of Carkoon",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Tatooine"
+      ],
+      "text": "epic action discard a unit from your hand: search your deck for a card named the sarlacc of carkoon, reveal it and draw it.",
+      "set": "LAW",
+      "number": "023",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "023",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-023.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "287",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Great Pit of Carkoon.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LAW-024",
@@ -35479,6 +36494,125 @@
       ]
     },
     {
+      "id": "swu-LAW-025",
+      "image": "Contested Caverns",
+      "name": "Contested Caverns",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Quarzite"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "025",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "025",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-025.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "289",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Contested Caverns.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-026",
+      "image": "Shipbreaking Yard",
+      "name": "Shipbreaking Yard",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Bracca"
+      ],
+      "text": "epic action: discard 3 cards from your deck. you may return a card discarded this way to the top of your deck.",
+      "set": "LAW",
+      "number": "026",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "026",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-026.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "290",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Shipbreaking Yard.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-027",
+      "image": "Stygeon Spire",
+      "name": "Stygeon Spire",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Stygeon Prime"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "027",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "027",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-027.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "291",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Stygeon Spire.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "131",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-131.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-028",
       "image": "Canto Bight",
       "name": "Canto Bight",
@@ -35520,6 +36654,401 @@
           "setName": "2026 Promos",
           "released": "2026-01-01",
           "image": "art/P26-132.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-029",
+      "image": "Citadel Research Center",
+      "name": "Citadel Research Center",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Scarif"
+      ],
+      "text": "epic action 1: return a friendly resource to its owner's hand. if you do, resource the top card of your deck.",
+      "set": "LAW",
+      "number": "029",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "029",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-029.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "293",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Citadel Research Center.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-030",
+      "image": "Partisan Hideout",
+      "name": "Partisan Hideout",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Segra Milo"
+      ],
+      "text": "epic action: play a card from your hand, ignoring 1 of its vigilance, command, aggression, or cunning aspect penalties.",
+      "set": "LAW",
+      "number": "030",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "030",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-030.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "294",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Partisan Hideout.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-031",
+      "image": "Bossk - Join Our Merry Band",
+      "name": "Bossk",
+      "subtitle": "Join Our Merry Band",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "on attack: give a unit power:+1/hp:+1 for this phase. you may give a unit power:-1/hp:-1 for this phase.",
+      "set": "LAW",
+      "number": "031",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "031",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-031.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "295",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Bossk - Join Our Merry Band.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "786",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-786.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-032",
+      "image": "Cad Bane - Now It's My Turn",
+      "name": "Cad Bane",
+      "subtitle": "Now It's My Turn",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "shielded\noverwhelm\non attack: defeat any number of friendly credit tokens. give an experience token to this unit for each credit defeated this way.",
+      "set": "LAW",
+      "number": "032",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "032",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-032.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "296",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Cad Bane - Now It's My Turn.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "818",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-818.webp"
+        },
+        {
+          "set": "C26",
+          "number": "5",
+          "variant": "Special",
+          "setName": "2026 Convention Exclusives",
+          "released": "2026-05-29",
+          "image": "art/C26-5.webp"
+        },
+        {
+          "set": "P26",
+          "number": "80",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-80.webp"
+        },
+        {
+          "set": "P26",
+          "number": "96",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-96.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-033",
+      "image": "Hound's Tooth - Hunters' Approach",
+      "name": "Hound's Tooth",
+      "subtitle": "Hunters' Approach",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Underworld",
+        "Vehicle",
+        "Transport"
+      ],
+      "text": "when attack ends: if this unit survived, you may defeat a unit with less power than this unit.",
+      "set": "LAW",
+      "number": "033",
+      "arena": "Space",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "033",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-033.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "297",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Hound's Tooth - Hunters' Approach.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "788",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-788.webp"
+        },
+        {
+          "set": "LAWP",
+          "number": "1",
+          "variant": "Promo",
+          "setName": "A Lawless Time Organized Play",
+          "released": "2026-03-13",
+          "image": "art/LAWP-1.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-034",
+      "image": "Chewbacca - Mighty Rescuer",
+      "name": "Chewbacca",
+      "subtitle": "Mighty Rescuer",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel",
+        "Wookiee"
+      ],
+      "text": "overwhelm\nwhen attack ends: if the defending unit was defeated, give an experience token to this unit and heal 3 damage from him.",
+      "set": "LAW",
+      "number": "034",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "034",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-034.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "298",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Chewbacca - Mighty Rescuer.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "810",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-810.webp"
+        },
+        {
+          "set": "P26",
+          "number": "10",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-10.webp"
+        },
+        {
+          "set": "P26",
+          "number": "11",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-11.webp"
+        },
+        {
+          "set": "P26",
+          "number": "12",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-12.webp"
+        },
+        {
+          "set": "P26",
+          "number": "13",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-13.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-035",
+      "image": "Ezra Bridger - Spectre Six",
+      "name": "Ezra Bridger",
+      "subtitle": "Spectre Six",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Force",
+        "Rebel",
+        "Spectre"
+      ],
+      "text": "raid 1\nwhen played: you may heal 2 damage from a unit. if you control a aggression or cunning unit, you may heal 4 damage from a unit instead.",
+      "set": "LAW",
+      "number": "035",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "035",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-035.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "299",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Ezra Bridger - Spectre Six.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "793",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-793.webp"
         }
       ]
     },
@@ -35633,6 +37162,46 @@
       ]
     },
     {
+      "id": "swu-LAW-038",
+      "image": "Lepi Lookout",
+      "name": "Lepi Lookout",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "shielded\noverwhelm",
+      "set": "LAW",
+      "number": "038",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "038",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-038.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "302",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Lepi Lookout.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-039",
       "image": "Latts Razzi - Deadly Whipmaster",
       "name": "Latts Razzi",
@@ -35699,6 +37268,48 @@
       "block": "B"
     },
     {
+      "id": "swu-LAW-040",
+      "image": "Taramyn Barcona - Eyes Front!",
+      "name": "Taramyn Barcona",
+      "subtitle": "Eyes Front!",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Command"
+      ],
+      "cost": 5,
+      "traits": [
+        "Rebel",
+        "Trooper"
+      ],
+      "text": "when played: you may defeat a credit token. if you do, give an experience token to this unit and another friendly unit.",
+      "set": "LAW",
+      "number": "040",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "040",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-040.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "304",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Taramyn Barcona - Eyes Front!.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-041",
       "image": "Nothing Left to Fear",
       "name": "Nothing Left to Fear",
@@ -35736,6 +37347,106 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-042",
+      "image": "IG-88 - Programmed to Kill",
+      "name": "IG-88",
+      "subtitle": "Programmed to Kill",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Droid",
+        "Bounty Hunter"
+      ],
+      "text": "shielded",
+      "set": "LAW",
+      "number": "042",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "042",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-042.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "306",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "IG-88 - Programmed to Kill.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "821",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-821.webp"
+        },
+        {
+          "set": "LAWP",
+          "number": "2",
+          "variant": "Promo",
+          "setName": "A Lawless Time Organized Play",
+          "released": "2026-03-13",
+          "image": "art/LAWP-2.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-043",
+      "image": "Shadow Cloaking",
+      "name": "Shadow Cloaking",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 5,
+      "traits": [
+        "Tactic"
+      ],
+      "text": "ready a unit and give a shield token to it.",
+      "set": "LAW",
+      "number": "043",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "043",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-043.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "307",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Shadow Cloaking.jpg"
+        }
+      ]
     },
     {
       "id": "swu-LAW-044",
@@ -35854,6 +37565,189 @@
       "premier": true
     },
     {
+      "id": "swu-LAW-046",
+      "image": "Chirrut Îmwe - I Don't Need Luck",
+      "name": "Chirrut Îmwe",
+      "subtitle": "I Don't Need Luck",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 6,
+      "traits": [
+        "Force",
+        "Rebel"
+      ],
+      "text": "saboteur\nwhen attack ends: if this unit dealt combat damage to a base, you may heal 4 damage from another unit.",
+      "set": "LAW",
+      "number": "046",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "046",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-046.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "310",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Chirrut Îmwe - I Don't Need Luck.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "803",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-803.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-047",
+      "image": "Baze Malbus - Good Luck",
+      "name": "Baze Malbus",
+      "subtitle": "Good Luck",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 7,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "sentinel\nwhen 1 or more damage is healed from this unit: you may deal that much damage to a unit.",
+      "set": "LAW",
+      "number": "047",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "047",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-047.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "311",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Baze Malbus - Good Luck.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "804",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-804.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-048",
+      "image": "Chio Fain - Four-Armed Slicer",
+      "name": "Chio Fain",
+      "subtitle": "Four-Armed Slicer",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "on attack: you may choose 2 players. if you do, they each draw a card.",
+      "set": "LAW",
+      "number": "048",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "048",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-048.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "312",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Chio Fain - Four-Armed Slicer.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-049",
+      "image": "Bith Brute",
+      "name": "Bith Brute",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "sentinel\nsaboteur",
+      "set": "LAW",
+      "number": "049",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "049",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-049.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "313",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Bith Brute.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-050",
       "image": "Honnah - Oink! Squee!",
       "name": "Honnah",
@@ -35894,6 +37788,106 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-051",
+      "image": "Beilert Valance - Target Vader",
+      "name": "Beilert Valance",
+      "subtitle": "Target: Vader",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "on attack: draw a card. you may deal damage to a ground unit equal to the number of cards you've drawn this phase.",
+      "set": "LAW",
+      "number": "051",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "051",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-051.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "315",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Beilert Valance - Target Vader.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-052",
+      "image": "The Mandalorian - Let's See the Puck",
+      "name": "The Mandalorian",
+      "subtitle": "Let's See the Puck",
+      "type": "Unit",
+      "aspects": [
+        "Vigilance",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Mandalorian",
+        "Bounty Hunter"
+      ],
+      "text": "when played: draw a card.\nwhen you draw 1 or more cards during the action phase: give a shield token to this unit.",
+      "set": "LAW",
+      "number": "052",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "052",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-052.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "316",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "The Mandalorian - Let's See the Puck.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "816",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-816.webp"
+        },
+        {
+          "set": "C26",
+          "number": "2",
+          "variant": "Special",
+          "setName": "2026 Convention Exclusives",
+          "released": "2026-05-29",
+          "image": "art/C26-2.webp"
+        }
+      ]
     },
     {
       "id": "swu-LAW-053",
@@ -35939,6 +37933,265 @@
       "block": "B"
     },
     {
+      "id": "swu-LAW-054",
+      "image": "Maul - Master of the Shadow Collective",
+      "name": "Maul",
+      "subtitle": "Master of the Shadow Collective",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 7,
+      "traits": [
+        "Force",
+        "Underworld"
+      ],
+      "text": "overwhelm\nwhen attack ends: if this unit dealt combat damage to a player's base, you may take control of a non-leader unit that player controls. when this unit leaves play, that unit's owner takes control of that unit.",
+      "set": "LAW",
+      "number": "054",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "054",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-054.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "318",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Maul - Master of the Shadow Collective.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "815",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-815.webp"
+        },
+        {
+          "set": "J26",
+          "number": "2",
+          "variant": "Special",
+          "setName": "2026 Judge Promos",
+          "released": "2026-11-01",
+          "image": "art/J26-2.webp"
+        },
+        {
+          "set": "P26",
+          "number": "4",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-4.webp"
+        },
+        {
+          "set": "P26",
+          "number": "5",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-5.webp"
+        },
+        {
+          "set": "P26",
+          "number": "6",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-6.webp"
+        },
+        {
+          "set": "P26",
+          "number": "7",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-7.webp"
+        },
+        {
+          "set": "P26",
+          "number": "285",
+          "variant": "Special",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-285.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-055",
+      "image": "Chopper - Spectre Three",
+      "name": "Chopper",
+      "subtitle": "Spectre Three",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Rebel",
+        "Droid",
+        "Spectre"
+      ],
+      "text": "raid 1\nwhen played: give an experience token to this unit. if you control a cunning or vigilance unit, give 2 experience tokens to him instead.",
+      "set": "LAW",
+      "number": "055",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "055",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-055.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "319",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Chopper - Spectre Three.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "795",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-795.webp"
+        },
+        {
+          "set": "LAWP",
+          "number": "4",
+          "variant": "Promo",
+          "setName": "A Lawless Time Organized Play",
+          "released": "2026-03-13",
+          "image": "art/LAWP-4.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-056",
+      "image": "Cassian Andor - Everything for the Rebellion",
+      "name": "Cassian Andor",
+      "subtitle": "Everything for the Rebellion",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 4,
+      "traits": [
+        "Rebel"
+      ],
+      "text": "when a friendly unit's attack ends: if the defending unit was defeated, deal 2 damage to a base.",
+      "set": "LAW",
+      "number": "056",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "056",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-056.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "320",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Cassian Andor - Everything for the Rebellion.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "801",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-801.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-057",
+      "image": "Benthic “Two Tubes” - The War Has Just Begun",
+      "name": "Benthic “Two Tubes”",
+      "subtitle": "The War Has Just Begun",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 2,
+      "traits": [
+        "Underworld",
+        "Trooper"
+      ],
+      "text": "on attack: deal 1 damage to an enemy ground unit.\nwhen defeated: deal 1 damage to a base.",
+      "set": "LAW",
+      "number": "057",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "057",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-057.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "321",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Benthic “Two Tubes” - The War Has Just Begun.jpg"
+        },
+        {
+          "set": "P26",
+          "number": "8",
+          "variant": "Promo",
+          "setName": "2026 Promos",
+          "released": "2026-01-01",
+          "image": "art/P26-8.webp"
+        }
+      ]
+    },
+    {
       "id": "swu-LAW-058",
       "image": "Honor-Bound Partisan",
       "name": "Honor-Bound Partisan",
@@ -35978,6 +38231,283 @@
       "setName": "A Lawless Time",
       "released": "2026-03-06",
       "block": "B"
+    },
+    {
+      "id": "swu-LAW-059",
+      "image": "Highsinger - Deadly Droid",
+      "name": "Highsinger",
+      "subtitle": "Deadly Droid",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 3,
+      "traits": [
+        "Underworld",
+        "Droid",
+        "Bounty Hunter"
+      ],
+      "text": "when played: give an experience token to another friendly command unit.\nwhen defeated: give an experience token to a friendly aggression unit.",
+      "set": "LAW",
+      "number": "059",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "059",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-059.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "323",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Highsinger - Deadly Droid.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "787",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-787.webp"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-060",
+      "image": "Quarren Contractor",
+      "name": "Quarren Contractor",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld"
+      ],
+      "text": "sentinel\ngrit",
+      "set": "LAW",
+      "number": "060",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "060",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-060.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "324",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Quarren Contractor.jpg"
+        }
+      ]
+    },
+    {
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "061",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-061.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "325",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Asajj Ventress - Reluctant Hunter.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "785",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-785.webp"
+        }
+      ],
+      "id": "swu-LAW-061",
+      "image": "Asajj Ventress - Reluctant Hunter",
+      "name": "Asajj Ventress",
+      "subtitle": "Reluctant Hunter",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 5,
+      "traits": [
+        "Force",
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "when played: you may ready another bounty hunter unit.",
+      "set": "LAW",
+      "number": "061",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
+    },
+    {
+      "id": "swu-LAW-062",
+      "image": "Defiant Hammerhead",
+      "name": "Defiant Hammerhead",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Rebel",
+        "Vehicle",
+        "Capital Ship"
+      ],
+      "text": "on attack: if this unit is attacking a unit, you may give this unit power:+4/hp:+0 for this attack. if you do, defeat this unit after completing this attack.",
+      "set": "LAW",
+      "number": "062",
+      "arena": "Space",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "062",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-062.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "326",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Defiant Hammerhead.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-LAW-063",
+      "image": "L3-37 - Radical Instigator",
+      "name": "L3-37",
+      "subtitle": "Radical Instigator",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression"
+      ],
+      "cost": 6,
+      "traits": [
+        "Underworld",
+        "Droid"
+      ],
+      "text": "hidden\nwhen played: search the top 10 cards of your deck for any number of droid units with combined cost 5 or less and play each of them for free.",
+      "set": "LAW",
+      "number": "063",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true,
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "063",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-063.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "327",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "L3-37 - Radical Instigator.jpg"
+        },
+        {
+          "set": "LAW",
+          "number": "790",
+          "variant": "Prestige",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-790.webp"
+        }
+      ]
+    },
+    {
+      "arts": [
+        {
+          "set": "LAW",
+          "number": "064",
+          "variant": "Normal",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "art/LAW-064.webp"
+        },
+        {
+          "set": "LAW",
+          "number": "328",
+          "variant": "Hyperspace",
+          "setName": "A Lawless Time",
+          "released": "2026-03-06",
+          "image": "Zuckuss - Dangerous.jpg"
+        }
+      ],
+      "id": "swu-LAW-064",
+      "image": "Zuckuss - Dangerous",
+      "name": "Zuckuss",
+      "subtitle": "Dangerous",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 4,
+      "traits": [
+        "Underworld",
+        "Bounty Hunter"
+      ],
+      "text": "saboteur\non attack: if you control another bounty hunter unit, you may deal damage equal to this unit's power to a ground unit.",
+      "set": "LAW",
+      "number": "064",
+      "arena": "Ground",
+      "setName": "A Lawless Time",
+      "released": "2026-03-06",
+      "block": "B",
+      "premier": true
     },
     {
       "id": "swu-LAW-067",

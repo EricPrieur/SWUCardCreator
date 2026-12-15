@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-064",
+  "frameId": "unit-command-cunning-villainy",
+  "name": "Zuckuss",
+  "subtitle": "Dangerous",
+  "trait": "Underworld, Bounty Hunter",
+  "text": "[Saboteur]\n[On Attack:] If you control another [{Bounty Hunter}] unit, you may deal damage equal to this unit's power to a ground unit.",
+  "unique": true,
+  "cost": 4,
+  "power": 3,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "064",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

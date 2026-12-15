@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-005",
+  "frameId": "leader-vigilance-heroism",
+  "name": "Jyn Erso",
+  "subtitle": "Time to Fight",
+  "trait": "Rebel",
+  "text": "[Action [[1], Arrow]:] If a friendly [{Rebel}] unit was defeated this phase, search the top 3 cards of your deck for a card and draw it.",
+  "backText": "[On Attack:] If a friendly [{Rebel}] unit was defeated this phase, search the top 3 cards of your deck for a card and draw it.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "005",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

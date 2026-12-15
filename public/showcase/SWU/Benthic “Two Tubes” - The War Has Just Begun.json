@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-057",
+  "frameId": "unit-command-aggression",
+  "name": "Benthic “Two Tubes”",
+  "subtitle": "The War Has Just Begun",
+  "trait": "Underworld, Trooper",
+  "text": "[On Attack:] Deal 1 damage to an enemy ground unit.\n[When Defeated:] Deal 1 damage to a base.",
+  "unique": true,
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "057",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

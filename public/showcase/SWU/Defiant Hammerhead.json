@@ -1,0 +1,25 @@
+{
+  "id": "swu-LAW-062",
+  "frameId": "unit-command-aggression-space",
+  "name": "Defiant Hammerhead",
+  "trait": "Rebel, Vehicle, Capital Ship",
+  "text": "[On Attack:] If this unit is attacking a unit, you may give this unit {power:+4}/{hp:+0} for this attack. If you do, defeat this unit after completing this attack.",
+  "unique": false,
+  "cost": 6,
+  "power": 6,
+  "hp": 6,
+  "setCode": "LAW",
+  "number": "062",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

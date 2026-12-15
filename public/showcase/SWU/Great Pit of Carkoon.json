@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-023",
+  "frameId": "base-command-text",
+  "name": "Great Pit of Carkoon",
+  "trait": "Tatooine",
+  "text": "[Epic Action [discard a unit from your hand]:] Search your deck for a card named The Sarlacc of Carkoon, reveal it and draw it.",
+  "unique": false,
+  "hp": 27,
+  "setCode": "LAW",
+  "number": "023",
+  "rarity": "S",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

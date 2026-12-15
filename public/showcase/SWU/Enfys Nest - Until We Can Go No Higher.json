@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-014",
+  "frameId": "leader-aggression-heroism",
+  "name": "Enfys Nest",
+  "subtitle": "Until We Can Go No Higher",
+  "trait": "Underworld",
+  "text": "[When you use an \"On Attack\" ability:] You may pay [2] and exhaust this leader. If you do, use that ability again.",
+  "backText": "[When you use an \"On Attack\" ability:] You may use that ability again. Use this ability only once each round.",
+  "unique": true,
+  "cost": 5,
+  "power": 3,
+  "hp": 7,
+  "setCode": "LAW",
+  "number": "014",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

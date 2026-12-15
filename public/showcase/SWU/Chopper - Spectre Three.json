@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-055",
+  "frameId": "unit-command-aggression-heroism",
+  "name": "Chopper",
+  "subtitle": "Spectre Three",
+  "trait": "Rebel, Droid, Spectre",
+  "text": "[Raid 1]\n[When Played:] Give an Experience token to this unit. If you control a [Cunning] or [Vigilance] unit, give 2 Experience tokens to him instead.",
+  "unique": true,
+  "cost": 2,
+  "power": 1,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "055",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

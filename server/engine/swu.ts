@@ -12796,6 +12796,961 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- LAW batch 1 (2026-12-14): 001-064, the leaders, bases and first units not yet imported ---
+  {
+    card: 'swu-LAW-001',
+    name: 'Saw Gerrera',
+    subtitle: 'Bring Down The Empire',
+    text: '[Action [Arrow]:] Attack with a unit. It gets {power:+2}/{hp:+0} and gains [Overwhelm] for this attack. After completing this attack, defeat it.',
+    backText: '[When Attack Ends:] If this unit survived, you may attack with another unit. It gets {power:+2}/{hp:+0} and gains Overwhelm for this attack. After completing this attack, defeat it.',
+    front: {
+      actions: [
+        {
+          label: 'attack with a unit, +2/+0 and Overwhelm; defeat it after',
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => g.canAttack(u.id)).length > 0,
+          run: (g, self) => sawAttack(g, self, friendly(g, self, (u) => g.canAttack(u.id))),
+        },
+      ],
+    },
+    back: {
+      whenAttackEnds: (g, self) => {
+        if (!self.survived) return
+        const ids = friendly(g, self, (u) => u.id !== self.id && g.canAttack(u.id))
+        if (!ids.length) return
+        if (!g.may(self.controller, 'Saw Gerrera: attack with another unit (+2/+0, Overwhelm), defeated after the attack?', { yes: 'Attack', no: 'Skip', ai: !!sawFodder(g, ids), source: self.def.id })) return
+        sawAttack(g, self, ids)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-002',
+    name: 'Tobias Beckett',
+    subtitle: 'People Are Predictable',
+    text: '[Action [Arrow]:] Choose a friendly unit. An opponent takes control of it. If they do, create a Credit token.',
+    backText: "[When Deployed:] Defeat any number of units you own but don't control. For each unit defeated this way, create a Credit token and draw a card.",
+    // The AI gives away a token unit or a unit about to be defeated (1 HP left), the cheapest
+    front: {
+      actions: [
+        {
+          label: 'give a friendly unit to the opponent; create a Credit token',
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => !g.isLeader(u)).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = friendly(g, self, (u) => !g.isLeader(u))
+            const worth = (id: string) => (g.def(g.unit(id)!).token ? 0 : g.cost(g.unit(id)!)) + (left(g, id) <= 1 ? -2 : 0)
+            const cheapest = [...ids].sort((a, b) => worth(a) - worth(b))[0]
+            const pick = g.chooseOne(p, 'Tobias Beckett: choose a friendly unit; your opponent takes control of it', ids, { ai: cheapest, firm: true, source: self.def.id })
+            if (!pick) return
+            g.takeControl(pick, g.other(p))
+            if (g.unit(pick) && g.controller(g.unit(pick)!) === g.other(p)) g.createCredit(p)
+          },
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => {
+        const p = self.controller
+        const ids = g.units((u) => u.owner === p && g.controller(u) !== p).map((u) => u.id)
+        if (!ids.length) return
+        const picks = g.choose(p, "Tobias Beckett: defeat any number of units you own but don't control", ids, { min: 0, max: ids.length, ai: `ids:${ids.join(',')}`, source: self.def.id })
+        let count = 0
+        for (const id of picks) {
+          g.defeat(id, self)
+          if (!g.unit(id)) count++
+        }
+        if (!count) return
+        g.createCredit(p, count)
+        g.draw(p, count)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-003',
+    name: 'Agent Kallus',
+    subtitle: 'Reconsider Your Allegiance',
+    text: '[Action [[1], Arrow]:] Play a card from your hand, ignoring its aspect penalties.',
+    backText: '[Action [[1]]:] Play a card from your hand, ignoring its aspect penalties.\n[When you play a [Heroism] card:] Heal 2 damage from your base.',
+    front: { actions: [kallusPlay(true)] },
+    back: {
+      actions: [kallusPlay(false)],
+      whenYouPlay: (g, self) => {
+        if (!self.otherDef?.aspects.includes('Heroism')) return
+        g.heal(baseOf(self.controller), 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-004',
+    name: 'Aurra Sing',
+    subtitle: 'Assassin',
+    text: '[Action [Arrow]:] Defeat a non-leader unit with 1 or less remaining HP.',
+    backText: '[When Deployed:] You may defeat a non-leader unit with 5 or less remaining HP.',
+    front: {
+      actions: [
+        {
+          label: 'defeat a non-leader unit with 1 or less remaining HP',
+          exhaust: true,
+          can: (g) => all(g, (u) => !g.isLeader(u) && left(g, u.id) <= 1).length > 0,
+          run: (g, self) => aurraDefeat(g, self, 1, false),
+        },
+      ],
+    },
+    back: { whenDeployed: (g, self) => aurraDefeat(g, self, 5, true) },
+  },
+  {
+    card: 'swu-LAW-005',
+    name: 'Jyn Erso',
+    subtitle: 'Time to Fight',
+    text: '[Action [[1], Arrow]:] If a friendly [{Rebel}] unit was defeated this phase, search the top 3 cards of your deck for a card and draw it.',
+    backText: '[On Attack:] If a friendly [{Rebel}] unit was defeated this phase, search the top 3 cards of your deck for a card and draw it.',
+    front: {
+      actions: [
+        {
+          label: 'after a Rebel unit fell: draw a card from the top 3',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => g.fellThisPhase(self.controller, (d) => d.type === 'unit' && d.traits.includes('Rebel')) && g.player(self.controller).deck.length > 0,
+          run: (g, self) => {
+            if (g.fellThisPhase(self.controller, (d) => d.type === 'unit' && d.traits.includes('Rebel'))) searchDraw(g, self, 3, () => true, 'a card')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        if (g.fellThisPhase(self.controller, (d) => d.type === 'unit' && d.traits.includes('Rebel'))) searchDraw(g, self, 3, () => true, 'a card')
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-007',
+    name: 'Boba Fett',
+    subtitle: "Krayt's Claw Commander",
+    text: "[When a friendly [{Bounty Hunter}] unit's attack ends:] If the defending unit was defeated, you may exhaust this leader. If you do, create a Credit token.",
+    backText: "[Raid 1]\n[When a friendly [{Bounty Hunter}] unit's attack ends:] If the defending unit was defeated, create a Credit token.",
+    front: {
+      triggersIf: { whenFriendlyAttackEnds: (g, self) => hunterDefeatedDefender(g, self) && g.leaderReady(self.controller) },
+      whenFriendlyAttackEnds: (g, self) => {
+        const p = self.controller
+        if (!g.leaderReady(p)) return
+        if (!g.may(p, 'Boba Fett: exhaust this leader to create a Credit token?', { yes: 'Exhaust Boba Fett', no: 'Skip', ai: true, source: self.def.id })) return
+        g.exhaustLeader(p)
+        g.createCredit(p)
+      },
+    },
+    back: {
+      triggersIf: { whenFriendlyAttackEnds: (g, self) => hunterDefeatedDefender(g, self) },
+      whenFriendlyAttackEnds: (g, self) => g.createCredit(self.controller),
+    },
+  },
+  {
+    card: 'swu-LAW-008',
+    name: 'Director Krennic',
+    subtitle: 'Amidst My Achievement',
+    text: '[Action [Arrow, defeat a friendly unit]:] Create a Credit token.',
+    backText: '[When Deployed:] Another friendly unit deals damage equal to its power to an enemy unit.',
+    // The AI defeats a token unit, or a unit about to be defeated anyway (1 HP left)
+    front: {
+      actions: [
+        {
+          label: 'defeat a friendly unit: create a Credit token',
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => !g.isLeader(u)).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = friendly(g, self, (u) => !g.isLeader(u))
+            const worth = (id: string) => (g.def(g.unit(id)!).token ? 0 : g.cost(g.unit(id)!)) - (left(g, id) <= 1 ? 2 : 0)
+            const cheapest = [...ids].sort((a, b) => worth(a) - worth(b))[0]
+            const pick = g.chooseOne(p, 'Director Krennic: defeat a friendly unit', ids, { ai: cheapest, firm: true, source: self.def.id })
+            if (!pick) return
+            g.defeat(pick, self)
+            g.createCredit(p)
+          },
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => {
+        const p = self.controller
+        const mine = friendly(g, self, (u) => u.id !== self.id && g.power(u) > 0)
+        const foes = enemy(g, self)
+        if (!mine.length || !foes.length) return
+        const strongest = [...mine].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+        const from = g.chooseOne(p, 'Director Krennic: another friendly unit deals damage equal to its power', friendly(g, self, (u) => u.id !== self.id), { ai: strongest, firm: true, source: self.def.id })
+        if (!from || !g.unit(from)) return
+        const amount = g.power(g.unit(from)!)
+        const pick = g.chooseOne(p, `Director Krennic: ${g.name(from)} deals ${amount} damage to an enemy unit`, foes, { ai: bestHit(g, self, foes, amount) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.damage(pick, amount, { id: from, controller: p, def: g.def(g.unit(from)!) })
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-009',
+    name: 'Hera Syndulla',
+    subtitle: 'Not Fighting Alone',
+    text: 'While you control 2 or more units, ignore the aspect penalties on [Heroism] units you play.',
+    backText: '[Restore 1]\nWhile you control 2 or more units, ignore the aspect penalties on [Heroism] units you play.',
+    front: { leaderWaives: (card, units) => card.type === 'unit' && card.aspects.includes('Heroism') && (units ?? 0) >= 2 },
+    back: { leaderWaives: (card, units) => card.type === 'unit' && card.aspects.includes('Heroism') && (units ?? 0) >= 2 },
+  },
+  {
+    card: 'swu-LAW-010',
+    name: 'Leia Organa',
+    subtitle: 'Someone who loves you',
+    text: '[Action [[2], Arrow]:] For this phase, give a unit {power:+1}/{hp:+1} for each different aspect it has.',
+    backText: '[Overwhelm]\n[When Deployed:] Choose a unit. Give an Experience token to that unit for each different aspect among units you control.',
+    front: {
+      actions: [
+        {
+          label: 'a unit gets +1/+1 for each different aspect it has, for this phase',
+          resources: 2,
+          exhaust: true,
+          can: (g, self) => friendly(g, self).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const aspects = (id: string) => new Set(g.def(g.unit(id)!).aspects).size
+            const ids = all(g)
+            const mine = friendly(g, self).sort((a, b) => aspects(b) * 10 + Number(g.canAttack(b)) - (aspects(a) * 10 + Number(g.canAttack(a))))
+            const pick = g.chooseOne(p, 'Leia Organa: give a unit +1/+1 for each different aspect it has, for this phase', ids, { ai: mine[0] ?? 'help', firm: true, source: self.def.id })
+            if (!pick) return
+            const n = aspects(pick)
+            if (n) g.buff(pick, n, n, 'phase')
+          },
+        },
+      ],
+    },
+    back: {
+      whenDeployed: (g, self) => {
+        const p = self.controller
+        const n = new Set(friendly(g, self).flatMap((id) => g.def(g.unit(id)!).aspects)).size
+        if (!n) return
+        const mine = friendly(g, self).sort((a, b) => threat(g, b) - threat(g, a))
+        const pick = g.chooseOne(p, `Leia Organa: give ${n} Experience token${n > 1 ? 's' : ''} to a unit`, all(g), { ai: mine[0] ?? 'help', firm: true, source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience', n)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-011',
+    name: 'Darth Vader',
+    subtitle: 'Unstoppable',
+    text: '[Action [Arrow, discard a card from your hand]:] Deal 1 damage to a unit or base.',
+    backText: '[On Attack:] Discard any number of cards from your hand. Deal damage to a unit or base equal to the number of cards discarded this way.',
+    front: {
+      actions: [
+        {
+          label: 'discard a card: deal 1 damage to a unit or base',
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).hand.length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const hand = g.player(p).hand
+            const cheapest = [...hand].sort((a, b) => handWorth(g, p, a.id) - handWorth(g, p, b.id))[0]
+            const card = g.chooseOne(p, 'Darth Vader: discard a card from your hand', hand.map((c) => c.id), { ai: cheapest?.id, firm: true, source: self.def.id })
+            if (!card) return
+            g.discard(p, card)
+            vaderHit(g, self, 1)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const hand = g.player(p).hand
+        if (!hand.length) return
+        // The AI: as many of its least useful cards as it takes to defeat the best enemy unit
+        // it can, 2 at most
+        const foes = enemy(g, self, (u) => g.tokens(u.id, 'Shield') === 0)
+        const target = [...foes].filter((id) => left(g, id) <= Math.min(2, hand.length)).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const n = target && g.cost(g.unit(target)!) >= left(g, target) + 1 ? left(g, target) : 0
+        const cheapest = [...hand].sort((a, b) => handWorth(g, p, a.id) - handWorth(g, p, b.id)).slice(0, n)
+        const picks = g.choose(p, 'Darth Vader: discard any number of cards from your hand', hand.map((c) => c.id), { min: 0, max: hand.length, ai: `ids:${cheapest.map((c) => c.id).join(',')}`, source: self.def.id })
+        for (const id of picks) g.discard(p, id)
+        if (picks.length) vaderHit(g, self, picks.length, target)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-012',
+    name: 'Sebulba',
+    subtitle: 'Especially Dangerous Dug',
+    text: '[Action [Arrow, discard a card from your deck]:] A friendly unit gains [Raid 1] for this phase.',
+    backText: '[Raid 1]\n[On Attack:] Discard a card from your deck.',
+    front: {
+      actions: [
+        {
+          label: 'discard a card from your deck: a friendly unit gains Raid 1 for this phase',
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).deck.length > 0 && friendly(g, self).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const top = g.player(p).deck[0]
+            if (!top) return
+            g.mill(p, top.id)
+            const ready = friendly(g, self, (u) => g.canAttack(u.id))
+            const pick = g.chooseOne(p, 'Sebulba: a friendly unit gains Raid 1 for this phase', friendly(g, self), { ai: ready[0] ?? 'help', firm: true, source: self.def.id })
+            if (pick) g.grant(pick, { raid: 1 }, 'phase')
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const top = g.player(self.controller).deck[0]
+        if (top) g.mill(self.controller, top.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-013',
+    name: 'Chewbacca',
+    subtitle: 'Hero of Kessel',
+    text: '[Action [[1], Arrow, defeat a friendly resource]:] Deal 2 damage to a unit and create a Credit token.',
+    backText: '[On Attack:] You may defeat a friendly resource. If you do, deal 2 damage to a unit and create a Credit token.',
+    front: {
+      actions: [
+        {
+          label: 'defeat a resource: 2 damage to a unit and a Credit token',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => g.player(self.controller).resources.length > 0 && g.units().length > 0,
+          run: (g, self) => {
+            if (defeatResource(g, self)) kesselHit(g, self)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        if (!g.player(p).resources.length) return
+        if (!g.may(p, 'Chewbacca: defeat a friendly resource to deal 2 damage to a unit and create a Credit token?', { yes: 'Defeat a resource', no: 'Skip', ai: !!kesselKill(g, self), source: self.def.id })) return
+        if (defeatResource(g, self)) kesselHit(g, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-014',
+    name: 'Enfys Nest',
+    subtitle: 'Until We Can Go No Higher',
+    text: '[When you use an "On Attack" ability:] You may pay [2] and exhaust this leader. If you do, use that ability again.',
+    backText: '[When you use an "On Attack" ability:] You may use that ability again. Use this ability only once each round.',
+    // The AI: when the first use did something
+    front: {
+      repeatsOnAttack: (g, self, used, did) => {
+        const p = self.controller
+        if (!g.leaderReady(p) || !g.canPay(p, 2)) return false
+        if (!g.may(p, `Enfys Nest: pay 2 and exhaust this leader to use ${used.def.name}'s On Attack ability again?`, { yes: 'Pay 2', no: 'Skip', ai: did, source: self.def.id })) return false
+        g.pay(p, 2)
+        g.exhaustLeader(p)
+        return true
+      },
+    },
+    back: {
+      repeatsOnAttack: (g, self, used, did) => {
+        if (g.used(self)) return false
+        if (!g.may(self.controller, `Enfys Nest: use ${used.def.name}'s On Attack ability again?`, { yes: 'Use it again', no: 'Skip', ai: did, source: self.def.id })) return false
+        g.use(self)
+        return true
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-015',
+    name: 'Jabba the Hutt',
+    subtitle: 'Crime Boss',
+    text: "[Action [[1], Arrow, return a friendly [{Underworld}] unit to its owner's hand]:] Create a Credit token.",
+    backText: '[Action:] Play an [{Underworld}] unit unit from your hand. If you defeated a Credit while paying its cost, that unit gains [Ambush] for this phase.',
+    front: {
+      actions: [
+        {
+          label: 'return a friendly Underworld unit to hand: create a Credit token',
+          resources: 1,
+          exhaust: true,
+          can: (g, self) => friendly(g, self, (u) => !g.isLeader(u) && g.traits(u).includes('Underworld')).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = friendly(g, self, (u) => !g.isLeader(u) && g.traits(u).includes('Underworld'))
+            // The AI: one with a When Played ability to use again, else the cheapest
+            const worth = (id: string) => (/\[When Played/.test(g.def(g.unit(id)!).text ?? '') ? -10 : 0) + g.cost(g.unit(id)!) - g.unit(id)!.damage
+            const best = [...ids].sort((a, b) => worth(a) - worth(b))[0]
+            const pick = g.chooseOne(p, "Jabba the Hutt: return a friendly Underworld unit to its owner's hand", ids, { ai: best, firm: true, source: self.def.id })
+            if (!pick) return
+            g.returnToHand(pick)
+            g.createCredit(p)
+          },
+        },
+      ],
+    },
+    back: {
+      actions: [
+        {
+          label: 'play an Underworld unit from your hand',
+          can: (g, self) => jabbaUnits(g, self.controller).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const ids = jabbaUnits(g, p)
+            const dearest = [...ids].sort((a, b) => g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+            const pick = g.chooseOne(p, 'Jabba the Hutt: play an Underworld unit from your hand', ids, { ai: dearest, firm: true, source: self.def.id })
+            if (!pick) return
+            const before = g.credits(p)
+            g.playCard(p, pick, { creditsFirst: true })
+            const unit = g.unit(pick)
+            if (unit && g.credits(p) < before) {
+              g.grant(pick, { ambush: true }, 'phase')
+              if (g.canAttack(pick) && g.may(p, `Jabba the Hutt: ${g.name(pick)} has Ambush. Attack an enemy unit with it?`, { yes: 'Attack', no: 'Skip', ai: enemy(g, self, (u) => u.arena === unit.arena).length > 0, source: self.def.id }))
+                g.attackWith(pick, { noBases: true })
+            }
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LAW-016',
+    name: 'The Client',
+    subtitle: 'Please Lower Your Blaster',
+    text: '[Action [Arrow]:] If you created a token this phase, exhaust an enemy unit.',
+    backText: '[Shielded]\n[On Attack:] If you created a token this phase, exhaust an enemy unit.',
+    front: {
+      actions: [
+        {
+          label: 'after creating a token: exhaust an enemy unit',
+          exhaust: true,
+          can: (g, self) => g.createdTokenThisPhase(self.controller) && enemy(g, self, (u) => !u.exhausted).length > 0,
+          run: (g, self) => clientExhaust(g, self),
+        },
+      ],
+    },
+    back: { onAttack: (g, self) => clientExhaust(g, self) },
+  },
+  {
+    card: 'swu-LAW-017',
+    name: 'Han Solo',
+    subtitle: 'I Got a Really Good Feeling',
+    text: '[Action [Arrow, defeat a friendly token]:] Deal 1 damage to a unit.',
+    backText: '[Saboteur]\n[On Attack:] Defeat any number of friendly tokens. Deal damage to a unit equal to the number of tokens defeated this way.',
+    front: {
+      actions: [
+        {
+          label: 'defeat a friendly token: 1 damage to a unit',
+          exhaust: true,
+          can: (g, self) => friendlyTokens(g, self.controller).length > 0 && g.units().length > 0,
+          run: (g, self) => {
+            if (!defeatTokens(g, self, 1, 1)) return
+            const ids = all(g)
+            const pick = g.chooseOne(self.controller, 'Han Solo: deal 1 damage to a unit', ids, { ai: bestHit(g, self, enemy(g, self), 1) ?? 'harm', firm: true, source: self.def.id })
+            if (pick) g.damage(pick, 1, self)
+          },
+        },
+      ],
+    },
+    back: {
+      onAttack: (g, self) => {
+        const have = friendlyTokens(g, self.controller).length
+        if (!have) return
+        // The AI: as many tokens as it takes to defeat the best enemy unit it can, spending its
+        // token units and Credits first
+        const foes = enemy(g, self, (u) => g.tokens(u.id, 'Shield') === 0 && left(g, u.id) <= have)
+        const target = [...foes].sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const want = target && g.cost(g.unit(target)!) >= left(g, target) ? left(g, target) : 0
+        const n = defeatTokens(g, self, 0, want)
+        if (!n) return
+        const pick = g.chooseOne(self.controller, `Han Solo: deal ${n} damage to a unit`, all(g), { ai: target ?? bestHit(g, self, enemy(g, self), n) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.damage(pick, n, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-019',
+    name: 'Alliance Outpost',
+    text: '[Epic Action [defeat a friendly token]:] Give an Experience or Shield token to a unit, or create a Credit token.',
+    front: {
+      actions: [
+        {
+          label: 'Epic Action: defeat a friendly token for an Experience, a Shield or a Credit',
+          can: (g, self) => !g.usedOnce(self) && friendlyTokens(g, self.controller).length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            if (!defeatTokens(g, self, 1, 1)) return
+            g.useOnce(self)
+            const mine = friendly(g, self).sort((a, b) => threat(g, b) - threat(g, a))
+            const ways = ['an Experience token to a unit', 'a Shield token to a unit', 'create a Credit token']
+            const way = g.option(p, 'Alliance Outpost: give an Experience or Shield token to a unit, or create a Credit token', ways, { ai: mine.length ? 0 : 2, source: self.def.id })
+            if (way === 2) return g.createCredit(p)
+            const pick = g.chooseOne(p, `Alliance Outpost: give ${way ? 'a Shield' : 'an Experience'} token to a unit`, all(g), { ai: mine[0] ?? 'help', firm: true, source: self.def.id })
+            if (pick) g.giveToken(pick, way ? 'Shield' : 'Experience')
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LAW-020',
+    name: "Daimyo's Palace",
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty("Daimyo's Palace"),
+  },
+  {
+    card: 'swu-LAW-021',
+    name: 'Coaxium Mine',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Coaxium Mine'),
+  },
+  {
+    card: 'swu-LAW-023',
+    name: 'Great Pit of Carkoon',
+    text: '[Epic Action [discard a unit from your hand]:] Search your deck for a card named The Sarlacc of Carkoon, reveal it and draw it.',
+    front: {
+      actions: [
+        {
+          label: 'Epic Action: discard a unit to draw The Sarlacc of Carkoon',
+          can: (g, self) => !g.usedOnce(self) && g.player(self.controller).hand.some((c) => g.def(c).type === 'unit') && g.player(self.controller).deck.some((c) => g.def(c).name === 'The Sarlacc of Carkoon'),
+          run: (g, self) => {
+            const p = self.controller
+            const units = g.player(p).hand.filter((c) => g.def(c).type === 'unit')
+            const cheapest = [...units].sort((a, b) => handWorth(g, p, a.id) - handWorth(g, p, b.id))[0]
+            const card = g.chooseOne(p, 'Great Pit of Carkoon: discard a unit from your hand', units.map((c) => c.id), { ai: cheapest?.id, firm: true, source: self.def.id })
+            if (!card) return
+            g.useOnce(self)
+            g.discard(p, card)
+            const sarlacc = g.player(p).deck.find((c) => g.def(c).name === 'The Sarlacc of Carkoon')
+            if (!sarlacc) return
+            g.reveal(p, [sarlacc.id], self)
+            g.drawCard(p, sarlacc.id)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LAW-025',
+    name: 'Contested Caverns',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Contested Caverns'),
+  },
+  {
+    card: 'swu-LAW-026',
+    name: 'Shipbreaking Yard',
+    text: '[Epic Action:] Discard 3 cards from your deck. You may return a card discarded this way to the top of your deck.',
+    front: {
+      actions: [
+        {
+          label: 'Epic Action: discard 3 cards from your deck, one may go back on top',
+          can: (g, self) => !g.usedOnce(self) && g.player(self.controller).deck.length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            g.useOnce(self)
+            const top = g.top(p, 3)
+            for (const c of top) g.mill(p, c.id)
+            const gone = top.filter((c) => g.player(p).discard.some((d) => d.id === c.id))
+            if (!gone.length) return
+            const best = [...gone].sort((a, b) => handWorth(g, p, b.id) - handWorth(g, p, a.id))[0]
+            const pick = g.chooseOne(p, 'Shipbreaking Yard: you may return a card discarded this way to the top of your deck', gone.map((c) => c.id), { optional: true, ai: best.id, source: self.def.id })
+            if (!pick) return
+            const pl = g.player(p)
+            const card = pl.discard.find((c) => c.id === pick)
+            if (!card) return
+            pl.discard = pl.discard.filter((c) => c !== card)
+            pl.deck.unshift(card)
+            g.log(`${pl.name} returns ${g.def(card).name} to the top of their deck`, p)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LAW-027',
+    name: 'Stygeon Spire',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Stygeon Spire'),
+  },
+  {
+    card: 'swu-LAW-029',
+    name: 'Citadel Research Center',
+    text: "[Epic Action [[1]]:] Return a friendly resource to its owner's hand. If you do, resource the top card of your deck.",
+    // The AI: its dearest resource back to hand, once it has as many resources as its dearest card
+    // in hand costs
+    front: {
+      actions: [
+        {
+          label: 'Epic Action: a resource back to hand, the top card of the deck resourced',
+          resources: 1,
+          can: (g, self) => !g.usedOnce(self) && g.player(self.controller).resources.length > 0 && g.player(self.controller).deck.length > 0,
+          run: (g, self) => {
+            const p = self.controller
+            const pl = g.player(p)
+            const best = [...pl.resources].sort((a, b) => g.def(b.card).cost - g.def(a.card).cost)[0]
+            const pick = g.chooseOne(p, "Citadel Research Center: return a friendly resource to its owner's hand", pl.resources.map((r) => r.card.id), { ai: best?.card.id, firm: true, source: self.def.id })
+            const r = pl.resources.find((x) => x.card.id === pick)
+            if (!r) return
+            g.useOnce(self)
+            pl.resources = pl.resources.filter((x) => x !== r)
+            pl.hand.push(r.card)
+            g.log(`${pl.name} returns ${g.def(r.card).name} from their resources to their hand`, p)
+            g.resourceFromDeck(p)
+          },
+        },
+      ],
+    },
+  },
+  {
+    card: 'swu-LAW-030',
+    name: 'Partisan Hideout',
+    text: '[Epic Action:] Play a card from your hand, ignoring 1 of its [Vigilance], [Command], [Aggression], or [Cunning] aspect penalties.',
+    front: ignoreOnePenalty('Partisan Hideout'),
+  },
+  {
+    card: 'swu-LAW-031',
+    name: 'Bossk',
+    subtitle: 'Join Our Merry Band',
+    text: '[On Attack:] Give a unit {power:+1}/{hp:+1} for this phase. You may give a unit {power:-1}/{hp:-1} for this phase.',
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const up = g.chooseOne(p, 'Bossk: give a unit +1/+1 for this phase', all(g), { ai: self.id, firm: true, source: self.def.id })
+        if (up) g.buff(up, 1, 1, 'phase')
+        const foes = enemy(g, self)
+        const kill = foes.filter((id) => left(g, id) <= 1).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+        const defender = self.attack && self.attack.target !== 'base' ? self.attack.target : undefined
+        const down = g.chooseOne(p, 'Bossk: you may give a unit -1/-1 for this phase', all(g), { optional: true, ai: kill ?? defender ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (down) g.buff(down, -1, -1, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-032',
+    name: 'Cad Bane',
+    subtitle: "Now It's My Turn",
+    text: '[Shielded]\n[Overwhelm]\n[On Attack:] Defeat any number of friendly Credit tokens. Give an Experience token to this unit for each Credit defeated this way.',
+    // The AI keeps a Credit while it has a card in hand it can't afford without it
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const have = g.credits(p)
+        if (!have) return
+        const ready = g.player(p).resources.filter((r) => !r.exhausted).length
+        const needs = g.player(p).hand.some((c) => g.price(p, c.id) > ready && g.price(p, c.id) <= ready + have)
+        const n = g.option(p, 'Cad Bane: defeat how many friendly Credit tokens?', Array.from({ length: have + 1 }, (_, i) => String(i)), { ai: needs ? have - 1 : have, source: self.def.id })
+        let done = 0
+        for (let i = 0; i < n; i++) if (g.defeatCredit(p)) done++
+        if (done) g.giveToken(self.id, 'Experience', done)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-033',
+    name: "Hound's Tooth",
+    subtitle: "Hunters' Approach",
+    text: '[When Attack Ends:] If this unit survived, you may defeat a unit with less power than this unit.',
+    front: {
+      whenAttackEnds: (g, self) => {
+        const me = g.unit(self.id)
+        if (!self.survived || !me) return
+        const ids = all(g, (u) => u.id !== self.id && g.power(u) < g.power(me))
+        const foes = ids.filter((id) => g.controller(g.unit(id)!) !== self.controller).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, "Hound's Tooth: you may defeat a unit with less power than this unit", ids, { optional: true, ai: foes[0] ?? 'none', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-034',
+    name: 'Chewbacca',
+    subtitle: 'Mighty Rescuer',
+    text: '[Overwhelm]\n[When Attack Ends:] If the defending unit was defeated, give an Experience token to this unit and heal 3 damage from him.',
+    front: {
+      triggersIf: { whenAttackEnds: (g, self) => !!self.other && !g.unit(self.other) && !!g.unit(self.id) },
+      whenAttackEnds: (g, self) => {
+        if (!g.unit(self.id)) return
+        g.giveToken(self.id, 'Experience')
+        g.heal(self.id, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-035',
+    name: 'Ezra Bridger',
+    subtitle: 'Spectre Six',
+    text: '[Raid 1]\n[When Played:] You may heal 2 damage from a unit. If you control a [Aggression] or [Cunning] unit, you may heal 4 damage from a unit instead.',
+    front: {
+      whenPlayed: (g, self) => {
+        const amount = friendly(g, self, (u) => g.def(u).aspects.some((a) => a === 'Aggression' || a === 'Cunning')).length ? 4 : 2
+        healFriendly(g, self, amount, `Ezra Bridger: you may heal ${amount} damage from a unit`)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-040',
+    name: 'Taramyn Barcona',
+    subtitle: 'Eyes Front!',
+    text: '[When Played:] You may defeat a Credit token. If you do, give an Experience token to this unit and another friendly unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const mine = g.credits(p)
+        const theirs = g.credits(g.other(p))
+        if (!mine && !theirs) return
+        const others = friendly(g, self, (u) => u.id !== self.id)
+        // The AI: an opponent's Credit when there is one; its own when another unit takes the
+        // second Experience token
+        const ways = ['a friendly Credit token', "an opponent's Credit token", 'none']
+        const ai = theirs ? 1 : others.length ? 0 : 2
+        const way = g.option(p, 'Taramyn Barcona: you may defeat a Credit token', ways, { ai, source: self.def.id })
+        if (way === 2) return
+        const owner = way === 0 ? p : g.other(p)
+        if (!g.credits(owner) || !g.defeatCredit(owner, undefined, p)) return
+        if (g.unit(self.id)) g.giveToken(self.id, 'Experience')
+        const best = [...others].sort((a, b) => threat(g, b) - threat(g, a))[0]
+        const pick = g.chooseOne(p, 'Taramyn Barcona: give an Experience token to another friendly unit', others, { ai: best, firm: true, source: self.def.id })
+        if (pick) g.giveToken(pick, 'Experience')
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-043',
+    name: 'Shadow Cloaking',
+    text: 'Ready a unit and give a Shield token to it.',
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const spent = friendly(g, self, (u) => u.exhausted).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(p, 'Shadow Cloaking: ready a unit and give a Shield token to it', all(g), { ai: spent[0] ?? friendly(g, self)[0] ?? 'help', firm: true, source: self.def.id })
+        if (!pick) return
+        g.ready(pick)
+        g.giveToken(pick, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-046',
+    name: 'Chirrut Îmwe',
+    subtitle: "I Don't Need Luck",
+    text: '[Saboteur]\n[When Attack Ends:] If this unit dealt combat damage to a base, you may heal 4 damage from another unit.',
+    front: {
+      triggersIf: { whenAttackEnds: (_g, self) => (self.baseDamage ?? 0) > 0 },
+      whenAttackEnds: (g, self) => healFriendly(g, self, 4, 'Chirrut Îmwe: you may heal 4 damage from another unit', self.id),
+    },
+  },
+  {
+    card: 'swu-LAW-047',
+    name: 'Baze Malbus',
+    subtitle: 'Good Luck',
+    text: '[Sentinel]\n[When 1 or more damage is healed from this unit:] You may deal that much damage to a unit.',
+    front: {
+      whenHealed: (g, self) => {
+        const amount = self.dealt ?? 0
+        if (!amount) return
+        const foes = enemy(g, self)
+        const pick = g.chooseOne(self.controller, `Baze Malbus: you may deal ${amount} damage to a unit`, all(g), { optional: true, ai: bestHit(g, self, foes, amount) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, amount, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-048',
+    name: 'Chio Fain',
+    subtitle: 'Four-Armed Slicer',
+    text: '[On Attack:] You may choose 2 players. If you do, they each draw a card.',
+    // Both players draw: the AI does when its hand is no bigger than the opponent's
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        const ai = g.player(p).hand.length <= g.player(g.other(p)).hand.length
+        if (!g.may(p, 'Chio Fain: choose both players to each draw a card?', { yes: 'Both draw', no: 'Skip', ai, source: self.def.id })) return
+        g.draw(p, 1)
+        g.draw(g.other(p), 1)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-051',
+    name: 'Beilert Valance',
+    subtitle: 'Target: Vader',
+    text: "[On Attack:] Draw a card. You may deal damage to a ground unit equal to the number of cards you've drawn this phase.",
+    front: {
+      onAttack: (g, self) => {
+        const p = self.controller
+        g.draw(p, 1)
+        const amount = g.drawnThisPhase(p)
+        if (!amount) return
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(p, `Beilert Valance: you may deal ${amount} damage to a ground unit`, all(g, (u) => u.arena === 'ground'), { optional: true, ai: bestHit(g, self, foes, amount) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, amount, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-052',
+    name: 'The Mandalorian',
+    subtitle: "Let's See the Puck",
+    text: '[When Played:] Draw a card.\n[When you draw 1 or more cards during the action phase:] Give a Shield token to this unit.',
+    front: {
+      whenPlayed: (g, self) => g.draw(self.controller, 1),
+      triggersIf: { whenYouDraw: (g) => g.state.phase === 'action' },
+      whenYouDraw: (g, self) => {
+        if (g.unit(self.id)) g.giveToken(self.id, 'Shield')
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-054',
+    name: 'Maul',
+    subtitle: 'Master of the Shadow Collective',
+    text: "[Overwhelm]\n[When Attack Ends:] If this unit dealt combat damage to a player's base, you may take control of a non-leader unit that player controls. When this unit leaves play, that unit's owner takes control of that unit.",
+    front: {
+      triggersIf: { whenAttackEnds: (g, self) => (self.baseDamage ?? 0) > 0 && !!g.unit(self.id) },
+      whenAttackEnds: (g, self) => {
+        const p = self.controller
+        if (!g.unit(self.id)) return
+        const ids = enemy(g, self, (u) => !g.isLeader(u))
+        const best = [...ids].sort((a, b) => g.cost(g.unit(b)!) + threat(g, b) - (g.cost(g.unit(a)!) + threat(g, a)))[0]
+        const pick = g.chooseOne(p, 'Maul: you may take control of a non-leader unit that player controls', ids, { optional: true, ai: best ?? 'none', source: self.def.id })
+        if (pick) g.takeControlWhile(pick, p, self.id)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-055',
+    name: 'Chopper',
+    subtitle: 'Spectre Three',
+    text: '[Raid 1]\n[When Played:] Give an Experience token to this unit. If you control a [Cunning] or [Vigilance] unit, give 2 Experience tokens to him instead.',
+    front: {
+      whenPlayed: (g, self) => {
+        if (!g.unit(self.id)) return
+        const two = friendly(g, self, (u) => g.def(u).aspects.some((a) => a === 'Cunning' || a === 'Vigilance')).length > 0
+        g.giveToken(self.id, 'Experience', two ? 2 : 1)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-056',
+    name: 'Cassian Andor',
+    subtitle: 'Everything for the Rebellion',
+    text: "[When a friendly unit's attack ends:] If the defending unit was defeated, deal 2 damage to a base.",
+    front: {
+      triggersIf: { whenFriendlyAttackEnds: (g, self) => !!self.attack && self.attack.target !== 'base' && !g.unit(self.attack.target) },
+      whenFriendlyAttackEnds: (g, self) => {
+        const p = self.controller
+        const pick = g.chooseOne(p, 'Cassian Andor: deal 2 damage to a base', [baseOf(g.other(p)), baseOf(p)], { ai: baseOf(g.other(p)), firm: true, source: self.def.id })
+        if (pick) g.damage(pick, 2, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-057',
+    name: 'Benthic “Two Tubes”',
+    subtitle: 'The War Has Just Begun',
+    text: '[On Attack:] Deal 1 damage to an enemy ground unit.\n[When Defeated:] Deal 1 damage to a base.',
+    front: {
+      onAttack: (g, self) => {
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        if (!foes.length) return
+        const pick = g.chooseOne(self.controller, 'Benthic “Two Tubes”: deal 1 damage to an enemy ground unit', foes, { ai: bestHit(g, self, foes, 1) ?? 'harm', firm: true, source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+      whenDefeated: (g, self) => {
+        const p = self.controller
+        const pick = g.chooseOne(p, 'Benthic “Two Tubes”: deal 1 damage to a base', [baseOf(g.other(p)), baseOf(p)], { ai: baseOf(g.other(p)), firm: true, source: self.def.id })
+        if (pick) g.damage(pick, 1, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-059',
+    name: 'Highsinger',
+    subtitle: 'Deadly Droid',
+    text: '[When Played:] Give an Experience token to another friendly [Command] unit.\n[When Defeated:] Give an Experience token to a friendly [Aggression] unit.',
+    front: {
+      whenPlayed: (g, self) => highsinger(g, self, 'Command', 'another friendly Command unit'),
+      whenDefeated: (g, self) => highsinger(g, self, 'Aggression', 'a friendly Aggression unit'),
+    },
+  },
+  {
+    card: 'swu-LAW-061',
+    name: 'Asajj Ventress',
+    subtitle: 'Reluctant Hunter',
+    text: '[When Played:] You may ready another [{Bounty Hunter}] unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const ids = all(g, (u) => u.id !== self.id && u.exhausted && g.traits(u).includes('Bounty Hunter'))
+        if (!ids.length) return
+        const mine = ids.filter((id) => g.controller(g.unit(id)!) === self.controller).sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))
+        const pick = g.chooseOne(self.controller, 'Asajj Ventress: you may ready another Bounty Hunter unit', ids, { optional: true, ai: mine[0] ?? 'none', source: self.def.id })
+        if (pick) g.ready(pick)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-062',
+    name: 'Defiant Hammerhead',
+    text: '[On Attack:] If this unit is attacking a unit, you may give this unit {power:+4}/{hp:+0} for this attack. If you do, defeat this unit after completing this attack.',
+    // The AI: when the 4 more power defeat a defender it wouldn't otherwise, one worth the
+    // Hammerhead (5 or more), or the Hammerhead dies in this attack anyway
+    front: {
+      onAttack: (g, self) => {
+        const target = self.attack?.target
+        const me = g.unit(self.id)
+        if (!target || target === 'base' || !g.unit(target) || !me) return
+        const power = g.power(me)
+        const rest = left(g, target)
+        const dies = g.power(g.unit(target)!) >= left(g, self.id)
+        const ai = g.tokens(target, 'Shield') === 0 && rest > power && rest <= power + 4 && (g.cost(g.unit(target)!) >= 5 || dies)
+        if (!g.may(self.controller, 'Defiant Hammerhead: +4/+0 for this attack, then defeat it?', { yes: 'Boost', no: 'Skip', ai, source: self.def.id })) return
+        g.buff(self.id, 4, 0, 'attack')
+        g.use(self, `boost${g.state.attackers?.by?.length ?? 0}`)
+      },
+      whenAttackEnds: (g, self) => {
+        if (g.unit(self.id) && g.used(self, `boost${g.state.attackers?.by?.length ?? 0}`)) g.defeat(self.id, self)
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-063',
+    name: 'L3-37',
+    subtitle: 'Radical Instigator',
+    text: '[Hidden]\n[When Played:] Search the top 10 cards of your deck for any number of [{Droid}] units with combined cost 5 or less and play each of them for free.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const top = g.top(p, 10)
+        const droids = top.filter((c) => g.def(c).type === 'unit' && g.def(c).traits.includes('Droid') && g.def(c).cost <= 5).map((c) => c.id)
+        let best: string[] = []
+        let bestCost = -1
+        for (let mask = 0; mask < 1 << droids.length; mask++) {
+          const set = droids.filter((_, i) => mask & (1 << i))
+          const cost = set.reduce((s, id) => s + g.def(g.card(id)!).cost, 0)
+          if (cost <= 5 && (cost > bestCost || (cost === bestCost && set.length > best.length))) {
+            best = set
+            bestCost = cost
+          }
+        }
+        let picks = g.choose(p, 'L3-37: Droid units with combined cost 5 or less to play for free', droids, { min: 0, max: droids.length, ai: `ids:${best.join(',')}`, source: self.def.id, seen: top.map((c) => c.id) })
+        while (picks.reduce((s, id) => s + g.def(g.card(id)!).cost, 0) > 5) picks = picks.slice(0, -1)
+        for (const id of picks) g.playCard(p, id, { free: true })
+        g.shuffleToBottom(p, top.filter((c) => !picks.includes(c.id) && g.player(p).deck.some((d) => d.id === c.id)).map((c) => c.id))
+      },
+    },
+  },
+  {
+    card: 'swu-LAW-064',
+    name: 'Zuckuss',
+    subtitle: 'Dangerous',
+    text: "[Saboteur]\n[On Attack:] If you control another [{Bounty Hunter}] unit, you may deal damage equal to this unit's power to a ground unit.",
+    front: {
+      onAttack: (g, self) => {
+        const me = g.unit(self.id)
+        if (!me || !friendly(g, self, (u) => u.id !== self.id && g.traits(u).includes('Bounty Hunter')).length) return
+        const amount = g.power(me)
+        const foes = enemy(g, self, (u) => u.arena === 'ground')
+        const pick = g.chooseOne(self.controller, `Zuckuss: you may deal ${amount} damage to a ground unit`, all(g, (u) => u.arena === 'ground'), { optional: true, ai: bestHit(g, self, foes, amount) ?? mostThreat(g, foes) ?? 'none', source: self.def.id })
+        if (pick) g.damage(pick, amount, self)
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -14690,4 +15645,161 @@ function corsair(g: Game, self: Self) {
 // defending unit was defeated
 function haloShield(g: Game, self: Self) {
   if (self.other && !g.unit(self.other) && g.unit(self.id)) g.giveToken(self.id, 'Shield')
+}
+
+// --- LAW batch 1 helpers (2026-12-14) ---
+// A card's worth in hand, to choose what to discard: its cost, less what it does in the discard pile
+const handWorth = (g: Game, p: PlayerId, id: string) => g.def(g.card(id)!).cost - discardWorth(g, p, id)
+
+// Saw Gerrera: a unit attacks with +2/+0 and Overwhelm, then is defeated. The AI sends a token
+// unit or its cheapest unit (2 or less), else the one that hits hardest
+function sawFodder(g: Game, ids: string[]) {
+  return [...ids].filter((id) => g.def(g.unit(id)!).token || g.cost(g.unit(id)!) <= 2).sort((a, b) => g.cost(g.unit(a)!) - g.cost(g.unit(b)!))[0]
+}
+function sawAttack(g: Game, self: Self, ids: string[]) {
+  const p = self.controller
+  const strongest = [...ids].sort((a, b) => g.power(g.unit(b)!) - g.power(g.unit(a)!))[0]
+  const pick = g.chooseOne(p, 'Saw Gerrera: attack with a unit; it gets +2/+0 and Overwhelm, and is defeated after the attack', ids, { ai: sawFodder(g, ids) ?? strongest, firm: true, source: self.def.id })
+  if (!pick) return
+  g.grant(pick, { overwhelm: true }, 'attack')
+  g.attackWith(pick, { power: 2 })
+  if (g.unit(pick)) g.defeat(pick, self)
+}
+
+// Agent Kallus: a card from hand played with no aspect penalty
+function kallusCards(g: Game, p: PlayerId) {
+  return g.player(p).hand.filter((c) => g.canPlay(p, c.id, { discount: g.penalty(p, c.id) })).map((c) => c.id)
+}
+function kallusPlay(exhaust: boolean): ActionAbility {
+  return {
+  label: 'play a card from your hand, ignoring its aspect penalties',
+  resources: 1,
+  exhaust,
+  // Only for a card with a penalty to ignore
+  can: (g, self) => g.player(self.controller).hand.some((c) => g.penalty(self.controller, c.id) > 0 && g.canPlay(self.controller, c.id, { discount: g.penalty(self.controller, c.id) + 1 })),
+  run: (g, self) => {
+    const p = self.controller
+    const ids = kallusCards(g, p)
+    const dearest = [...ids].sort((a, b) => g.penalty(p, b) - g.penalty(p, a) || g.def(g.card(b)!).cost - g.def(g.card(a)!).cost)[0]
+    const pick = g.chooseOne(p, 'Agent Kallus: play a card from your hand, ignoring its aspect penalties', ids, { ai: dearest, firm: true, source: self.def.id })
+    if (pick) g.playCard(p, pick, { discount: g.penalty(p, pick) })
+  },
+  }
+}
+
+// Aurra Sing: defeat a non-leader unit with `most` or less remaining HP
+function aurraDefeat(g: Game, self: Self, most: number, optional: boolean) {
+  const ids = all(g, (u) => !g.isLeader(u) && left(g, u.id) <= most)
+  if (!ids.length) return
+  const foes = ids.filter((id) => g.controller(g.unit(id)!) !== self.controller).sort((a, b) => g.cost(g.unit(b)!) + threat(g, b) - (g.cost(g.unit(a)!) + threat(g, a)))
+  const pick = g.chooseOne(self.controller, `Aurra Sing: ${optional ? 'you may defeat' : 'defeat'} a non-leader unit with ${most} or less remaining HP`, ids, { optional, ai: foes[0] ?? (optional ? 'none' : 'harm'), firm: !optional, source: self.def.id })
+  if (pick) g.defeat(pick, self)
+}
+
+// Boba Fett, Krayt's Claw Commander: a friendly Bounty Hunter's attack ended with the defender defeated
+const hunterDefeatedDefender = (g: Game, self: Self) => {
+  const a = self.attack
+  if (!a || a.target === 'base' || g.unit(a.target)) return false
+  const attacker = g.unit(a.attacker)
+  const traits = attacker ? g.traits(attacker) : (g.state.attackers?.by ?? []).filter((x) => x.unit === a.attacker).slice(-1)[0]?.traits ?? []
+  return traits.includes('Bounty Hunter')
+}
+
+// Darth Vader, Unstoppable: damage to a unit or base, the enemy base unless a unit is worth it
+function vaderHit(g: Game, self: Self, amount: number, wanted?: string) {
+  const p = self.controller
+  const foes = enemy(g, self)
+  const kill = wanted ?? bestHit(g, self, foes, amount)
+  const ids = [...all(g), baseOf(g.other(p)), baseOf(p)]
+  const pick = g.chooseOne(p, `Darth Vader: deal ${amount} damage to a unit or base`, ids, { ai: kill && left(g, kill) <= amount ? kill : baseOf(g.other(p)), firm: true, source: self.def.id })
+  if (pick) g.damage(pick, amount, self)
+}
+
+// Chewbacca, Hero of Kessel: a friendly resource defeated (its card to the discard pile), the
+// AI's cheapest exhausted one
+function defeatResource(g: Game, self: Self) {
+  const p = self.controller
+  const pl = g.player(p)
+  if (!pl.resources.length) return false
+  const worst = [...pl.resources].sort((a, b) => Number(!a.exhausted) - Number(!b.exhausted) || g.def(a.card).cost - g.def(b.card).cost)[0]
+  const pick = g.chooseOne(p, `${self.def.name}: defeat a friendly resource`, pl.resources.map((r) => r.card.id), { ai: worst.card.id, firm: true, source: self.def.id })
+  const r = pl.resources.find((x) => x.card.id === pick)
+  if (!r) return false
+  pl.resources = pl.resources.filter((x) => x !== r)
+  pl.discard.push(r.card)
+  g.log(`${pl.name} defeats a resource (${g.def(r.card).name})`, p)
+  return true
+}
+// An enemy unit worth a resource that 2 damage defeat
+const kesselKill = (g: Game, self: Self) =>
+  enemy(g, self, (u) => g.tokens(u.id, 'Shield') === 0 && left(g, u.id) <= 2 && g.cost(u) >= 3).sort((a, b) => g.cost(g.unit(b)!) - g.cost(g.unit(a)!))[0]
+function kesselHit(g: Game, self: Self) {
+  const p = self.controller
+  const pick = g.chooseOne(p, `${self.def.name}: deal 2 damage to a unit`, all(g), { ai: kesselKill(g, self) ?? bestHit(g, self, enemy(g, self), 2) ?? 'harm', firm: true, source: self.def.id })
+  if (pick) g.damage(pick, 2, self)
+  g.createCredit(p)
+}
+
+// Jabba the Hutt, Crime Boss: Underworld units in hand that can be played
+const jabbaUnits = (g: Game, p: PlayerId) =>
+  g.player(p).hand.filter((c) => g.def(c).type === 'unit' && g.def(c).traits.includes('Underworld') && g.canPlay(p, c.id)).map((c) => c.id)
+
+// The Client: exhaust an enemy unit, once a token was created this phase
+function clientExhaust(g: Game, self: Self) {
+  if (!g.createdTokenThisPhase(self.controller)) return
+  const ids = enemy(g, self, (u) => !u.exhausted)
+  if (!ids.length) return
+  const pick = g.chooseOne(self.controller, 'The Client: exhaust an enemy unit', ids, { ai: [...ids].sort((a, b) => readyThreat(g, b) - readyThreat(g, a))[0], firm: true, source: self.def.id })
+  if (pick) g.exhaust(pick)
+}
+
+// A player's tokens: Credits, token units, token upgrades on their units
+function friendlyTokens(g: Game, p: PlayerId) {
+  const credits = (g.player(p).credits ?? []).map((c) => ({ kind: 'credit' as const, id: c.id, worth: 4 }))
+  const units = g.units((u) => g.controller(u) === p && !!g.def(u).token).map((u) => ({ kind: 'unit' as const, id: u.id, worth: 2 + g.power(u) }))
+  const upgrades = g
+    .upgrades()
+    .filter((x) => x.controller === p && !!g.def(x).token)
+    .map((x) => ({ kind: 'upgrade' as const, id: x.id, worth: g.def(x).name === 'Weakness' ? -5 : g.def(x).name === 'Advantage' ? 1 : 3 }))
+  return [...units, ...upgrades, ...credits]
+}
+// Defeat between `min` and `max` friendly tokens (the AI: its least worth first, up to max);
+// how many were
+function defeatTokens(g: Game, self: Self, min: number, max: number) {
+  const p = self.controller
+  let done = 0
+  for (;;) {
+    const list = friendlyTokens(g, p)
+    if (!list.length || done >= Math.max(min, max)) break
+    const labels = list.map((t) => (t.kind === 'credit' ? 'a Credit token' : t.kind === 'unit' ? `${g.name(t.id)} (token unit)` : `${g.def(g.upgrades().find((x) => x.id === t.id)!).name} token on ${g.name(g.upgrades().find((x) => x.id === t.id)!.unit!.id)}`))
+    const worst = list.reduce((best, t, i) => (t.worth < list[best].worth ? i : best), 0)
+    const optional = done >= min
+    const options = optional ? [...labels, 'Stop'] : labels
+    const want = done < max ? worst : options.length - 1
+    const pick = g.option(p, `${self.def.name}: defeat a friendly token${optional ? ' (or stop)' : ''}`, options, { ai: want, source: self.def.id })
+    if (pick >= list.length) break
+    const t = list[pick]
+    if (t.kind === 'credit') g.defeatCredit(p, t.id)
+    else if (t.kind === 'unit') g.defeat(t.id, self)
+    else g.defeatUpgrade(t.id)
+    done++
+  }
+  return done
+}
+
+// Ezra Bridger, Spectre Six; Chirrut Îmwe: heal a unit, the AI's most damaged friendly one
+function healFriendly(g: Game, self: Self, amount: number, text: string, not?: string) {
+  const ids = all(g, (u) => u.id !== not)
+  const hurt = friendly(g, self, (u) => u.id !== not && u.damage > 0).sort((a, b) => Math.min(amount, g.unit(b)!.damage) * 10 + g.cost(g.unit(b)!) - (Math.min(amount, g.unit(a)!.damage) * 10 + g.cost(g.unit(a)!)))
+  const pick = g.chooseOne(self.controller, text, ids, { optional: true, ai: hurt[0] ?? 'none', source: self.def.id })
+  if (pick) g.heal(pick, amount, self)
+}
+
+// Highsinger: an Experience token to a friendly unit of an aspect
+function highsinger(g: Game, self: Self, aspect: Aspect, what: string) {
+  const ids = friendly(g, self, (u) => u.id !== self.id && g.def(u).aspects.includes(aspect))
+  if (!ids.length) return
+  const best = [...ids].sort((a, b) => threat(g, b) - threat(g, a))[0]
+  const pick = g.chooseOne(self.controller, `Highsinger: give an Experience token to ${what}`, ids, { ai: best, firm: true, source: self.def.id })
+  if (pick) g.giveToken(pick, 'Experience')
 }

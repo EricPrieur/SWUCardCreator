@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-034",
+  "frameId": "unit-vigilance-command-heroism",
+  "name": "Chewbacca",
+  "subtitle": "Mighty Rescuer",
+  "trait": "Rebel, Wookiee",
+  "text": "[Overwhelm]\n[When Attack Ends:] If the defending unit was defeated, give an Experience token to this unit and heal 3 damage from him.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "034",
+  "rarity": "L",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

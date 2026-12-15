@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-035",
+  "frameId": "unit-vigilance-command-heroism",
+  "name": "Ezra Bridger",
+  "subtitle": "Spectre Six",
+  "trait": "Force, Rebel, Spectre",
+  "text": "[Raid 1]\n[When Played:] You may heal 2 damage from a unit. If you control a [Aggression] or [Cunning] unit, you may heal 4 damage from a unit instead.",
+  "unique": true,
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "setCode": "LAW",
+  "number": "035",
+  "rarity": "U",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

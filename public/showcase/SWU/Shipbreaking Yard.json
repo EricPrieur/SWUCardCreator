@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-026",
+  "frameId": "base-aggression-text",
+  "name": "Shipbreaking Yard",
+  "trait": "Bracca",
+  "text": "[Epic Action:] Discard 3 cards from your deck. You may return a card discarded this way to the top of your deck.",
+  "unique": false,
+  "hp": 26,
+  "setCode": "LAW",
+  "number": "026",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "swu-LAW-059",
+  "frameId": "unit-command-aggression",
+  "name": "Highsinger",
+  "subtitle": "Deadly Droid",
+  "trait": "Underworld, Droid, Bounty Hunter",
+  "text": "[When Played:] Give an Experience token to another friendly [Command] unit.\n[When Defeated:] Give an Experience token to a friendly [Aggression] unit.",
+  "unique": true,
+  "cost": 3,
+  "power": 4,
+  "hp": 2,
+  "setCode": "LAW",
+  "number": "059",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

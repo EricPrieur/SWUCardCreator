@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-016",
+  "frameId": "leader-cunning-villainy",
+  "name": "The Client",
+  "subtitle": "Please Lower Your Blaster",
+  "trait": "Imperial, Official",
+  "text": "[Action [Arrow]:] If you created a token this phase, exhaust an enemy unit.",
+  "backText": "[Shielded]\n[On Attack:] If you created a token this phase, exhaust an enemy unit.",
+  "unique": true,
+  "cost": 5,
+  "power": 4,
+  "hp": 4,
+  "setCode": "LAW",
+  "number": "016",
+  "rarity": "C",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

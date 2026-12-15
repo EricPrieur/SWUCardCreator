@@ -1,0 +1,23 @@
+{
+  "id": "swu-LAW-029",
+  "frameId": "base-cunning-text",
+  "name": "Citadel Research Center",
+  "trait": "Scarif",
+  "text": "[Epic Action [[1]]:] Return a friendly resource to its owner's hand. If you do, resource the top card of your deck.",
+  "unique": false,
+  "hp": 26,
+  "setCode": "LAW",
+  "number": "029",
+  "rarity": "R",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}

@@ -82,6 +82,8 @@ export type Abilities = {
   // whether it does for this one (used: the ability's card; did: whether its first use did
   // something), paying what it asks
   repeatsWhenDefeated?: (g: Game, self: Self, used: Self, did: boolean) => boolean
+  // "When you use an "On Attack" ability: … use that ability again." (Enfys Nest)
+  repeatsOnAttack?: (g: Game, self: Self, used: Self, did: boolean) => boolean
   // "Each opponent can't ready more than 1 ground unit and 1 space unit during the regroup phase."
   limitsRegroupReady?: boolean
   // "This unit doesn't ready during the regroup phase unless its power is 4 or more." (Rampart)
@@ -103,6 +105,8 @@ export type Abilities = {
   whenFriendlyAttackEnds?: Ability
   // "When this unit is dealt damage and survives:" (Tech): it resolves once damage is done, the unit still in play
   whenDealtDamage?: Ability
+  // "When 1 or more damage is healed from this unit:" (dealt: how much)
+  whenHealed?: Ability
   // "When an opponent plays a card:" (Adi Gallia: an event), self.other / self.otherDef the card
   whenOpponentPlays?: Ability
   // How many Pilots this unit may have (Millennium Falcon, Get Out And Push: 2); 1 when not said
@@ -151,7 +155,7 @@ export type Abilities = {
   // this holds (Cassian Andor, Climb!)
   guardedIf?: (g: Game, self: Self) => boolean
   // In play (a leader too): ignore the aspect penalties of these cards you play (Mon Mothma)
-  leaderWaives?: (card: CardDef) => boolean
+  leaderWaives?: (card: CardDef, units?: number) => boolean
   // "When non-combat damage is dealt to a friendly unit or base:" (Cham Syndulla): self.other is
   // the unit, or base0 / base1
   whenFriendlyNonCombat?: Ability

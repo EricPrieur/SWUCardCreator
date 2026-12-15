@@ -1,0 +1,27 @@
+{
+  "id": "swu-LAW-015",
+  "frameId": "leader-cunning-villainy",
+  "name": "Jabba the Hutt",
+  "subtitle": "Crime Boss",
+  "trait": "Underworld, Hutt",
+  "text": "[Action [[1], Arrow, return a friendly [{Underworld}] unit to its owner's hand]:] Create a Credit token.",
+  "backText": "[Action:] Play an [{Underworld}] unit unit from your hand. If you defeated a Credit while paying its cost, that unit gains [Ambush] for this phase.",
+  "unique": true,
+  "cost": 6,
+  "power": 3,
+  "hp": 9,
+  "setCode": "LAW",
+  "number": "015",
+  "rarity": "S",
+  "setName": "A Lawless Time",
+  "setKind": "core",
+  "block": "B",
+  "released": "2026-03-06",
+  "premier": true,
+  "formats": [
+    "Premier",
+    "Eternal"
+  ],
+  "legality": 7,
+  "legalityAt": "2026-12-15"
+}
