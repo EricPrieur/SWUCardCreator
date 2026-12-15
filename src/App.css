@@ -886,20 +886,22 @@ input.picker-button::placeholder {
 }
 
 /* A cost with aspect icons beside it ([Piloting] [[1 Vigilance Heroism]], Smuggle), as printed
-   (Han Solo, Has His Moments): the badges 1.57 capitals tall, the 1.3em of the text's hexagons
-   showed 1.69, so 1.21em here, centred where they were (a user's report, 2026-12-15). The yellow
-   badge as big as the hexagons: its outline is only rows 9 to 106 of its 112 (a soft grey shadow
-   under it, the edges clear), theirs their whole image, so its image is 112/97 of theirs, its
-   outline's top and foot level with theirs. The negative margins keep the line and the gaps */
+   (Han Solo, Has His Moments; Chewbacca, Faithful First Mate): the badges 32px to capitals of 21,
+   1.52 capitals, so 1.07em (Barlow's capitals are 0.71em), their centre 0.1 capital below the
+   capitals' centre (0.29em above the line), about 0.3 of their height apart (a user's report,
+   2026-12-15). The yellow badge as big as the hexagons: its outline is only rows 9 to 106 of its
+   112 (a soft grey shadow under it, the edges clear), theirs their whole image, so its image is
+   112/97 of theirs, its outline's top and foot level with theirs */
 .action-cost:has(.aspect-icon) .aspect-icon {
-  height: 1.21em;
-  vertical-align: -0.285em;
+  height: 1.07em;
+  margin: 0 0.05em;
+  vertical-align: -0.251em;
 }
 
 .action-cost:has(.aspect-icon) .cost-icon {
-  height: 1.4em;
-  margin: -0.19em -0.05em -0.19em -0.07em;
-  vertical-align: -0.29em;
+  height: 1.235em;
+  margin: 0 -0.02em 0 -0.06em;
+  vertical-align: -0.317em;
 }
 
 .editor-subhead {
