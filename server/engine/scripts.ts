@@ -156,6 +156,9 @@ export type Abilities = {
   guardedIf?: (g: Game, self: Self) => boolean
   // In play (a leader too): ignore the aspect penalties of these cards you play (Mon Mothma)
   leaderWaives?: (card: CardDef, units?: number) => boolean
+  // A base: ignore the aspect penalties of these cards you play, given your leader ("on units you
+  // play that share a name with a friendly leader": Coven Enclave)
+  baseWaives?: (card: CardDef, leader: CardDef) => boolean
   // "When non-combat damage is dealt to a friendly unit or base:" (Cham Syndulla): self.other is
   // the unit, or base0 / base1
   whenFriendlyNonCombat?: Ability

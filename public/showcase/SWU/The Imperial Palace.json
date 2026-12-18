@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-027",
+  "frameId": "base-aggression-text",
+  "name": "The Imperial Palace",
+  "trait": "Coruscant",
+  "text": "[When the first action phase starts:] Each player draws a card.",
+  "unique": false,
+  "hp": 29,
+  "setCode": "SKY",
+  "number": "027",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-18"
+}

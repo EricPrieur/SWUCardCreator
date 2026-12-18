@@ -47450,6 +47450,122 @@
       ]
     },
     {
+      "id": "swu-SKY-021",
+      "image": "Tomb of Bane",
+      "name": "Tomb of Bane",
+      "type": "Base",
+      "aspects": [
+        "Vigilance"
+      ],
+      "traits": [
+        "Moraband"
+      ],
+      "text": "when the first action phase starts: you may search the top 8 cards of your deck for a card and discard it.",
+      "set": "SKY",
+      "number": "021",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "021",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Tomb of Bane.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-022",
+      "image": "Coven Enclave",
+      "name": "Coven Enclave",
+      "type": "Base",
+      "aspects": [
+        "Command"
+      ],
+      "traits": [
+        "Brendok"
+      ],
+      "text": "ignore the aspect penalties on units you play that share a name with a friendly leader.",
+      "set": "SKY",
+      "number": "022",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "022",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Coven Enclave.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-027",
+      "image": "The Imperial Palace",
+      "name": "The Imperial Palace",
+      "type": "Base",
+      "aspects": [
+        "Aggression"
+      ],
+      "traits": [
+        "Coruscant"
+      ],
+      "text": "when the first action phase starts: each player draws a card.",
+      "set": "SKY",
+      "number": "027",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "027",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "The Imperial Palace.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-028",
+      "image": "Caretaker Village",
+      "name": "Caretaker Village",
+      "type": "Base",
+      "aspects": [
+        "Cunning"
+      ],
+      "traits": [
+        "Ahch-To"
+      ],
+      "text": "when the first action phase starts: draw 2 cards, then discard 2 cards from your hand.",
+      "set": "SKY",
+      "number": "028",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "028",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Caretaker Village.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SKY-044",
       "image": "Thrawn's Legionnaire",
       "name": "Thrawn's Legionnaire",
@@ -47753,6 +47869,39 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Night Buzzard - Floating Dungeon.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-107",
+      "image": "Shmi Skywalker - Don't Look Back",
+      "name": "Shmi Skywalker",
+      "subtitle": "Don't Look Back",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Heroism"
+      ],
+      "cost": 1,
+      "traits": [
+        "Fringe"
+      ],
+      "text": "when played: you may inherit force. if you do, search the top 5 cards of your deck for a force unit, reveal it, and draw it.",
+      "set": "SKY",
+      "number": "107",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "107",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Shmi Skywalker - Don't Look Back.jpg"
         }
       ]
     },
@@ -48198,6 +48347,14 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Leia Organa - Strong In the Force.jpg"
+        },
+        {
+          "set": "SKY",
+          "number": "818",
+          "variant": "Showcase",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "art/SKY-818.webp"
         }
       ]
     },
@@ -48506,6 +48663,14 @@
       "number": "T01",
       "premier": true,
       "arts": [
+        {
+          "set": "SKY",
+          "number": "T02",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "art/SKY-T02.webp"
+        },
         {
           "set": "IC27",
           "number": "T02",
@@ -48829,6 +48994,14 @@
       "number": "T02",
       "premier": true,
       "arts": [
+        {
+          "set": "SKY",
+          "number": "T01",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "art/SKY-T01.webp"
+        },
         {
           "set": "IC27",
           "number": "T01",

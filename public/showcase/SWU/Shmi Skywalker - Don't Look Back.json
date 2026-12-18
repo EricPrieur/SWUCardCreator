@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-107",
+  "frameId": "unit-command-heroism",
+  "name": "Shmi Skywalker",
+  "subtitle": "Don't Look Back",
+  "trait": "Fringe",
+  "text": "[When Played:] You may inherit [{Force}]. If you do, search the top 5 cards of your deck for a [{Force}] unit, reveal it, and draw it.",
+  "unique": true,
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "setCode": "SKY",
+  "number": "107",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-18"
+}

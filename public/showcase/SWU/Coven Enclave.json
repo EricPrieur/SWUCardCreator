@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-022",
+  "frameId": "base-command-text",
+  "name": "Coven Enclave",
+  "trait": "Brendok",
+  "text": "Ignore the aspect penalties on units you play that share a name with a friendly leader.",
+  "unique": false,
+  "hp": 27,
+  "setCode": "SKY",
+  "number": "022",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-18"
+}

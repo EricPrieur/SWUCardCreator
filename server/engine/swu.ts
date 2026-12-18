@@ -13751,6 +13751,82 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Legacy of Skywalker: previewed 2026-12-17 ---
+  {
+    card: 'swu-SKY-021',
+    name: 'Tomb of Bane',
+    text: '[When the first action phase starts:] You may search the top 8 cards of your deck for a card and discard it.',
+    front: {
+      actionStart: (g, self) => {
+        if (g.state.round !== 1) return
+        const p = self.controller
+        const top = g.top(p, 8)
+        if (!top.length) return
+        // The AI: the card most worth having in the discard pile (an inherit's fodder, a card that
+        // plays from there), when one is
+        const wanted = [...top].sort((a, b) => tombWorth(g, p, b.id) - tombWorth(g, p, a.id))[0]
+        const pick = g.chooseOne(p, 'Tomb of Bane: search the top 8 cards of your deck for a card to discard', top.map((c) => c.id), {
+          optional: true,
+          ai: wanted && tombWorth(g, p, wanted.id) > 0 ? wanted.id : 'none',
+          source: self.def.id,
+          seen: top.map((c) => c.id),
+        })
+        if (!pick) return
+        g.mill(p, pick)
+        g.shuffleToBottom(p, top.filter((c) => c.id !== pick).map((c) => c.id))
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-022',
+    name: 'Coven Enclave',
+    text: 'Ignore the aspect penalties on units you play that share a name with a friendly leader.',
+    front: {
+      baseWaives: (card, leader) => card.type === 'unit' && card.name === leader.name,
+    },
+  },
+  {
+    card: 'swu-SKY-027',
+    name: 'The Imperial Palace',
+    text: '[When the first action phase starts:] Each player draws a card.',
+    front: {
+      actionStart: (g, self) => {
+        if (g.state.round !== 1) return
+        g.draw(self.controller, 1)
+        g.draw(self.controller === 0 ? 1 : 0, 1)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-028',
+    name: 'Caretaker Village',
+    text: '[When the first action phase starts:] Draw 2 cards, then discard 2 cards from your hand.',
+    front: {
+      actionStart: (g, self) => {
+        if (g.state.round !== 1) return
+        g.draw(self.controller, 2)
+        g.discardChosen(self.controller, 2, 'Caretaker Village: discard 2 cards from your hand', self.def.id)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-107',
+    name: 'Shmi Skywalker',
+    subtitle: "Don't Look Back",
+    text: '[When Played:] You may inherit [{Force}]. If you do, search the top 5 cards of your deck for a [{Force}] unit, reveal it, and draw it.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        // The AI: when a Force unit is among the top 5 it would find (it doesn't know them: the
+        // deck's share of Force units, 1 in 3 or more, makes a find likely)
+        const deck = g.player(p).deck
+        const force = deck.filter((c) => g.def(c).type === 'unit' && g.def(c).traits.includes('Force')).length
+        const worth = deck.length > 0 && force * 3 >= deck.length
+        if (!inherit(g, self, 'Force', 'Shmi Skywalker: you may inherit Force (purge a Force card from your discard pile) to search the top 5 cards of your deck for a Force unit', worth)) return
+        searchDraw(g, self, 5, (c) => g.def(c).type === 'unit' && g.def(c).traits.includes('Force'), 'a Force unit')
+      },
+    },
+  },
   // --- Secrets of Power leaders (2026-12-09 batch: the Premier leaders not yet imported) ---
   {
     card: 'swu-SEC-001',
@@ -15802,4 +15878,19 @@ function highsinger(g: Game, self: Self, aspect: Aspect, what: string) {
   const best = [...ids].sort((a, b) => threat(g, b) - threat(g, a))[0]
   const pick = g.chooseOne(self.controller, `Highsinger: give an Experience token to ${what}`, ids, { ai: best, firm: true, source: self.def.id })
   if (pick) g.giveToken(pick, 'Experience')
+}
+
+// Tomb of Bane: what a card from the top of the deck is worth in the discard pile: what it is
+// worth there to the deck (discardWorth), and as fodder for the deck's inherit cards (its trait
+// asked by one, the cheapest of them the least missed)
+function tombWorth(g: Game, p: PlayerId, id: string) {
+  const card = g.card(id)
+  if (!card) return 0
+  const d = g.def(card)
+  const pl = g.player(p)
+  const asked = new Set(
+    [...pl.hand, ...pl.deck, pl.leader].flatMap((c) => [...`${g.def(c).text ?? ''}\n${g.def(c).backText ?? ''}`.matchAll(/inherit \[\{(\w+)\}\]/gi)].map((m) => m[1].toLowerCase())),
+  )
+  const fodder = d.traits.some((t) => asked.has(t.toLowerCase())) ? Math.max(1, 6 - d.cost) : 0
+  return discardWorth(g, p, id) + fodder
 }

@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-021",
+  "frameId": "base-vigilance-text",
+  "name": "Tomb of Bane",
+  "trait": "Moraband",
+  "text": "[When the first action phase starts:] You may search the top 8 cards of your deck for a card and discard it.",
+  "unique": false,
+  "hp": 28,
+  "setCode": "SKY",
+  "number": "021",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-18"
+}

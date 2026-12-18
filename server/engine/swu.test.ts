@@ -504,6 +504,13 @@ const defs: CardDef[] = [
   swu('swu-LAW-009', { type: 'leader', cost: 5, traits: ['Rebel'], aspects: ['Command', 'Heroism'], unit: { power: 3, hp: 6, arena: 'ground', keywords: { restore: 1 } } }),
   card('vigHero', { cost: 3, power: 3, hp: 3, aspects: ['Vigilance', 'Heroism'] }),
   swu('swu-LAW-032', { cost: 6, power: 6, hp: 6, traits: ['Underworld', 'Bounty Hunter'], aspects: [] }),
+  // SKY previews (2026-12-17)
+  swu('swu-SKY-021', { type: 'base', hp: 28, aspects: ['Vigilance'] }),
+  swu('swu-SKY-022', { type: 'base', hp: 27, aspects: ['Command'] }),
+  swu('swu-SKY-027', { type: 'base', hp: 29, aspects: ['Aggression'] }),
+  swu('swu-SKY-028', { type: 'base', hp: 27, aspects: ['Cunning'] }),
+  swu('swu-SKY-107', { cost: 1, power: 2, hp: 2, aspects: ['Command', 'Heroism'], traits: ['Fringe'], unique: true }),
+  card('reyUnit', { name: 'Rey', cost: 3, power: 3, hp: 3, aspects: ['Aggression'] }),
   // HMW batch (2026-12-09)
   swu('swu-ASH-248', { cost: 1, power: 1, hp: 4, unique: true, traits: ['Fringe'], aspects: [] }),
   swu('swu-ASH-237', { cost: 1, power: 1, hp: 1, unique: false, traits: ['Imperial', 'Droid'], aspects: [] }),
@@ -4918,4 +4925,38 @@ test('Cad Bane: On Attack, Credits defeated for Experience tokens', () => {
   s = byAI(act(s, 0, { type: 'attack', attacker: 'u00', target: 'base' }))
   assert.equal(s.players[0].credits?.length ?? 0, 0)
   assert.equal(tokensOn(s, 'u00', 'Experience'), 2)
+})
+test('The Imperial Palace: when the first action phase starts, each player draws a card', () => {
+  const plain = table()
+  const palace = table({ base0: 'swu-SKY-027' })
+  for (const p of [0, 1] as const) assert.equal(palace.players[p].deck.length, plain.players[p].deck.length - 1)
+})
+test('Caretaker Village: when the first action phase starts, draw 2 then discard 2', () => {
+  const plain = table()
+  let s = table({ base0: 'swu-SKY-028' })
+  if (s.prompt) s = byAI(s)
+  assert.equal(s.players[0].deck.length, plain.players[0].deck.length - 2)
+  assert.equal(s.players[0].discard.length, 2)
+})
+test('Tomb of Bane: when the first action phase starts, an inherit fodder card from the top 8 is discarded', () => {
+  let s = table({ base0: 'swu-SKY-021', deck0: [...Array(10).fill('swu-SKY-215'), ...Array(10).fill('big')] })
+  if (s.prompt) s = byAI(s)
+  assert.equal(s.players[0].discard.length, 1)
+  assert.equal(s.players[0].discard[0].def, 'swu-SKY-215', 'a Force card, for Leia to inherit')
+})
+test('Coven Enclave: a unit named like the leader ignores its aspect penalties', () => {
+  const s = table({ leader0: 'swu-SKY-014', base0: 'swu-SKY-022', hand0: ['reyUnit', 'big'] })
+  s.defs['big'] = { ...s.defs['big'], aspects: ['Aggression'] }
+  const g = new Game(s, 0)
+  assert.equal(g.penalty(0, 'h0'), 0, 'Rey, as the leader')
+  assert.equal(g.penalty(0, 'h1'), 2, 'another unit pays it')
+  const plain = table({ leader0: 'swu-SKY-014', hand0: ['reyUnit'] })
+  assert.equal(new Game(plain, 0).penalty(0, 'h0'), 2)
+})
+test('Shmi Skywalker: inherit Force, then a Force unit from the top 5 is drawn', () => {
+  let s = table({ hand0: ['swu-SKY-107'], deck0: Array(20).fill('swu-SKY-058') })
+  s.players[0].discard = [{ id: 'd1', def: 'swu-SKY-058' }]
+  s = byAI(act(s, 0, { type: 'play', card: 'h0' }))
+  assert.equal(s.players[0].discard.length, 0, 'the Force card purged')
+  assert.ok(s.players[0].hand.some((c) => c.def === 'swu-SKY-058'), 'a Force unit drawn')
 })

@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-028",
+  "frameId": "base-cunning-text",
+  "name": "Caretaker Village",
+  "trait": "Ahch-To",
+  "text": "[When the first action phase starts:] Draw 2 cards, then discard 2 cards from your hand.",
+  "unique": false,
+  "hp": 27,
+  "setCode": "SKY",
+  "number": "028",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-18"
+}

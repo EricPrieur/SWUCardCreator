@@ -222,6 +222,7 @@ export function aspectPenalty(state: GameState, p: PlayerId, card: CardDef, only
   // "Ignore the aspect penalties on non-[Villainy] [{Official}] units you play." (Mon Mothma, Forming a Coalition)
   // A leader's only: its side in play (cheap: this runs for each price the AI weighs)
   if (abilitiesOf(def(state, player.leader), player.leader.deployed ? 'back' : 'front').leaderWaives?.(card, player.units.length)) return 0
+  if (abilitiesOf(def(state, player.base), 'front').baseWaives?.(card, def(state, player.leader))) return 0
   // "Ignore the aspect penalties of the first non-unit card you play each phase." (Peli Motto)
   if (card.type !== 'unit' && player.nonUnitPhase !== state.phaseCount && player.units.some((u) => !u.leader && def(state, u).id === 'swu-ASH-212')) return 0
   const provided = [...def(state, player.leader).aspects, ...def(state, player.base).aspects, ...lent]
