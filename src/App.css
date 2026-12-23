@@ -1433,6 +1433,12 @@ input.picker-button::placeholder {
   object-fit: cover;
 }
 
+/* A promo frame's aspect icon, placed by CardView */
+.card-aspect-icon {
+  position: absolute;
+  max-width: none;
+}
+
 /* Sized and placed by CardView; until the image has loaded it fills the card */
 .card-art {
   position: absolute;
@@ -4494,6 +4500,30 @@ input.picker-button::placeholder {
 .version-toggle {
   flex-wrap: wrap;
   align-items: center;
+}
+
+/* The version list: Hyperspace, Standard, Prescient and the promo frames */
+.version-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--sand);
+}
+
+.version-picker select {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgb(232 215 181 / 0.25);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  font: inherit;
+  color: var(--sand);
+}
+
+.version-picker select option,
+.version-picker select optgroup {
+  background: #1d1712;
+  color: var(--sand);
 }
 
 .chip.version-default {

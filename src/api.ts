@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import type { PromoStyle } from './frames'
 
 // The accounts server: VITE_API_URL when built, the one `npm run local` starts otherwise
 export const API_URL = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')).replace(/\/$/, '')
@@ -24,7 +25,7 @@ export type User = {
   // A Supporter's card back: one of its images; null for the set's own
   cardBack?: string | null
   // The frame a new card starts with: null is Hyperspace (missing on older sessions)
-  frameStyle?: 'standard' | 'prescient' | null
+  frameStyle?: 'standard' | 'prescient' | PromoStyle | null
   // Whether a new leader starts with the deploy cost badge; null when never chosen (missing on
   // older sessions)
   deployBadge?: boolean | null

@@ -63,8 +63,13 @@ import {
   canBeUnique,
   epicText,
   frames,
+  hasPromoFrame,
+  isPromoStyle,
   isUnique,
+  promoStyleInfo,
+  promoStyles,
   styledFrame,
+  type PromoStyle,
   type Arena,
   type Box,
   type Aspect,
@@ -128,16 +133,18 @@ const stats = [
 // The editor opens on a blank Command and Heroism ground unit
 const blankDraft: Draft = { frameId: 'unit-command-heroism', name: '', trait: '', text: '' }
 
-// The version a new card starts as, Hyperspace, Standard or Prescient: the account's choice when
-// signed in, else this browser's (set with "Default for new cards" in the Creator)
-type StartVersion = 'hyperspace' | 'standard' | 'prescient'
+// The version a new card starts as, Hyperspace, Standard, Prescient or a promo frame: the account's
+// choice when signed in, else this browser's (set with "Make default" in the Creator)
+type StartVersion = 'hyperspace' | 'standard' | 'prescient' | PromoStyle
 const VERSION_KEY = 'creator.default-version'
+const isStartVersion = (value: unknown): value is StartVersion =>
+  value === 'hyperspace' || value === 'standard' || value === 'prescient' || isPromoStyle(value)
 function defaultVersion(user?: User | null): StartVersion {
-  if (user?.frameStyle) return user.frameStyle
+  if (user?.frameStyle && isStartVersion(user.frameStyle)) return user.frameStyle
   if (user && user.frameStyle === null) return 'hyperspace'
   try {
     const kept = localStorage.getItem(VERSION_KEY)
-    if (kept === 'standard' || kept === 'prescient') return kept
+    if (kept && kept !== 'hyperspace' && isStartVersion(kept)) return kept
   } catch {
     // No storage: Hyperspace
   }
@@ -156,7 +163,15 @@ function defaultBadge(user?: User | null): boolean {
 }
 // A new card in that version
 const asVersion = (version: StartVersion): Partial<Draft> =>
-  version === 'standard' ? { frameStyle: 'standard' } : version === 'prescient' ? { showPrescient: true } : {}
+  version === 'standard' || isPromoStyle(version) ? { frameStyle: version } : version === 'prescient' ? { showPrescient: true } : {}
+
+// What each version is called in the Creator's list, and what it is
+const versionNames: Record<StartVersion, { label: string; about: string }> = {
+  hyperspace: { label: 'Hyperspace', about: 'The card in the Hyperspace frame' },
+  standard: { label: 'Standard', about: 'The card in the Standard frame, the regular printing’s' },
+  prescient: { label: 'Prescient', about: 'A booster’s Prescient card: this card in full art' },
+  ...promoStyleInfo,
+}
 
 // A Leader side has no power or HP icon, but prints both numbers in its Epic Action box
 const hasStat = (frame: Frame, kind: (typeof stats)[number]['kind']) =>
@@ -7275,10 +7290,15 @@ function CardCreator(props: {
   }
   // A leader's frame picked for a card that never chose: the badge as last chosen
   const withBadge = (next: Draft) => (next.deployBadge === undefined && badgeOn && findFrame(next.frameId).epicBox ? { ...next, deployBadge: true } : next)
-  const pickStyle = (style?: 'standard') => {
+  const pickStyle = (style?: 'standard' | PromoStyle) => {
     setPrescientTab(false)
     if (draft.frameStyle !== style) onChange({ ...draft, frameStyle: style })
   }
+  const pickVersion = (key: StartVersion) =>
+    key === 'prescient' ? setPrescientTab(true) : pickStyle(key === 'hyperspace' ? undefined : key)
+  // The versions offered: the promo frames are units' (and Silver's events); another card shows in Hyperspace
+  const versions: StartVersion[] = ['hyperspace', 'standard', ...(prescientable ? (['prescient'] as const) : [])]
+  const promoMissing = isPromoStyle(version) && !hasPromoFrame(front, version)
   const side = cardSide(shownCard, back)
   const { frame } = side
   const bothSides = backFrameOf(draft) ? [front, cardSide(draft, true).frame] : [front]
@@ -7380,34 +7400,50 @@ function CardCreator(props: {
       <section className="editor">
         <div className="editor-fields editor-side">
           <div className="side-toggle version-toggle">
-            {(
-              [
-                ['hyperspace', 'Hyperspace', 'The card in the Hyperspace frame', () => pickStyle(undefined)],
-                ['standard', 'Standard', 'The card in the Standard frame, the regular printing’s', () => pickStyle('standard')],
-                ...(prescientable
-                  ? [['prescient', 'Prescient', 'A booster’s Prescient card: this card in full art', () => setPrescientTab(true)] as const]
-                  : []),
-              ] as const
-            ).map(([key, label, about, pick]) => (
-              // A click shows the card in that version; a double-click also makes it the version new
-              // cards start as, which wears a frame
-              <button
-                key={key}
-                className={`chip${key === newCardsAs ? ' version-default' : ''}`}
-                type="button"
-                aria-pressed={version === key}
-                title={
-                  key === newCardsAs
-                    ? `${about}. New cards start as ${label}${account ? ' (your account’s choice)' : ' (in this browser)'}`
-                    : `${about}. Double-click to make it the default for new cards`
-                }
-                onClick={pick}
-                onDoubleClick={() => key !== newCardsAs && makeDefault(key)}
+            {/* Which version of the card is shown and edited; the one marked ★ is the one new cards
+                start as, made so with the button beside it (once a double-click on its chip) */}
+            <label className="version-picker" title={versionNames[version].about}>
+              <select
+                aria-label="Version"
+                value={version}
+                onChange={(event) => pickVersion(event.target.value as StartVersion)}
               >
-                {label}
-              </button>
-            ))}
+                {versions.map((key) => (
+                  <option key={key} value={key}>
+                    {versionNames[key].label}
+                    {key === newCardsAs ? ' ★' : ''}
+                  </option>
+                ))}
+                <optgroup label="Promo frames">
+                  {promoStyles.map((key) => (
+                    <option key={key} value={key}>
+                      {versionNames[key].label}
+                      {key === newCardsAs ? ' ★' : ''}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </label>
+            <button
+              className={`chip${version === newCardsAs ? ' version-default' : ''}`}
+              type="button"
+              disabled={version === newCardsAs}
+              title={
+                version === newCardsAs
+                  ? `New cards start as ${versionNames[version].label}${account ? ' (your account’s choice)' : ' (in this browser)'}`
+                  : `Make ${versionNames[version].label} the version new cards start as`
+              }
+              onClick={() => makeDefault(version)}
+            >
+              {version === newCardsAs ? '★ Default' : 'Make default'}
+            </button>
           </div>
+          {promoMissing && (
+            <p className="empty-note">
+              {versionNames[version].label} has {version === 'silver' ? 'unit and event frames' : 'unit frames only'}: this{' '}
+              {front.type === 'Unit' ? 'unit' : front.type.toLowerCase()} shows in Hyperspace.
+            </p>
+          )}
           {defaultError && <p className="error-note">{defaultError}</p>}
           {onPrescient && (
             <p className="empty-note prescient-note">

@@ -384,11 +384,13 @@ router.put('/me/card-back', verifyToken, async (req, res) => {
   }
 })
 
-// The frame a new card starts with: { style } 'hyperspace', 'standard' or 'prescient'
+// The frame a new card starts with: { style } 'hyperspace', 'standard', 'prescient' or a promo
+// frame (src/frames.ts promoStyles)
+const FRAME_STYLES = ['hyperspace', 'standard', 'prescient', 'prize-tall', 'prize-mid', 'prize-short', 'gold', 'silver', 'blue']
 router.put('/me/frame-style', verifyToken, async (req, res) => {
   const { style } = req.body ?? {}
-  if (!['hyperspace', 'standard', 'prescient'].includes(style))
-    return res.status(400).json({ error: "style must be 'hyperspace', 'standard' or 'prescient'" })
+  if (!FRAME_STYLES.includes(style))
+    return res.status(400).json({ error: `style must be one of ${FRAME_STYLES.join(', ')}` })
   try {
     const { rows } = await query(`UPDATE ${SCHEMA}.users SET frame_style = $2 WHERE id = $1 RETURNING ${USER_COLUMNS}`, [req.user.id, style === 'hyperspace' ? null : style])
     if (!rows.length) return res.status(404).json({ error: 'User not found' })

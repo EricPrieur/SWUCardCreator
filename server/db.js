@@ -60,7 +60,8 @@ export async function initDB() {
   // a Supporter's card back, one of its images, shown in the Simulator
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS donated_cents INTEGER NOT NULL DEFAULT 0`)
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS card_back CHAR(64)`)
-  // The frame a new card starts with: 'hyperspace', 'standard' or 'prescient'; null is Hyperspace
+  // The frame a new card starts with: 'hyperspace', 'standard', 'prescient' or a promo frame
+  // ('prize-mid', 'gold', ...); null is Hyperspace
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS frame_style VARCHAR(16)`)
   // Whether a new leader starts with the deploy cost badge (Legacy of Skywalker's); null: not chosen
   await query(`ALTER TABLE ${SCHEMA}.users ADD COLUMN IF NOT EXISTS deploy_badge BOOLEAN`)

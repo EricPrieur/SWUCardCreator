@@ -1,4 +1,4 @@
-import { frames } from './frames'
+import { frames, type PromoStyle } from './frames'
 
 // Card art and how it is placed behind the frame
 export type Art = {
@@ -133,8 +133,9 @@ export type Card = {
   // Shown as its Prescient version wherever the card is shown: the Showroom, its public image,
   // the Deck Builder, Export and Print files (see shownOf)
   showPrescient?: boolean
-  // Printed in the Standard frame (the regular printing's), not Hyperspace: left out, Hyperspace
-  frameStyle?: 'standard'
+  // Printed in the Standard frame (the regular printing's) or a promo frame (units only), not
+  // Hyperspace: left out, Hyperspace
+  frameStyle?: 'standard' | PromoStyle
   // The Prescient version, a booster's full-art card: its own art or placing of the art,
   // and its own look. Left out, it is the card's art with prescientLook (see prescientOf).
   prescient?: Prescient

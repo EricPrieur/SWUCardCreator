@@ -75,6 +75,11 @@ export type Frame = {
   // Where the card line (artist, set, rarity, number) sits, in the frame's pixels, when not where
   // the units print it (the Credit and Spice tokens: lower, under their shorter bottom panel)
   cardLine?: { y: number; h: number }
+  // Printed light on dark (the promo frames): the words white, as on the Prescient look
+  lightInk?: boolean
+  // Aspect icons the site lays on, one per aspect down the left, in the frame's pixels: the first
+  // one's box and the step down to the next (the promo frames: their image has none)
+  aspectIcons?: { x: number; y: number; w: number; h: number; step: number }
   notes?: string
 }
 
@@ -798,12 +803,125 @@ export const frames: Frame[] = [...allFrames, ...pilotFrames].map((frame) => ({
   thumb: frame.src.replace('/templates/', '/templates/thumb/'),
 }))
 
-// A frame in the Standard style (the regular printing's frame, not Hyperspace): the same frame,
-// its images from public/templates-standard/, which has every Hyperspace template under the same
-// name (tools/compose_frames.py --standard). A Legends card's gold bar is drawn over the frame
-// from templates/legends/ (CardView), the same in both styles.
-export type FrameStyle = 'hyperspace' | 'standard'
+// The versions a card can be printed in. Hyperspace is the frame itself; Standard, the regular
+// printing's frame: the same frame, its images from public/templates-standard/, which has every
+// Hyperspace template under the same name (tools/compose_frames.py --standard). A Legends card's
+// gold bar is drawn over the frame from templates/legends/ (CardView), the same in both styles.
+// The promo styles (tools/extract_promo.py) are Organized Play promos' frames: units, and Silver's events.
+export const promoStyles = ['prize-tall', 'prize-mid', 'prize-short', 'gold', 'silver', 'blue'] as const
+export type PromoStyle = (typeof promoStyles)[number]
+export type FrameStyle = 'hyperspace' | 'standard' | PromoStyle
+export const isPromoStyle = (style: unknown): style is PromoStyle => promoStyles.includes(style as PromoStyle)
+
+// Each promo style: its name, what it is, and which frames it has
+export const promoStyleInfo: Record<PromoStyle, { label: string; about: string }> = {
+  'prize-tall': {
+    label: 'Prize, long text',
+    about: 'The round prize frame of Organized Play placings (Galactic Championship 2025, Sector Qualifiers, Regionals), its text box tall enough for 5 lines',
+  },
+  'prize-mid': { label: 'Prize', about: 'The round prize frame of Organized Play placings, its text box for 3 or 4 lines' },
+  'prize-short': { label: 'Prize, short text', about: 'The round prize frame of Organized Play placings, its text box for 2 lines' },
+  gold: { label: 'Gold', about: 'The gold 2026 frame of the Regional Championship event packs: full art' },
+  silver: { label: 'Silver', about: 'The silver 2026 frame of the Sector Qualifier event packs: full art, units and events' },
+  blue: { label: 'Blue', about: 'The blue 2026 frame of the Galactic Championship: full art' },
+}
+
+// The frames a promo style has: units, ground and space, not tokens, pilots or leaders; Silver's
+// events too (no other style's were printed often enough to extract)
+const promoEvents: readonly PromoStyle[] = ['silver']
+export const hasPromoFrame = (frame: Frame, style?: PromoStyle) =>
+  (frame.type === 'Unit' && !frame.token && !frame.pilotBox) ||
+  (frame.type === 'Event' && style !== undefined && promoEvents.includes(style))
+
+// A promo style's event frame: the unit's type and name bars, a trait bar, the game text in a
+// see-through panel at the top, full art below
+function promoEvent(frame: Frame, style: PromoStyle): Frame {
+  return {
+    ...frame,
+    src: `/templates-promo/${style}/event.webp`,
+    thumb: `/templates-promo/thumb/${style}/event.webp`,
+    width: 718,
+    height: 1000,
+    paper: '#14100c',
+    lightInk: true,
+    label: undefined,
+    cardLine: undefined,
+    nameBox: { x: 144, y: 113, w: 500, h: 42, size: 40 },
+    traitBox: { x: 156, y: 167, w: 476, h: 28, size: 22 },
+    textBox: { x: 110, y: 236, w: 500, h: 216, size: 31 },
+    panels: [
+      { x: 142, y: 112, w: 506, h: 44 },
+      { x: 152, y: 166, w: 484, h: 30 },
+      { x: 86, y: 224, w: 545, h: 240 },
+    ],
+    cost: { x: 72.5, y: 73.5, h: 57 },
+    aspectIcons: { x: 29, y: 109, w: 86, h: 82, step: 71 },
+  }
+}
+
+// A promo style's unit frame, its boxes measured on the extracted frames (tools/extract_promo.py).
+// The prize frame's text box grows with the text on the real cards: three heights, the trait bar
+// and the top of the text box 37 px higher or lower than the middle one's, its foot fixed.
+function promoUnit(frame: Frame, style: PromoStyle): Frame {
+  const space = frame.arena === 'Space' ? '-space' : ''
+  const dir = `/templates-promo/${style}`
+  const shared = {
+    ...frame,
+    src: `${dir}/unit${space}.webp`,
+    thumb: `/templates-promo/thumb/${style}/unit${space}.webp`,
+    width: 718,
+    height: 1000,
+    paper: '#14100c',
+    lightInk: true,
+    statShift: undefined,
+    label: undefined,
+    cardLine: undefined,
+  }
+  if (style.startsWith('prize')) {
+    const s = style === 'prize-tall' ? -37 : style === 'prize-short' ? 37 : 0
+    return {
+      ...shared,
+      nameBox: { x: 150, y: 80, w: 420, h: 55, size: 43 },
+      traitBox: { x: 150, y: 645 + s, w: 418, h: 44, size: 28 },
+      textBox: { x: 86, y: 728 + s, w: 548, h: 160 - s, size: 31 },
+      panels: [
+        { x: 146, y: 78, w: 428, h: 59 },
+        { x: 145, y: 642 + s, w: 427, h: 49 },
+        { x: 70, y: 715 + s, w: 578, h: 178 - s },
+      ],
+      cost: { x: 77.5, y: 104.5, h: 57 },
+      power: { x: 81.5, y: 667 + s, h: 52 },
+      hp: { x: 634.5, y: 668 + s, h: 52 },
+      subtitle: { src: `${dir}/unit-subtitle.webp`, box: { x: 214, y: 155, w: 289, h: 22, size: 18 } },
+      aspectIcons: { x: 35, y: 139, w: 86, h: 82, step: 71 },
+    }
+  }
+  // The metal ones; the blue one's top bars 5 px higher, its icons 2 px up and left
+  const up = style === 'blue' ? 5 : 0
+  const left = style === 'blue' ? 2 : 0
+  return {
+    ...shared,
+    nameBox: { x: 144, y: 112 - up, w: 500, h: 42, size: 40 },
+    traitBox: { x: 144, y: 668, w: 429, h: 27, size: 23 },
+    textBox: { x: 58, y: 748, w: 602, h: 166, size: 31 },
+    panels: [
+      { x: 140, y: 111 - up, w: 508, h: 44 },
+      { x: 140, y: 668, w: 437, h: 27 },
+      { x: 33, y: 722, w: 654, h: 198 },
+    ],
+    cost: { x: 72.5 - left, y: 73.5 - left, h: 57 },
+    power: { x: 73.5, y: 668, h: 52 },
+    hp: { x: 636.5, y: 668, h: 52 },
+    subtitle: { src: `${dir}/unit-subtitle.webp`, box: { x: 180, y: 167 - up, w: 430, h: 28, size: 21 } },
+    aspectIcons: { x: 29 - left, y: 109 - left, w: 86, h: 82, step: 71 },
+  }
+}
+
 export function styledFrame(frame: Frame, style?: FrameStyle | 'prescient'): Frame {
+  if (isPromoStyle(style)) {
+    if (!hasPromoFrame(frame, style)) return frame
+    return frame.type === 'Event' ? promoEvent(frame, style) : promoUnit(frame, style)
+  }
   if (style !== 'standard' || !frame.src.startsWith('/templates/')) return frame
   const swap = (src: string) => src.replace(/^\/templates\//, '/templates-standard/')
   return {

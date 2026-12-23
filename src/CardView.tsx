@@ -916,7 +916,9 @@ export function partBoxes(frame: Frame): { part: BoxPart; box: Box }[] {
         ? { x: landscape ? 880 : 600, y: 31, w: 88, h: 101 + (n - 1) * 110 }
         : frame.type === 'Base'
           ? { x: 878, y: 27, w: 93, h: 109 }
-          : { x: 34, y: 117, w: 76, h: 79 + (n === 1 ? 0 : 72 + (n - 2) * 69) },
+          : frame.aspectIcons
+            ? { x: frame.aspectIcons.x, y: frame.aspectIcons.y, w: frame.aspectIcons.w, h: frame.aspectIcons.h + (n - 1) * frame.aspectIcons.step }
+            : { x: 34, y: 117, w: 76, h: 79 + (n === 1 ? 0 : 72 + (n - 2) * 69) },
     )
   }
   around('power', icon(frame.power, 48), icon(frame.upgradePower, 40))
@@ -1232,19 +1234,21 @@ export const CardView = memo(function CardView(props: {
   const backed = look.panelFill > 0 || look.panelBlur > 0
   // The subtitle bar's inside, around its text
   const subtitlePanel = (box: TextBox) => ({ x: box.x - 4, y: box.y - 2, w: box.w + 8, h: box.h + 4 })
+  // Light words on a dark frame: the Prescient look's, and the promo frames' own
+  const light = look.lightText || frame.lightInk === true
   const cardStyle = {
-    '--ink': look.lightText ? '#f6f1e7' : '#17141a',
-    '--label-ink': look.lightText ? '#f6f1e7' : '#46464a',
-    '--glow': look.lightText ? `rgb(0 0 0 / ${look.textGlow})` : `rgb(255 255 255 / ${look.textGlow})`,
-    '--icon-filter': look.lightText ? 'invert(1)' : 'none',
-    '--keyword-ink': look.lightText ? '#ff9c8a' : '#8f1714',
-    '--epic-ink': look.lightText ? '#f3d27a' : '#7d5a0c',
+    '--ink': light ? '#f6f1e7' : '#17141a',
+    '--label-ink': light ? '#f6f1e7' : '#46464a',
+    '--glow': light ? `rgb(0 0 0 / ${look.textGlow})` : `rgb(255 255 255 / ${look.textGlow})`,
+    '--icon-filter': light ? 'invert(1)' : 'none',
+    '--keyword-ink': light ? '#ff9c8a' : '#8f1714',
+    '--epic-ink': light ? '#f3d27a' : '#7d5a0c',
     // The Piloting box is part of the game text: it fades with the bottom of the frame,
     // unless the game text is kept solid
     '--pilot-box-opacity': look.solidText ? 1 : Math.max(fadeLevels(look).bottom, look.panelFill),
     // With light text the Piloting box turns dark, as the backing behind the panels does
-    '--pilot-paper': look.lightText ? '28 23 18' : '226 236 240',
-    '--pilot-rim': look.lightText ? '64 56 47' : '243 247 249',
+    '--pilot-paper': light ? '28 23 18' : '226 236 240',
+    '--pilot-rim': light ? '64 56 47' : '243 247 249',
   } as CSSProperties
   return (
     // Without art, the backdrop stands in for it behind the transparent frame
@@ -1267,7 +1271,7 @@ export const CardView = memo(function CardView(props: {
                   width: `${(w / frame.width) * 100}%`,
                   height: `${(h / frame.height) * 100}%`,
                 }))(props.thumb ? panel : fitPanel(frame, props.layout, part, panel)),
-                background: `color-mix(in srgb, ${look.lightText ? '#14100c' : frame.paper} ${look.panelFill * 100}%, transparent)`,
+                background: `color-mix(in srgb, ${light ? '#14100c' : frame.paper} ${look.panelFill * 100}%, transparent)`,
                 backdropFilter: look.panelBlur > 0 ? `blur(${look.panelBlur * 3}cqw)` : undefined,
               }}
             />
@@ -1296,6 +1300,29 @@ export const CardView = memo(function CardView(props: {
             alt=""
           />
         ))}
+        {/* A promo frame's aspect icons, laid on one under another (its image has none) */}
+        {frame.aspectIcons && frame.aspects.length > 0 && (
+          <Shifted shift={stretch('aspects')}>
+            {frame.aspects.map((aspect, index) => {
+              const at = frame.aspectIcons!
+              return (
+                <img
+                  key={index}
+                  className="card-aspect-icon"
+                  style={{
+                    left: `${(at.x / frame.width) * 100}%`,
+                    top: `${((at.y + index * at.step) / frame.height) * 100}%`,
+                    width: `${(at.w / frame.width) * 100}%`,
+                    height: `${(at.h / frame.height) * 100}%`,
+                    opacity: look.solidIcons ? 1 : fadeLevels(look).top,
+                  }}
+                  src={asset(`/templates-promo/icons/${aspect.toLowerCase()}.webp`)}
+                  alt={aspect}
+                />
+              )
+            })}
+          </Shifted>
+        )}
         {unique && frame.subtitle?.src && (
           <img
             className="card-overlay"
