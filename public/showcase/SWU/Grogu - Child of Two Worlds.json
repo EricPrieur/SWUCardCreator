@@ -1,0 +1,25 @@
+{
+  "id": "swu-SKY-035",
+  "frameId": "unit-command-aggression-heroism",
+  "name": "Grogu",
+  "subtitle": "Child of Two Worlds",
+  "trait": "Force",
+  "text": "[When Played:] You may inherit [{Jedi}] or [{Mandalorian}]. If you inherit [{Jedi}], deal 2 damage to a unit and 2 damage to a base. If you inherit [{Mandalorian}], give an Experience token to this unit and to another friendly unit.",
+  "unique": true,
+  "cost": 2,
+  "power": 2,
+  "hp": 4,
+  "setCode": "SKY",
+  "number": "035",
+  "rarity": "L",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2026-12-25"
+}

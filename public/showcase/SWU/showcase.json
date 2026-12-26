@@ -47566,6 +47566,40 @@
       ]
     },
     {
+      "id": "swu-SKY-035",
+      "image": "Grogu - Child of Two Worlds",
+      "name": "Grogu",
+      "subtitle": "Child of Two Worlds",
+      "type": "Unit",
+      "aspects": [
+        "Command",
+        "Aggression",
+        "Heroism"
+      ],
+      "cost": 2,
+      "traits": [
+        "Force"
+      ],
+      "text": "when played: you may inherit jedi or mandalorian. if you inherit jedi, deal 2 damage to a unit and 2 damage to a base. if you inherit mandalorian, give an experience token to this unit and to another friendly unit.",
+      "set": "SKY",
+      "number": "035",
+      "arena": "Ground",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "035",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Grogu - Child of Two Worlds.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SKY-044",
       "image": "Thrawn's Legionnaire",
       "name": "Thrawn's Legionnaire",
@@ -47767,6 +47801,14 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Luke Skywalker - Like My Father Before Me.jpg"
+        },
+        {
+          "set": "SKY",
+          "number": "827",
+          "variant": "Prestige",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "art/SKY-827.webp"
         }
       ]
     },

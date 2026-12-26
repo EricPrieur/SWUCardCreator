@@ -9030,6 +9030,47 @@ export const swuScripts: (CardScript & { card: string })[] = [
     },
   },
   {
+    card: 'swu-SKY-035',
+    name: 'Grogu',
+    subtitle: 'Child of Two Worlds',
+    text: '[When Played:] You may inherit [{Jedi}] or [{Mandalorian}]. If you inherit [{Jedi}], deal 2 damage to a unit and 2 damage to a base. If you inherit [{Mandalorian}], give an Experience token to this unit and to another friendly unit.',
+    front: {
+      whenPlayed: (g, self) => {
+        const p = self.controller
+        const has = (id: string, trait: string) => g.def(g.card(id)!).traits.includes(trait)
+        const ids = g.player(p).discard.filter((c) => c.id !== self.id && (g.def(c).traits.includes('Jedi') || g.def(c).traits.includes('Mandalorian'))).map((c) => c.id)
+        if (!ids.length) return
+        // The AI: Jedi when the 2 damage defeats a unit, else Mandalorian when there's another
+        // friendly unit for the second token, else Jedi on any enemy unit, else Mandalorian
+        const target = bestHit(g, self, all(g), 2)
+        const kills = !!target && enemy(g, self).includes(target) && left(g, target) <= 2
+        const others = friendly(g, self, (u) => u.id !== self.id).length > 0
+        const plan = kills ? 'Jedi' : others ? 'Mandalorian' : enemy(g, self).length ? 'Jedi' : 'Mandalorian'
+        const fits = ids.filter((id) => has(id, plan))
+        const pool = fits.length ? fits : ids
+        const ai = [...pool].sort((a, b) => discardWorth(g, p, a) - discardWorth(g, p, b) || g.def(g.card(a)!).cost - g.def(g.card(b)!).cost)[0]
+        const pick = g.chooseOne(p, 'Grogu: you may inherit Jedi or Mandalorian (purge a Jedi or Mandalorian card from your discard pile)', ids, { optional: true, ai, source: self.def.id })
+        if (!pick) return
+        const jedi = has(pick, 'Jedi')
+        const mando = has(pick, 'Mandalorian')
+        const choice = jedi && mando
+          ? (g.option(p, 'Grogu: inherit which?', ['Jedi: 2 damage to a unit and to a base', 'Mandalorian: Experience to Grogu and another friendly unit'], { ai: plan === 'Jedi' ? 0 : 1, source: self.def.id }) === 0 ? 'Jedi' : 'Mandalorian')
+          : jedi ? 'Jedi' : 'Mandalorian'
+        g.purge(p, pick)
+        if (choice === 'Jedi') {
+          const unit = g.chooseOne(p, 'Grogu: deal 2 damage to a unit', all(g), { ai: target ?? 'harm', source: self.def.id })
+          if (unit) g.damage(unit, 2, self)
+          const base = g.chooseOne(p, 'Grogu: deal 2 damage to a base', [baseOf(0), baseOf(1)], { ai: baseOf(g.other(p)), source: self.def.id })
+          if (base) g.damage(base, 2, self)
+        } else {
+          if (g.unit(self.id)) g.giveToken(self.id, 'Experience')
+          const other = g.chooseOne(p, 'Grogu: give an Experience token to another friendly unit', friendly(g, self, (u) => u.id !== self.id), { ai: 'help', source: self.def.id })
+          if (other) g.giveToken(other, 'Experience')
+        }
+      },
+    },
+  },
+  {
     card: 'swu-SKY-154',
     name: 'Anakin Skywalker',
     subtitle: "I'm Taking Him Now!",

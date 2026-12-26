@@ -147,6 +147,7 @@ const defs: CardDef[] = [
   swu('swu-HMW-256', { cost: 2, power: 2, hp: 2, arena: 'space', unique: false, traits: ['Jedi', 'Republic', 'Vehicle', 'Fighter'] }),
   swu('swu-HMW-261', { cost: 5, power: 5, hp: 5, traits: ['Force', 'Fringe', 'Jedi'] }),
   swu('swu-SKY-067', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Rebel'], keywords: { restore: 5 } }),
+  swu('swu-SKY-035', { cost: 2, power: 2, hp: 4, traits: ['Force'], aspects: ['Command', 'Aggression', 'Heroism'] }),
   swu('swu-SKY-154', { cost: 6, power: 7, hp: 5, traits: jedi, keywords: { overwhelm: true } }),
   // Legacy of Skywalker, more previews
   swu('swu-SKY-098', { cost: 4, power: 4, hp: 5, traits: ['First Order', 'Official'] }),
@@ -3766,6 +3767,23 @@ test('Luke Skywalker, Like My Father Before Me: inherit Jedi to defeat a non-lea
   assert.ok(!unit(state, 'u10'))
   assert.ok(!state.players[0].discard.some((c) => c.id === 'dj'), 'purged')
   assert.ok(state.players[0].purged?.some((c) => c.id === 'dj'), 'kept with the purged cards')
+})
+test('Grogu, Child of Two Worlds: inherit Jedi, 2 damage to a unit and to a base', () => {
+  let state = table({ hand0: ['swu-SKY-035'], units1: ['cheap'] })
+  state.players[0].discard.push({ id: 'dj', def: 'forceUnit' })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(!unit(state, 'u10'), 'the 2/2 defeated')
+  assert.equal(state.players[1].base.damage, 2)
+  assert.ok(state.players[0].purged?.some((c) => c.id === 'dj'), 'the Jedi card purged')
+})
+test('Grogu, Child of Two Worlds: inherit Mandalorian, Experience to him and another friendly unit', () => {
+  let state = table({ hand0: ['swu-SKY-035'], units0: ['big'], units1: ['big'] })
+  state.players[0].discard.push({ id: 'dm', def: 'swu-SEC-051' })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const grogu = played(state, 'Grogu')
+  assert.equal(tokensOn(state, grogu.id, 'Experience'), 1)
+  assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
+  assert.equal(state.players[1].base.damage, 0)
 })
 test("Anakin Skywalker, I'm Taking Him Now!: 5 to one, or 2 to each", () => {
   let state = table({ hand0: ['swu-SKY-154'], units1: ['big'] })
