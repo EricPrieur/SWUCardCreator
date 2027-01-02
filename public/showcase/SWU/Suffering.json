@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-105",
+  "frameId": "event-command-villainy",
+  "name": "Suffering",
+  "trait": "Disaster",
+  "text": "Play a unit from an opponent's discard pile, ignoring its aspect penalties. It costs [6] less. If that unit was defeated this phase, it costs [8] less instead.",
+  "unique": false,
+  "cost": 6,
+  "setCode": "SKY",
+  "number": "105",
+  "rarity": "R",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2027-01-02"
+}

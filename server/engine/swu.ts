@@ -9094,6 +9094,68 @@ export const swuScripts: (CardScript & { card: string })[] = [
       },
     },
   },
+  // --- Legacy of Skywalker: Fear, Anger, Hate, Suffering (2027-01-01) ---
+  {
+    card: 'swu-SKY-203',
+    name: 'Fear',
+    text: 'Exhaust a unit and give it {power:-2}/{hp:-0} for this phase.',
+    front: {
+      play: (g, self) => {
+        // The AI: the ready enemy unit that threatens most, else an exhausted one (it defends with 2 less)
+        const best = mostThreat(g, enemy(g, self, (u) => !u.exhausted)) ?? mostThreat(g, enemy(g, self))
+        const pick = g.chooseOne(self.controller, 'Fear: exhaust a unit and give it -2/-0 for this phase', all(g), { ai: best ?? 'harm', source: self.def.id })
+        if (!pick) return
+        g.exhaust(pick)
+        g.buff(pick, -2, 0, 'phase')
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-151',
+    name: 'Anger',
+    text: 'Deal 3 damage to an exhausted, undamaged unit.',
+    front: {
+      play: (g, self) => {
+        const ids = all(g, (u) => u.exhausted && !u.damage)
+        const pick = g.chooseOne(self.controller, 'Anger: deal 3 damage to an exhausted, undamaged unit', ids, { ai: bestHit(g, self, ids, 3) ?? 'harm', source: self.def.id })
+        if (pick) g.damage(pick, 3, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-055',
+    name: 'Hate',
+    text: 'Defeat a unit with 3 or more damage on it.',
+    front: {
+      play: (g, self) => {
+        // A leader unit too
+        const hurt = (u: UnitState) => u.damage >= 3
+        const pick = g.chooseOne(self.controller, 'Hate: defeat a unit with 3 or more damage on it', all(g, hurt), { ai: mostThreat(g, enemy(g, self, hurt)) ?? 'harm', source: self.def.id })
+        if (pick) g.defeat(pick, self)
+      },
+    },
+  },
+  {
+    card: 'swu-SKY-105',
+    name: 'Suffering',
+    text: "Play a unit from an opponent's discard pile, ignoring its aspect penalties. It costs [6] less. If that unit was defeated this phase, it costs [8] less instead.",
+    front: {
+      play: (g, self) => {
+        const p = self.controller
+        const less = (id: string) => (g.defeatedThisPhase(id) ? 8 : 6)
+        const ids = g.player(g.other(p)).discard.filter((c) => g.canPlayTheirUnit(p, c.id, less(c.id))).map((c) => c.id)
+        // The AI: the dearest, not a second copy of a unique unit it controls
+        const worth = (id: string) => {
+          const d = g.def(g.card(id)!)
+          const copy = d.unique && friendly(g, self, (u) => g.def(u).name === d.name && g.def(u).subtitle === d.subtitle).length > 0
+          return d.cost + d.power / 10 - (copy ? 20 : 0)
+        }
+        const best = [...ids].sort((a, b) => worth(b) - worth(a))[0]
+        const pick = g.chooseOne(p, "Suffering: play a unit from your opponent's discard pile for 6 less (8 less if it was defeated this phase)", ids, { ai: best ?? 'none', firm: true, source: self.def.id })
+        if (pick) g.playTheirUnit(p, pick, less(pick))
+      },
+    },
+  },
   // --- Legacy of Skywalker, more previews (2026-12-05) ---
   {
     card: 'swu-SKY-098',

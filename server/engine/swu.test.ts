@@ -149,6 +149,12 @@ const defs: CardDef[] = [
   swu('swu-SKY-067', { cost: 8, power: 6, hp: 7, traits: ['Force', 'Jedi', 'Rebel'], keywords: { restore: 5 } }),
   swu('swu-SKY-035', { cost: 2, power: 2, hp: 4, traits: ['Force'], aspects: ['Command', 'Aggression', 'Heroism'] }),
   swu('swu-SKY-154', { cost: 6, power: 7, hp: 5, traits: jedi, keywords: { overwhelm: true } }),
+  swu('swu-SKY-203', { type: 'event', cost: 1, unique: false, traits: ['Innate'] }),
+  swu('swu-SKY-151', { type: 'event', cost: 2, unique: false, traits: ['Learned'] }),
+  swu('swu-SKY-055', { type: 'event', cost: 3, unique: false, traits: ['Learned'] }),
+  swu('swu-SKY-105', { type: 'event', cost: 6, unique: false, traits: ['Disaster'] }),
+  card('sky-eight', { cost: 8, power: 8, hp: 8, aspects: ['Vigilance', 'Heroism'] }),
+  card('sky-nine', { cost: 9, power: 9, hp: 9 }),
   // Legacy of Skywalker, more previews
   swu('swu-SKY-098', { cost: 4, power: 4, hp: 5, traits: ['First Order', 'Official'] }),
   swu('swu-SKY-149', { cost: 6, power: 4, hp: 8, traits: ['Force', 'Sith', 'Imperial'] }),
@@ -3784,6 +3790,67 @@ test('Grogu, Child of Two Worlds: inherit Mandalorian, Experience to him and ano
   assert.equal(tokensOn(state, grogu.id, 'Experience'), 1)
   assert.equal(tokensOn(state, 'u00', 'Experience'), 1)
   assert.equal(state.players[1].base.damage, 0)
+})
+test('Fear: a unit exhausted, with -2/-0 for this phase', () => {
+  let state = table({ hand0: ['swu-SKY-203'], units0: ['small'], units1: ['small', 'big'] })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const big = unit(state, 'u11')!
+  assert.ok(big.exhausted)
+  assert.equal(powerOf(state, big), 3)
+  assert.equal(big.damage, 0)
+  assert.equal(powerOf(state, unit(state, 'u10')!), 1)
+})
+test('Anger: 3 damage to an exhausted, undamaged unit only', () => {
+  let state = table({ hand0: ['swu-SKY-151'], units1: ['big', 'big', 'big'] })
+  state.players[1].units[1].exhausted = true
+  state.players[1].units[2].exhausted = true
+  state.players[1].units[2].damage = 1
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.deepEqual(state.players[1].units.map((u) => u.damage), [0, 3, 1], 'not the ready one, nor the damaged one')
+})
+test('Hate: a unit with 3 or more damage defeated, not one with 2', () => {
+  let state = table({ hand0: ['swu-SKY-055'], units1: ['big', 'big'] })
+  state.players[1].units[0].damage = 2
+  state.players[1].units[1].damage = 3
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  assert.ok(unit(state, 'u10'))
+  assert.ok(!unit(state, 'u11'))
+})
+test("Suffering: a unit from the opponent's discard pile for 6 less, its aspect penalties ignored; it stays theirs", () => {
+  let state = table({ hand0: ['swu-SKY-105'], units1: ['big'] })
+  const before = ready(state, 0)
+  const cost = handPrice(state, 0, state.defs['swu-SKY-105'])
+  state.players[1].discard.push({ id: 'd8', def: 'sky-eight' })
+  state = byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  const taken = unit(state, 'd8')!
+  assert.ok(state.players[0].units.includes(taken), 'on their side')
+  assert.equal(taken.owner, 1)
+  assert.equal(ready(state, 0), before - cost - 2, '8 - 6, no penalty')
+  assert.ok(!state.players[1].discard.some((c) => c.id === 'd8'))
+  assert.ok(state.players[0].discard.some((c) => c.id === 'h0'), 'the event in its own discard pile')
+  // Defeated, it goes to its owner's discard pile
+  taken.damage = 7
+  taken.exhausted = false
+  state.active = 0
+  state = byAI(act(state, 0, { type: 'attack', attacker: 'd8', target: 'u10' }))
+  assert.ok(state.players[1].discard.some((c) => c.id === 'd8'))
+})
+test('Suffering: 8 less for a unit defeated this phase; one too dear is no choice', () => {
+  const start = (fell: boolean) => {
+    const state = table({ hand0: ['swu-SKY-105'] })
+    state.players[1].discard.push({ id: 'd9', def: 'sky-nine' })
+    if (fell) state.defeatedThisPhase.push('d9')
+    // Just enough for the event and 1 more
+    const keep = handPrice(state, 0, state.defs['swu-SKY-105']) + 1
+    state.players[0].resources.forEach((r, i) => (r.exhausted = i >= keep))
+    return byAI(act(state, 0, { type: 'play', card: 'h0' }))
+  }
+  const fell = start(true)
+  assert.ok(unit(fell, 'd9'), '9 - 8 = 1')
+  assert.equal(ready(fell, 0), 0)
+  const old = start(false)
+  assert.ok(!unit(old, 'd9'), '9 - 6 = 3, too dear')
+  assert.equal(ready(old, 0), 1)
 })
 test("Anakin Skywalker, I'm Taking Him Now!: 5 to one, or 2 to each", () => {
   let state = table({ hand0: ['swu-SKY-154'], units1: ['big'] })

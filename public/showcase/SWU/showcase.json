@@ -47737,6 +47737,37 @@
       ]
     },
     {
+      "id": "swu-SKY-055",
+      "image": "Hate",
+      "name": "Hate",
+      "type": "Event",
+      "aspects": [
+        "Vigilance",
+        "Villainy"
+      ],
+      "cost": 3,
+      "traits": [
+        "Learned"
+      ],
+      "text": "defeat a unit with 3 or more damage on it.",
+      "set": "SKY",
+      "number": "055",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "055",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Hate.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SKY-058",
       "image": "Anakin Skywalker - Small Fry",
       "name": "Anakin Skywalker",
@@ -47915,6 +47946,37 @@
       ]
     },
     {
+      "id": "swu-SKY-105",
+      "image": "Suffering",
+      "name": "Suffering",
+      "type": "Event",
+      "aspects": [
+        "Command",
+        "Villainy"
+      ],
+      "cost": 6,
+      "traits": [
+        "Disaster"
+      ],
+      "text": "play a unit from an opponent's discard pile, ignoring its aspect penalties. it costs 6 less. if that unit was defeated this phase, it costs 8 less instead.",
+      "set": "SKY",
+      "number": "105",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "105",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Suffering.jpg"
+        }
+      ]
+    },
+    {
       "id": "swu-SKY-107",
       "image": "Shmi Skywalker - Don't Look Back",
       "name": "Shmi Skywalker",
@@ -48041,6 +48103,37 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Darth Vader - Fueled By Hate.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-151",
+      "image": "Anger",
+      "name": "Anger",
+      "type": "Event",
+      "aspects": [
+        "Aggression",
+        "Villainy"
+      ],
+      "cost": 2,
+      "traits": [
+        "Learned"
+      ],
+      "text": "deal 3 damage to an exhausted, undamaged unit.",
+      "set": "SKY",
+      "number": "151",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "151",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Anger.jpg"
         }
       ]
     },
@@ -48250,6 +48343,37 @@
           "setName": "Legacy of Skywalker",
           "released": "2027-02-12",
           "image": "Admiral Ozzel - In The Hot Seat.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swu-SKY-203",
+      "image": "Fear",
+      "name": "Fear",
+      "type": "Event",
+      "aspects": [
+        "Cunning",
+        "Villainy"
+      ],
+      "cost": 1,
+      "traits": [
+        "Innate"
+      ],
+      "text": "exhaust a unit and give it power:-2/hp:-0 for this phase.",
+      "set": "SKY",
+      "number": "203",
+      "setName": "Legacy of Skywalker",
+      "released": "2027-02-12",
+      "block": "C",
+      "premier": false,
+      "arts": [
+        {
+          "set": "SKY",
+          "number": "203",
+          "variant": "Normal",
+          "setName": "Legacy of Skywalker",
+          "released": "2027-02-12",
+          "image": "Fear.jpg"
         }
       ]
     },

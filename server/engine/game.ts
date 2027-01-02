@@ -1854,14 +1854,15 @@ const isAwakened = (state: GameState, p: PlayerId, card: CardDef) =>
 // Playing a card from the opponent's discard pile, its aspect penalties ignored: it stays theirs
 // (its owner), back to their discard pile when it leaves play or resolves (Obi-Wan Kenobi, Finding
 // What Doesn't Exist)
-function playForeign(state: GameState, p: PlayerId, id: string, attachTo?: string) {
+// discount: what it costs less besides (Suffering)
+function playForeign(state: GameState, p: PlayerId, id: string, attachTo?: string, discount = 0) {
   const foe = other(p)
   const card = state.players[foe].discard.find((c) => c.id === id)
   if (!card) return
   state.foreignDiscard = (state.foreignDiscard ?? []).filter((f) => f.id !== id)
   state.players[foe].discard = state.players[foe].discard.filter((c) => c !== card)
   state.players[p].discard.push(card)
-  playCard(state, p, id, attachTo, 'discard', { discount: aspectPenalty(state, p, def(state, card)) })
+  playCard(state, p, id, attachTo, 'discard', { discount: aspectPenalty(state, p, def(state, card)) + discount })
   const unit = findUnit(state, id)
   if (unit) unit.owner = foe
   for (const u of [...state.players[0].units, ...state.players[1].units]) for (const up of u.upgrades) if (up.id === id) up.owner = foe
@@ -3537,6 +3538,21 @@ export class Game {
   // "For this phase, you may play that card from their discard pile, ignoring its aspect penalties."
   playFromTheirDiscardThisPhase(p: PlayerId, id: string) {
     this.state.foreignDiscard = [...(this.state.foreignDiscard ?? []), { player: p, id }]
+  }
+  // "Play a unit from an opponent's discard pile, ignoring its aspect penalties. It costs [6] less."
+  // (Suffering): whether this player can pay for it now, and playing it
+  canPlayTheirUnit(p: PlayerId, id: string, discount = 0) {
+    const card = this.player(other(p)).discard.find((c) => c.id === id)
+    if (!card) return false
+    const d = def(this.state, card)
+    if (d.type !== 'unit' || d.token || isBanned(this.state, p, d) || !canPayAdditional(this.state, p, d)) return false
+    const price = priceOf(this.state, p, d, 'discard', { discount: aspectPenalty(this.state, p, d) + discount })
+    return price - spiceRoom(this.state, p, d) <= this.readyResources(p)
+  }
+  playTheirUnit(p: PlayerId, id: string, discount = 0) {
+    if (!this.canPlayTheirUnit(p, id, discount)) return false
+    playForeign(this.state, p, id, undefined, discount)
+    return true
   }
   // A card from a discard pile put into play as a resource, exhausted (Eeth Koth)
   resourceFromDiscard(p: PlayerId, cardId: string) {

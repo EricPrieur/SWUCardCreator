@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-203",
+  "frameId": "event-cunning-villainy",
+  "name": "Fear",
+  "trait": "Innate",
+  "text": "Exhaust a unit and give it {power:-2}/{hp:-0} for this phase.",
+  "unique": false,
+  "cost": 1,
+  "setCode": "SKY",
+  "number": "203",
+  "rarity": "C",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2027-01-02"
+}

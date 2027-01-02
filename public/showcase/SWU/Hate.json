@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-055",
+  "frameId": "event-vigilance-villainy",
+  "name": "Hate",
+  "trait": "Learned",
+  "text": "Defeat a unit with 3 or more damage on it.",
+  "unique": false,
+  "cost": 3,
+  "setCode": "SKY",
+  "number": "055",
+  "rarity": "U",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2027-01-02"
+}

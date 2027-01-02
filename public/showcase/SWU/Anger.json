@@ -1,0 +1,22 @@
+{
+  "id": "swu-SKY-151",
+  "frameId": "event-aggression-villainy",
+  "name": "Anger",
+  "trait": "Learned",
+  "text": "Deal 3 damage to an exhausted, undamaged unit.",
+  "unique": false,
+  "cost": 2,
+  "setCode": "SKY",
+  "number": "151",
+  "rarity": "C",
+  "setName": "Legacy of Skywalker",
+  "setKind": "core",
+  "block": "C",
+  "released": "2027-02-12",
+  "premier": false,
+  "formats": [
+    "Eternal"
+  ],
+  "legality": 0,
+  "legalityAt": "2027-01-02"
+}
